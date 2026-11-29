@@ -9,7 +9,7 @@ import { anchorFor, badgeCheckUrl, explorerTx, loadCcd } from "@/lib/concordium"
 import { taskWording } from "@/lib/types";
 import { runShape, type TaskShape } from "@/lib/shape";
 import { latestReply, type BuilderReply } from "@/lib/replies";
-import { builderReplyUrl, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
+import { builderReplyUrl, parrotAgentUrl, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
 
 export function generateStaticParams() {
   return loadAgents().map((a) => ({ id: a.id }));
@@ -95,6 +95,9 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                   Concordium registry{registry?.tokenId !== undefined ? `: agent ${registry.tokenId}` : ""} ↗
                 </a>
               )}
+              <a href={parrotAgentUrl(agent.id)} className="chip" title="The same grade on Agent Parrot, with member reviews, health checks and side by side comparisons.">
+                Reviews and compare on Agent Parrot ↗
+              </a>
               <span className="muted">Graded {run.date.slice(0, 10)} · {run.tasks.length} tasks{agent.schedule === "weekly" ? " · regraded every Monday" : ""}</span>
             </div>
           )}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
-import { MCPRUSH_URL, SITE_URL, STATUS_URL } from "@/lib/links";
+import { MCPRUSH_URL, PARROT_URL, SITE_URL, STATUS_URL } from "@/lib/links";
 
 /**
  * Counts where visitors come from (a ?ref= / ?from= link tag, or the referring
@@ -34,6 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <div className="bg" aria-hidden="true" />
+        <a className="parrot-strip" href={`${PARROT_URL}/?ref=arc`}>
+          <b>Agent Report Card is the grader behind Agent Parrot</b>
+          <span>Find, compare and review tested AI agents there →</span>
+        </a>
         <header className="nav">
           <Link href="/" className="logo">
             <span className="logo-mark">A</span>
@@ -45,13 +49,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/for-agents">For agents</Link>
             <Link href="/drift-watch">Drift Watch</Link>
             <Link href="/how-grading-works">How grading works</Link>
+            <a href={`${PARROT_URL}/?ref=arc`}>Agent Parrot</a>
             <a href="https://github.com/robd-hub/agent-report-card">GitHub</a>
             <Link href="/#get-graded" className="nav-cta">Get graded</Link>
           </nav>
         </header>
         {children}
         <footer className="foot">
-          <span>Agent Report Card</span>
+          <span>Agent Report Card · the grader behind <a href={`${PARROT_URL}/?ref=arc`}>Agent Parrot</a></span>
           <span className="muted">Built for SERV Hackathon 02 · Graded with SERV Reasoning and Reppo · <a href={STATUS_URL}>Uptime</a> · <a href={MCPRUSH_URL}>MCP on mcprush</a></span>
         </footer>
         <script dangerouslySetInnerHTML={{ __html: VISIT_SCRIPT }} />
