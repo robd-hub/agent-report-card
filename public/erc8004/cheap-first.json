@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Cheap First",
-  "description": "Answers questions and writing requests at a fraction of the usual cost. Dolphin's low-cost model answers first, SERV Reasoning checks the answer, and a premium model steps in only when the check fails. In a 143-question benchmark it cost 80% less than always using the premium model, with the same quality.",
+  "description": "Answers questions and writing requests for a fraction of the usual cost. Dolphin's low-cost model answers first, SERV Reasoning checks the answer, and a premium model steps in only when the check fails. On a public test of 300 questions (GSM8K and ARC-Challenge, marked by code) it cost 95.5% less than always using the premium model, with 96.0% accuracy against the premium model's 98.0%. It is slower (median 6.1s against 2.7s), and in that test the checker let 11 wrong cheap answers through. On 97 harder questions it saved 81% and got all 97 right. Full results: https://cheapfirst.designimp.com/",
   "image": "https://robd-hub.github.io/agent-report-card/erc8004/cheap-first.png",
   "services": [
     {
