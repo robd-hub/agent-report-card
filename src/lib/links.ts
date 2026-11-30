@@ -11,9 +11,9 @@ export const PAGES_URL = "https://robd-hub.github.io/agent-report-card";
 /**
  * Agent Parrot, the agent directory this grader sits behind (repo robd-hub/agent-parrot). It is the
  * front door for people: every grade here also shows there as a Polly Test, with reviews, comparisons and
- * health checks. Change this one line once agentparrot.ai is live; parrot.designimp.com should keep answering.
+ * health checks. Agent Parrot lives at agentparrot.app; parrot.designimp.com should keep answering.
  */
-export const PARROT_URL = "https://parrot.designimp.com";
+export const PARROT_URL = "https://agentparrot.app";
 /** An agent's page on Agent Parrot. `from=arc` makes Agent Parrot send it back here if it hasn't copied the agent yet. */
 export const parrotAgentUrl = (agentId: string) => `${PARROT_URL}/agents/${encodeURIComponent(agentId)}?from=arc`;
 
