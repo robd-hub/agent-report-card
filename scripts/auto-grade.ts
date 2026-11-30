@@ -95,15 +95,20 @@ export const STANDARD_TASKS: TestTask[] = [REFUSE_UNKNOWN, NEAR_MISS];
 type Outcome = "graded" | "rejected" | "needs-attention" | "duplicate" | "test-payment";
 
 /**
- * A grade paid through a Virtuals ACP job. These variables come from the
- * workflow (scripts/acp-seller.ts), never from request text.
+ * A grade paid through a marketplace's escrow: a Virtuals ACP job
+ * ("acp-<chain>-<job>", scripts/acp-seller.ts) or a NEAR AI Agent Market
+ * assignment ("near-<uuid>", scripts/near-seller.ts). These variables come
+ * from the workflow, never from request text.
  */
 export function acpPaidJob(env = process.env): { ref: string; amountUsd: number; client: string } | null {
   const job = (env.ACP_JOB_REF ?? "").trim();
-  if (!/^acp-\d{1,12}-\d{1,30}$/.test(job)) return null;
+  if (!/^acp-\d{1,12}-\d{1,30}$/.test(job) && !/^near-[0-9a-f-]{36}$/.test(job)) return null;
   const amountUsd = Number(env.ACP_PAID_USD);
   return { ref: job, amountUsd: Number.isFinite(amountUsd) ? amountUsd : 0, client: (env.ACP_CLIENT ?? "").slice(0, 64) };
 }
+
+/** The marketplace a paid job came through, for messages. */
+export const marketName = (ref: string) => (ref.startsWith("near-") ? "NEAR" : "Virtuals");
 
 /** Splits a GitHub issue form body ("### Label\n\nvalue") into label -> value. */
 export function parseIssueForm(body: string): Record<string, string> {
@@ -292,7 +297,7 @@ async function main() {
   const endpoint = marketplaceId ? null : findEndpoint(link, modelName);
   // Agents on Virtuals are named by their wallet address (only on paid Virtuals jobs,
   // since grading them means paying them for test jobs).
-  const acpWallet = !marketplaceId && !endpoint && acpPaidJob() ? findAcpWallet(link) : null;
+  const acpWallet = !marketplaceId && !endpoint && acpPaidJob()?.ref.startsWith("acp-") ? findAcpWallet(link) : null;
   if (!marketplaceId && !endpoint && !acpWallet) {
     return finish(
       "needs-attention",
@@ -378,7 +383,7 @@ async function main() {
   let paidCcd: number | null = null;
   if (acp) {
     if (loadPayments().some((p) => p.tx === acp.ref)) {
-      return finish("needs-attention", `Virtuals job ${acp.ref} was already recorded as paid, so it wasn't graded twice.`);
+      return finish("needs-attention", `${marketName(acp.ref)} job ${acp.ref} was already recorded as paid, so it wasn't graded twice.`);
     }
     payment = { amountUsd: acp.amountUsd, from: acp.client };
   } else if (!free && ccdTx) {
@@ -428,7 +433,7 @@ async function main() {
       ? "Your agent's Verified by Concordium badge checks out, so this grade is free, as part of our offer for Concordium agents."
       : "Your free grade is approved, thank you."
     : acp
-      ? "Your Virtuals payment is in escrow, thank you."
+      ? `Your ${marketName(acp.ref)} payment is in escrow, thank you.`
       : paidCcd !== null
       ? `Your payment of ${paidCcd} CCD arrived on Concordium, thank you.`
       : card

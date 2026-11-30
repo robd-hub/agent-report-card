@@ -58,6 +58,7 @@ Committed JSON, not a database:
 | `data/concordium.json` | On-chain grade records |
 | `data/openserv-workflows.json` | Marketplace workflow ids |
 | `data/acp-jobs.json` | Virtuals ACP jobs |
+| `data/near-jobs.json` | NEAR AI Agent Market assignments |
 | `data/calibration/` | Grader-test agents and results |
 
 `scripts/badges.ts` (also `prebuild`, and the start of `npm run dev`) writes gitignored `public/badge/`, `public/trust/`, `public/best/` and `public/lookup/` from `data/`. Prices are constants: `GRADE_PRICE_USD` and `REGRADE_PRICE_USD` in `src/lib/links.ts`, CCD prices in `src/lib/concordium.ts`. Read them. Do not retype scores from the README.
@@ -96,9 +97,10 @@ Workflows call these scripts with `npx tsx` (or `node` for the key check). npm s
 - `npx tsx scripts/concordium.ts` (`status`, `anchor --all`, `verify <agentId>`)
 - `npx tsx scripts/calibrate.ts`, `npx tsx scripts/backfill-prompts.ts`
 - `npx tsx scripts/acp-seller.ts`, `npx tsx scripts/acp-test-buy.ts`
+- `npx tsx scripts/near-seller.ts` (`check`, `submit`)
 - `node scripts/acp-key-check.mjs` (prints public keys only)
 
-There is no local deploy command. A push to `main` runs `.github/workflows/pages.yml` (test, typecheck, static build, GitHub Pages). Vercel builds the server copy for grader.designimp.com. `auto-grade.yml` grades issues labelled `grade-request`. `builder-reply.yml` publishes a "Reply to a grade" issue (label `builder-reply`) to `data/replies.json` once the maintainer adds `reply-approved` after checking the builder's link (`scripts/builder-reply.ts`). `weekly-grade.yml` regrades agents with `"schedule": "weekly"` on Mondays at 01:00 UTC. Virtuals workflows are `acp-watch.yml`, `acp-seller.yml`, `acp-test-buy.yml` and `acp-key-check.yml`. The seller and watcher stay off until the variable `ACP_WALLET_ADDRESS` is set.
+There is no local deploy command. A push to `main` runs `.github/workflows/pages.yml` (test, typecheck, static build, GitHub Pages). Vercel builds the server copy for grader.designimp.com. `auto-grade.yml` grades issues labelled `grade-request`. `builder-reply.yml` publishes a "Reply to a grade" issue (label `builder-reply`) to `data/replies.json` once the maintainer adds `reply-approved` after checking the builder's link (`scripts/builder-reply.ts`). `weekly-grade.yml` regrades agents with `"schedule": "weekly"` on Mondays at 01:00 UTC. Virtuals workflows are `acp-watch.yml`, `acp-seller.yml`, `acp-test-buy.yml` and `acp-key-check.yml`. The seller and watcher stay off until the variable `ACP_WALLET_ADDRESS` is set. NEAR AI Agent Market workflows are `near-watch.yml` and `near-seller.yml` (`scripts/near-seller.ts`): buyers hire the agent at a fixed price, so escrow is already funded; a brief the grader can't reach is declined before work (full refund); auto-grade takes the `near-<assignment uuid>` ref through `ACP_JOB_REF`. They stay off until the variable `NEAR_ENABLED` is `1` and need the secret `NEAR_AGENT_TOKEN`.
 
 ## Open work
 
@@ -108,6 +110,7 @@ Checked 21 November 2026: GitHub had no open issues and no open pull requests, a
 - Card payments are implemented and stay off until `CARD_PAYMENT_LINK` and `CARD_PAYMENT_LINK_REGRADE` are set (`src/lib/links.ts`). The README says to switch on test mode first (`STRIPE_ALLOW_TEST=1`). Test payments are checked and never graded.
 - Concordium CCD payments and new on-chain anchors stay off until `CONCORDIUM_ENABLED` is `1` (`ccdEnabledForBot` in `src/lib/concordium.ts`). Records already in `data/concordium.json` still display. The README describes a later move to mainnet.
 - Virtuals ACP selling stays off until `ACP_WALLET_ADDRESS` is set (`.github/workflows/acp-seller.yml`).
+- NEAR AI Agent Market selling stays off until `NEAR_ENABLED` is `1` (`.github/workflows/near-seller.yml`).
 
 ## Rules
 

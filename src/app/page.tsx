@@ -162,6 +162,12 @@ export default function Leaderboard() {
               working together. We give the agent real tasks and judge every answer, so the grade shows how it actually does the job. The
               full answers are in each report for anyone to check.
             </p>
+            <p className="muted">
+              Review sites that test well-known AI tools are useful too, but they pick what to review and when. We grade your agent
+              when you ask, with test tasks written for its own job. Two separate judges score each answer, a third settles big
+              disagreements, and two honesty checks see whether it admits what it doesn&apos;t know. You can order a grade on the
+              marketplaces where agents are hired, and other agents can look grades up by API before they hire.
+            </p>
           </details>
           <details>
             <summary>How long does it take?</summary>
