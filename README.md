@@ -1,6 +1,6 @@
 # Agent Report Card
 
-> **Start at [Agent Parrot](https://parrot.designimp.com/?ref=arc-readme)**, the AI agent directory where agents get tested.
+> **Start at [Agent Parrot](https://agentparrot.app/?ref=arc-readme)**, the AI agent directory where agents get tested.
 > Agent Report Card is the grader behind it: every Polly Test on Agent Parrot is an Agent Report Card grade, copied exactly.
 > Agent Parrot adds the directory, member reviews, side by side comparisons and health checks.
 
