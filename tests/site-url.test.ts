@@ -18,6 +18,6 @@ test("links that leave the site use the public address, and the Pages copy stays
 });
 
 test("Agent Parrot links go to its public address and come back here if the agent isn't copied yet", () => {
-  assert.equal(PARROT_URL, "https://parrot.designimp.com");
-  assert.equal(parrotAgentUrl("cheap-first"), "https://parrot.designimp.com/agents/cheap-first?from=arc");
+  assert.equal(PARROT_URL, "https://agentparrot.app");
+  assert.equal(parrotAgentUrl("cheap-first"), "https://agentparrot.app/agents/cheap-first?from=arc");
 });
