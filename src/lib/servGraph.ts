@@ -153,20 +153,30 @@ export async function servGraphCheck(prompt: string, criteria: string, output: s
   };
 }
 
+/** "grade" lets the graph's score count; "show" (the default) only adds its working beside the usual check. */
+export function judgeGraphMode(): "show" | "grade" {
+  return process.env.SERV_JUDGE_GRAPH_MODE?.trim() === "grade" ? "grade" : "show";
+}
+
 /**
- * The SERV check used for grading: the judge graph when SERV_JUDGE_GRAPH_ID is
- * set and it works, otherwise the usual one-call check. The graph's usage and
- * timing are dropped here; only the score, summary and steps are saved.
+ * The SERV check used for grading. Without SERV_JUDGE_GRAPH_ID it is the
+ * usual one-call check. With it, in "show" mode (the default) the usual check
+ * scores the task and the graph runs beside it, adding its steps and its own
+ * score for the report page; in "grade" mode the graph's score counts. Either
+ * way a failed graph run leaves the usual check's result untouched.
  */
 export async function servJudge(prompt: string, criteria: string, output: string, deps: { graphCheck?: typeof servGraphCheck; check?: typeof servCheck } = {}): Promise<ServCheck> {
   const graphId = judgeGraphId();
   const check = deps.check ?? servCheck;
   if (!graphId) return check(prompt, criteria, output);
-  try {
-    const r = await (deps.graphCheck ?? servGraphCheck)(prompt, criteria, output, graphId);
-    return { score: r.score, summary: r.summary, graph: r.graph };
-  } catch (e) {
-    console.log(`  judge graph failed, using the usual SERV check (${(e as Error).message})`);
-    return check(prompt, criteria, output);
+  const runGraph = (deps.graphCheck ?? servGraphCheck)(prompt, criteria, output, graphId).catch((e: Error) => {
+    console.log(`  judge graph failed (${e.message})`);
+    return null;
+  });
+  if (judgeGraphMode() === "grade") {
+    const r = await runGraph;
+    return r ? { score: r.score, summary: r.summary, graph: r.graph } : check(prompt, criteria, output);
   }
+  const [usual, r] = await Promise.all([check(prompt, criteria, output), runGraph]);
+  return r ? { ...usual, graph: { ...r.graph, shown: { score: r.score, summary: r.summary } } } : usual;
 }

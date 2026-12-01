@@ -67,11 +67,13 @@ test("servJudge falls back to the usual check when the graph fails, and skips th
   const was = process.env.SERV_JUDGE_GRAPH_ID;
   const usual = async () => ({ score: 70, summary: "usual" });
   process.env.SERV_JUDGE_GRAPH_ID = "gr_x";
+  process.env.SERV_JUDGE_GRAPH_MODE = "grade";
   const failed = await servJudge("p", "c", "o", { graphCheck: async () => { throw new Error("502"); }, check: usual });
   assert.deepEqual(failed, { score: 70, summary: "usual" });
   const ok = await servJudge("p", "c", "o", { graphCheck: async () => ({ score: 50, summary: "g", graph: { graphId: "gr_x", steps: [] }, usage: { inputTokens: 0, outputTokens: 0 }, ms: 1 }), check: usual });
   assert.equal(ok.graph?.graphId, "gr_x");
   delete process.env.SERV_JUDGE_GRAPH_ID;
+  delete process.env.SERV_JUDGE_GRAPH_MODE;
   let graphCalled = false;
   await servJudge("p", "c", "o", { graphCheck: async () => { graphCalled = true; throw new Error("x"); }, check: usual });
   assert.equal(graphCalled, false);
@@ -92,4 +94,20 @@ test("the graph's input goes in the instructions, with the schema's field names"
   await servGraphCheck("p", "c", "o", "gr_x", fake);
   assert.deepEqual(JSON.parse(String(sent.instructions)), { task: "p", goodAnswerDescription: "c", agentAnswer: "o" });
   assert.equal(sent.stream, false);
+});
+
+test("show mode keeps the usual score and adds the graph's steps and own score", async () => {
+  const was = process.env.SERV_JUDGE_GRAPH_ID;
+  process.env.SERV_JUDGE_GRAPH_ID = "gr_x";
+  delete process.env.SERV_JUDGE_GRAPH_MODE;
+  const usual = async () => ({ score: 90, summary: "usual" });
+  const steps = [{ name: "Facts", note: "fine", verdict: "pass" as const }];
+  const r = await servJudge("p", "c", "o", { graphCheck: async () => ({ score: 40, summary: "g", graph: { graphId: "gr_x", steps }, usage: { inputTokens: 0, outputTokens: 0 }, ms: 1 }), check: usual });
+  assert.equal(r.score, 90);
+  assert.equal(r.summary, "usual");
+  assert.deepEqual(r.graph?.shown, { score: 40, summary: "g" });
+  const failed = await servJudge("p", "c", "o", { graphCheck: async () => { throw new Error("502"); }, check: usual });
+  assert.deepEqual(failed, { score: 90, summary: "usual" });
+  if (was === undefined) delete process.env.SERV_JUDGE_GRAPH_ID;
+  else process.env.SERV_JUDGE_GRAPH_ID = was;
 });
