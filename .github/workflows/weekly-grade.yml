@@ -1,20 +1,21 @@
-# Regrades our own agent (Cheap First) every Monday, so it has a public
-# report card with a week-by-week history and any drop in quality shows up.
-# Which agents: those with "schedule": "weekly" in data/agents.json.
+# Regrades our own agent (Cheap First) once a month (Rob, 1 Dec 2026: monthly, to
+# spend fewer Reppo credits), so it has a public report card with a history and any
+# drop in quality shows up. Which agents: those with a "schedule" in data/agents.json.
+# The file keeps its old name so existing links and badges keep working.
 #
 # Cost: one Reppo evaluation (440 credits) per task. Cheap First has 3 tasks,
-# so about 1,320 Reppo credits a week, plus a few cents of SERV.
+# so about 1,320 Reppo credits a month, plus a few cents of SERV.
 #
 # If the agent can't be reached, Reppo doesn't finish (usually: out of
 # credits) or the grade goes down, an issue labelled "weekly-grade" is opened.
 #
 # Uses the same repository secrets as the paid grading bot.
-name: Weekly self-grade
+name: Monthly self-grade
 
 on:
   schedule:
-    # Mondays 01:00 UTC (9 AM in Manila).
-    - cron: "0 1 * * 1"
+    # The 1st of each month, 01:00 UTC (9 AM in Manila).
+    - cron: "0 1 1 * *"
   workflow_dispatch:
     inputs:
       finish_only:

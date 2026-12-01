@@ -60,7 +60,7 @@ export function Board({ rows }: { rows: BoardRow[] }) {
               ) : (
                 <span className="chip">Not graded</span>
               )}
-              {agent.selfGraded && <span className="chip chip-self" title="Our own agent, graded the same way as every other">Self-graded · weekly</span>}
+              {agent.selfGraded && <span className="chip chip-self" title="Our own agent, graded the same way as every other">Self-graded · monthly</span>}
             </div>
             <div className="muted entry-desc">{agent.description}</div>
             <div className="entry-bar"><div className={`g-${run?.grade ?? "none"}`} style={{ width: `${run?.score ?? 0}%` }} /></div>

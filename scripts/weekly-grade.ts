@@ -1,10 +1,10 @@
 /**
- * Regrades every agent marked `"schedule": "weekly"` in data/agents.json
+ * Regrades every agent with a `"schedule"` in data/agents.json
  * (today that is Cheap First, our own agent), then checks the result for a
- * regression. Run by .github/workflows/weekly-grade.yml every Monday.
+ * regression. Run by .github/workflows/weekly-grade.yml on the 1st of each month.
  *
  *   npx tsx scripts/weekly-grade.ts            # grade, wait for Reppo, check
- *   npx tsx scripts/weekly-grade.ts --finish   # finish last week's grade at Reppo (after a top-up)
+ *   npx tsx scripts/weekly-grade.ts --finish   # finish the last grade at Reppo (after a top-up)
  *   npx tsx scripts/weekly-grade.ts --check    # only check the saved results
  *
  * Cost per agent: one Reppo evaluation (440 credits) per task, plus a few
@@ -61,7 +61,7 @@ export function describe(agent: AgentConfig, c: Check): string | null {
       return (
         `**${agent.name}: grade is still provisional.** Reppo didn't finish judging every answer. ` +
         `This usually means the Reppo account is out of credits. Top up at eval.reppo.xyz, then open ` +
-        `Actions > "Weekly self-grade" > Run workflow and tick "Only finish the last grade" (no new answers, no double charge). ` +
+        `Actions > "Monthly self-grade" > Run workflow and tick "Only finish the last grade" (no new answers, no double charge). ` +
         `Reppo status per task: ${c.run.tasks.map((t) => `${t.taskId} ${t.reppo.status}`).join(", ")}. [Report card](${page})`
       );
     case "dropped": {
@@ -92,9 +92,9 @@ function setOutput(name: string, value: string): void {
 async function main() {
   const checkOnly = process.argv.includes("--check");
   const finish = process.argv.includes("--finish");
-  const agents = loadAgents().filter((a) => a.schedule === "weekly");
+  const agents = loadAgents().filter((a) => a.schedule);
   if (agents.length === 0) {
-    console.log("No agents are marked for weekly grading.");
+    console.log("No agents are marked for scheduled grading.");
     return;
   }
   const before = new Map(agents.map((a) => [a.id, loadReport(a.id).runs.length - (checkOnly || finish ? 1 : 0)]));
@@ -128,7 +128,7 @@ async function main() {
   }
   if (notes.length) {
     const file = process.env.ALERT_FILE || "alert.md";
-    fs.writeFileSync(file, `The weekly self-grade needs a look.\n\n${notes.join("\n\n")}\n`);
+    fs.writeFileSync(file, `The monthly self-grade needs a look.\n\n${notes.join("\n\n")}\n`);
     setOutput("alert", "true");
   }
 }

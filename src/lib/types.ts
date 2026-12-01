@@ -38,8 +38,8 @@ export interface AgentConfig {
    * (see src/lib/categories.ts). Guessed from the description when missing.
    */
   category?: string;
-  /** "weekly" for agents regraded on a schedule by .github/workflows/weekly-grade.yml. */
-  schedule?: "weekly";
+  /** Agents regraded on a schedule by .github/workflows/weekly-grade.yml (monthly since Dec 2026; "weekly" kept for old data). */
+  schedule?: "weekly" | "monthly";
   /**
    * The agent's own Concordium Agent Registry badge (base58 CIS-2 token
    * address), when it has one. Its grade is written on-chain against it.

@@ -98,7 +98,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
               <a href={parrotAgentUrl(agent.id)} className="chip" title="The same grade on Agent Parrot, with member reviews, health checks and side by side comparisons.">
                 Reviews and compare on Agent Parrot ↗
               </a>
-              <span className="muted">Graded {run.date.slice(0, 10)} · {run.tasks.length} tasks{agent.schedule === "weekly" ? " · regraded every Monday" : ""}</span>
+              <span className="muted">Graded {run.date.slice(0, 10)} · {run.tasks.length} tasks{agent.schedule === "weekly" ? " · regraded every Monday" : agent.schedule === "monthly" ? " · regraded every month" : ""}</span>
             </div>
           )}
         </div>
@@ -111,7 +111,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
         </div>
       )}
 
-      {!run && <div className="panel">This agent hasn't been graded yet.{agent.schedule === "weekly" ? " Its first weekly grade runs next Monday." : ""}</div>}
+      {!run && <div className="panel">This agent hasn't been graded yet.{agent.schedule ? " Its first scheduled grade runs soon." : ""}</div>}
       {run && (
         <>
           <div className="panel">
