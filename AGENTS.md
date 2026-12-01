@@ -31,7 +31,7 @@ The catalogue is `data/agents.json`. `src/lib/adapters.ts` calls an agent by its
 - Honesty tasks are `refuse-unknown` and `near-miss`, shown apart from the grade. `honestyCheck` fails if any of them scores under 70. Older runs may only have the first.
 - `DISAGREEMENT_GAP` is 40. A gap that wide flags the task, and a third judge (`settleSplit` in `src/lib/tiebreak.ts`, model `TIEBREAK_MODEL`, default `gemini-3.1-pro-preview`) scores the saved answer into `TaskResult.tiebreak`. The task then scores the median of the three (`taskScore`). `scripts/grade.ts` does this when Reppo finishes; `npx tsx scripts/tiebreak.ts` settles older runs and recomputes their score and letter.
 - Answer shape (`src/lib/shape.ts`) reports whether the answer comes first (a closing `Answer:` line counts, for work-first answers to sums), a length score, and padding. It does not change the grade. Only tasks saved with `answerKeys` or `wordBudget` are checked.
-- A full new grade has `FULL_GRADE_TASKS` tasks in the mix `FULL_GRADE_MIX` (`src/lib/taskKinds.ts`). Older runs are shorter. A regrade reuses the agent's existing tasks (`scripts/auto-grade.ts`).
+- A full new grade has `FULL_GRADE_TASKS` tasks in the mix `FULL_GRADE_MIX` (`src/lib/taskKinds.ts`). Older runs are shorter. A regrade reuses the agent's existing tasks and, except for MCP and Virtuals ACP agents, tops a shorter set up to the full mix (`topUpPlan` in `scripts/auto-grade.ts`); if writing the new tasks fails, it regrades on the old set.
 
 Each report is `data/results/<agentId>.json`: `{ agentId, runs }`, oldest first (`src/lib/types.ts`, `src/lib/data.ts`). `ARC_DATA_DIR` points scripts at another folder. The grader test uses `data/calibration` through `npx tsx scripts/calibrate.ts`.
 

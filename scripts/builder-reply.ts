@@ -45,7 +45,7 @@ function main() {
   saveReplies(replies);
 
   const regrade = parsed.reply.wantsRegrade
-    ? `\n\nYou asked for a regrade. It's $${REGRADE_PRICE_USD} and uses the same tasks, so the report shows each task before and after: ${SITE}/request/`
+    ? `\n\nYou asked for a regrade. It's $${REGRADE_PRICE_USD} and keeps the same tasks, so the report shows each task before and after (agents graded on the older three tasks also get the full ten): ${SITE}/request/`
     : "";
   out(`Thanks! Your reply is now on ${agent.name}'s report page (it shows up within a few minutes): ${SITE}/agents/${agentId}/${regrade}`, "published");
 }
