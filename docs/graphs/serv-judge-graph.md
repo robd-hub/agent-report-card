@@ -19,6 +19,8 @@ Keep the description short: another builder found a 7,000-character contract fai
 
 ## Description to paste (v5)
 
+v5 results (gr_0026e72b797e112d, 28 grader-test answers, data/graph-replay-v5.json, also data/graph-replay.json): 28/28 ran, median 18.4 s, about $1.91 estimated. Planted errors caught 8/9 (usual check 8/9), false alarms on reworded answers 0/9 (usual 1/9). It catches neighbour-wifi, which the usual check misses, and misses product-copy because it also caps the clean answer at 40 for "double-wall insulation", a feature not in the facts. The full v4 replay is kept in data/graph-replay-v4-full.json.
+
 v5 narrows the fact step after the full v4 replay: v4 capped three good answers at 40 for common-knowledge lines ("dozens of Springfields", "illegal in most places") and for a sum its own check got wrong.
 
 v4 fixes what the first replay (data/graph-replay.json) showed: v3's limit step read "60 to 90 words" as exactly 90 and a per-tip limit as a total, and its fact step called normal wording invented, so it marked 2 of 10 clean answers down to 40 and 49.
