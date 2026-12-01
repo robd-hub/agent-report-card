@@ -53,6 +53,8 @@ jobs:
           FREE_GRADE: ${{ contains(github.event.issue.labels.*.name, 'free-grade') }}
           COMMENT_FILE: ${{ runner.temp }}/comment.md
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
+          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
           OPENSERV_USER_API_KEY: ${{ secrets.OPENSERV_USER_API_KEY }}
           # Optional, for card payments through Stripe.
