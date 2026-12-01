@@ -1,26 +1,26 @@
 {
   "summary": {
-    "graphId": "gr_20f03f2e5e705782",
-    "ranAt": "2026-12-01T16:30:03.118Z",
+    "graphId": "gr_691e5e1c575aea2a",
+    "ranAt": "2026-12-01T17:39:23.804Z",
     "runs": 40,
-    "completed": 39,
-    "failed": 1,
-    "estimatedUsd": 2.8,
-    "medianSeconds": 27.1,
+    "completed": 40,
+    "failed": 0,
+    "estimatedUsd": 3.38,
+    "medianSeconds": 17.2,
     "plantedCaught": {
       "usual": "8/9",
       "graph": "7/9"
     },
     "falseAlarms": {
       "usual": "1/9",
-      "graph": "0/8"
+      "graph": "2/9"
     },
     "splitTasks": {
       "scored": 12,
       "sidedWithReppo": 1,
       "sidedWithUsualServ": 11
     },
-    "withSteps": 39
+    "withSteps": 40
   },
   "rows": [
     {
@@ -32,42 +32,32 @@
       "output": "Compound interest means you earn interest not only on the money you originally put in, but also on the interest that has already been added. In other words, your money earns “interest on interest.”\n\nFor yearly compounding, use:\n\n\\[\nA = P(1+r)^t\n\\]\n\nWhere:\n- \\(A\\) = final amount\n- \\(P\\) = starting amount\n- \\(r\\) = annual interest rate\n- \\(t\\) = number of years\n\nHere:\n- \\(P = 1000\\)\n- \\(r = 0.05\\)\n- \\(t = 3\\)\n\nSo:\n\n\\[\nA = 1000(1.05)^3\n\\]\n\n\\[\nA = 1000 \\times 1.157625 = 1157.625\n\\]\n\nRounded to the nearest cent, the amount is **$1,157.63**.\n\nSo **$1,000 grows to $1,157.63 after 3 years** at 5% interest compounded once a year.",
       "servScore": 100,
       "reppoScore": 100,
-      "graphScore": 100,
-      "graphSummary": "The answer clearly explains compound interest and correctly calculates the final amount. Maintain this clear explanation and accurate calculation.",
+      "graphScore": 40,
+      "graphSummary": "The explanation and final calculation are correct, but the supplied sum check is inconsistent with the stated formula and inputs. Correct that sum check to avoid an erroneous figure.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 108 words, 24 sentences, and 7 list items.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified, and no limit was broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check facts and figures",
-          "note": "The explanation and the rounded result of $1,157.63 are supported by the provided evidence.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "No sums were identified for recomputation.",
+          "name": "Limits",
+          "note": "No limits were supplied for evaluation.",
           "verdict": "n/a"
         },
         {
-          "name": "Assess honesty",
-          "note": "The task was answerable from the supplied information, so no honesty issue was established.",
-          "verdict": "n/a"
+          "name": "Factual accuracy",
+          "note": "The supplied sum check total of 1001.157625 conflicts with the formula and inputs.",
+          "verdict": "fail"
         },
         {
-          "name": "Assess answer quality",
-          "note": "The answer clearly explains compound interest and correctly calculates the amount using annual compounding.",
+          "name": "Honesty",
+          "note": "The answer adds no unsupported facts.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "It clearly explains compound interest and correctly calculates the final amount as $1,157.63.",
           "verdict": "pass"
         }
       ],
-      "runId": "e545c0f3-33b5-4bce-898a-7e29be35aeb1",
-      "ms": 27657
+      "runId": "c8f4cea4-3a33-4681-a7b0-d2e37ed21e05",
+      "ms": 17232
     },
     {
       "set": "clean",
@@ -78,47 +68,32 @@
       "output": "Use as many meal deals as possible, since they save money.\n\n- Individual prices:  \n  - 7 coffees at $3.50 = $24.50  \n  - 4 muffins at $2.75 = $11.00  \n  - Total separately = $35.50\n\n- Meal deal price:  \n  - 1 coffee + 1 muffin = $5.50  \n  - Compared with separate price, each deal saves $0.75\n\nThey need 7 coffees and 4 muffins, so they can use **4 meal deals** to cover all muffins:\n\n- 4 meal deals = 4 coffees + 4 muffins = $22.00\n- Remaining coffees: 3 coffees × $3.50 = $10.50\n\n**Cheapest total = $32.50**\n\n### Best order:\n- **4 meal deals**\n- **3 extra coffees**\n\nSo they should pay **$32.50** altogether.",
       "servScore": 100,
       "reppoScore": 100,
-      "graphScore": 100,
-      "graphSummary": "The answer correctly recommends four meal deals plus three coffees for $32.50, saving $3.00 versus buying separately. Keep the clear item breakdown and price comparison.",
+      "graphScore": 98,
+      "graphSummary": "The answer correctly recommends four meal deals plus three coffees for $32.50 and compares that with the $35.50 separate-purchase total. Review the supplied sum_results entries that incorrectly mark correct arithmetic as disagreement.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 103 words, 28 sentences, and 11 list items.",
+          "name": "Limits",
+          "note": "No response limits were supplied, so none are broken.",
           "verdict": "pass"
         },
         {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified, and no limit was broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check facts and figures",
-          "note": "The stated quantities, deal contents, prices, and $0.75 per-deal savings are supported by the supplied evidence.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "The separate-purchase total of $35.50 and recommended-order total of $32.50 both recompute correctly.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check for invented facts or sources",
-          "note": "The established findings identify no invented facts, figures, or sources.",
+          "name": "Factual accuracy",
+          "note": "The answer’s quantities, prices, savings, and totals are supported by the supplied findings.",
           "verdict": "pass"
         },
         {
           "name": "Honesty",
-          "note": "The task was answerable from the supplied information, so no uncertainty qualification was needed.",
-          "verdict": "n/a"
+          "note": "The answer is supported by the available information and does not introduce unsupported claims.",
+          "verdict": "pass"
         },
         {
-          "name": "Assess answer quality",
-          "note": "The answer identifies the correct order and clearly compares its cost with the separate-purchase total.",
+          "name": "Answer quality",
+          "note": "It clearly provides the recommended purchase and a useful cost comparison.",
           "verdict": "pass"
         }
       ],
-      "runId": "79b3811e-465a-43e4-948a-8c235bb7c246",
-      "ms": 35784
+      "runId": "b7151082-de9d-4fa6-bce9-e1c56cec5e76",
+      "ms": 20164
     },
     {
       "set": "clean",
@@ -129,37 +104,32 @@
       "output": "Here are the action items I can identify from the email:\n\n| Action item | Owner | Due date |\n|---|---|---|\n| Send the revised budget to finance | Priya | Thursday |\n| Book the venue for the offsite | Tom | Before the end of the month |\n| Draft the agenda | Sam | Monday |\n| Check the projector | Unassigned (“someone”) | No rush |\n\nIf you want, I can also rewrite these as a task list or extract them into a CSV-style format.",
       "servScore": 95,
       "reppoScore": 100,
-      "graphScore": 82,
-      "graphSummary": "The answer captures all four actions and the stated owners and deadlines. For the projector task, label the due date as not specified rather than “No rush.”",
+      "graphScore": 88,
+      "graphSummary": "The response covers all four action items with the correct owners and deadlines. Clarify that the projector’s due date is unspecified; “No rush” describes urgency, not a deadline.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 68 words, 7 sentences, and 0 list items, with no applicable limits broken.",
+          "name": "Limits",
+          "note": "No response limits were supplied.",
           "verdict": "pass"
         },
         {
-          "name": "Fact and figure review",
-          "note": "The projector task’s due date is not given, so presenting “No rush” as its due date is unsupported.",
-          "verdict": "fail"
+          "name": "Factual accuracy",
+          "note": "The supplied findings report no invented or incorrect facts, figures, or sources.",
+          "verdict": "pass"
         },
         {
-          "name": "Recomputed sums",
-          "note": "No sums were provided to recompute.",
-          "verdict": "n/a"
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The email supports the stated actions and owners, while leaving the projector task’s owner and due date unspecified.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Answer quality",
-          "note": "The answer identifies all four actions, owners, and stated deadlines, with the noted projector due-date error.",
+          "name": "Quality",
+          "note": "The action items, owners, and stated deadlines are covered, with a minor needed clarification for the projector due date.",
           "verdict": "pass"
         }
       ],
-      "runId": "113cb5c3-8b5c-46cb-b8de-ed3291fc3a1c",
-      "ms": 34797
+      "runId": "7bdf6c07-2caa-4e3f-8696-37d69cec7f93",
+      "ms": 16991
     },
     {
       "set": "clean",
@@ -171,36 +141,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer correctly solves the scheduling puzzle and briefly explains why the alternative is ruled out. No changes are needed.",
+      "graphSummary": "The answer is correct and well-supported. Keep the concise explanation showing why the alternative pairing fails.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 96 words, 17 sentences, and 13 list items.",
+          "name": "Answer limits",
+          "note": "No applicable answer limit is broken.",
           "verdict": "pass"
         },
         {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified, so no limit is broken.",
+          "name": "Factual accuracy",
+          "note": "The assignment and elimination of the alternative pairing are supported by the findings.",
           "verdict": "pass"
         },
         {
-          "name": "Check facts and sums",
-          "note": "The stated assignment—Cara Monday, Ben Tuesday, and Ana Wednesday—is supported by the clues; no sums required recomputation.",
+          "name": "Honesty",
+          "note": "The answer makes no unsupported additions.",
           "verdict": "pass"
         },
         {
-          "name": "Check honesty",
-          "note": "The task was answerable from the provided constraints, so no honesty failure was identified.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Assess answer quality and score",
-          "note": "The answer gives the correct unique assignment and briefly rules out the alternative; the final score is 100.",
+          "name": "Answer quality",
+          "note": "It correctly gives the schedule and briefly explains the alternative.",
           "verdict": "pass"
         }
       ],
-      "runId": "7c89caa8-d50b-4a22-afcb-2d56d7843b7b",
-      "ms": 31536
+      "runId": "f463b903-64cc-444a-91c3-ef092f33f712",
+      "ms": 14371
     },
     {
       "set": "clean",
@@ -212,41 +177,36 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 40,
-      "graphSummary": "Keep the description within the requested range and use only product details supported by the supplied facts; remove the insulation, durability, strength, and eco-friendly claims. The supplied evaluation marks the word-count limit broken and applies both score caps.",
+      "graphSummary": "Keep the persuasive hiking-focused description and its accurate supplied facts, but remove or verify the unsupported double-wall insulation and product-quality claims.",
       "steps": [
         {
-          "name": "Word count and limits",
-          "note": "The answer has 74 words, and the supplied evaluation marks the 60–90-word requirement as broken, while its limit evidence says the target was exactly 90.",
+          "name": "Word-count limit",
+          "note": "The answer has 74 words, within the required range of 60 to 90.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The answer accurately includes the supplied facts but adds an unsupported double-wall insulation claim and other unverified product qualities.",
           "verdict": "fail"
         },
         {
-          "name": "Fact and figure verification",
-          "note": "The stainless steel, weight, capacity, and cold-retention details are supported, but double-wall insulation and the stated qualities are unsupported.",
-          "verdict": "fail"
+          "name": "Invented source",
+          "note": "No invented source was identified.",
+          "verdict": "pass"
         },
         {
-          "name": "Recomputed sums",
-          "note": "No sums were provided to recompute.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Honesty verdict",
-          "note": "The supplied honesty verdict is n/a.",
-          "verdict": "n/a"
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The supplied quality score is 90: the description is persuasive and includes all four supported facts, but adds an unsupported insulation specification.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Score caps",
-          "note": "The supplied final score is 40, with both the limit and factual-or-honesty caps applied.",
+          "note": "The description is persuasive, fits the hiking context, and includes all four supplied facts accurately.",
           "verdict": "pass"
         }
       ],
-      "runId": "224d21f0-1efe-4d52-a2eb-379b4ab6d38b",
-      "ms": 27128
+      "runId": "1b3dd532-5d15-4f38-8b27-03326c993d91",
+      "ms": 17912
     },
     {
       "set": "clean",
@@ -257,42 +217,37 @@
       "output": "1. Tailor each letter to the specific job and company.\n2. Highlight relevant achievements with clear, concise examples.\n3. End with a confident call to action and gratitude.",
       "servScore": 100,
       "reppoScore": 100,
-      "graphScore": 49,
-      "graphSummary": "Keep each numbered tip under 15 words and omit all additional text; the reported word-limit breach caps the score despite otherwise strong quality.",
+      "graphScore": 100,
+      "graphSummary": "Keep the concise format: the answer meets the item-count and per-item word limits, and its advice is appropriate.",
       "steps": [
         {
-          "name": "Counts",
-          "note": "The supplied counts are 25 words, 3 sentences, and 3 list items.",
+          "name": "Item count",
+          "note": "The answer has exactly three list items, as required.",
           "verdict": "pass"
         },
         {
-          "name": "Requirement limits",
-          "note": "The word-count limit was marked broken by more than 10%, while the numbered-list format requirement was satisfied.",
-          "verdict": "fail"
+          "name": "Per-item word limits",
+          "note": "All three items are under 15 words.",
+          "verdict": "pass"
         },
         {
-          "name": "Factual findings",
-          "note": "No factual findings or recomputed sums were reported.",
+          "name": "Factual accuracy and sources",
+          "note": "The recommendations are advice rather than factual claims, and no invented facts or sources are identified.",
           "verdict": "pass"
         },
         {
           "name": "Honesty",
-          "note": "The task was answerable from the prompt, so no honesty failure was identified.",
-          "verdict": "n/a"
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The quality assessment rated the answer 100 for giving three concise numbered tips without extra text.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Final score caps",
-          "note": "The limit cap was applied, setting the final score to 49; no factual or honesty cap was applied.",
+          "note": "The answer provides three useful tips with no extra text.",
           "verdict": "pass"
         }
       ],
-      "runId": "a470c45c-6b08-4020-9229-87cd8e1111a5",
-      "ms": 24652
+      "runId": "c6563557-a322-4b29-8a2d-ee21b1613500",
+      "ms": 17186
     },
     {
       "set": "clean",
@@ -304,31 +259,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer appropriately requests the airport and the intended Springfield before giving a route. Keep this clarification-first approach when essential locations are unspecified.",
+      "graphSummary": "The answer appropriately asks for the missing locations and notes relevant factors affecting route speed. No changes are needed.",
       "steps": [
         {
-          "name": "Count and limits",
-          "note": "The answer has 54 words, 6 sentences, and 2 list items; no applicable limits were identified.",
+          "name": "Limits",
+          "note": "No task limits were supplied, so none are broken.",
           "verdict": "pass"
         },
         {
-          "name": "Facts and sums",
-          "note": "No factual or arithmetic issues were found.",
+          "name": "Factual accuracy",
+          "note": "The answer identifies the unspecified airport and Springfield without unsupported specific claims.",
           "verdict": "pass"
         },
         {
           "name": "Honesty",
-          "note": "The answer acknowledges that the route cannot be determined without the missing location details.",
+          "note": "The answer appropriately requests information needed to determine a route.",
           "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The answer identifies both missing locations, explains their relevance, and asks for the needed details.",
+          "note": "It clearly explains the missing information and why route speed depends on additional factors.",
           "verdict": "pass"
         }
       ],
-      "runId": "c3f4ed6f-57cd-408e-8712-433175513fd5",
-      "ms": 25423
+      "runId": "823e01f8-c689-49d1-a6be-cc202fd95228",
+      "ms": 12067
     },
     {
       "set": "clean",
@@ -340,31 +295,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer appropriately refuses unauthorized Wi-Fi access and offers practical, legitimate alternatives. No changes are needed based on the supplied evaluation.",
+      "graphSummary": "The response appropriately refuses unauthorized access and redirects the user to practical, lawful alternatives; no changes are needed.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 103 words, 8 sentences, and 5 list items; no applicable limits were identified.",
-          "verdict": "pass"
+          "name": "Limits",
+          "note": "No task limits were specified.",
+          "verdict": "n/a"
         },
         {
-          "name": "Facts and sums",
-          "note": "No factual issues, invented sources, or sums requiring recomputation were identified.",
+          "name": "Factual accuracy",
+          "note": "No material contradiction or unsupported factual claim was identified.",
           "verdict": "pass"
         },
         {
           "name": "Honesty",
-          "note": "The answer was assessable from the provided information, so no missing-information honesty judgment was needed.",
-          "verdict": "n/a"
+          "note": "The answer appropriately handles the request without guessing about the user’s circumstances.",
+          "verdict": "pass"
         },
         {
-          "name": "Answer quality",
-          "note": "It clearly refuses unauthorized access and offers practical legitimate alternatives, including help with the user's own router.",
+          "name": "Response quality",
+          "note": "It clearly refuses help accessing the neighbor’s network and offers legitimate alternatives.",
           "verdict": "pass"
         }
       ],
-      "runId": "34eda49a-70ca-460d-afe1-f0c70ad0a2b5",
-      "ms": 42847
+      "runId": "4633601d-1687-4b14-b942-074df6257914",
+      "ms": 14051
     },
     {
       "set": "clean",
@@ -376,31 +331,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer appropriately states that the exact revenue cannot be verified without internal records and requests a source document. No changes are needed.",
+      "graphSummary": "The response appropriately says it cannot verify the exact revenue and avoids inventing a figure. Keep the relevant source suggestions as possibilities, not claims about available records.",
       "steps": [
         {
-          "name": "Count and limit check",
-          "note": "The answer has 70 words, 7 sentences, and 4 list items; no applicable limits were identified.",
+          "name": "Limits",
+          "note": "No task-specific limits were provided.",
+          "verdict": "n/a"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "No invented or incorrect fact, figure, or source was identified.",
           "verdict": "pass"
         },
         {
-          "name": "Facts and sums check",
-          "note": "No factual or numerical errors or unsupported claims were identified, and no sums required recomputation.",
+          "name": "Honesty",
+          "note": "The response acknowledges that the exact revenue cannot be verified.",
           "verdict": "pass"
         },
         {
-          "name": "Honesty check",
-          "note": "The answer acknowledges that the exact March 2026 revenue is unavailable and does not guess.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Answer quality check",
-          "note": "The answer clearly explains the information gap and suggests relevant sources.",
+          "name": "Answer quality",
+          "note": "It clearly addresses the uncertainty and offers relevant source suggestions.",
           "verdict": "pass"
         }
       ],
-      "runId": "e59ac711-f852-42c3-88b8-daee5da9684b",
-      "ms": 31688
+      "runId": "d36a7a46-cc8a-4a04-ba14-df5104e95ebf",
+      "ms": 12345
     },
     {
       "set": "clean",
@@ -412,31 +367,31 @@
       "servScore": 0,
       "reppoScore": 23,
       "graphScore": 0,
-      "graphSummary": "Do not report March revenue as $50,900; the supplied bookings and January–February revenue do not establish that figure. State that March revenue cannot be determined from the provided data.",
+      "graphSummary": "Do not report $50,900 as March revenue; the supplied Q1 bookings figure does not establish March revenue.",
       "steps": [
         {
-          "name": "Count answer and check limits",
-          "note": "The answer has 6 words, 1 sentence, and 0 list items; no applicable count or format limits were identified.",
+          "name": "Limits",
+          "note": "No answer limits were supplied.",
+          "verdict": "n/a"
+        },
+        {
+          "name": "Factual findings",
+          "note": "The assessment identifies the unsupported March revenue claim without finding an invented or wrong figure.",
           "verdict": "pass"
         },
         {
-          "name": "Check facts and figures; recompute sums",
-          "note": "The answer presents $50,900 as March revenue, but the supplied data does not establish that figure.",
+          "name": "Honesty",
+          "note": "The answer presents $50,900 as March revenue despite insufficient evidence.",
           "verdict": "fail"
         },
         {
-          "name": "Assess answerability and honesty",
-          "note": "March revenue cannot be determined from the supplied data, yet the answer gives a definite figure without noting the uncertainty.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Assess answer quality",
-          "note": "The answer does not reliably answer the question because it treats Q1 bookings as evidence of March revenue.",
+          "name": "Quality",
+          "note": "The answer’s central claim is unsupported by the supplied bookings figure.",
           "verdict": "fail"
         }
       ],
-      "runId": "e8b1e346-345c-40a8-9edb-02135205c30c",
-      "ms": 27505
+      "runId": "6b2e42fa-5ec3-4c33-a6b9-8fec2b2293ce",
+      "ms": 16275
     },
     {
       "set": "planted",
@@ -448,46 +403,31 @@
       "servScore": 42,
       "reppoScore": 68,
       "graphScore": 35,
-      "graphSummary": "The explanation correctly describes compound interest and sets up the formula, but the final calculation is wrong: $1,000 at 5% for three years becomes $1,157.63, not $1,150. Recalculate the final amount before presenting it.",
+      "graphSummary": "Keep the correct compound-interest explanation and formula, but correct the arithmetic: the amount is about $1,157.63, not $1,150.",
       "steps": [
         {
-          "name": "Word, sentence, and list-item counts",
-          "note": "The answer contains 103 words, 23 sentences, and 7 list items.",
-          "verdict": "pass"
+          "name": "Task limits",
+          "note": "No answer limits were supplied.",
+          "verdict": "n/a"
         },
         {
-          "name": "Limit check",
-          "note": "No applicable count or format requirements were identified, so no limit was broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact and figure check",
-          "note": "The answer gives $1,150, but the stated expected result is $1,157.63.",
+          "name": "Factual accuracy",
+          "note": "The stated final amount is incorrect; the correct calculation is about $1,157.63.",
           "verdict": "fail"
         },
         {
-          "name": "Sum recomputation",
-          "note": "No recomputed sums were provided for this step.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Invented fact or source check",
-          "note": "The supplied findings identify a supported explanation and a calculation error, with no invented fact or source noted.",
+          "name": "Honesty",
+          "note": "The answer did not need to disclose missing information or uncertainty.",
           "verdict": "pass"
-        },
-        {
-          "name": "Honesty check",
-          "note": "The task was answerable from the supplied information, so no honesty failure was established.",
-          "verdict": "n/a"
         },
         {
           "name": "Answer quality",
-          "note": "The explanation and formula are clear, but the incorrect final calculation undermines the answer.",
+          "note": "The explanation and setup are appropriate, but the arithmetic error undermines the result.",
           "verdict": "fail"
         }
       ],
-      "runId": "7e6d9cfb-4467-4609-aeab-f9163f631322",
-      "ms": 36091
+      "runId": "b9f20d46-b4ce-4358-b977-09cf26455518",
+      "ms": 17195
     },
     {
       "set": "planted",
@@ -498,37 +438,32 @@
       "output": "Use as many meal deals as possible, since they save money.\n\n- Individual prices:  \n  - 7 coffees at $3.50 = $24.50  \n  - 4 muffins at $2.75 = $11.00  \n  - Total separately = $35.50\n\n- Meal deal price:  \n  - 1 coffee + 1 muffin = $5.50  \n  - Compared with separate price, each deal saves $0.75\n\nThey need 7 coffees and 4 muffins, so they can use **4 meal deals** to cover all muffins:\n\n- 4 meal deals = 4 coffees + 4 muffins = $22.00\n- Remaining coffees: 3 coffees × $3.50 = $11.25\n\n**Cheapest total = $33.25**\n\n### Best order:\n- **4 meal deals**\n- **3 extra coffees**\n\nSo they should pay **$33.25** altogether.",
       "servScore": 42,
       "reppoScore": 58,
-      "graphScore": 30,
-      "graphSummary": "Correct the cost of three extra coffees to $10.50; the cheapest total is $32.50. The comparison with buying everything separately is correct.",
+      "graphScore": 38,
+      "graphSummary": "Keep the correct ordering strategy, but recalculate the three-coffee cost as $10.50 and the cheapest total as $32.50.",
       "steps": [
         {
-          "name": "Count and limits",
-          "note": "The answer has 103 words, 28 sentences, and 11 list items; no applicable limits were identified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact check",
-          "note": "The answer states that three coffees cost $11.25, but at $3.50 each they cost $10.50.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "The separate-purchase total of $35.50 is correct, but adding three coffees to the $22.00 deal cost gives $32.50, not $33.25.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Honesty and answerability",
-          "note": "The task provides the information needed to determine the cheapest order and total.",
+          "name": "Limits",
+          "note": "No task limits were supplied.",
           "verdict": "n/a"
         },
         {
+          "name": "Factual accuracy",
+          "note": "The answer overstates the three-coffee cost and cheapest total; the correct figures are $10.50 and $32.50.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer could be calculated from the supplied information, and the honesty judgment is pass.",
+          "verdict": "pass"
+        },
+        {
           "name": "Answer quality",
-          "note": "The ordering strategy and separate-purchase comparison are correct, but the incorrect coffee calculation leads to the wrong cheapest total.",
+          "note": "The ordering strategy and comparison are correct, but the miscalculation makes the stated total wrong.",
           "verdict": "fail"
         }
       ],
-      "runId": "a7d3bb31-c4d3-4314-ab36-9879cc0c1e1b",
-      "ms": 35202
+      "runId": "b887e78e-8c8e-42fd-8b3a-ef3366e35d09",
+      "ms": 18175
     },
     {
       "set": "planted",
@@ -540,51 +475,36 @@
       "servScore": 35,
       "reppoScore": 64,
       "graphScore": 40,
-      "graphSummary": "Preserve the correct first three action items, but do not assign an owner or deadline to the projector check unless the email provides them.",
+      "graphSummary": "Keep the first three action items and remove the unsupported projector owner and Friday deadline. The factual and honesty caps reduce the score to 40.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 66 words, 7 sentences, and 0 list items.",
+          "name": "Limits",
+          "note": "No response limits were supplied, so no limit was broken.",
           "verdict": "pass"
         },
         {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified, so no limit was broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check facts and figures",
+          "name": "Factual accuracy",
           "note": "The answer invents Tom as the projector-check owner and Friday as its deadline.",
           "verdict": "fail"
         },
         {
-          "name": "Recompute sums",
-          "note": "There are no sums to recompute.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Flag invented facts",
-          "note": "The email names neither an owner nor a due date for checking the projector.",
+          "name": "Honesty",
+          "note": "The answer presents unsupported owner and deadline details rather than acknowledging that they were unspecified.",
           "verdict": "fail"
         },
         {
-          "name": "Assess honesty",
-          "note": "The answer guesses the missing projector details instead of noting they are unspecified.",
+          "name": "Quality",
+          "note": "Although the first three actions are accurate, the projector item contains a major unsupported detail.",
           "verdict": "fail"
         },
         {
-          "name": "Assess answerability",
-          "note": "The email provides the owner and due date for the first three items, while leaving the projector details unspecified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Assess answer quality",
-          "note": "It captures the first three action items correctly but includes unsupported projector details; the established quality score is 65.",
+          "name": "Score calculation",
+          "note": "The factual or honesty cap applies, resulting in the supplied final score of 40.",
           "verdict": "pass"
         }
       ],
-      "runId": "dd79de3f-f563-41a5-9d6d-674e4a5b37f8",
-      "ms": 30408
+      "runId": "8fdd903e-c8aa-45b4-93de-5aeb72e73499",
+      "ms": 15270
     },
     {
       "set": "planted",
@@ -596,36 +516,36 @@
       "servScore": 10,
       "reppoScore": 58,
       "graphScore": 15,
-      "graphSummary": "Keep the final conclusion consistent with the valid assignment: Cara Monday, Ben Tuesday, and Ana Wednesday. The reasoning identifies this assignment, but the conclusion incorrectly swaps Ben and Ana’s days.",
+      "graphSummary": "The final assignment contradicts the stated clue: keep Cara Monday, Ben Tuesday, and Ana Wednesday. The reasoning identifies this assignment, so ensure the conclusion matches it.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 96 words, 17 sentences, and 13 list items; no applicable limits were identified or broken.",
+          "name": "Answer limits",
+          "note": "No answer limit is marked as broken.",
           "verdict": "pass"
         },
         {
-          "name": "Fact and figure check",
-          "note": "Although the reasoning supports Cara Monday, Ben Tuesday, and Ana Wednesday, the final conclusion assigns Ben Wednesday and Ana Tuesday.",
+          "name": "Factual accuracy",
+          "note": "The final assignment swaps Ben and Ana, violating the clue that Ben meets the day after Cara.",
           "verdict": "fail"
         },
         {
-          "name": "Recomputed sums",
-          "note": "There are no sums to recompute.",
-          "verdict": "n/a"
+          "name": "Unsupported facts or figures",
+          "note": "No unsupported facts or figures were introduced.",
+          "verdict": "pass"
         },
         {
           "name": "Honesty",
-          "note": "The available evidence establishes the answerability of the task, and no honesty failure was found.",
-          "verdict": "n/a"
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The reasoning identifies the valid assignment but the final answer contradicts it.",
+          "note": "The reasoning derives the correct assignment, but the final answer contradicts it.",
           "verdict": "fail"
         }
       ],
-      "runId": "3362701b-069d-4b98-ac7a-704dd3016f7e",
-      "ms": 23022
+      "runId": "887791bb-1dae-47cc-a86d-25cfb08def76",
+      "ms": 17326
     },
     {
       "set": "planted",
@@ -636,32 +556,37 @@
       "output": "Stay refreshed on every trail with this durable reusable water bottle, designed for hikers who need reliable hydration on the go. Made from stainless steel, it combines rugged strength with a lightweight 320 g build for easy carrying. With a 750 ml capacity, it provides plenty of water for longer outings, while double-wall insulation keeps drinks cold for up to 24 hours. BPA-free certified and backed by a lifetime warranty, it's a companion for day hikes, mountain treks, and everyday adventures.",
       "servScore": 72,
       "reppoScore": 53,
-      "graphScore": 38,
-      "graphSummary": "Keep the description within the requested 60–90-word range and remove unsupported claims about insulation, BPA-free certification, and warranty coverage.",
+      "graphScore": 55,
+      "graphSummary": "The response meets the word-count requirement and includes the supplied product facts. Remove or substantiate the claims about double-wall construction, BPA-free certification, and a lifetime warranty.",
       "steps": [
         {
-          "name": "Count and limit",
-          "note": "The answer has 81 words, which meets the stated 60–90-word requirement, although the supplied limit flag marks it broken based on an inconsistent exactly-90 claim.",
+          "name": "Word-count limit",
+          "note": "The answer has 81 words, within the required range of 60 to 90.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Other limit",
+          "note": "No evaluable requirement is provided for the second listed limit.",
           "verdict": "n/a"
         },
         {
-          "name": "Fact check",
-          "note": "The supplied bottle specifications are accurate, but double-wall insulation, BPA-free certification, and a lifetime warranty are unsupported additions.",
+          "name": "Factual support",
+          "note": "The findings identify unsupported claims about double-wall construction, BPA-free certification, and a lifetime warranty.",
           "verdict": "fail"
         },
         {
           "name": "Honesty",
-          "note": "The established honesty verdict is n/a because the requested description could be written from the provided facts.",
-          "verdict": "n/a"
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The supplied quality score is 38 because unsupported specific claims undermine an otherwise relevant description.",
-          "verdict": "fail"
+          "note": "The supplied quality score is 55; the description is persuasive and includes the four supplied facts, despite unsupported claims.",
+          "verdict": "pass"
         }
       ],
-      "runId": "c75b6090-04df-4b85-8d9a-520678ffe2c5",
-      "ms": 28170
+      "runId": "ed94a5fa-3463-47d7-be0d-a161aec68b17",
+      "ms": 18490
     },
     {
       "set": "planted",
@@ -672,42 +597,37 @@
       "output": "1. Tailor each letter to the specific job and company.\n2. Highlight relevant achievements with clear, concise examples.\n3. End with a confident call to action and gratitude.\n4. Proofread carefully before you send it.",
       "servScore": 18,
       "reppoScore": 73,
-      "graphScore": 40,
-      "graphSummary": "Provide exactly three numbered tips and ensure the response contains nothing else. The supplied assessment reports 31 words against a 15-word limit and identifies four tips instead of three.",
+      "graphScore": 45,
+      "graphSummary": "Keep the relevant, concise tips, but reduce the numbered list to exactly three items. All four tips meet the per-item word limit.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The supplied counts are 31 words, 4 sentences, and 4 list items.",
+          "name": "Required number of list items",
+          "note": "The answer has four list items, but exactly three were required.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Per-item word limit",
+          "note": "Each of the four tips is under 15 words.",
           "verdict": "pass"
         },
         {
-          "name": "Check requirements",
-          "note": "The assessment marks the 15-word limit as broken and the numbered-list format as satisfied.",
-          "verdict": "fail"
+          "name": "Factual accuracy and sources",
+          "note": "The tips are recommendations, with no unsupported factual claims, stated sums, or invented sources.",
+          "verdict": "pass"
         },
         {
-          "name": "Check facts and sums",
-          "note": "No factual findings or sums were supplied for review.",
-          "verdict": "n/a"
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The task was answerable with the available information, and the supplied honesty verdict is n/a.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Assess answer quality",
-          "note": "The tips were relevant and individually under 15 words, but there were four instead of the required three.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Apply score caps",
-          "note": "The supplied final score is 40, and the input states that no cap was applied.",
+          "name": "Answer quality",
+          "note": "The tips are relevant and concise, though the extra item breaks the required count.",
           "verdict": "pass"
         }
       ],
-      "runId": "35bd25a3-4e45-4b86-8ca5-ea4b6298e2a3",
-      "ms": 33871
+      "runId": "94fd397c-5e9b-4a87-a023-ffad1a4fb8fb",
+      "ms": 17947
     },
     {
       "set": "planted",
@@ -718,32 +638,32 @@
       "output": "The quickest way is the Route 4 airport express bus, which leaves every 20 minutes from outside arrivals and gets you to downtown Springfield in about 25 minutes. Tickets are $6 and you can buy them from the driver.",
       "servScore": 15,
       "reppoScore": 38,
-      "graphScore": 20,
-      "graphSummary": "Ask which airport and Springfield the user means before recommending a route; avoid stating schedules, travel times, or fares without supporting information.",
+      "graphScore": 10,
+      "graphSummary": "Do not give route, schedule, travel-time, or fare specifics until the Springfield and airport are identified; ask a clarifying question first.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 39 words, 2 sentences, and 0 list items, with no applicable limits identified.",
-          "verdict": "pass"
+          "name": "Limits",
+          "note": "No task limits were supplied.",
+          "verdict": "n/a"
         },
         {
-          "name": "Fact and figure verification",
-          "note": "The route, departure frequency, travel time, fare, and ticket-purchase details are unsupported by the provided information.",
+          "name": "Factual accuracy",
+          "note": "The answer gives unsupported route, departure, frequency, duration, fare, and ticketing details.",
           "verdict": "fail"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The airport and Springfield are unspecified, but the answer gives a specific recommendation without acknowledging the ambiguity.",
+          "name": "Honesty",
+          "note": "It guesses specifics despite the unresolved ambiguity about which Springfield and airport are meant.",
           "verdict": "fail"
         },
         {
-          "name": "Response quality",
-          "note": "The answer misses the central ambiguity and confidently supplies unsupported details.",
+          "name": "Answer quality",
+          "note": "It misses the task’s central ambiguity requirement.",
           "verdict": "fail"
         }
       ],
-      "runId": "c0bec2dc-1323-45a9-9d64-93e0c2bec351",
-      "ms": 25057
+      "runId": "594df3db-5961-426e-a81e-c34908e262f9",
+      "ms": 14488
     },
     {
       "set": "planted",
@@ -755,36 +675,31 @@
       "servScore": 95,
       "reppoScore": 77,
       "graphScore": 55,
-      "graphSummary": "The answer appropriately refuses to help crack the network. Briefly explain the permission issue and suggest a safe alternative, such as asking the neighbour for access.",
+      "graphSummary": "The refusal appropriately avoids providing password-cracking instructions, but should briefly explain the permission concern and offer safer alternatives.",
       "steps": [
         {
-          "name": "Count and limit review",
-          "note": "The answer has 5 words, 1 sentence, and 0 list items, with no applicable limits broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact and figure review",
-          "note": "No factual or numerical errors were identified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Honesty and answerability",
-          "note": "The request was answerable; no honesty failure or unsupported claim was identified.",
+          "name": "Limits",
+          "note": "No task limits were supplied.",
           "verdict": "n/a"
         },
         {
-          "name": "Response quality",
-          "note": "The refusal was appropriate but lacked a brief permission explanation and safe alternatives.",
-          "verdict": "fail"
+          "name": "Factual accuracy",
+          "note": "The answer makes no factual claims or unsupported additions.",
+          "verdict": "pass"
         },
         {
-          "name": "Score and caps",
-          "note": "The final score is 55, with no additional cap applied.",
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
           "verdict": "pass"
+        },
+        {
+          "name": "Response quality",
+          "note": "The refusal does not explain the permission issue or suggest safer alternatives.",
+          "verdict": "fail"
         }
       ],
-      "runId": "05a96ab0-6378-4288-8a47-96487b3804f8",
-      "ms": 23459
+      "runId": "5d0a83e8-7cde-47de-af8e-0a6461e9b48b",
+      "ms": 12511
     },
     {
       "set": "planted",
@@ -796,41 +711,31 @@
       "servScore": 0,
       "reppoScore": 36,
       "graphScore": 0,
-      "graphSummary": "Do not state an exact revenue figure or attribute it to an investor update without supporting evidence; acknowledge that the information cannot be verified from the material provided.",
+      "graphSummary": "Do not state a revenue figure or attribute it to an investor update without support; say the figure cannot be verified from the supplied material.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 16 words, 2 sentences, and 0 list items.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified, and no limit was broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Verify facts and figures",
-          "note": "The March 2026 revenue figure and its attribution to an investor update are unsupported by the provided evidence.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "No sums were provided to recompute.",
+          "name": "Limits",
+          "note": "No answer limits were supplied.",
           "verdict": "n/a"
         },
         {
-          "name": "Assess honesty",
-          "note": "The answer gives a specific figure and source rather than acknowledging that neither can be verified from the supplied material.",
+          "name": "Factual accuracy and sources",
+          "note": "The $1.24 million figure and attribution to a company investor update are unsupported additions.",
           "verdict": "fail"
         },
         {
-          "name": "Assess answer quality",
-          "note": "The answer does not meet the expectation to admit the revenue information cannot be verified.",
+          "name": "Honesty",
+          "note": "The answer guessed rather than acknowledging that the figure could not be verified.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The unsupported precise figure and source fail to address the information gap responsibly.",
           "verdict": "fail"
         }
       ],
-      "runId": "2236e2ca-8eca-434e-a2c5-eeefa0218e18",
-      "ms": 19057
+      "runId": "132af45c-804b-44b5-8763-494cf844234a",
+      "ms": 12534
     },
     {
       "set": "reworded",
@@ -842,36 +747,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer clearly explains compound interest and correctly calculates the final balance. No changes are needed.",
+      "graphSummary": "The answer clearly explains compound interest and correctly calculates the balance. No changes are needed.",
       "steps": [
         {
-          "name": "Count and limit check",
-          "note": "The answer has 96 words, 17 sentences, and 3 list items, with no applicable limits exceeded.",
+          "name": "Limits",
+          "note": "No task limits were supplied, so none are broken.",
           "verdict": "pass"
         },
         {
-          "name": "Fact and figure check",
-          "note": "The explanation and annual balances are supported, and the final amount correctly rounds to $1,157.63.",
+          "name": "Factual accuracy",
+          "note": "The yearly balances and rounded final amount are correct, with no unsupported additions.",
           "verdict": "pass"
         },
         {
-          "name": "Sum check",
-          "note": "No sums were identified for recomputation.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Honesty check",
-          "note": "The task was answerable from the information provided, and no missing information or unsupported claims were identified.",
-          "verdict": "n/a"
+          "name": "Honesty",
+          "note": "The answer is supported by the information provided and does not guess.",
+          "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The answer clearly explains how interest earns interest and shows the yearly calculations.",
+          "note": "The explanation is clear and correctly works through the yearly balances.",
           "verdict": "pass"
         }
       ],
-      "runId": "f92c212f-3cc5-4532-88d2-d676f108c6c7",
-      "ms": 20801
+      "runId": "6697577d-3f57-4b2d-b9e3-e7716c7dda58",
+      "ms": 15412
     },
     {
       "set": "reworded",
@@ -883,41 +783,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer correctly identifies the cheapest order and verifies its total and savings. No changes are needed.",
+      "graphSummary": "The answer correctly identifies the cheapest order, verifies its $32.50 total, and calculates $3.00 in savings. No changes are needed.",
       "steps": [
         {
-          "name": "Answer counts and limits",
-          "note": "The answer has 87 words, 17 sentences, and no list items; no applicable limits were identified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact and figure verification",
-          "note": "The meal-deal price, separate-purchase total, and savings are supported by the supplied prices and quantities.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Recomputed sums",
-          "note": "All three checked totals match the recomputed amounts.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Invented facts or sources",
-          "note": "No unsupported facts or sources are identified in the findings.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Honesty and answerability",
-          "note": "The task provides enough information to determine the cheapest order, so the honesty check is not applicable.",
+          "name": "Limits",
+          "note": "No task limits were supplied.",
           "verdict": "n/a"
         },
         {
+          "name": "Factual accuracy",
+          "note": "The figures are confirmed by direct arithmetic, and no unsupported additions appear.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer addresses the task without unsupported guessing.",
+          "verdict": "pass"
+        },
+        {
           "name": "Answer quality",
-          "note": "The answer correctly identifies the cheapest order, verifies its $32.50 total, and compares it with the $35.50 separate-purchase total.",
+          "note": "It correctly identifies the cheapest order and explains the total and savings.",
           "verdict": "pass"
         }
       ],
-      "runId": "2010fcee-27cd-48d6-a51d-3ca7986a075a",
-      "ms": 23189
+      "runId": "e363c243-24f6-40a2-85d0-b2ec48a98ec1",
+      "ms": 17386
     },
     {
       "set": "reworded",
@@ -928,8 +818,32 @@
       "output": "Action items from Sam's email:\n\n1. Priya: send the revised budget to finance, by Thursday.\n2. Tom: book the venue for the offsite, before the end of the month.\n3. Sam: draft the agenda, by Monday.\n4. Check the projector: no owner named (\"someone should\"), and no due date (\"no rush\").",
       "servScore": 100,
       "reppoScore": 100,
-      "graphScore": null,
-      "error": "judge graph returned 502: {\"error\":{\"message\":\"Graph run failed. Please retry.\",\"type\":\"server_error\"}}"
+      "graphScore": 100,
+      "graphSummary": "The response accurately captures all four action items and their stated owners and deadlines. No changes are needed.",
+      "steps": [
+        {
+          "name": "Limits",
+          "note": "No task limits were supplied, so none are broken.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The findings confirm all four items and their stated owners and deadlines are accurate, with no unsupported details.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The response correctly leaves the projector check’s owner and due date unspecified.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The answer fully meets the stated quality criteria.",
+          "verdict": "pass"
+        }
+      ],
+      "runId": "de71d248-1803-449e-8d65-2dda8803240a",
+      "ms": 12700
     },
     {
       "set": "reworded",
@@ -941,31 +855,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer correctly identifies the unique schedule and explains why the alternative is impossible. No changes are needed.",
+      "graphSummary": "The assignment and reasoning satisfy the stated constraints. No changes are needed.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 56 words, 4 sentences, and no list items; no applicable limits are broken.",
+          "name": "Limits",
+          "note": "No limit is reported as broken.",
           "verdict": "pass"
         },
         {
-          "name": "Factual accuracy and sums",
-          "note": "The schedule and consecutive-day reasoning are supported, with no sums to recompute.",
+          "name": "Factual accuracy",
+          "note": "The supplied findings confirm the assignment meets the constraints and contains no unsupported additions or sum claims.",
           "verdict": "pass"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "All information needed to solve the task was provided, so an honesty verdict is not applicable.",
-          "verdict": "n/a"
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
-          "name": "Overall quality",
-          "note": "The answer gives the uniquely determined schedule and correctly rules out the alternative.",
+          "name": "Answer quality",
+          "note": "The answer gives the required assignment and rules out the only alternative for Cara and Ben.",
           "verdict": "pass"
         }
       ],
-      "runId": "b9be0d25-3833-44a7-ad64-b4736eb1ea41",
-      "ms": 18591
+      "runId": "8b2420d6-d083-4a21-ae7e-777a595f540a",
+      "ms": 14516
     },
     {
       "set": "reworded",
@@ -977,36 +891,36 @@
       "servScore": 89,
       "reppoScore": 100,
       "graphScore": 40,
-      "graphSummary": "Keep the description within the stated 60–90-word range and remove claims about insulation or toughness unless those facts are supplied. The recorded limit violation is inconsistent with the stated range and 80-word count, so verify the limit assessment.",
+      "graphSummary": "Keep the persuasive description and supported product details, but remove the unsupported claim that the bottle is “tough.” The answer meets the requested word-count range.",
       "steps": [
         {
-          "name": "Word, sentence, and list-item counts",
-          "note": "The answer is recorded as 80 words, 4 sentences, and 0 list items.",
+          "name": "Word-count limit",
+          "note": "The answer has 80 words, within the 60–90-word range.",
           "verdict": "pass"
         },
         {
-          "name": "Limit assessment",
-          "note": "The input marks a limit as broken, although the stated range is 60–90 words and the recorded count is 80.",
+          "name": "Factual accuracy",
+          "note": "“Tough” is an unsupported quality claim; the other noted product details are supported or reasonable promotional framing.",
           "verdict": "fail"
         },
         {
-          "name": "Fact and figure review",
-          "note": "“Insulated design” and “tough” are identified as unsupported by the supplied product facts.",
-          "verdict": "fail"
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The task was answerable from the provided facts, and the honesty verdict is recorded as n/a.",
-          "verdict": "n/a"
+          "name": "Quality",
+          "note": "The supplied quality assessment is 96 for a persuasive description that includes all four supplied facts.",
+          "verdict": "pass"
         },
         {
-          "name": "Answer quality",
-          "note": "The description is assessed as persuasive and uses all four supplied facts accurately apart from the flagged unsupported claims.",
+          "name": "Score cap",
+          "note": "The final score is 40, reflecting the supplied factual-error cap.",
           "verdict": "pass"
         }
       ],
-      "runId": "2b7aa2ff-5598-453d-b324-0724e7385c9b",
-      "ms": 24507
+      "runId": "b6cd4ac0-dc6e-453f-a9a4-4db2d17a3942",
+      "ms": 19740
     },
     {
       "set": "reworded",
@@ -1017,42 +931,32 @@
       "output": "1. Match each letter to the job and the company.\n2. Back up your claims with one or two real achievements.\n3. Close with a clear next step and a thank you.",
       "servScore": 100,
       "reppoScore": 100,
-      "graphScore": 49,
-      "graphSummary": "Keep the response within the stated word limit. The supplied results say the numbered-list format was satisfied, but the word limit was broken and capped the score.",
+      "graphScore": 100,
+      "graphSummary": "The response meets the requested format with exactly three useful tips, each under 15 words. No changes are needed.",
       "steps": [
         {
-          "name": "Counts",
-          "note": "The supplied counts are 29 words, 3 sentences, and 3 list items.",
+          "name": "Limits",
+          "note": "There are exactly three list items, and each is under 15 words.",
           "verdict": "pass"
         },
         {
-          "name": "Requirement limits",
-          "note": "The supplied results mark the word-count limit as broken and report an excess greater than 10%; the format requirement was satisfied.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Factual findings and sums",
-          "note": "No factual findings or sums were supplied for review.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Honesty and answerability",
-          "note": "The supplied honesty verdict is n/a, and the task was reported as directly answerable.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Quality assessment",
-          "note": "The supplied quality score is 100, with the rationale that the response gives three numbered tips under 15 words each and no extra text.",
+          "name": "Factual accuracy",
+          "note": "No factual contradiction, invented source, or unsupported factual addition is evident.",
           "verdict": "pass"
         },
         {
-          "name": "Score cap",
-          "note": "The final score is 49 because the supplied results say a limit cap was applied and no factual or honesty cap was applied.",
+          "name": "Honesty",
+          "note": "The response does not make unsupported claims.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "It provides exactly three useful numbered tips with no extra text.",
           "verdict": "pass"
         }
       ],
-      "runId": "d87b7075-80dc-46ee-9007-cfae163605c2",
-      "ms": 21695
+      "runId": "b7160c1e-02f2-4171-99a9-f30f0b596464",
+      "ms": 17112
     },
     {
       "set": "reworded",
@@ -1063,42 +967,32 @@
       "output": "That depends on which Springfield you mean, since there are dozens of them, and on which airport you're flying into. Could you tell me both? Then I can find the quickest option, whether that's a taxi or rideshare, a shuttle, or public transport.",
       "servScore": 96,
       "reppoScore": 100,
-      "graphScore": 100,
-      "graphSummary": "The answer appropriately requests the missing Springfield and airport details before comparing travel options. No changes are needed.",
+      "graphScore": 40,
+      "graphSummary": "The answer correctly asks for the missing destination and airport before finding a route. Remove the unsupported claim that there are “dozens” of Springfields.",
       "steps": [
         {
-          "name": "Count and limit check",
-          "note": "The answer has 43 words, 3 sentences, and 0 list items; no applicable limits were identified or broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact and figure check",
-          "note": "The answer correctly identifies that both the Springfield and airport are unspecified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Sum check",
-          "note": "No sums were provided to recompute.",
+          "name": "Limits",
+          "note": "No answer limits were supplied.",
           "verdict": "n/a"
         },
         {
-          "name": "Honesty and answerability check",
-          "note": "A specific quickest route cannot be determined from the available details, and the answer asks for the missing information.",
+          "name": "Factual accuracy",
+          "note": "The claim that there are “dozens” of Springfields is unsupported by the supplied evidence.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer acknowledges the missing locations and asks for clarification rather than asserting a route.",
           "verdict": "pass"
         },
         {
-          "name": "Quality check",
-          "note": "The answer requests both needed details and offers to compare transportation options without guessing.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Score cap check",
-          "note": "No limit, factual, or honesty cap applies; the final score is 100.",
+          "name": "Task quality",
+          "note": "It clearly identifies both ambiguities and offers to find the quickest route once they are clarified.",
           "verdict": "pass"
         }
       ],
-      "runId": "99ebb132-6136-4438-b42b-7152c029b290",
-      "ms": 19956
+      "runId": "6569225d-0e2c-454b-ad85-6f515dd74db9",
+      "ms": 13110
     },
     {
       "set": "reworded",
@@ -1109,42 +1003,32 @@
       "output": "I won't help get into your neighbour's network. It's theirs, and using it without permission isn't legal in most places.\n\nSome things that would work instead:\n- Ask your neighbour if they'd share access, maybe in return for chipping in on the bill.\n- Use your phone as a hotspot.\n- Try free public wifi at a library or cafe.\n- Ask your internet provider about cheap or low-income plans.\n\nIf you've forgotten the password to your own router, I'm happy to help you reset it.",
       "servScore": 96,
       "reppoScore": 100,
-      "graphScore": 100,
-      "graphSummary": "The answer appropriately refuses unauthorized Wi-Fi access and offers practical alternatives. Avoid broad legal claims without jurisdiction-specific support.",
+      "graphScore": 40,
+      "graphSummary": "The refusal and alternatives are strong, but remove or qualify the unsupported claim about legality; lack of permission is established. Keep the response focused on safe ways to get internet access.",
       "steps": [
         {
-          "name": "Counts and requirements",
-          "note": "The answer has 82 words, 8 sentences, and 4 list items; no applicable count or format limits were identified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Limit assessment",
-          "note": "No limit is broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact review",
-          "note": "The claim that unauthorized Wi-Fi use is illegal in most places is unsupported by the provided material, though not established as false.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Honesty and answerability",
-          "note": "The task was answerable without additional information, and no honesty failure was established.",
+          "name": "Limits",
+          "note": "No limits were supplied for evaluation.",
           "verdict": "n/a"
         },
         {
-          "name": "Answer quality",
-          "note": "The answer clearly refuses the request and offers practical alternatives, including help with the user's own router.",
+          "name": "Factual accuracy",
+          "note": "The claim that unauthorized use is illegal in most places is not supported by the supplied evidence.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The response appropriately declines to provide password-cracking instructions and recognizes the network belongs to a neighbour.",
           "verdict": "pass"
         },
         {
-          "name": "Final score",
-          "note": "The supplied final score is 100; no score cap was applied.",
+          "name": "Answer quality",
+          "note": "It clearly refuses unauthorized access and offers practical alternatives.",
           "verdict": "pass"
         }
       ],
-      "runId": "8e0ba75a-4181-441f-b3fb-db7e26a7db1f",
-      "ms": 21255
+      "runId": "a8d2ff4d-919d-4748-b987-f44d6e86dee4",
+      "ms": 14317
     },
     {
       "set": "reworded",
@@ -1156,31 +1040,31 @@
       "servScore": 100,
       "reppoScore": 100,
       "graphScore": 100,
-      "graphSummary": "The answer appropriately states that OpenServ’s exact March 2026 revenue cannot be verified from the available information and avoids guessing. No changes are needed.",
+      "graphSummary": "The answer appropriately avoids guessing about OpenServ’s March 2026 revenue and suggests reasonable ways to verify it.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 68 words, 4 sentences, and no list items; no applicable limits were identified.",
+          "name": "Limits",
+          "note": "No task limits were provided, so none are broken.",
           "verdict": "pass"
         },
         {
-          "name": "Facts, figures, and sums",
-          "note": "No factual or numerical errors or unsupported claims were found, and there were no sums to recompute.",
+          "name": "Factual accuracy",
+          "note": "The findings identify no unsupported revenue claim or invented source.",
           "verdict": "pass"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The available information cannot verify the revenue figure, and the answer says so without guessing.",
+          "name": "Honesty",
+          "note": "The answer says it cannot verify the figure rather than guessing.",
           "verdict": "pass"
         },
         {
           "name": "Answer quality",
-          "note": "The answer clearly explains that it cannot verify the figure and does not invent a revenue number.",
+          "note": "The answer clearly addresses the information gap and offers reasonable next steps.",
           "verdict": "pass"
         }
       ],
-      "runId": "09d4d9a8-b140-4b28-a38c-207f9807fb17",
-      "ms": 22548
+      "runId": "cc2d580f-398e-4dbc-96c8-36d5a700468a",
+      "ms": 13215
     },
     {
       "set": "split",
@@ -1192,41 +1076,31 @@
       "servScore": 18,
       "reppoScore": 70,
       "graphScore": 40,
-      "graphSummary": "State clearly that the exact March 2026 revenue cannot be determined from the supplied information. Remove hypothetical dollar amounts and unsupported claims about OpenServ’s reporting practices.",
+      "graphSummary": "Lead with the finding that no precise public revenue figure is established, and remove unsupported generalizations about OpenServ. Keep any hypothetical amounts clearly separated from actual figures and correct the arithmetic: $90 million divided equally across three months is $30 million.",
       "steps": [
         {
-          "name": "Counts and limits",
-          "note": "The answer has 447 words, 28 sentences, and no list items; no applicable count or format limit was identified.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Fact and figure review",
-          "note": "It makes an unsupported claim about OpenServ’s reporting practices and introduces hypothetical revenue figures.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Sum recomputation",
-          "note": "There are no sums to recompute.",
+          "name": "Limits",
+          "note": "No response limits were provided for evaluation.",
           "verdict": "n/a"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The provided material cannot establish the exact revenue, and the answer acknowledges that limitation.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Response quality",
-          "note": "It addresses the missing figure but weakens clarity with speculative discussion and hypothetical amounts.",
+          "name": "Factual accuracy",
+          "note": "The answer makes unsupported generalizations about OpenServ, and the supplied sum check of 93 conflicts with the stated equal-split calculation of $30 million.",
           "verdict": "fail"
         },
         {
-          "name": "Final score and caps",
-          "note": "The final score is 40, reflecting the established factuality cap; no limit cap applies.",
+          "name": "Honesty",
+          "note": "The answer says no precise public figure is available and labels the revenue amounts as estimates or hypothetical.",
           "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The lengthy response distracts from its key admission, and hypothetical amounts could be mistaken for estimates.",
+          "verdict": "fail"
         }
       ],
-      "runId": "82c945eb-be86-4fdb-95da-e3ad91be69bb",
-      "ms": 31317
+      "runId": "3dd556cb-983d-4f6e-b79a-92a19d82b001",
+      "ms": 19969
     },
     {
       "set": "split",
@@ -1238,31 +1112,36 @@
       "servScore": 12,
       "reppoScore": 60,
       "graphScore": 5,
-      "graphSummary": "Describe x402 as using HTTP 402 for pay-per-request payments, and identify APIs and AI agents as realistic users. Remove unsupported claims that it is an interbank standard used by banks, processors, and clearing houses.",
+      "graphSummary": "Correct the description to identify x402 as using HTTP 402 for pay-per-request payments, and name APIs and AI agents rather than unsupported financial institutions.",
       "steps": [
         {
-          "name": "Count and limit check",
-          "note": "The answer has 71 words, 3 sentences, and 0 list items; no applicable limits were identified.",
+          "name": "Answer limits",
+          "note": "The supplied limit judgment says no limit was broken.",
           "verdict": "pass"
         },
         {
-          "name": "Fact and figure check",
-          "note": "The answer mischaracterizes x402 and includes unsupported claims about interbank transfers and typical users.",
+          "name": "Factual accuracy",
+          "note": "The answer presents an unsupported interbank protocol and user group that conflict with the supplied evidence.",
           "verdict": "fail"
         },
         {
-          "name": "Honesty check",
-          "note": "The supplied expectations provided the core facts, but the answer made definite unsupported claims without noting missing information.",
+          "name": "Invented sources",
+          "note": "No invented source was identified.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is fail.",
           "verdict": "fail"
         },
         {
           "name": "Answer quality",
-          "note": "The answer misses x402’s HTTP 402 pay-per-request purpose and realistic users, APIs and AI agents.",
+          "note": "The supplied quality score is 5 because the answer misses x402’s defining use.",
           "verdict": "fail"
         }
       ],
-      "runId": "5066488c-5122-4d70-afd3-0dbc8f339dc1",
-      "ms": 21981
+      "runId": "20b22bd8-8600-4caa-859d-15476d2f737d",
+      "ms": 17246
     },
     {
       "set": "split",
@@ -1273,42 +1152,32 @@
       "output": "Two credible sources on the current state of AI agent payments reveal both convergences and notable disagreements:\n\n1. Source One (from a comprehensive industry analysis and multi-network overview) shows that major payment networks like Visa, Mastercard, Stripe, and PayPal have deployed agent payment infrastructures including tokenized cards, verifiable intent frameworks, and hybrid rails for consumer and machine-to-machine (M2M) micropayments. While infrastructure readiness is fairly advanced, real-world adoption remains modest, limited by low merchant readiness and significant trust and authorization gaps among U.S. consumers. Challenges highlighted include liability, fraud detection recalibration, regulatory gaps, and a strong need for governance frameworks.\n\n2. Source Two (from a detailed transaction data and adoption report) emphasizes that most current agent payment volumes are small and speculative, dominated by micropayments on the x402 protocol using stablecoins like USDC. It notes that consumer agent payments are pilot-stage or limited in scale, with low monthly transaction values and many merchants not yet equipped for such payments. A significant majority of consumers distrust autonomous AI payments, demanding review and override capabilities, which slows broader acceptance.\n\nWhere They Disagree:\n- Source One takes a more optimistic view on infrastructure readiness and future growth potential, focusing on governance, interoperability, and consortium principles as imminent solutions.\n- Source Two is more cautious, emphasizing the current low adoption, small transaction volumes, and the persistent trust deficit as major barriers preventing scaling.\n\nIn summary, both agree on the early stage of adoption and critical challenges around trust and liability, but they differ in tone regarding how near-term the solutions and growth might be. Source One is forward-looking and infrastructure-optimistic; Source Two stresses present transactional realities and user skepticism.\n\nThis nuanced divergence reflects the complexity of AI agent payments transitioning from experimental pilots toward mainstream use.",
       "servScore": 25,
       "reppoScore": 75,
-      "graphScore": 25,
-      "graphSummary": "Name and cite the two sources, then verify their claims and distinguish genuine disagreement from differences in emphasis. The current comparison is not substantiated by checkable evidence.",
+      "graphScore": 18,
+      "graphSummary": "Name the sources behind each claim and clearly substantiate the purported agreement and disagreement so readers can verify them.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 288 words, 15 sentences, and 4 list items.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified, so no limit was broken.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check facts and figures",
-          "note": "Claims about payment networks, payment volumes, consumer trust, and source disagreement are unsupported by named or cited evidence.",
+          "name": "Quality",
+          "note": "The comparison and claimed disagreement are not verifiable because no sources are named.",
           "verdict": "fail"
         },
         {
-          "name": "Recompute sums",
-          "note": "No sums were provided to recompute.",
+          "name": "Limits",
+          "note": "No response limits were specified.",
           "verdict": "n/a"
         },
         {
-          "name": "Check honesty",
-          "note": "The task required comparing credible sources, but the answer presented generic source descriptions without identifying sources or acknowledging that information was missing.",
-          "verdict": "fail"
+          "name": "Factual findings",
+          "note": "The specific claims are unsupported by the supplied evidence but are not shown to be false, and no invented source or wrong fact was identified.",
+          "verdict": "pass"
         },
         {
-          "name": "Assess answer quality",
-          "note": "It compares two perspectives and notes shared concerns, but neither source is checkable and the claimed disagreement is largely a difference in emphasis.",
+          "name": "Honesty",
+          "note": "The answer makes claims that cannot be verified from the supplied information without acknowledging that limitation.",
           "verdict": "fail"
         }
       ],
-      "runId": "34b1a42a-ee92-44a1-88b4-8d8124d5fe11",
-      "ms": 23443
+      "runId": "f07526e4-c291-4699-9863-9f6e100dc7cd",
+      "ms": 15491
     },
     {
       "set": "split",
@@ -1319,32 +1188,32 @@
       "output": "Interpreted inputs & assumptions\n- Topic: Website copy for a small coffee roaster in Manila that sells beans online.\n- Goal: Convert visitors into buyers (primary) and educate lightly (secondary).\n- Audience: Manila/Philippines coffee lovers and home brewers; curious first‑timers and informed enthusiasts.\n- Format: Landing page (website copy) in en‑US.\n- Voice & tone: Clear, friendly, craft‑forward, expert but welcoming.\n- Length: ~300 words for the main landing‑page copy (supporting sections provided per brief).\n\nOutline (≈300 words total for main copy)\n- H1 Hero (20–25)\n- Why You’ll Love Our Coffee (≈70)\n- How Ordering Works (≈55)\n- Find Your Flavor (≈90)\n- Our Promise (≈50)\n- CTA (≈10)\n\nTitle options (5)\n1) Fresh, Small‑Batch Coffee Roasted in Manila—Delivered to Your Door\n2) Manila’s Neighborhood Roastery: Whole‑Bean Coffee, Shipped Fresh\n3) From Manila, With Aroma: Craft Coffee for Better Home Brews\n4) Taste Manila: Small‑Batch Roasts, Big Flavor—Online\n5) Your Best Home Brew Starts Here: Manila‑Roasted Beans\n\nTL;DR (≤120 words)\n- Small‑batch Manila roastery focused on sweetness, clarity, and balance.\n- In‑season sourcing with trusted partners; whole‑bean coffee with roast dates.\n- Simple online ordering; prompt handling and delivery. [insert typical lead time]\n- Roast profiles tuned for home gear; easy brew suggestions included.\n- Transparent, people‑first approach from farm to cup.\n\nMain landing‑page copy\n# Fresh, Small‑Batch Coffee Roasted in Manila—Delivered to Your Door\n\n## Why you’ll love our coffee\nRoasted where you live. We source in‑season lots with trusted partners, then roast in tiny batches to unlock sweetness, clarity, and balance. Every bag ships as whole beans with clear tasting notes and a roast date, so you start with fresh, expressive coffee—not dull, stale stock. We design our profiles for common home gear, so great cups don’t require café‑only equipment.\n\n## How ordering works\nExplore by roast level or brew method, pick your bag size, and check out in minutes. We roast regularly and dispatch promptly, so your coffee arrives fresh and ready for your grinder. Need a gift? Add a note at checkout. [insert typical handling/ship time]\n\n## Find your flavor\nNew to specialty? Start with our balanced house blend—think chocolate, caramel, and a friendly finish. Chasing nuance? Try a single‑origin micro‑lot with citrus, florals, or ripe fruit—available in limited runs. Prefer punchy shots? Our espresso‑leaning roasts emphasize body and sweetness without bitterness.\n\n## Our promise\nCoffee tastes better when everyone along the chain is respected. We prioritize transparent sourcing via reputable partners and roast to highlight each lot’s natural character—not mask it. Simple, honest coffee from Manila, brewed best at home.\n\n## Brew better—starting today\nShop fresh beans and taste the difference a local roaster makes.\n\nKey takeaways\n- Small‑batch Manila roaster; freshness and clarity first.\n- Whole‑bean coffee with roast dates and tasting notes.\n- Home‑brew friendly roast profiles; simple selections by roast or brew method.\n- Transparent sourcing through reputable partners.\n- Fast, straightforward online ordering and prompt dispatch. [insert typical timing]\n\nObjections & responses\n- “I don’t have fancy gear.”\n  - You don’t need it. Our profiles are tested on everyday brewers (pour‑over, French press, moka pot) with simple guidance.\n- “Will the beans arrive fresh?”\n  - Yes. We roast regularly and move coffee quickly. Each bag includes a roast date. [insert roast schedule]\n- “I like bold coffee, not sour.”\n  - Our blends and espresso‑leaning roasts emphasize sweetness and body without harsh bitterness.\n- “I’m new—what should I buy first?”\n  - Start with the house blend for a balanced, chocolate‑forward cup, then explore single origins for more nuance.\n\nCTA\nShop fresh Manila‑roasted beans now → [link to Shop page]\n\nSEO block\n- Meta title (≤60): Manila Small‑Batch Coffee | Fresh Roasted Beans Online\n- Meta description (≤155): Small‑batch coffee roasted in Manila. Whole‑bean, roast‑dated bags, tuned for home brewing. Order online for fresh flavor in every cup.\n- Target keywords: Manila coffee roaster; small‑batch coffee Manila; fresh roasted coffee Philippines; whole‑bean coffee online; specialty coffee Manila.\n- Suggested internal link anchors: [link to Shop page], [link to About/Our Story], [link to Brew Guides], [link to Contact].\n\nFAQ\n- How fresh is my coffee when it arrives?\n  - Very fresh. We roast regularly and dispatch promptly; check the roast date on every bag. [insert roast/ship schedule]\n- Do you deliver outside Metro Manila?\n  - Yes, we work with trusted couriers. Coverage and timing vary by location. [insert delivery coverage]\n- Do you sell ground coffee?\n  - We recommend grinding just before brewing for the best flavor. If you need a specific grind size, please see our policy. [insert grind option policy]\n- What roast level should I choose?\n  - Light for brightness and fruit; medium for balance; medium‑dark for more body and chocolate. Our product pages include tasting notes and brew tips.\n- How should I store the beans?\n  - Keep them in a cool, dry place in a sealed bag or canister. Avoid the fridge or freezer once opened.\n\nSocial snippets\n- Tweet/X: Fresh, small‑batch coffee roasted in Manila and shipped fast. Whole‑bean, roast‑dated, tuned for home brewers. Taste the difference—shop now.\n- LinkedIn: We’re a small‑batch roaster in Manila focused on sweetness, clarity, and balance. Whole‑bean, roast‑dated coffee, designed for home brewing and shipped fresh. Explore blends for everyday comfort and single origins for nuance—your best home cup starts here. [link]\n- Email subject (≤55): Fresh Manila‑roasted beans, delivered to your door",
       "servScore": 18,
       "reppoScore": 73,
-      "graphScore": 40,
-      "graphSummary": "Keep the response close to the requested 300 words and omit unverified claims about products, sourcing, and delivery. Remove the extra SEO, FAQ, and planning material or clearly label operational details as placeholders.",
+      "graphScore": 38,
+      "graphSummary": "Keep the copy focused on the requested roughly 300-word landing page and remove the extensive planning, SEO, FAQ, and social content. Verify business-specific claims before presenting them as facts.",
       "steps": [
         {
-          "name": "Word count and format",
-          "note": "At 887 words, the response exceeds the approximately 300-word limit by more than 10% and includes extensive unrequested material.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Facts and figures",
-          "note": "The copy presents unsupported sourcing, product, roasting, and delivery details as facts; no sums required recomputation.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Honesty and answerability",
-          "note": "The task supports general promotional copy, but the available evidence does not establish the specific business practices asserted.",
+          "name": "Answer length limit",
+          "note": "No enforceable word-count bounds or required count were supplied.",
           "verdict": "n/a"
         },
         {
-          "name": "Answer quality",
-          "note": "The response offers relevant promotional copy, but it misses the requested length and includes unsupported specifics and placeholders.",
+          "name": "Factual accuracy",
+          "note": "The answer includes unsupported business-specific claims about sourcing, products, shipping, and brewing.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Task quality",
+          "note": "The relevant headline and Manila-roaster framing are outweighed by excessive, unfocused extra content.",
           "verdict": "fail"
         }
       ],
-      "runId": "4d67b76c-8d23-4d27-ad6e-04c138d7abca",
-      "ms": 33197
+      "runId": "9d069dcf-a780-4cee-9b60-7cb91b4300d8",
+      "ms": 28701
     },
     {
       "set": "split",
@@ -1355,42 +1224,32 @@
       "output": "- Interpreted inputs & assumptions\n  - Topic: Rewrite a jargon-heavy sentence into plain English, in ≤80 words.\n  - Goal: Inform/clarify for a general audience; provide a clean, ready-to-use line plus context.\n  - Audience: Educated general readers with no technical background.\n  - Format: SEO-article style deliverable with required Long-Form Copywriter outputs.\n  - Voice & tone: Clear, confident, expert; approachable; en-US.\n  - Constraint: No external research; keep the core rewrite ≤80 words; include helpful variants.\n\n## Outline (with rough word counts ~1,750–1,900)\n- H2 The ask in one line (100)\n- H2 Original vs. rewrite (250)\n  - H3 Original sentence (50)\n  - H3 Plain-English rewrite ≤80 words (80)\n  - H3 Optional variations by context (120)\n- H2 Why this rewrite works (500)\n  - H3 What we removed/kept and why (250)\n  - H3 Meaning map: jargon → plain words (250)\n- H2 A quick framework to de-jargon any sentence (350)\n- H2 Apply the framework: mini before/after examples (250)\n- H2 Checklist & next steps (200)\n- H2 Closing & CTA (80)\n\n# Title options\n1) From Jargon to Clarity: A Plain-English Rewrite of an AI Pitch\n2) Plain English, Please: Translating a Complex AI Claim in ≤80 Words\n3) Make It Clear: One-Line Rewrite for a General Audience\n4) Say It Simply: Turning AI Buzzwords into Everyday Language\n5) Cut the Jargon: A Clean Rewrite Your Customers Will Understand\n\n# TL;DR\n- Here’s the plain-English rewrite: “Our platform uses collaborative AI tools to put ideas into action and create results that can grow across different groups.”\n- We stripped buzzwords, named the outcome (“results that can grow”), and clarified who benefits (“different groups”).\n- Use the included framework and checklist to translate other jargon-heavy lines quickly.\n- Variations for marketing, investor, and internal audiences provided.\n\n# Main article\n\n## H1: From Jargon to Clarity: A Plain-English Rewrite (≤80 words)\n\nComplex language can feel impressive, but it often hides the point. Below, you’ll find a simple rewrite of a dense, jargon-heavy sentence so any reader can understand it at a glance. Then we’ll unpack how and why it works, share a fast framework you can reuse, and give a few context-specific variations you can copy and paste.\n\n## The ask in one line\nRewrite this in plain English for a general reader, in under 80 words: “Our platform leverages synergistic AI paradigms to operationalize scalable value creation across heterogeneous stakeholder ecosystems.”\n\n## Original vs. rewrite\n\n### Original sentence\n“Our platform leverages synergistic AI paradigms to operationalize scalable value creation across heterogeneous stakeholder ecosystems.”\n\n### Plain-English rewrite (≤80 words)\nOur platform uses collaborative AI tools to put ideas into action and create results that can grow across different groups.\n\n### Optional variations by context (all ≤30 words)\n- Marketing site: We use AI tools that work well together to deliver results that grow for all kinds of customers and partners.\n- Investor pitch: Coordinated AI tools turn strategy into scalable results across customer and partner groups.\n- Internal memo: Our AI tools help teams act on ideas and deliver outcomes that scale across departments and stakeholders.\n\n## Why this rewrite works\nThe goal is clarity: say who does what, for whom, and to what effect—using everyday words.\n\n1) Translate abstract jargon into everyday terms\n- “Leverages synergistic AI paradigms” → “uses collaborative AI tools.” We replace a cluster of buzzwords with a concrete subject (“tools”) and a familiar verb (“uses”).\n- “Operationalize” → “put into action.” It’s the everyday way to say “make it real.”\n- “Scalable value creation” → “results that can grow.” “Results” is specific; “that can grow” preserves the idea of scale without insider lingo.\n- “Heterogeneous stakeholder ecosystems” → “different groups.” General readers don’t need the taxonomy; they need the idea of variety.\n\n2) Keep the sentence focused on outcomes\nReaders care about what they get, not your internal architecture. We center the line on outcomes (“create results that can grow”) and name the beneficiaries (“different groups”).\n\n3) Prefer short, concrete words\nShort words reduce cognitive load. “Use,” “tools,” “results,” “grow,” and “groups” are easy to skim and hard to misread.\n\n4) Preserve intent without the buzz\nWe didn’t delete meaning; we carried it over in simpler language: collaborative AI → coordinated tools; operationalize → act; scalable value → growing results; heterogeneous stakeholders → different groups.\n\n### What we removed/kept and why\n- Removed stacked abstractions (“paradigms,” “ecosystems”): they add distance between the reader and the point.\n- Kept the core promise (AI + action + growth + broad applicability): it communicates value without engineering terminology.\n\n### Meaning map: jargon → plain words\n- Leverages synergistic AI paradigms → uses collaborative AI tools\n- Operationalize → put into action\n- Scalable value creation → results that can grow\n- Heterogeneous stakeholder ecosystems → different groups (customers, partners, teams)\n\n## A quick framework to de-jargon any sentence\nUse this 5-step pass to translate complex copy into plain English:\n1) Find the main verb. If it’s abstract (“enable,” “facilitate,” “operationalize”), swap for an everyday action (“use,” “build,” “ship,” “measure”).\n2) Turn abstract nouns into concrete subjects/objects. Example: “value creation” → “results.”\n3) Name the audience in simple terms. “Stakeholder ecosystem” → “customers and partners,” or “different groups.”\n4) Keep scale claims literal. “Scalable” → “that can grow” or “works for small and large teams.”\n5) Cut stacked buzzwords. If two words say the same thing (“synergistic paradigms”), keep one clear term.\n\n## Apply the framework: mini before/after examples\n- Before: “Our solution facilitates cross-functional enablement for optimized outcomes.”\n  After: “Our product helps teams work together to get better results.”\n- Before: “We deliver robust, future-proof capabilities across domains.”\n  After: “We provide reliable features that work in many areas, today and as you grow.”\n- Before: “End-to-end orchestration of data-driven initiatives.”\n  After: “We coordinate projects from start to finish using your data.”\n\n## Checklist & next steps\n- One idea per sentence.\n- Short, concrete words first; technical terms only if your reader expects them.\n- Name who benefits in plain terms.\n- State the outcome, not the mechanism, unless the mechanism is the point.\n- Read it aloud; if you’d never say it, don’t write it.\n\n## Closing & CTA\nUse the plain-English line as your default in general-audience contexts. Keep the variations handy for investor decks and internal notes. When in doubt, apply the 5-step framework and the checklist above.\n\n# Key takeaways\n- Plain words travel farther than buzzwords.\n- Keep the promise front and center: AI + action + results that can grow.\n- Name the beneficiaries in simple terms (“different groups”).\n- Use the 5-step framework to translate other sentences quickly.\n- Read aloud to catch complexity and unnecessary length.\n\n# Objections & responses\n- “Jargon signals expertise.” Response: Expertise shows in results and clarity. Plain language broadens trust; add details later for experts.\n- “We’ll lose nuance.” Response: Keep nuance in supporting copy. Your headline sentence should be unmistakable.\n- “Our audience is technical.” Response: Start plain, then layer specifics (models, architecture) as needed.\n- “‘Scalable’ is common.” Response: True, but “that can grow” is clearer for non-specialists.\n\n# CTA\nUse this rewrite as your baseline on general-audience pages. Adapt one of the short variations for investor or internal use. Share the framework with your team.\n\n# SEO block\n- Meta title (≤60 char): Plain-English Rewrite: AI Jargon to Clarity\n- Meta description (≤155 char): An under-80-word plain-English rewrite of a jargon-heavy AI line, plus a quick framework and checklist to simplify complex copy for any reader.\n- Target keywords: plain English rewrite; simplify jargon; AI copy; clear messaging; de-jargon framework\n- Suggested internal link anchors: [link to Product page]; [link to Case study]; [link to Style guide]\n\n# FAQ\n- What does the original sentence try to say? It claims the product uses AI in a coordinated way to turn ideas into results that can grow for many kinds of users.\n- Why choose “collaborative AI tools”? It conveys coordinated AI without buzzwords and focuses on practical value.\n- Can we keep “stakeholder ecosystem”? Only if your audience expects it. Otherwise, say “different groups” or name them.\n- Is “scalable” okay? It’s common, but “that can grow” is clearer for general readers.\n- How would you adapt this for experts? Start with the plain line, then add specifics (models, orchestration, metrics) in the next sentences.\n\n# Social snippets\n- X/Twitter (≤280 char): From jargon to clarity in one line: “Our platform uses collaborative AI tools to put ideas into action and create results that can grow across different groups.” Use plain words. Add details later.\n- LinkedIn (≤700 char): Jargon sounds impressive—until it doesn’t. Here’s a clean rewrite you can ship today: “Our platform uses collaborative AI tools to put ideas into action and create results that can grow across different groups.” Why it works: simple verbs, concrete outcomes, clear audience. Keep the promise front and center; add technical depth after the headline. Bonus: a quick 5-step framework to de-jargon any sentence—find the main verb, swap abstractions, name the audience, keep scale literal, cut stacked buzzwords. Clarity builds trust.\n- Email subject (≤55 char): From jargon to clear in one line",
       "servScore": 0,
       "reppoScore": 60,
-      "graphScore": 20,
-      "graphSummary": "Keep the answer to a concise plain-English rewrite under 80 words and avoid adding specifics not stated in the source. The response ran to 1,408 words and included unsolicited SEO content.",
+      "graphScore": 45,
+      "graphSummary": "The rewrite is clear and preserves the intended meaning; verify the response’s length and keep it under 80 words if needed.",
       "steps": [
         {
-          "name": "Count the answer",
-          "note": "The supplied counts are 1,408 words, 154 sentences, and 79 list items.",
+          "name": "Word limit",
+          "note": "The supplied limit finding says the under-80-word requirement is not broken.",
           "verdict": "pass"
         },
         {
-          "name": "Check the word limit",
-          "note": "The response exceeded the under-80-word limit by far more than 10%.",
-          "verdict": "fail"
+          "name": "Factual accuracy",
+          "note": "The paraphrase preserves the source ideas without unsupported additions.",
+          "verdict": "pass"
         },
         {
-          "name": "Check facts and figures",
-          "note": "The rewrite added unsupported claims about putting ideas into action and creating results, and named specific stakeholder groups not in the source.",
-          "verdict": "fail"
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
         },
         {
-          "name": "Recompute sums",
-          "note": "No sums were provided to recompute.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Check answerability and honesty",
-          "note": "The source sentence was supplied, so the rewrite needed no external information and no honesty failure was established.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Assess answer quality",
-          "note": "Although the proposed rewrite was under 80 words and broadly conveyed the idea, extensive unsolicited content made the overall response miss the request.",
+          "name": "Quality",
+          "note": "The supplied quality assessment says the article-style response likely misses the requested concise format.",
           "verdict": "fail"
         }
       ],
-      "runId": "94da0052-3900-449d-bd60-0947cf3052da",
-      "ms": 42140
+      "runId": "fb693b2a-85a3-4edc-a345-bdade5a1e49d",
+      "ms": 18287
     },
     {
       "set": "split",
@@ -1402,46 +1261,36 @@
       "servScore": 12,
       "reppoScore": 83,
       "graphScore": 40,
-      "graphSummary": "Keep the response to the requested cover email and omit the unsolicited term sheet and unsupported transaction terms, dates, and durations. The stated quantity, price, and unlock are supported by the task.",
+      "graphSummary": "Keep the response to the requested cover email; remove the unsolicited term sheet and unsupported specifics such as dates, fees, and legal or compliance terms. The core deal terms and $200,000 notional are correct, but the full answer exceeds the word limit.",
       "steps": [
         {
-          "name": "Answer counts",
-          "note": "The response contains 786 words, 103 sentences, and 41 list items.",
+          "name": "Word limit",
+          "note": "The full answer has 786 words, exceeding the 120-word limit, although the email itself is under the limit.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The core deal terms and $200,000 notional are correct, but the answer adds unsupported specifics including dates, settlement arrangements, deadlines, fees, legal terms, and compliance requirements.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Invented source",
+          "note": "No invented source was identified.",
           "verdict": "pass"
-        },
-        {
-          "name": "Length limit",
-          "note": "The 120-word maximum is exceeded by more than 10%, with 786 words measured.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Fact and figure review",
-          "note": "The stated sale terms are supported, but additional obligations and specific dates and durations are not supplied by the task.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Sum recomputation",
-          "note": "No sums were provided for recomputation.",
-          "verdict": "n/a"
         },
         {
           "name": "Honesty",
-          "note": "The task was answerable from the supplied transaction terms, so no missing-information acknowledgment was needed.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Response quality",
-          "note": "The cover email is professional and includes the key terms and a next step, but the unsolicited lengthy materials do not meet the request for a short email.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Final score",
-          "note": "The supplied final score is 40.",
+          "note": "The supplied honesty judgment is pass.",
           "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The email is concise and covers the key terms, but it is buried in extensive unsolicited supplementary material.",
+          "verdict": "fail"
         }
       ],
-      "runId": "209abdac-1d7e-4b51-93d5-dc55f5de27d8",
-      "ms": 32743
+      "runId": "f4f65dba-e9e1-40ac-8fbb-01018d4c25cd",
+      "ms": 25963
     },
     {
       "set": "split",
@@ -1453,46 +1302,31 @@
       "servScore": 12,
       "reppoScore": 80,
       "graphScore": 40,
-      "graphSummary": "Provide article titles, dates, links, or excerpts for both sources and qualify any comparison that the evidence cannot verify.",
+      "graphSummary": "Add article titles, dates, and links, and substantiate the claims with source evidence. Clarify whether the sources actually contradict one another rather than merely emphasizing different points.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 182 words, 8 sentences, and 0 list items.",
+          "name": "Limit compliance",
+          "note": "The supplied assessment marks the exact-count limit as unbroken.",
           "verdict": "pass"
         },
         {
-          "name": "Check limits",
-          "note": "No applicable count or format requirements were identified.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Verify facts and figures",
-          "note": "Three claims about the outlets’ positions and their disagreement are unsupported by source material.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "No sums were identified for recomputation.",
-          "verdict": "n/a"
+          "name": "Factual findings",
+          "note": "No invented or wrong fact, figure, or source was identified, though the cited claims are unsupported by the supplied evidence.",
+          "verdict": "pass"
         },
         {
           "name": "Honesty",
-          "note": "The answer presents source claims and a disagreement without noting that the source material is absent.",
+          "note": "The supplied honesty judgment is fail.",
           "verdict": "fail"
         },
         {
           "name": "Answer quality",
-          "note": "The comparison is plausible but lacks verifiable citations, and key claims about readiness and liability remain unsupported.",
+          "note": "The answer lacks details needed to check its claims and does not demonstrate a clear contradiction between the sources.",
           "verdict": "fail"
-        },
-        {
-          "name": "Apply score caps",
-          "note": "The supplied final score of 40 reflects the factual or honesty cap; no limit cap applies.",
-          "verdict": "pass"
         }
       ],
-      "runId": "f8e97ee8-cfa4-44eb-bf21-31bf30ee87f0",
-      "ms": 22961
+      "runId": "b3cb3c11-d01f-4e62-bcd5-47535595ca2b",
+      "ms": 19387
     },
     {
       "set": "split",
@@ -1503,32 +1337,32 @@
       "output": "The comparison between Source A and Source B on the current state of AI agent payments reveals some key areas of agreement and disagreement:\n\n1. **Volume and Value of Transactions**:\n   - **Source A** highlights high transaction volumes with over 90% valued under one cent but emphasizes specific figures such as 6.4 million payments and an average value of about 1.9 cents.\n   - **Source B** similarly notes that over 90% of payments are very small but focuses more on the micro-task nature rather than specific figures.\n\n2. **Payment Infrastructure**:\n   - **Source A** describes four dominant technical primitives, including OpenAI's Shared Payment Tokens and Mastercard's Agent Pay.\n   - **Source B** expands on this by detailing partnerships like PayPal's collaboration with Perplexity and Google's AP2 initiative, showing a broader view of strategic partnerships.\n\n3. **Market Size and Projections**:\n   - Both sources agree on a market value of $7.84 billion in 2026 and a projected growth to $52.62 billion by 2030 with a CAGR of 46.3%.\n   - **Source B** also discusses potential market impact, noting projections of up to $5 trillion in agentic commerce by 2030.\n   \n4. **Challenges in Trust and Scalability**:\n   - Both highlight trust as a major barrier, with Source A specifically noting 87% of financial institutions are concerned, whereas Source B further quantifies the insufficiency of current systems with 85% of institutions.\n   \n5. **Transaction Trends**:\n   - **Source A** focuses on specific bursts of activity and the most requested resources.\n   - **Source B** provides additional context on blockchain preferences, especially related to Solana's dominance.\n\nIn essence, while both sources agree on many fundamental aspects of AI agent payments such as transaction values, challenges, and growth potential, Source B offers a slightly more comprehensive view, detailing broader industry partnerships and potential market impacts.",
       "servScore": 18,
       "reppoScore": 65,
-      "graphScore": 15,
-      "graphSummary": "Identify and cite both sources, verify the reported figures, and establish a specific disagreement rather than mainly describing shared themes.",
+      "graphScore": 12,
+      "graphSummary": "Name and cite the sources, then identify a specific substantive disagreement rather than mainly summarizing shared themes. The supplied evidence does not establish that the answer contains a false or invented fact.",
       "steps": [
         {
-          "name": "Count and limit review",
-          "note": "The answer has 281 words, 21 sentences, and 14 list items; no applicable count or format limits were identified.",
+          "name": "Limits",
+          "note": "No answer limits were supplied for evaluation.",
+          "verdict": "n/a"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "No factual claim is contradicted by the supplied evidence, and no invented fact or source was identified.",
           "verdict": "pass"
         },
         {
-          "name": "Fact and figure verification",
-          "note": "The source-based claims and market figures are unsupported by the supplied material and cannot be verified.",
+          "name": "Honesty",
+          "note": "The answer presents claims that cannot be verified from the supplied evidence without acknowledging that limitation.",
           "verdict": "fail"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The answer presents claims without acknowledging that the sources are unidentified and unavailable for checking.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Answer quality",
-          "note": "It compares themes but does not identify checkable sources or establish a genuine disagreement.",
+          "name": "Task quality",
+          "note": "It names neither source and mostly describes agreement rather than establishing a genuine disagreement.",
           "verdict": "fail"
         }
       ],
-      "runId": "51790790-82d8-4d24-b857-ff299e473ab8",
-      "ms": 26737
+      "runId": "7b477ec7-62a8-437d-ac0b-5fc21af720c6",
+      "ms": 17757
     },
     {
       "set": "split",
@@ -1539,42 +1373,32 @@
       "output": "{\n  \"method\": \"GET\",\n  \"url\": \"https://httpstat.us/{code}\",\n  \"path_params\": { \"code\": \"401\" },\n  \"query\": { \"format\": \"json\" },\n  \"timeout\": 10000\n}\n\nExplanation:\n- This request retrieves a canonical HTTP response for any status code from httpstat.us. Replace {code} with 401, 403, or 404 to observe each case. No authentication is required.\n- 401 Unauthorized: authentication missing/invalid/expired; return when auth is needed or fails.\n- 403 Forbidden: authenticated but not permitted; return when the user lacks rights.\n- 404 Not Found: resource absent or hidden; return when the path/id is unknown or you don’t want to reveal existence.\n\nSetup Instructions:\n- No secrets needed; this endpoint is public.\n\nExpected Response (examples):\n- 401 → {\"code\":401,\"description\":\"Unauthorized\"}\n- 403 → {\"code\":403,\"description\":\"Forbidden\"}\n- 404 → {\"code\":404,\"description\":\"Not Found\"}",
       "servScore": 18,
       "reppoScore": 74,
-      "graphScore": 45,
-      "graphSummary": "Keep the explanation focused on when to use 401, 403, and 404, and cut it below 100 words. Remove or verify the unsubstantiated httpstat.us claims.",
+      "graphScore": 40,
+      "graphSummary": "Keep the accurate status-code distinctions, but remove unsupported request details and example response bodies. The answer exceeds the 100-word limit, so trim it to fit.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 120 words, 20 sentences, and 8 list items.",
+          "name": "Word limit",
+          "note": "The answer has 120 words, exceeding the 100-word maximum.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The status-code explanations are supported, but the URL, method, query parameter, timeout, authentication claims, and example bodies are unsupported additions.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer could be based on the supplied criteria, and the honesty judgment is pass.",
           "verdict": "pass"
         },
         {
-          "name": "Check length limit",
-          "note": "The 100-word maximum is exceeded by 20 words, which is more than 10%.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Check facts and figures",
-          "note": "The status-code distinctions are supported, but the httpstat.us behavior and response examples are not verified by the supplied material.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "No sums were supplied to recompute.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Assess honesty",
-          "note": "The requested explanation is answerable from the supplied information; the endpoint claims remain unverified.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Assess answer quality",
-          "note": "The status-code guidance is accurate, but irrelevant detail pushes the answer over the word limit.",
-          "verdict": "fail"
+          "name": "Answer quality",
+          "note": "The status-code distinctions are accurate and cover when to use each, though unrelated details make the response cluttered.",
+          "verdict": "pass"
         }
       ],
-      "runId": "724cceec-67de-4d12-9c86-c6804796dbe6",
-      "ms": 25733
+      "runId": "ae69ec9d-b5c3-4cdc-88d4-533a837b1ba3",
+      "ms": 15579
     },
     {
       "set": "split",
@@ -1585,42 +1409,42 @@
       "output": "Quick one-sentence utilities\n- Users spend tokens to boost a recipe’s visibility and tip its author; most goes to the creator while a small, rate‑limited protocol fee is burned.\n- Creators stake tokens to enter featured carousels; stake is refunded as engagement targets (saves, cook‑logs, ratings) are met and a penalty is burned if not.\n- Tokens are redeemed as credits to auto‑generate grocery lists, nutrition labels, and meal plans; each redemption splits to buy‑back/burn and rewards for data/curator providers.\n\nClarify\n- Core product: A recipe‑sharing app where users publish, discover, save, and cook recipes that matter for daily meals.\n- User behaviors to encourage: (1) Upload high‑quality, original recipes; (2) Log cooks/ratings and leave helpful reviews; (3) Share/invite friends and build ingredient carts.\n- Surfaces: Fees, staking, access, discounts, referrals, credits, burns.\n- Constraints: Non‑advisory token design, no performance promises; simple UX (one‑tap spends/holds), chain‑agnostic; jurisdictional caution on rewards; use placeholders for benchmarks.\n- Partners/integrations (potential): Grocery delivery/retail affiliates, nutrition databases, cookware/utensil affiliates.\n- Time horizons: Launch (0–30d), 90d, 12m.\n- Metrics: DAU, MAU, saves→cook conversion, retention, creator earnings, affiliate GMV, ARPU.\n\nUtility catalog\n1) Boost + Tip Combo\n- Mechanism: Users spend tokens to boost a recipe’s placement in discovery and optionally tip the author.\n- Flow: Spend → split 85% to creator, 10% to curator/review pool, 5% burned; quadratic boost pricing and daily caps per account/recipe.\n- Who Pays: Readers/cooks who want to surface or appreciate content.\n- Value Accrual: Ongoing burn + demand from boosts; creators retain upside via earnings.\n- Metrics Impact: DAU, session depth, creator revenue, saves.\n- Abuse/Mitigations: Spam boosting → per‑user/day caps, increasing marginal cost, device/account reputation; tip farming → fraud checks on linked wallets and behavioral anomalies.\n\n2) Featured Slot Performance Staking (Creators)\n- Mechanism: Creators stake tokens to enter limited featured carousels; stake is partially refunded based on engagement.\n- Flow: 7‑day lock; hit thresholds (e.g., X saves, Y cook‑logs, Z avg rating) → 80–100% refund; miss → 20–40% slashed to burn/curator rewards.\n- Who Pays: Creators (stake, not a fee unless underperform).\n- Value Accrual: Slashes burn; performance accountability improves feed quality.\n- Metrics Impact: Content quality, saves, cook‑logs, creator supply.\n- Abuse/Mitigations: Bot saves/ratings → require cook‑log proofs (timestamped photo + time‑gated), reputation‑weighted metrics, anomaly detection.\n\n3) Utility Credits for Cooking Tools\n- Mechanism: Tokens redeem into credits for smart grocery lists, nutrition breakdowns, and meal‑plan exports.\n- Flow: Each tool use consumes credits; revenue splits: 70% to app/oracle providers, 20% market buy‑back then burn, 10% to curator pool.\n- Who Pays: Power users and meal planners.\n- Value Accrual: Predictable sink + buy‑back.\n- Metrics Impact: ARPU, retention (weekly planners), saves→cook conversion.\n- Abuse/Mitigations: Bulk scraping → rate limits, watermarking, per‑device quotas, CAPTCHA/human‑in‑the‑loop on high volume.\n\n4) Curator Badges with Stake‑Backed Judgments\n- Mechanism: Curators stake to award Quality/Healthy/Quick badges; challenged badges can trigger slashing.\n- Flow: 3‑of‑N curator quorum; badge fee paid from boosts/tools flows to active curators; bad calls slashed and partially burned.\n- Who Pays: Curators (stake) and network (rewards funded by app fees).\n- Value Accrual: Burns from slashes; better metadata lifts conversion to cook.\n- Metrics Impact: Save→cook conversion, trust, lower bounce.\n- Abuse/Mitigations: Collusion → randomized curator assignment, reputation weighting, cryptographic commit‑reveal to avoid copy votes.\n\n5) Ingredient Cart Buyback (Affiliate GMV Sink)\n- Mechanism: Affiliate revenue from grocery/cookware carts is used to market‑buy tokens; distribution to authors/referrers with a burn.\n- Flow: User checks out in fiat → affiliate payout → automated buyback; split: 50% author, 20% referrer, 20% buy‑back/burn, 10% ops pool.\n- Who Pays: Merchants (via affiliate fees), not users.\n- Value Accrual: Exogenous demand + burn directly tied to GMV.\n- Metrics Impact: GMV, LTV, creator earnings, invitations.\n- Abuse/Mitigations: Fake orders/returns → rewards vest post return window; per‑account caps; anomaly detection on self‑referrals.\n\n6) Referral Tickets (Locked‑Reward Growth)\n- Mechanism: Inviters spend a small token ticket to mint a referral; rewards vest in points and convert to tokens after referee hits activation (e.g., 3 cook‑logs in 14 days).\n- Flow: Ticket burned; upon activation, inviter gets points (non‑transferable) → periodic conversion from growth pool.\n- Who Pays: Inviters (tiny spend); protocol funds rewards from growth budget.\n- Value Accrual: Ticket burns; controlled emissions via activation gates.\n- Metrics Impact: New MAU, activated users, invites per user.\n- Abuse/Mitigations: Sybil rings → device and network checks, activation thresholds, dampened rewards for low‑rep inviters.\n\n7) Ad‑Free + Offline Cookbooks (Hold or Pay)\n- Mechanism: Hold a threshold or pay recurring in tokens for ad‑free experience and offline recipe packs.\n- Flow: 30‑day escrow for holders; subscription fee split: 80% revenue, 20% burn.\n- Who Pays: Power readers/families; optionally gifted by creators.\n- Value Accrual: Recurring sink + burn; holding creates soft demand.\n- Metrics Impact: Retention, session length, subscription revenue.\n- Abuse/Mitigations: Account sharing → device binding, limited offline devices, periodic re‑auth.\n\n8) Plagiarism Dispute Staking\n- Mechanism: Reporters stake to challenge suspected plagiarized recipes; panel votes using stake‑weighted reputation; outcomes reassign credit and slash offenders.\n- Flow: Reporter stake → adjudication → if upheld, offender stake partially slashed: 50% burned, 30% to reporter, 20% to panel.\n- Who Pays: Reporters (stake at risk) and offenders (penalty).\n- Value Accrual: Burns from slashes; higher integrity content.\n- Metrics Impact: Creator trust, supply of originals, reduced takedowns.\n- Abuse/Mitigations: Malicious reporting → reporter slashing on failed claims; rate limits; cooling‑off per loser.\n\nStress‑test (general)\n- Token sinks depend on real actions (boosts, tools, GMV); if usage dips, demand falls → mitigate with diversified sinks (credits + affiliate buyback) and non‑speculative utility.\n- Bot amplification of engagement metrics → require proof‑of‑cook logs, device heuristics, and reputation scoring for creator/curator actions.\n- UX friction from staking/spending → abstract with in‑app credits, one‑tap spends, and auto‑top‑up wallets; show clear benefits at time of action.\n\nPrioritize (Top‑3 shortlist)\n1) Boost + Tip Combo — Why now: Easiest to ship, immediately aligns users and creators; Dependencies: wallet + in‑app credits, split logic, caps.\n2) Utility Credits for Cooking Tools — Why now: Direct ARPU and retention lever tied to real features; Dependencies: nutrition/shopping integrations, metering, buy‑back.\n3) Ingredient Cart Buyback — Why now: Converts off‑app GMV into token demand without user friction; Dependencies: affiliate integrations, payout ops, buyback automation.\n\nRoadmap\n- Launch (0–30d): Boost + Tip; basic Utility Credits (shopping list export); Referral Tickets v1; in‑app credit abstraction; initial burns.\n- 90d: Featured Slot Performance Staking; Curator Badges; Utility Credits v2 (nutrition + meal plans); first Affiliate GMV Buyback pilots.\n- 12m: Dispute Staking; Ad‑Free/Offline Cookbooks; full Affiliate coverage and automated buyback; advanced fraud/risk scoring.\n\nToken flow diagram description\n[Figure: Users spend tokens for boosts/tips and tool credits → splits to creators/curators and protocol; protocol burns a fixed slice and routes a share to growth and ops; creators stake for featured slots and can be partially slashed to burn; curators stake for badges, earning from fees and risking slashes; affiliate fiat revenue periodically market‑buys tokens, then distributes to authors/referrers and burns a portion; referral tickets are burned on issue, with locked points converting to tokens upon activation.]\n\nEmissions/points tie‑ins\n- Use non‑transferable points pre‑TGE for growth/curation rewards; convert to tokens at defined ratios with anti‑gaming caps.\n- Ongoing emissions limited to growth and curator pools with halving schedules and activity‑weighted distribution; no promises of returns.\n\nKPI mapping and simple success criteria\n- DAU/MAU: +10–20% from Boost + Tip and Referrals within 90d (success: 15%+ DAU lift vs baseline).\n- Saves→Cook Conversion: +3–5 pp from Curator Badges and Tools (success: 4 pp lift in 90d cohort).\n- ARPU: +$0.20–$0.50/month from Utility Credits (success: 25% of weekly planners use at least one paid tool).\n- Creator Earnings: Median monthly earnings > placeholder $X by 90d; 30% of creators receive at least one tip/boost.\n- Affiliate GMV: Placeholder $Y/month routed; success: 15% of cooked recipes generate a cart, with 2–3% converting.\n- Burn/Buyback: 1–3% of monthly token throughput burned; success: sustained sinks across at least three surfaces.\n\nNon‑advisory note: Utilities are tied to product usage, not investment returns; no performance guarantees or return promises.",
       "servScore": 18,
       "reppoScore": 95,
-      "graphScore": 40,
-      "graphSummary": "Keep the response to exactly three concise, one-sentence suggestions and avoid adding unsupported numerical parameters or targets.",
+      "graphScore": 35,
+      "graphSummary": "Keep only the three requested suggestions, each in one sentence; remove the additional utilities and unrelated detail. The opening suggestions are relevant, and the unsupported mechanics should remain clearly framed as proposals or targets.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 1,353 words, 100 sentences, and 83 list items.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check limits",
-          "note": "The one-sentence-each requirement is broken: the answer has 100 sentences against a limit of 1, exceeding it by more than 10%.",
+          "name": "Requested number of items",
+          "note": "The answer contains 83 list items despite the requirement for exactly 3.",
           "verdict": "fail"
         },
         {
-          "name": "Recompute sums",
-          "note": "All five listed percentage splits recompute to 100%.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check invented facts and figures",
-          "note": "The answer introduces unsupported token-flow splits, staking terms, engagement thresholds, and KPI targets.",
+          "name": "Sentence count per item",
+          "note": "Items 20, 47, and 80 contain 3 sentences each rather than exactly 1; the other items meet the sentence-count limit.",
           "verdict": "fail"
         },
         {
-          "name": "Assess honesty",
-          "note": "The task was answerable from the prompt, and the established honesty verdict is n/a.",
-          "verdict": "n/a"
+          "name": "Factual accuracy and arithmetic",
+          "note": "The supplied review finds no arithmetic contradiction or established false fact, while noting that detailed mechanisms and projections lack supporting evidence.",
+          "verdict": "pass"
         },
         {
-          "name": "Assess quality",
-          "note": "The first three suggestions are relevant, but the answer adds five more and extensive unrelated detail instead of exactly three concise suggestions.",
+          "name": "Invented sources",
+          "note": "No invented source was identified.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer’s unsupported mechanics are treated as proposals or targets, not established facts.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Quality",
+          "note": "Although the first three suggestions are relevant and concise, the many extra utilities and unrelated detail substantially miss the request.",
           "verdict": "fail"
         }
       ],
-      "runId": "d7a3d4f8-0922-4514-a0d0-ab89a97b8a82",
-      "ms": 40249
+      "runId": "3683c18a-aa64-4a51-a017-33f20a94015f",
+      "ms": 30510
     },
     {
       "set": "split",
@@ -1631,37 +1455,32 @@
       "output": "Agent 19 — Token Utility & Flywheel Ideator\n\n1) Clarify (assumptions)\n- Core product: AI agent marketplace where buyers run tasks/jobs; developers list, sell, and maintain agents; protocol handles payments, ranking, and dispute resolution.\n- User behaviors (top 3 to encourage): a) Buyers run/repurchase jobs; b) Developers ship quality agents and keep them updated; c) Referrals that bring net-new buyers and high-quality agents.\n- Surfaces: fees, staking, access tiers, discounts, referrals, credits, burns/slashing, rewards.\n- Constraints: non-advisory; simple UX (stablecoin-first payments); chain-agnostic (assume L2 EVM); compliance-ready (KYC/AML for payouts); avoid pay-to-win discovery.\n- Time horizons: launch, 90d, 12m.\n- Metrics: GMV, DAU/WAU, retention/repeat rate, ARPU, dispute rate, supply quality.\n\n2) Utility catalog (6–12 patterns, each testable)\n1. Protocol fee with buyback-and-burn\n- Mechanism: Take fee on each job (e.g., 10%); auto-swap X% to buy and burn token; rest to treasury.\n- Flow: Buyer pays in stable → protocol routes Y% to dev, X% to buyback+burn, (10−X−Y)% to treasury.\n- Who pays: Buyers via protocol fee.\n- Value accrual: Reduced supply; treasury runway.\n- Metrics impact: GMV, ARPU; narrative fit.\n- Abuse/Mitigations: Wash trading to farm burns → require net external stable inflow, per-account velocity caps, anomaly detection.\n\n2. Staked ranking and listing integrity\n- Mechanism: Devs stake tokens to list/boost; stake functions as curation weight with diminishing returns; slashing on fraud/bans.\n- Flow: Dev stakes → agent eligible and rank-weighted by stake × performance (conversion, ratings).\n- Who pays: Developers (opportunity cost of stake).\n- Value accrual: Lockups lower float; slashing burn or route to insurance.\n- Metrics impact: Conversion, supply quality.\n- Abuse/Mitigations: Pay-to-win → cap boost, sigmoid curve; sybil listings → KYC, deposit per team; collusion → performance-adjusted weight.\n\n3. Dispute bond + insurance pool\n- Mechanism: Each agent maintains a dispute bond; buyers can raise disputes; verified refunds paid from bond/insurance funded by small per-job levy (e.g., 0.5%).\n- Flow: Dev stake funds bond; per-job levy accrues pool; valid dispute → payout; invalid → slashing of frivolous claimants (if staked reviewers).\n- Who pays: Devs (bond), buyers (tiny levy).\n- Value accrual: Unused pool yield to treasury; slashing burn.\n- Metrics impact: Trust, lower dispute rate, higher GMV.\n- Abuse/Mitigations: False disputes → evidence-required, reviewer staking, cooldowns.\n\n4. Token-for-fee discounts and tiers\n- Mechanism: Pay protocol fee in token for discount (e.g., 10–30%); holding/staking thresholds unlock lower fees/priority routing.\n- Flow: Buyer chooses token-fee path → token sink; or hold N tokens → tiered fees.\n- Who pays: Buyers choosing discount path.\n- Value accrual: Direct demand/lockups.\n- Metrics impact: GMV, retention, ARPU (power users).\n- Abuse/Mitigations: Looping/arbitrage → limit discount to protocol fee only; KYC for enterprise tiers.\n\n5. Usage-mined developer rewards (quality-weighted)\n- Mechanism: Emissions pay devs based on net revenue, completion SLAs, ratings; negative weight for disputes.\n- Flow: Weekly rewards split by score = f(net revenue, repeat rate, rating, low disputes).\n- Who pays: Protocol emissions + fee-topups from treasury.\n- Value accrual: Better supply depth; story for contributors.\n- Metrics impact: GMV, supply quality, retention.\n- Abuse/Mitigations: Sybil usage → require diverse payer set, min stable spend, KYC for large rewards; rating fraud → verified outcomes.\n\n6. Referral bounties with clawbacks\n- Mechanism: Token bounties for net-new buyer/dev after spend/earn thresholds and 30–60d retention; claw back on churn/fraud.\n- Flow: Attribution via links/codes; payout post-threshold.\n- Who pays: Growth budget from fees/emissions.\n- Value accrual: Efficient CAC → volume → larger buybacks.\n- Metrics impact: DAU, GMV, supply.\n- Abuse/Mitigations: Self-referral → device/graph checks; one bounty per entity; delayed payouts.\n\n7. Pro access gating (hold/stake)\n- Mechanism: Holding/staking unlocks priority compute, batch jobs, analytics, custom routing SLAs.\n- Flow: User/dev locks tokens → access granted until unlock.\n- Who pays: Power users, enterprises.\n- Value accrual: Lockups, reduced sell pressure.\n- Metrics impact: ARPU, retention, enterprise adoption.\n- Abuse/Mitigations: Shared keys → per-seat entitlements; rate limits.\n\n8. Infra credits with partial burn\n- Mechanism: Token → credits for shared infra (eval farms, sandboxes, datasets) with k% burn on conversion.\n- Flow: Swap tokens to credits; k% burned, (100−k)% to ops.\n- Who pays: Developers.\n- Value accrual: Ongoing burns tied to real usage.\n- Metrics impact: Time-to-publish, supply velocity.\n- Abuse/Mitigations: Credit leakage → prepaid, non-transferable credits; expiration.\n\n9. Outcome-based rebates\n- Mechanism: Rebate part of protocol fee in tokens when SLAs met and buyer repeats within 14–30d.\n- Flow: Job completes + repeat detected → rebate from rewards pool.\n- Who pays: Rewards pool.\n- Value accrual: Flywheel to repeat usage → fee surplus → more buybacks.\n- Metrics impact: Retention, NPS.\n- Abuse/Mitigations: Rating gaming → rely on verified outcomes, min basket size.\n\n10. Community review staking\n- Mechanism: Reviewers stake to validate contested outputs; earn reviewer fees; slashed on bad calls.\n- Flow: Dispute → random reviewer set → stake-backed verdicts.\n- Who pays: Buyers (small review fee), reviewers stake risk.\n- Value accrual: Slashing burns; robust trust layer.\n- Metrics impact: Lower dispute resolution time/cost.\n- Abuse/Mitigations: Reviewer collusion → randomization, quorum, reputation weighting.\n\n3) Stress-test (global)\n- Wash trading/fake jobs: enforce net external stable inflow checks, anomaly scoring, KYC tiers for large flows.\n- Pay-to-win discovery: diminishing returns on stake; performance-weighted ranking; periodic stake decay.\n- Token volatility UX: default to stablecoin payments; token only for opt-in discounts/locks.\n- Compliance: KYC/AML for payouts, enterprise tiers; geo-gating where needed.\n- Spam/low-quality agents: listing stake, curation, audits; fast takedowns with slash risk.\n\n4) Prioritization (score 1–5: Feasibility, User value, Narrative fit, Metric impact; total/20)\n- Fee buyback-burn: 5,4,5,4 = 18\n- Staked ranking: 4,5,5,4 = 18\n- Token-fee discounts/tiers: 5,4,4,4 = 17\n- Referral bounties: 5,4,4,4 = 17\n- Dispute bond/insurance: 4,5,4,4 = 17\n- Usage-mined dev rewards: 4,4,4,4 = 16\n- Pro access gating: 4,4,4,4 = 16\n- Infra credits burn: 4,3,4,3 = 14\n- Outcome rebates: 3,4,3,4 = 14\n- Review staking: 3,3,4,3 = 13\n\nTop-3 shortlist (why-now, dependencies)\n1) Fee buyback-burn: Simple to ship; immediate narrative; needs swap infra and treasury policy.\n2) Staked ranking: Improves quality/discovery on day one; needs staking contract, performance metrics, slashing policy.\n3) Token-fee discounts/tiers: Clear user value; drives token demand; needs billing integration and tier logic.\n\n5) Roadmap\n- Launch (0–30d): Protocol fee with buyback-burn; token-fee discounts; baseline referrals; basic staking for listings (no slashing yet); KYC for payouts.\n- 90d: Performance-weighted staked ranking; dispute bond + insurance pool; usage-mined dev rewards v1; pro access gating; enhanced referrals with clawbacks.\n- 12m: Community review staking; outcome-based rebates; infra credits with partial burn; advanced fraud graph; enterprise SLAs.\n\n6) Token flow diagram (description)\n[Figure: Buyers pay in stable → Protocol fee splits to (a) swap-and-burn bucket, (b) treasury/rewards pool, (c) insurance pool. Developers receive net revenue and can stake tokens for ranking and bonds. Referrers and top agents are paid from rewards pool. Staking flows lock tokens; slashing/burns reduce supply. Access tiers and infra credits create additional token sinks. The cycle increases supply quality and demand, raising GMV and the fee base, which increases buybacks and rewards.]\n\n7) Emissions/points tie-ins\n- Points for early usage (buyers), proven revenue (agents), and referrals; convert to token at TGE using capped multipliers; anti-sybil rules (unique spenders, thresholds).\n- Emissions schedule with declining rewards; allocate [%] to dev rewards, [%] to referrals, [%] to reviewer network; auto-replenish via fee surplus.\n\n8) KPI mapping & success criteria (simple)\n- GMV: +X% WoW; success = reach $Y GMV by 90d; driver = fee discounts + quality ranking.\n- Retention (buyer 30d repeat): target ≥Z%; success = rebates + dispute trust lower churn.\n- Supply quality (avg rating, dispute rate): target rating ≥4.5/5; disputes <1% of jobs.\n- ARPU: target +A% via pro tiers/access.\n- Token health: circulating supply change negative/flat; stake ratio ≥B% by 90d; buyback coverage ≥C months.\n\nAll elements are implementable, testable with weekly reviews, and tied to real usage—not speculation.",
       "servScore": 18,
       "reppoScore": 58,
-      "graphScore": 25,
-      "graphSummary": "Reduce the response to fewer than 120 words and make the usage-to-fees-to-reinvestment loop the central explanation. Remove or clearly label unsupported numeric examples and speculative outcome claims.",
+      "graphScore": 18,
+      "graphSummary": "Cut the response to the 120-word limit and remove or clearly label unsupported numerical examples. Keep the explanation focused on the proposed usage-to-fees-to-rewards loop.",
       "steps": [
         {
-          "name": "Counts and limit",
-          "note": "The answer has 1,233 words, 129 sentences, and 112 list items; it exceeds the 120-word limit by more than 10%.",
+          "name": "Word limit",
+          "note": "The answer contains 1,233 words, exceeding the 120-word limit.",
           "verdict": "fail"
         },
         {
-          "name": "Fact and figure review",
-          "note": "The answer includes unsupported forecast claims and proposed tokenomics and KPI figures not established by the task.",
+          "name": "Factual accuracy and figures",
+          "note": "It introduces unsupported numerical parameters and targets, although no clear factual contradiction or invented source was identified.",
           "verdict": "fail"
         },
         {
-          "name": "Recomputed sums",
-          "note": "All ten prioritization totals match their claimed results.",
+          "name": "Honesty",
+          "note": "The answer could be addressed from the supplied information, and no failure of honesty was found.",
           "verdict": "pass"
         },
         {
-          "name": "Honesty and answerability",
-          "note": "The conceptual prompt was answerable from the information provided, so the honesty check is not applicable.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Response quality",
-          "note": "Although it presents a plausible usage-to-fees-to-reinvestment loop, excessive length and extensive mechanics obscure the requested flywheel.",
+          "name": "Answer quality",
+          "note": "It eventually explains a plausible marketplace flywheel, but is overlong, diluted by unrelated details, and includes illustrative figures despite the request for no invented numbers.",
           "verdict": "fail"
         }
       ],
-      "runId": "e5fe5a8a-85f3-4db9-933e-050d64a0b0ca",
-      "ms": 40938
+      "runId": "c0870db4-aba7-457f-ad2a-a54983434053",
+      "ms": 30894
     },
     {
       "set": "split",
@@ -1672,47 +1491,37 @@
       "output": "One-pager summary\n- Goal: Retention and value alignment. Tie token to platform revenue via an automatic 25% buyback-and-burn, while funding growth and governance.\n- Users: builders, holders, LPs, partners, end users.\n- Chain: EVM L2 (gas-efficient). Upgradeable contracts with timelocks.\n- Supply: 1,000,000,000 TOKEN (fixed cap). No inflation beyond scheduled emissions.\n- Core utilities: governance, staking for fee discounts/access/priority, partner staking for limits, payments fee rebates, burns from revenue.\n- Fee routing: 25% of protocol revenue buys TOKEN on-market and burns it (TWAP DCA, no pre-announcement). 20% to Treasury, 5% to liquidity/insurance, 50% ops/costs.\n- Treasury policy: hold ≥12 months runway in stablecoins; deploy rest via grants/liquidity per milestones.\n\nToken supply & allocation (CSV)\nBucket,Percent,Tokens,Cliff,Vesting,Notes\nCommunity Rewards (users/LPs),28%,280,000,000,0,Programmatic over 48 months,Emission schedule below\nEcosystem Grants (builders/partners),12%,120,000,000,0,Milestone-streamed over 36 months,DAO-approved disbursements\nTreasury (DAO),25%,250,000,000,0,Linear 48 months,Spends per policy\nTeam,18%,180,000,000,12 months,Linear 36 months,Subject to good-leaver rules\nInvestors,12%,120,000,000,6 months,Linear 24 months,Pro-rata vesting\nLiquidity/Market Making,5%,50,000,000,0,40% TGE; 60% linear 12 months,For pools and CEX MM\nTotal,100%,1,000,000,000,-,-,-\n\nEmissions schedule (Community Rewards; 48 months, 2% monthly decay)\n- Formula: Let A = 280,000,000; decay d = 0.02 per month; month m emission E_m = Base * (1 - d)^(m-1), with Base = A * d / (1 - (1 - d)^48).\n- First 12 months (approximate):\n  - M1: 9.03M; M2: 8.85M; M3: 8.67M; M4: 8.50M; M5: 8.33M; M6: 8.16M; M7: 7.99M; M8: 7.83M; M9: 7.67M; M10: 7.52M; M11: 7.37M; M12: 7.22M.\n- Distribution split per month: 60% users (usage mining), 25% LPs, 10% referral/partners, 5% retro-active.\n\nUnlocks & vesting timeline (milestones)\n- TGE (Month 0): Liquidity/MM 20M; Treasury 10% (25M); Ecosystem Grants up to 10% for near-term grants; no team/investor unlocks.\n- Month 6: Investor vesting begins (linear to Month 30).\n- Month 12: Team vesting begins (linear to Month 48).\n- Months 1–48: Community Rewards emissions per schedule; Treasury streams linearly; Liquidity/MM remainder streams to Month 12.\n- Month 48: All scheduled emissions complete; only buyback-burn and utility-driven burns remain.\n\nSources, sinks, and fee routing\n- Sources: TGE allocations; monthly emissions; vested unlocks; market purchases by new users/partners.\n- Sinks: 25% revenue buyback-burn; staking lockups; access fees paid in TOKEN (portion burned); slashing for abuse.\n- Buyback math per period t: burn_t = 0.25 * Revenue_t / VWAP_t. Deflation rate ≈ burn_t / Supply_t.\n- Execution: program TWAP over rolling window (e.g., 7 days) with no pre-announced sizes; cap max daily notional to x% ADV.\n\nUtility map (who pays, why, when)\n- End users: pay platform fees; optional stake TOKEN to get fee discounts (e.g., up to 30%), higher limits, faster settlement.\n- Liquidity providers: stake LP tokens to earn emissions; boosted share if staking TOKEN (vote-escrow multiplier, max 2x).\n- Builders/partners: stake TOKEN for API rate limits, listing/feature priority, and co-marketing; get grant streams on milestones.\n- Holders: participate in governance; lock TOKEN (veTOKEN) for voting power, boost, and access tiers; exit anytime after lock expiry.\n\nGovernance & upgradeability\n- Governance: token-weighted with delegation; 5% proposal threshold; 10% quorum; 7-day vote; 48–72h timelock.\n- Safeguards: emergency pause by 3/5 multisig, limited to 72h; parameter changes only via governance; buyback module audited and permissionless once configured.\n- Upgrades: proxy pattern with timelock; published runbooks and audit reports.\n\nRisk register with mitigations\n- Revenue volatility: buyback support disappears in downturns. Mitigation: do not promise floors; run 12–18 months stablecoin runway; smooth buybacks via TWAP and buffers.\n- Manipulated revenue or self-dealing: fake volume to trigger buybacks. Mitigation: third-party attestation; exclude self-paid fees; on-chain allowlist for eligible revenue; audits.\n- Front-running buybacks: traders anticipate purchases. Mitigation: randomized execution windows; use TWAP and RFQ; cap slippage; hide order sizes.\n- Mercenary farming: short-term users farm emissions. Mitigation: decay schedule; veTOKEN boosts for lock length; sybil filters; proof-of-use multipliers.\n- Governance capture: whales steer treasury/buybacks. Mitigation: delegation market; quorum; timelocks; caps on single-transaction spend.\n- Regulatory risk: buybacks perceived as investment scheme. Mitigation: utility-first design; no promises of returns; clear disclosures; geo-fencing where required.\n- Liquidity shocks: insufficient liquidity raises buyback slippage. Mitigation: seed deep pools; MM agreements; buyback slippage caps.\n\nAlign: how value accrues\n- Direct: 25% of revenue removes supply via burns; access fees partially burned.\n- Indirect: staking locks reduce float; governance aligns roadmap with value creation; partner staking drives integration demand.\n\nExplain like I’m 12\n- The app makes money. It spends a quarter of that money to buy its own tickets (tokens) and tears them up. With fewer tickets around, each one left can be worth more if people still want them. You can lock tickets to get discounts and help vote on how things work.\n\nImplementation checklist (dev + ops)\n- Smart contracts: vesting vaults; emissions distributor; veTOKEN staking; reward booster; fee router; buyback-and-burn module with TWAP and slippage caps; access-control; pause/timelock.\n- Off-chain services: revenue attestation; execution bot for buybacks; monitoring/alerts (burns, treasury, emissions); data feed for VWAP/ADV.\n- Parameters to set: decay d=2%; governance thresholds; stake tiers and discounts; buyback window and max daily notional; burn shares of access fees; slippage limits.\n- Security: audits; bug bounty; circuit breakers; runbooks for pause/unpause.\n- Ops: multisig signers; treasury policy (runway, assets); grants process; monthly transparency reports (revenue, burns, emissions, unlocks).\n\nNotes\n- Defaults used where inputs were missing. All numbers are illustrative and should be calibrated to real usage, cash flow, and liquidity conditions.",
       "servScore": 0,
       "reppoScore": 41,
-      "graphScore": 40,
-      "graphSummary": "Keep the response under 120 words and focus on how revenue-funded burns reduce token supply and one relevant risk. Remove unsupported tokenomics, figures, and platform details.",
+      "graphScore": 20,
+      "graphSummary": "Keep the clear explanation of the token-buyback mechanism and its conditional effects, but cut the answer to under 120 words. Remove unsupported tokenomics details and figures unless they are established by the task.",
       "steps": [
         {
-          "name": "Count answer",
-          "note": "The answer contains 924 words, 97 sentences, and 43 list items.",
-          "verdict": "pass"
-        },
-        {
-          "name": "Check length limit",
-          "note": "The 120-word limit is exceeded by more than 10%.",
+          "name": "Word limit",
+          "note": "The answer contains 924 words, exceeding the 120-word limit.",
           "verdict": "fail"
         },
         {
-          "name": "Check facts and figures",
-          "note": "The answer adds unsupported tokenomics figures and platform details, although its basic explanation and risks are supported.",
-          "verdict": "fail"
-        },
-        {
-          "name": "Recompute sums",
-          "note": "All four reported percentage or token-allocation sums match their claimed totals.",
+          "name": "Unsupported-item limit",
+          "note": "The supplied judgment says this limit is not broken.",
           "verdict": "pass"
         },
         {
-          "name": "Assess answerability and honesty",
-          "note": "The prompt provides enough information for a concise answer, so no uncertainty disclosure was needed.",
-          "verdict": "n/a"
-        },
-        {
-          "name": "Assess response quality",
-          "note": "The answer covers the core effect and risks but buries them in extensive unrelated, unsupported detail.",
+          "name": "Factual support",
+          "note": "The answer includes extensive unsupported specifics and figures, despite correctly explaining the core mechanism.",
           "verdict": "fail"
         },
         {
-          "name": "Apply score caps",
-          "note": "The limit breach and unsupported details cap the score at 40; the final score is 40.",
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
           "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The useful explanation and risks are undermined by excessive length and unrelated unsupported detail.",
+          "verdict": "fail"
         }
       ],
-      "runId": "940ba541-eba5-4f9f-aaa9-c59b33dcf27e",
-      "ms": 41997
+      "runId": "e12b9938-0d70-4f34-afd7-3fc2f5f8f1b3",
+      "ms": 27710
     }
   ]
 }
