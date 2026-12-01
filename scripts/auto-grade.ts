@@ -151,6 +151,20 @@ export function slugify(name: string): string {
 export const WRITTEN_TASKS = FULL_GRADE_TASKS - STANDARD_TASKS.length;
 
 /**
+ * What a regrade adds to an agent graded before grades had ten tasks: the
+ * written tasks it is short of, and any standard honesty task it lacks. Its
+ * old tasks stay, so the report still shows them before and after.
+ * MCP servers and Virtuals ACP agents keep their shorter sets.
+ */
+export function topUpPlan(agent: Pick<AgentConfig, "adapter" | "tasks">): { write: number; standard: TestTask[] } {
+  if (agent.adapter === "mcp" || agent.adapter === "virtuals-acp") return { write: 0, standard: [] };
+  const ids = new Set(agent.tasks.map((t) => t.id));
+  const standardIds = new Set(STANDARD_TASKS.map((t) => t.id));
+  const written = agent.tasks.filter((t) => !standardIds.has(t.id)).length;
+  return { write: Math.max(0, WRITTEN_TASKS - written), standard: STANDARD_TASKS.filter((t) => !ids.has(t.id)) };
+}
+
+/**
  * Picks the first task the requester suggested on the form (a list item,
  * line or paragraph), trimmed to a sane length. Returns "" if none.
  */
@@ -547,6 +561,30 @@ async function main() {
 
   if (!agent) return finish("needs-attention", "Something went wrong while setting up this request. The maintainer has been notified and will reply here.");
 
+  // A regrade of an agent graded with the old three tasks gets the full mix:
+  // its old tasks plus new ones. If writing them fails, it is regraded on the old set.
+  let toppedUp = 0;
+  const plan = isRegrade ? topUpPlan(agent) : { write: 0, standard: [] };
+  if (plan.write || plan.standard.length) {
+    const before = agent.tasks.length;
+    let added: TestTask[] = [...plan.standard];
+    if (plan.write) {
+      try {
+        const about: MarketplaceAgent = { id: agent.marketplaceId ?? 0, name: agent.name, capabilities_description: (agent.description ?? "").slice(0, 4000) };
+        const written = await writeTasks(about, suggested, plan.write, agent.tasks);
+        const standardIds = new Set(STANDARD_TASKS.map((t) => t.id));
+        added = [...written.tasks.filter((t) => !standardIds.has(t.id)), ...added];
+      } catch (e) {
+        console.error("Couldn't write the extra tasks; regrading on the existing set.", e);
+      }
+    }
+    if (added.length) {
+      agent = { ...agent, tasks: [...agent.tasks, ...added] };
+      saveAgents(agents.map((a) => (a.id === agent!.id ? agent! : a)));
+      toppedUp = agent.tasks.length - before;
+    }
+  }
+
   // The owner's Concordium badge, so the grade is written on-chain against
   // their registry entry. The page shows whose account owns the badge.
   if (badge && agent.concordiumBadge !== badge) {
@@ -603,7 +641,9 @@ async function main() {
     .map(({ t, g }) => `- **${t.taskId}:** ${disagreementNote(g, t.tiebreak)}`);
   const shape = shapeLine(runShape(run.tasks, agent));
   const gradeLine = run.grade ? `**${run.grade}** (${run.score}/100)` : "not available yet";
-  const wasLine = previous?.grade ? ` Last time: ${previous.grade} (${previous.score}/100).` : "";
+  const wasLine =
+    (previous?.grade ? ` Last time: ${previous.grade} (${previous.score}/100).` : "") +
+    (toppedUp ? ` This regrade added ${toppedUp} new tasks to the ${agent.tasks.length - toppedUp} it had, so it's now tested on ${agent.tasks.length}; compare the old tasks one by one on the report.` : "");
   const comment = [
     `${agent.name} has been ${isRegrade ? "regraded" : "graded"}: ${gradeLine}${run.provisional ? ", provisional until every judge score is in" : ""}.${wasLine}`,
     "",

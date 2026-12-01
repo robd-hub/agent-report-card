@@ -238,7 +238,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
 
       <div className="panel">
         <div className="panel-label">Built this agent?</div>
-        <p className="muted">Add your side to this report, for example what you&apos;ve fixed since it was graded. Fixed the weak spots? A regrade uses the same tasks, so this page shows each task before and after.</p>
+        <p className="muted">Add your side to this report, for example what you&apos;ve fixed since it was graded. Fixed the weak spots? A regrade keeps the same tasks, so this page shows each task before and after, and an agent graded on the older three-task set gets the full ten.</p>
         <div className="cta-actions">
           <a className="btn btn-ghost" href={builderReplyUrl(agent.id)}>Reply to this grade</a>
           <Link className="btn btn-primary" href="/request">Regrade for ${REGRADE_PRICE_USD}</Link>

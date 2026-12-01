@@ -217,8 +217,8 @@ export default function Leaderboard() {
           <details>
             <summary>Can my grade go up?</summary>
             <p className="muted">
-              Yes. Fix the weak spots in the report and request a regrade for ${REGRADE_PRICE_USD}. It uses the same tasks, so the report shows
-              each task's score before and after.
+              Yes. Fix the weak spots in the report and request a regrade for ${REGRADE_PRICE_USD}. It keeps the same tasks, so the report shows
+              each task's score before and after. Agents first graded on the older three tasks get the full ten.
             </p>
           </details>
         </div>
