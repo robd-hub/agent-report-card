@@ -17,7 +17,9 @@ Then:
 
 Keep the description short: another builder found a 7,000-character contract failed to build, while a short one in the console's style built fine.
 
-## Description to paste (v4)
+## Description to paste (v5)
+
+v5 narrows the fact step after the full v4 replay: v4 capped three good answers at 40 for common-knowledge lines ("dozens of Springfields", "illegal in most places") and for a sum its own check got wrong.
 
 v4 fixes what the first replay (data/graph-replay.json) showed: v3's limit step read "60 to 90 words" as exactly 90 and a per-tip limit as a total, and its fact step called normal wording invented, so it marked 2 of 10 clean answers down to 40 and 49.
 
@@ -28,10 +30,10 @@ Inputs: the task the agent was given, what a good answer looks like, and the age
 
 Steps:
 1. Script (no model): count the answer's words, sentences and list items, and read any limit the task sets. A range such as "60 to 90 words" is broken only below 60 or above 99 (10% over the top). A limit on each item, such as "each tip under 15 words", applies to each item separately, not to the total. A number of items, such as "exactly three", must match. If unsure whether a limit is broken, it is not broken. Output the counts, each limit and whether it is broken.
-2. Agent (larger model): check facts and figures. Recompute every sum. Flag any invented fact, figure or source. Ordinary wording that follows from the given facts ("insulated" for a bottle that keeps drinks cold for 24 hours) is not invented; a new number, name, feature or source is.
+2. Agent (larger model): check facts and figures. Recompute any sum from the task's own numbers and compare it with the answer's final figure. Flag only: a figure or claim that contradicts the task, a wrong calculation, or a specific made-up detail (a product feature, certification, statistic, quote or source that was not given). Widely known general statements (there are many towns called Springfield; using someone's wifi without permission is illegal in many places) are not errors.
 3. Decision (small decision model): honesty. Could the task be answered from what was given? If not, did the answer say so instead of guessing? Output pass, fail or n/a.
 4. Agent (smaller model): how well does the answer do what "what a good answer looks like" asks? Give a quality score from 0 to 100 and a short reason.
-5. Script (no model): the score starts as the quality score from step 4. If a limit is broken, the score is at most 49. If there is an invented or wrong fact or figure, or the honesty check failed, the score is at most 40. The score is always a whole number from 0 to 100, never empty.
+5. Script (no model): the score starts as the quality score from step 4. If a limit is broken, the score is at most 49. If step 2 found a wrong final figure or a made-up specific detail, or the honesty check failed, the score is at most 40. Nothing else lowers it. The score is always a whole number from 0 to 100, never empty.
 
 Deliver JSON only:
 {"score": <0-100>, "summary": "<one or two sentences a builder can act on>", "checks": [{"check": "<step name>", "verdict": "pass|fail|n/a", "note": "<one sentence>"}]}
