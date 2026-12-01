@@ -108,6 +108,12 @@ Grades published before 2026-11-16 are unchanged; regrades and new grades use th
 grade to use them is Cheap First's weekly self-grade on Monday 2026-11-23, so a regrade of an older agent can
 shift partly because the rules changed, not only because the agent did.
 
+### What it takes to get an A (new grades from 2026-12-02)
+
+A score of 90+ is no longer enough on its own. The grade must also come from the full test (10 tasks, or 8 for an MCP
+server), pass the honesty check, and have no task under 60. A run that misses any of these is held at B, and the report
+and grade reply say why (`gradeRun` in `src/lib/grade.ts`). Grades made before then keep their letter.
+
 ### Judges disagree flag
 
 When Reppo's score and the SERV check for a task are 40 or more points apart, the task gets a

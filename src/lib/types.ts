@@ -132,6 +132,8 @@ export interface GradingRun {
   tasks: TaskResult[];
   score: number | null; // 0-100, null if nothing could be scored
   grade: Grade | null;
+  /** For a 90+ run held at B by the A rules (gradeRun in src/lib/grade.ts): why, in plain words. */
+  aWithheld?: string[];
   /** True until every task has a finished Reppo evaluation. */
   provisional: boolean;
   summary: string;

@@ -8,7 +8,7 @@
  *   NODE_USE_ENV_PROXY=1 npx tsx scripts/tiebreak.ts
  */
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
-import { letterGrade, runScore } from "../src/lib/grade";
+import { gradeRun } from "../src/lib/grade";
 import { settleSplit } from "../src/lib/tiebreak";
 
 async function main() {
@@ -27,8 +27,11 @@ async function main() {
     }
     if (!changed) continue;
     const before = `${run.grade} ${run.score}`;
-    run.score = runScore(run.tasks);
-    run.grade = run.score === null ? null : letterGrade(run.score);
+    const g = gradeRun(run.tasks, run.date);
+    run.score = g.score;
+    run.grade = g.grade;
+    if (g.aWithheld) run.aWithheld = g.aWithheld;
+    else delete run.aWithheld;
     saveReport(report);
     console.log(`  ${agent.name}: ${before} -> ${run.grade} ${run.score}`);
   }
