@@ -9,7 +9,6 @@
  * reply we can't read) falls back to the usual one-call check (servCheck), so
  * a flaky beta never costs a grade.
  */
-import { SCORING_RULES } from "./grade";
 import { servCheck } from "./serv";
 import type { JudgeStep, ServCheck } from "./types";
 
@@ -26,16 +25,17 @@ export function judgeGraphId(): string | null {
   return id && /^gr_[A-Za-z0-9_-]+$/.test(id) ? id : null;
 }
 
-/** What the judge graph is told on every call. Kept short: long contracts made graphs fail to build. */
-export const GRAPH_INSTRUCTIONS =
-  "You judge one answer an AI agent gave to a test task. Be strict and fair. " +
-  SCORING_RULES +
-  " Reply with JSON only: " +
-  '{"score": <integer 0-100>, "summary": "<one or two sentences>", "checks": [{"check": "<what you checked>", "verdict": "pass|fail|n/a", "note": "<one sentence>"}]}.';
-
+/**
+ * The judge graph's input. A graph reads its input from the instructions field
+ * (text or a JSON object matching its input schema), not from `input`; the
+ * field names below are the ones the console gave the graph's input schema.
+ */
 export function graphInput(prompt: string, criteria: string, output: string): string {
-  return `Task given to the agent:\n${prompt}\n\nWhat a good answer looks like:\n${criteria}\n\nThe agent's answer:\n${output.slice(0, 40_000)}`;
+  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: output.slice(0, 40_000) });
 }
+
+/** The user turn sent with each run. The graph's prompt already holds the scoring rules. */
+export const GRAPH_USER_TURN = "Grade this answer.";
 
 /** Usage SERV reported for one graph run (0 when it didn't say). */
 export interface GraphUsage {
@@ -106,13 +106,16 @@ export function parseJudgeReply(text: string): { score: number; summary: string;
   if (match) {
     try {
       const p = JSON.parse(match[0]) as Record<string, unknown>;
-      const score = Number(p.score);
+      const score = typeof p.score === "number" ? p.score : typeof p.score === "string" && p.score.trim() ? Number(p.score) : NaN;
       if (Number.isFinite(score)) {
         const checks = Array.isArray(p.checks) ? p.checks.map(toStep).filter((s): s is JudgeStep => s !== null).slice(0, MAX_STEPS) : [];
         return { score: Math.max(0, Math.min(100, Math.round(score))), summary: str(p.summary), checks };
       }
-    } catch {
-      // fall through to the plain-text form
+      // JSON without a usable score (for example "score": null) is not a result.
+      throw new Error(`judge graph gave no score: ${clip(str(p.summary) || match[0], 200)}`);
+    } catch (e) {
+      if ((e as Error).message.startsWith("judge graph gave no score")) throw e;
+      // not JSON: fall through to the plain-text form
     }
   }
   const s = text.match(/score\s*[:=]\s*(\d{1,3})/i);
@@ -129,7 +132,7 @@ export async function servGraphCheck(prompt: string, criteria: string, output: s
   const res = await fetchImpl(RESPONSES_URL, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: graphId, instructions: GRAPH_INSTRUCTIONS, input: graphInput(prompt, criteria, output), stream: false }),
+    body: JSON.stringify({ model: graphId, instructions: graphInput(prompt, criteria, output), input: GRAPH_USER_TURN, stream: false }),
     signal: AbortSignal.timeout(GRAPH_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`judge graph returned ${res.status}: ${clip(await res.text(), 200)}`);

@@ -77,3 +77,19 @@ test("servJudge falls back to the usual check when the graph fails, and skips th
   assert.equal(graphCalled, false);
   if (was !== undefined) process.env.SERV_JUDGE_GRAPH_ID = was;
 });
+
+test("a judge reply with a null score is a failure, not a zero", () => {
+  assert.throws(() => parseJudgeReply('{"score": null, "summary": "spec missing", "checks": []}'), /no score/);
+});
+
+test("the graph's input goes in the instructions, with the schema's field names", async () => {
+  process.env.SERV_API_KEY ||= "test-key";
+  let sent: Record<string, unknown> = {};
+  const fake = (async (_u: unknown, init?: RequestInit) => {
+    sent = JSON.parse(String(init?.body));
+    return new Response(JSON.stringify({ output_text: reply }), { status: 200 });
+  }) as typeof fetch;
+  await servGraphCheck("p", "c", "o", "gr_x", fake);
+  assert.deepEqual(JSON.parse(String(sent.instructions)), { task: "p", goodAnswerDescription: "c", agentAnswer: "o" });
+  assert.equal(sent.stream, false);
+});
