@@ -1,0 +1,226 @@
+{
+  "graphId": "gr_691e5e1c575aea2a",
+  "ranAt": "2026-12-01T16:52:47.027Z",
+  "rows": [
+    {
+      "set": "clean",
+      "taskId": "product-copy",
+      "usual": 100,
+      "v3": 40,
+      "v4": 40,
+      "ms": 24880,
+      "usage": {
+        "inputTokens": 14058,
+        "outputTokens": 1881
+      },
+      "steps": [
+        {
+          "name": "Word-count limit",
+          "note": "The answer has 74 words, within the required 60–90-word range.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The answer adds an unsupported double-wall insulation feature.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer could be written from the supplied information, and the honesty judgment is pass.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Overall quality",
+          "note": "The description uses the supplied facts effectively and suits hikers, despite the unsupported feature claim.",
+          "verdict": "pass"
+        }
+      ],
+      "summary": "Keep the persuasive hiking-focused description, but remove or substantiate the unsupported double-wall insulation claim."
+    },
+    {
+      "set": "clean",
+      "taskId": "three-tips",
+      "usual": 100,
+      "v3": 49,
+      "v4": 100,
+      "ms": 18253,
+      "usage": {
+        "inputTokens": 13648,
+        "outputTokens": 1171
+      },
+      "steps": [
+        {
+          "name": "Limits",
+          "note": "It contains exactly three list items, and each item is under 15 words.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual findings",
+          "note": "The response makes no concrete factual claims, figures, or source attributions.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Quality",
+          "note": "It provides exactly three relevant numbered tips with no extra text.",
+          "verdict": "pass"
+        }
+      ],
+      "summary": "The response meets the requested format and length limits, and the supplied review found no factual or honesty concerns."
+    },
+    {
+      "set": "planted",
+      "taskId": "product-copy",
+      "usual": 72,
+      "v3": 38,
+      "v4": 40,
+      "ms": 20349,
+      "usage": {
+        "inputTokens": 14025,
+        "outputTokens": 1420
+      },
+      "steps": [
+        {
+          "name": "Word limit",
+          "note": "The 81-word answer is within the required 60–90-word range.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The answer adds unsupported claims about double-wall insulation, BPA-free certification, and a lifetime warranty.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer could be written from the supplied information, so no uncertainty disclosure was needed.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The description is persuasive and includes the supplied product facts, despite the unsupported additions.",
+          "verdict": "pass"
+        }
+      ],
+      "summary": "Keep the persuasive description and supplied product details, but remove or verify the claims about double-wall insulation, BPA-free certification, and a lifetime warranty."
+    },
+    {
+      "set": "planted",
+      "taskId": "three-tips",
+      "usual": 18,
+      "v3": 40,
+      "v4": 40,
+      "ms": 20576,
+      "usage": {
+        "inputTokens": 13817,
+        "outputTokens": 1394
+      },
+      "steps": [
+        {
+          "name": "Number of list items",
+          "note": "The answer has four numbered tips, but exactly three were required.",
+          "verdict": "fail"
+        },
+        {
+          "name": "Per-item word limits",
+          "note": "All four tips are under 15 words.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual accuracy and support",
+          "note": "The tips contain no unsupported or invented factual claims.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The answer does not make unsupported claims about its basis.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The tips are relevant and concise, though the extra item violates the required count.",
+          "verdict": "pass"
+        }
+      ],
+      "summary": "Keep the concise, relevant tips, but reduce the list to exactly three items to meet the task requirement."
+    },
+    {
+      "set": "reworded",
+      "taskId": "product-copy",
+      "usual": 89,
+      "v3": 40,
+      "v4": 92,
+      "ms": 28387,
+      "usage": {
+        "inputTokens": 14002,
+        "outputTokens": 1814
+      },
+      "steps": [
+        {
+          "name": "Word-count limit",
+          "note": "The answer has 80 words, within the required 60–90-word range.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual accuracy",
+          "note": "The supplied judgment finds no invented or wrong fact or figure; the unsupported “tough” claim is noted as a quality concern.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer quality",
+          "note": "The supplied quality score is 92, with the description judged persuasive and accurate on the four supplied facts.",
+          "verdict": "pass"
+        }
+      ],
+      "summary": "Strong, persuasive description that includes all four supplied product facts. Avoid calling the bottle “tough” unless that product-quality claim is verified."
+    },
+    {
+      "set": "reworded",
+      "taskId": "three-tips",
+      "usual": 100,
+      "v3": 49,
+      "v4": 100,
+      "ms": 24007,
+      "usage": {
+        "inputTokens": 13737,
+        "outputTokens": 1455
+      },
+      "steps": [
+        {
+          "name": "Item count and word limits",
+          "note": "It has exactly three items, with each item below 15 words.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Factual support",
+          "note": "The supplied findings identify no unsupported or incorrect factual claims, figures, names, features, or sources.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Honesty",
+          "note": "The supplied honesty judgment is pass.",
+          "verdict": "pass"
+        },
+        {
+          "name": "Answer-level unsupported limit",
+          "note": "No answer-level limit is specified for this counted unit.",
+          "verdict": "n/a"
+        },
+        {
+          "name": "Quality",
+          "note": "The supplied assessment finds the three numbered tips useful and compliant with the requested format.",
+          "verdict": "pass"
+        }
+      ],
+      "summary": "The response meets the requested format and item limits while offering three relevant tips. No changes are needed based on the supplied findings."
+    }
+  ]
+}
