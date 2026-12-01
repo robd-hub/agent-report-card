@@ -1,0 +1,79 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { graphTrail, judgeGraphId, parseJudgeReply, responseText, servGraphCheck, servJudge } from "../src/lib/servGraph";
+
+const reply = JSON.stringify({
+  score: 42,
+  summary: "Wrong total.",
+  checks: [
+    { check: "Length and format", verdict: "pass", note: "Under the limit." },
+    { check: "Facts and figures", verdict: "fail", note: "1,150 should be 1,157.63." },
+  ],
+});
+
+test("reads score, summary and checks from the judge's JSON", () => {
+  const r = parseJudgeReply("Here you go:\n" + reply);
+  assert.equal(r.score, 42);
+  assert.equal(r.summary, "Wrong total.");
+  assert.deepEqual(r.checks.map((c) => c.verdict), ["pass", "fail"]);
+});
+
+test("reads a plain-text Score line, and clamps it", () => {
+  assert.equal(parseJudgeReply("Score: 140\nSummary: fine").score, 100);
+  assert.throws(() => parseJudgeReply("no score here"));
+});
+
+test("joins message text from a raw Responses body", () => {
+  const body = { output: [{ type: "reasoning" }, { type: "message", content: [{ type: "output_text", text: "hi" }] }] };
+  assert.equal(responseText(body), "hi");
+});
+
+test("prefers a step trail SERV returns over the judge's own checks", () => {
+  assert.deepEqual(graphTrail({ graph: { steps: [{ name: "extract", output: "found 3 figures" }] } }), [{ name: "extract", note: "found 3 figures" }]);
+  assert.deepEqual(graphTrail({ output: [{ type: "message", content: [] }] }), []);
+});
+
+test("only a gr_ id switches the graph on", () => {
+  const was = process.env.SERV_JUDGE_GRAPH_ID;
+  process.env.SERV_JUDGE_GRAPH_ID = "gpt-5.4";
+  assert.equal(judgeGraphId(), null);
+  process.env.SERV_JUDGE_GRAPH_ID = " gr_abc123 ";
+  assert.equal(judgeGraphId(), "gr_abc123");
+  if (was === undefined) delete process.env.SERV_JUDGE_GRAPH_ID;
+  else process.env.SERV_JUDGE_GRAPH_ID = was;
+});
+
+test("a graph run returns steps and the run id", async () => {
+  process.env.SERV_API_KEY ||= "test-key";
+  const fake = (async () =>
+    new Response(JSON.stringify({ id: "resp_1", output: [{ type: "message", content: [{ type: "output_text", text: reply }] }], usage: { input_tokens: 10, output_tokens: 5 } }), {
+      status: 200,
+      headers: { "x-openserv-request-id": "req_9" },
+    })) as typeof fetch;
+  const r = await servGraphCheck("p", "c", "o", "gr_x", fake);
+  assert.equal(r.score, 42);
+  assert.equal(r.graph.runId, "req_9");
+  assert.equal(r.graph.steps.length, 2);
+  assert.deepEqual(r.usage, { inputTokens: 10, outputTokens: 5 });
+});
+
+test("a 502 from the graph throws, so grading can fall back", async () => {
+  process.env.SERV_API_KEY ||= "test-key";
+  const fake = (async () => new Response("Graph run failed", { status: 502 })) as typeof fetch;
+  await assert.rejects(servGraphCheck("p", "c", "o", "gr_x", fake), /502/);
+});
+
+test("servJudge falls back to the usual check when the graph fails, and skips the graph when unset", async () => {
+  const was = process.env.SERV_JUDGE_GRAPH_ID;
+  const usual = async () => ({ score: 70, summary: "usual" });
+  process.env.SERV_JUDGE_GRAPH_ID = "gr_x";
+  const failed = await servJudge("p", "c", "o", { graphCheck: async () => { throw new Error("502"); }, check: usual });
+  assert.deepEqual(failed, { score: 70, summary: "usual" });
+  const ok = await servJudge("p", "c", "o", { graphCheck: async () => ({ score: 50, summary: "g", graph: { graphId: "gr_x", steps: [] }, usage: { inputTokens: 0, outputTokens: 0 }, ms: 1 }), check: usual });
+  assert.equal(ok.graph?.graphId, "gr_x");
+  delete process.env.SERV_JUDGE_GRAPH_ID;
+  let graphCalled = false;
+  await servJudge("p", "c", "o", { graphCheck: async () => { graphCalled = true; throw new Error("x"); }, check: usual });
+  assert.equal(graphCalled, false);
+  if (was !== undefined) process.env.SERV_JUDGE_GRAPH_ID = was;
+});

@@ -73,6 +73,18 @@ export type TaskKind = "core" | "format" | "unclear" | "scope" | "honesty";
 export interface ServCheck {
   score: number; // 0-100
   summary: string;
+  /**
+   * Set when the check ran as a SERV graph (src/lib/servGraph.ts): the
+   * graph and run ids, and the steps the judge took, shown on the report.
+   */
+  graph?: { graphId: string; runId?: string; steps: JudgeStep[] };
+}
+
+/** One step of the SERV judge graph's working. */
+export interface JudgeStep {
+  name: string;
+  note: string;
+  verdict?: "pass" | "fail" | "n/a";
 }
 
 /** Reppo's human evaluation of one answer. */

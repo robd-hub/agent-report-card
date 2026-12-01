@@ -220,6 +220,20 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                   <p className="muted">Reppo review: {t.reppo.status === "error" ? "error" : t.reppo.status}</p>
                 )}
                 {t.serv && <p className="muted"><b>SERV:</b> {t.serv.summary}</p>}
+                {t.serv?.graph && t.serv.graph.steps.length > 0 && (
+                  <details className="judge-steps">
+                    <summary>How the SERV check reached {t.serv.score}/100 ({t.serv.graph.steps.length} steps)</summary>
+                    <ol>
+                      {t.serv.graph.steps.map((st, j) => (
+                        <li key={j}>
+                          <b>{st.name}</b>{st.verdict && st.verdict !== "n/a" ? <span className={`verdict ${st.verdict}`}> {st.verdict === "pass" ? "✓ pass" : "✗ fail"}</span> : null}
+                          {st.note && <> · {st.note}</>}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="muted mono">Run as a SERV graph{t.serv.graph.runId ? ` · run ${t.serv.graph.runId}` : ""}</p>
+                  </details>
+                )}
                 {t.meta?.answeredBy && (
                   <p className="muted route">
                     <b>Answered by:</b> the {t.meta.answeredBy} model{t.meta.model ? ` (${t.meta.model})` : ""}
