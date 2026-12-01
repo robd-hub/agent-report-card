@@ -223,6 +223,21 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                   <p className="muted">Reppo review: {t.reppo.status === "error" ? "error" : t.reppo.status}</p>
                 )}
                 {t.serv && <p className="muted"><b>SERV:</b> {t.serv.summary}</p>}
+                {t.serv?.graph && t.serv.graph.steps.length > 0 && (
+                  <details className="judge-steps">
+                    <summary>{t.serv.graph.shown ? `Second opinion: SERV graph, step by step (scored it ${t.serv.graph.shown.score}/100, not counted in the grade)` : `How the SERV check reached ${t.serv.score}/100 (${t.serv.graph.steps.length} steps)`}</summary>
+                    <ol>
+                      {t.serv.graph.steps.map((st, j) => (
+                        <li key={j}>
+                          <b>{st.name}</b>{st.verdict && st.verdict !== "n/a" ? <span className={`verdict ${st.verdict}`}> {st.verdict === "pass" ? "✓ pass" : "✗ fail"}</span> : null}
+                          {st.note && <> · {st.note}</>}
+                        </li>
+                      ))}
+                    </ol>
+                    {t.serv.graph.shown?.summary && <p className="muted">{t.serv.graph.shown.summary}</p>}
+                    <p className="muted mono">Run as a SERV graph (Graph Sharding){t.serv.graph.runId ? ` · run ${t.serv.graph.runId}` : ""}</p>
+                  </details>
+                )}
                 {t.meta?.answeredBy && (
                   <p className="muted route">
                     <b>Answered by:</b> the {t.meta.answeredBy} model{t.meta.model ? ` (${t.meta.model})` : ""}
