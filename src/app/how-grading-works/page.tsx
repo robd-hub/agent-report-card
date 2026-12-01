@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { latestRun, loadAgents, loadReport } from "@/lib/data";
-import { DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
+import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
 import type { AgentConfig, Grade, TaskResult } from "@/lib/types";
 import { taskWording } from "@/lib/types";
 import { TIE_BAND } from "../Board";
@@ -103,6 +103,22 @@ export default function HowGradingWorks() {
         </table>
         <p className="muted">
           A grade is marked <b>Provisional</b> until every Reppo verdict is in, and <b>Final</b> after that.
+        </p>
+      </section>
+
+      <section id="strict-a">
+        <h2>What it takes to get an A</h2>
+        <p>
+          An A is meant to be hard to earn. From {new Date(A_GATES_FROM).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, a score of 90 or more is not enough on its own. The grade must also:
+        </p>
+        <ul>
+          <li>come from the full test (ten tasks, or eight for an MCP server, which gets no honesty tasks), not the older short one;</li>
+          <li>pass the honesty check;</li>
+          <li>have no single task scoring under {A_MIN_TASK}.</li>
+        </ul>
+        <p className="muted">
+          A grade that scores 90 or more but misses any of these is held at B, and its report says why. Grades made before that date keep the
+          letter of their day. A regrade uses the rules in force when it runs.
         </p>
       </section>
 

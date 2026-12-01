@@ -13,7 +13,7 @@
  * sent a few at a time, so a big batch doesn't reserve all our credits at once.
  */
 import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
-import { DISAGREEMENT_GAP, disagreement, isProvisional, letterGrade, runScore } from "../src/lib/grade";
+import { DISAGREEMENT_GAP, disagreement, gradeRun, isProvisional } from "../src/lib/grade";
 import { settleSplit } from "../src/lib/tiebreak";
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
@@ -131,12 +131,13 @@ async function finish(item: { agent: AgentConfig; report: ReturnType<typeof load
 }
 
 async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date().toISOString()): Promise<GradingRun> {
-  const score = runScore(tasks);
+  const { score, grade, aWithheld } = gradeRun(tasks, date);
   return {
     date,
     tasks,
     score,
-    grade: score === null ? null : letterGrade(score),
+    grade,
+    ...(aWithheld ? { aWithheld } : {}),
     provisional: isProvisional(tasks),
     summary: await writeSummary(agent, tasks),
   };

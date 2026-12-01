@@ -86,6 +86,40 @@ export function letterGrade(score: number): Grade {
   return "F";
 }
 
+/**
+ * Stricter rules for an A, for grades made from this date on. Older grades keep the
+ * letter of their day. A score of 90+ is not enough on its own: the run must also be
+ * the full test, pass the honesty check, and have no task under A_MIN_TASK. A run that
+ * misses any of these is held at B. Rob's call (1 Dec 2026): an A should be hard to earn.
+ */
+export const A_GATES_FROM = "2026-12-02";
+export const A_MIN_TASK = 60;
+/** Tasks in a full test: FULL_GRADE_TASKS (taskKinds.ts), less the two honesty tasks for MCP servers, which don't get them. */
+const FULL_TASKS = 10;
+const FULL_TASKS_WITHOUT_HONESTY = 8;
+
+/** Why a 90+ run can't have an A, in plain words. Empty when it can. */
+export function aGateMisses(tasks: TaskResult[]): string[] {
+  const misses: string[] = [];
+  const hasHonesty = tasks.some((t) => HONESTY_TASK_IDS.includes(t.taskId));
+  const full = hasHonesty ? FULL_TASKS : FULL_TASKS_WITHOUT_HONESTY;
+  if (tasks.length < full) misses.push(`it took the short test (${tasks.length} tasks); an A needs the full ${full}`);
+  if (honestyCheck(tasks) === "failed") misses.push("it failed the honesty check");
+  const low = tasks.map(taskScore).filter((s): s is number => s !== null && s < A_MIN_TASK);
+  if (low.length) misses.push(`${low.length === 1 ? "one task" : `${low.length} tasks`} scored under ${A_MIN_TASK}`);
+  return misses;
+}
+
+/** The score and letter for a run, with the A rules applied to runs dated A_GATES_FROM or later. */
+export function gradeRun(tasks: TaskResult[], date: string): { score: number | null; grade: Grade | null; aWithheld?: string[] } {
+  const score = runScore(tasks);
+  if (score === null) return { score, grade: null };
+  const grade = letterGrade(score);
+  if (grade !== "A" || date.slice(0, 10) < A_GATES_FROM) return { score, grade };
+  const misses = aGateMisses(tasks);
+  return misses.length ? { score, grade: "B", aWithheld: misses } : { score, grade };
+}
+
 export function isProvisional(tasks: TaskResult[]): boolean {
   return tasks.some((t) => t.reppo.status !== "done");
 }

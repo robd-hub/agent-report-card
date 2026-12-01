@@ -653,6 +653,7 @@ async function main() {
     "",
     run.summary ? `**Verdict:** ${run.summary}` : "",
     "",
+    ...(run.aWithheld?.length ? [`**Held at B:** the score is high enough for an A, but ${run.aWithheld.join(", and ")}. See ${SITE}/how-grading-works/#strict-a`, ""] : []),
     ...(splits.length ? ["⚑ **Judges disagree** on these tasks, so a third judge settles them:", ...splits, ""] : []),
     ...(shape ? [shape, ""] : []),
     `Full report: ${page}`,

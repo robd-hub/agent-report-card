@@ -119,6 +119,9 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
             {run.grade && (
               <p className="meaning"><b>What {run.grade === "A" || run.grade === "F" ? "an" : "a"} {run.grade} means:</b> {GRADE_MEANING[run.grade]}</p>
             )}
+            {run.aWithheld?.length ? (
+              <p className="meaning"><b>Held at B:</b> it scored {run.score}, enough for an A, but {run.aWithheld.join(", and ")}. <Link href="/how-grading-works/#strict-a">The rules for an A</Link></p>
+            ) : null}
             <p className="verdict">{run.summary || "No summary yet."}</p>
             {kinds.length > 2 && (
               <>
