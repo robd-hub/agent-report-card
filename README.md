@@ -203,6 +203,12 @@ Setup:
 4. Add repository variables `CARD_PAYMENT_LINK` and `CARD_PAYMENT_LINK_REGRADE` (the two link URLs), and the same
    two as environment variables in the Vercel project, so both copies of the site show the card option.
 
+Card payments on Agent Parrot: agentparrot.app makes its own Stripe Checkout Sessions (marked
+`metadata.source = "agent-parrot"`, so this site's webhook ignores them). Once paid, it sends the saved details to
+`POST /api/request/` with the checkout id as the payment and `Authorization: Bearer <PARROT_GRADER_SECRET>`. The
+card payment is checked with Stripe here and again by the bot. Set the same long random `PARROT_GRADER_SECRET` in
+both Vercel projects; without it, card payment codes are refused on that form as before.
+
 Test mode: do the steps above with Stripe's test-mode links and key, and set `STRIPE_ALLOW_TEST=1` (repository
 variable and Vercel). Test payments (`cs_test_...`) are then checked end to end and the bot replies and closes
 the request, but it never grades them, so no Reppo or SERV credits are spent. Without `STRIPE_ALLOW_TEST`, test

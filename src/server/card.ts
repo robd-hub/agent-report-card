@@ -20,7 +20,7 @@
  * GITHUB_TOKEN ("Issues: read and write"); the webhook also needs
  * STRIPE_WEBHOOK_SECRET.
  */
-import { getSession, isTestSession, requestFromSession, SESSION_ID, testAllowed, verifyWebhook, type StripeSession } from "@/lib/stripe";
+import { fromAgentParrot, getSession, isTestSession, requestFromSession, SESSION_ID, testAllowed, verifyWebhook, type StripeSession } from "@/lib/stripe";
 import { json, rateGate } from "./http";
 
 const REPO = process.env.GITHUB_REPOSITORY || "robd-hub/agent-report-card";
@@ -73,6 +73,7 @@ export async function webhookPOST(request: Request): Promise<Response> {
   }
   const session = event.data?.object;
   if (!session?.id || !SESSION_ID.test(session.id)) return json({ received: true, ignored: "no checkout id" }, 200, NO_STORE);
+  if (fromAgentParrot(session)) return json({ received: true, ignored: "Agent Parrot opens its own requests" }, 200, NO_STORE);
   if (session.payment_status !== "paid") return json({ received: true, ignored: "not paid yet" }, 200, NO_STORE);
   if (isTestSession(session.id) && !testAllowed()) return json({ received: true, ignored: "test payment" }, 200, NO_STORE);
   try {

@@ -17,6 +17,9 @@ export const FIELD_AGENT_LINK = "agentlink";
 export const FIELD_WHAT_IT_DOES = "whatitdoes";
 export const FIELD_AGENT_NAME = "agentname";
 
+/** Agent Parrot marks the Checkout Sessions it makes; it opens their requests itself (src/server/request.ts). */
+export const fromAgentParrot = (s: StripeSession) => s.metadata?.source === "agent-parrot";
+
 export const SESSION_ID = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
 
 export interface StripeSession {
@@ -28,6 +31,7 @@ export interface StripeSession {
   amount_total?: number;
   currency?: string;
   created?: number;
+  metadata?: Record<string, string> | null;
   custom_fields?: { key: string; label?: { custom?: string | null } | null; text?: { value?: string | null } | null }[];
 }
 
