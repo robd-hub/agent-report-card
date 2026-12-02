@@ -13,6 +13,15 @@
  * and refuses one that was already used, so this adds no new way to get a
  * free or double grade.
  *
+ * Card payments taken by Agent Parrot (agentparrot.app) come in here too:
+ * Agent Parrot makes its own Stripe Checkout Session (marked with
+ * metadata.source = "agent-parrot"), and once Stripe says it is paid it sends
+ * the saved details with the checkout id (cs_...) as the payment and
+ * "Authorization: Bearer <PARROT_GRADER_SECRET>". Only then is a card
+ * payment code accepted here; it is checked with Stripe (paid, US dollars,
+ * enough for the price, not used before) like any other card payment, and the
+ * bot checks it again before grading.
+ *
  * Only served on Vercel (scripts/prepare-server.ts writes the route file).
  * The GitHub Pages copy of the site sends its form here too (CORS is open).
  * Needs GITHUB_TOKEN ("Issues: read and write").
@@ -24,6 +33,7 @@ import { checkPayment, findTxHash, isCardPayment } from "@/lib/payment";
 import { probeMcp } from "@/lib/mcpClient";
 import { findEndpoint, findMarketplaceId } from "@/lib/requests";
 import { findRequest } from "./card";
+import { authorised } from "./lite";
 import { json, options, rateGate } from "./http";
 
 const REPO = process.env.GITHUB_REPOSITORY || "robd-hub/agent-report-card";
@@ -31,6 +41,9 @@ const NO_STORE = "no-store";
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
 
 export const OPTIONS = options;
+
+/** True when Agent Parrot sent this call (shared PARROT_GRADER_SECRET, at least 16 characters). */
+export const parrotAuthorised = (request: Request, secret = process.env.PARROT_GRADER_SECRET ?? "") => authorised(request, secret);
 
 export async function POST(request: Request): Promise<Response> {
   const gate = rateGate(request, "request", 10);
@@ -75,7 +88,8 @@ export async function POST(request: Request): Promise<Response> {
 
   const tx = findTxHash(paymentText);
   if (!tx) return json({ status: "invalid", field: "payment", error: "Paste the Basescan link or the transaction hash (it starts with 0x) for your USDC payment." }, 400, NO_STORE);
-  if (isCardPayment(tx)) {
+  const fromParrot = isCardPayment(tx) && parrotAuthorised(request);
+  if (isCardPayment(tx) && !fromParrot) {
     return json({ status: "invalid", field: "payment", error: "That's a card payment code. Card payments open their request by themselves; check the page Stripe sent you to after paying." }, 400, NO_STORE);
   }
 
@@ -96,11 +110,11 @@ export async function POST(request: Request): Promise<Response> {
           "Agent name": name,
           "Where can we find it?": agentLink,
           "Model name (OpenAI-style endpoints only)": model,
-          "Payment transaction": `https://basescan.org/tx/${tx}`,
+          "Payment transaction": fromParrot ? tx : `https://basescan.org/tx/${tx}`,
           "What does it do?": whatItDoes,
           "Tasks you'd like it tested on (optional)": clean(body.task, 1000),
-          "How should we reach you? (optional)": clean(body.contact, 200),
-        }) + "\n\n_Sent from the request form on the website._",
+          "How should we reach you? (optional)": clean(body.contact, 200) || (fromParrot ? "Paid by card on Agent Parrot. We'll reply here; the receipt email stays private." : ""),
+        }) + (fromParrot ? "\n\n_Sent from Agent Parrot after a card payment through Stripe._" : "\n\n_Sent from the request form on the website._"),
     };
     const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
       method: "POST",

@@ -72,7 +72,7 @@ Stdio, no dependencies: `node mcp/server.mjs` (package bin `agent-report-card-mc
 
 The same grades are also `GET /api/lookup`, `GET /api/agents`, static `/lookup/<id>.json`, Trust Check (`src/lib/trust.ts`, `GET /api/trust`, `/trust-check`), who's best (`GET /api/best`, `/top/[category]`), Drift Watch (`src/lib/drift.ts`, `POST /api/drift` on Vercel), and badges (`/badge/<id>.svg`, and on Vercel `GET /api/badge`).
 
-OpenServ marketplace tools are separate (`src/server/openserv.ts`, Vercel only): `look_up_grade`, `list_top_agents`, `how_to_get_graded`. Setup is [OPENSERV.md](OPENSERV.md). Paid ordering is `POST /api/grade` (`src/server/grade.ts`, x402), the site form `POST /api/request` (`src/server/request.ts`), and Stripe (`src/server/card.ts`). GitHub Pages does not serve those.
+OpenServ marketplace tools are separate (`src/server/openserv.ts`, Vercel only): `look_up_grade`, `list_top_agents`, `how_to_get_graded`. Setup is [OPENSERV.md](OPENSERV.md). Paid ordering is `POST /api/grade` (`src/server/grade.ts`, x402), the site form `POST /api/request` (`src/server/request.ts`), and Stripe (`src/server/card.ts`). Agent Parrot's own card checkouts reach `/api/request` with a `cs_` id and `PARROT_GRADER_SECRET`; the grader's webhook ignores sessions with `metadata.source` `agent-parrot`. GitHub Pages does not serve those.
 
 ## Run, test, deploy
 
