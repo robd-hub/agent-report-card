@@ -267,3 +267,36 @@ test("answer-shape notes name the task behind each problem", () => {
   assert.equal(long, "Follows instructions task: 60 words where about 45 fit");
   assert.equal(describeShape("Core job", { taskId: "c", answerFirst: { status: "first" }, length: null }, "361"), null);
 });
+
+test("the task writer graph writes the core task when it is set, and shows its steps", async () => {
+  const { chat, calls } = fakeChat([90, 90, 90]);
+  const asked: string[] = [];
+  const r = await runLite(
+    { adapter: "http-json", endpoint: "https://agent.example.com/ask", whatItDoes: "Converts units." },
+    {
+      chat,
+      ask: async (p) => (asked.push(p), "3.11 miles"),
+      seed: "x",
+      taskGraph: async (input) => {
+        assert.equal(input.whatItDoes, "Converts units.");
+        return { prompt: "Convert 5 km to miles.", criteria: "About 3.11 miles.", answerKeys: ["3.1"], wordBudget: 30, graph: { graphId: "gr_task", steps: [{ name: "Fairness", verdict: "pass", note: "Answerable." }] }, usage: { inputTokens: 4000, outputTokens: 600 }, ms: 1000 };
+      },
+    },
+  );
+  assert.ok(asked.includes("Convert 5 km to miles."));
+  assert.equal(calls.filter((c) => c === "write").length, 0);
+  assert.equal(r.taskWriter?.graphId, "gr_task");
+  assert.equal(r.cost.servCalls, 4);
+  assert.ok(r.cost.servCalls <= LITE_MAX_SERV_CALLS);
+});
+
+test("a failed task writer graph falls back to the usual writer", async () => {
+  const { chat, calls } = fakeChat([90, 90, 90]);
+  const r = await runLite(
+    { adapter: "http-json", endpoint: "https://agent.example.com/ask", whatItDoes: "Does arithmetic for people." },
+    { chat, ask: async () => "84", seed: "x", taskGraph: async () => { throw new Error("graph returned 502"); } },
+  );
+  assert.equal(calls.filter((c) => c === "write").length, 1);
+  assert.equal(r.taskWriter, undefined);
+  assert.equal(r.tasks.find((t) => t.kind === "core")?.score, 90);
+});

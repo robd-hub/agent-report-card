@@ -111,3 +111,35 @@ test("show mode keeps the usual score and adds the graph's steps and own score",
   if (was === undefined) delete process.env.SERV_JUDGE_GRAPH_ID;
   else process.env.SERV_JUDGE_GRAPH_ID = was;
 });
+
+test("reads the task writer graph's task, and refuses a task its fairness check failed", async () => {
+  const { parseTaskReply } = await import("../src/lib/servGraph");
+  const t = parseTaskReply(
+    JSON.stringify({ prompt: "What is 12 x 7?", criteria: "Says 84.", answer_keys: ["84", "x", "eighty-four", "84.0"], word_budget: 20.4, error: "", checks: [{ check: "Fairness", verdict: "pass", note: "Answerable." }] }),
+  );
+  assert.equal(t.prompt, "What is 12 x 7?");
+  assert.deepEqual(t.answerKeys, ["84", "eighty-four", "84.0"]);
+  assert.equal(t.wordBudget, 20);
+  assert.equal(t.checks[0].verdict, "pass");
+  assert.throws(() => parseTaskReply(JSON.stringify({ prompt: "", criteria: "", error: "Asks for private data." })), /no task: Asks for private data/);
+  assert.throws(() => parseTaskReply(JSON.stringify({ prompt: "Hi", criteria: "" })), /empty/);
+  assert.throws(() => parseTaskReply("no json"), /wasn't JSON/);
+});
+
+test("the task writer graph sends its input as JSON in instructions", async () => {
+  const { servGraphTask } = await import("../src/lib/servGraph");
+  const was = process.env.SERV_API_KEY;
+  process.env.SERV_API_KEY = "test";
+  let sent: Record<string, unknown> = {};
+  const fetchImpl = (async (_url: string, init: RequestInit) => {
+    sent = JSON.parse(String(init.body));
+    const text = JSON.stringify({ prompt: "Convert 5 km to miles.", criteria: "About 3.11 miles.", answer_keys: ["3.1"], word_budget: 30, error: "" });
+    return new Response(JSON.stringify({ output_text: text, usage: { input_tokens: 4000, output_tokens: 600 } }), { status: 200 });
+  }) as typeof fetch;
+  const r = await servGraphTask({ agentName: "Units", whatItDoes: "Converts units.", suggestedRequest: "", tools: "" }, "gr_task", { fetchImpl });
+  process.env.SERV_API_KEY = was;
+  assert.equal(sent.model, "gr_task");
+  assert.equal(JSON.parse(String(sent.instructions)).whatItDoes, "Converts units.");
+  assert.equal(r.prompt, "Convert 5 km to miles.");
+  assert.equal(r.usage.inputTokens, 4000);
+});

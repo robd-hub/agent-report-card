@@ -124,32 +124,57 @@ export function parseJudgeReply(text: string): { score: number; summary: string;
   return { score: Math.max(0, Math.min(100, Number(s[1]))), summary, checks: [] };
 }
 
-/** One run of the judge graph. Throws on any failure; servJudge handles the fallback. */
-export async function servGraphCheck(prompt: string, criteria: string, output: string, graphId: string, fetchImpl: typeof fetch = fetch): Promise<GraphCheck> {
+/** What one graph run gave back: the reply text, the step trail, the tokens and the time it took. */
+export interface GraphRun {
+  text: string;
+  steps: JudgeStep[];
+  runId?: string;
+  usage: GraphUsage;
+  ms: number;
+}
+
+/**
+ * One run of any SERV graph. The input goes in `instructions` as JSON matching
+ * the graph's input schema (sent in `input`, every run fails with 502).
+ * Throws on any failure; callers fall back to their usual one-call path.
+ */
+export async function runGraph(graphId: string, input: Record<string, unknown>, userTurn: string, opts: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}): Promise<GraphRun> {
   const key = process.env.SERV_API_KEY;
   if (!key) throw new Error("SERV_API_KEY is not set");
+  const fetchImpl = opts.fetchImpl ?? fetch;
   const started = Date.now();
   const res = await fetchImpl(RESPONSES_URL, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: graphId, instructions: graphInput(prompt, criteria, output), input: GRAPH_USER_TURN, stream: false }),
-    signal: AbortSignal.timeout(GRAPH_TIMEOUT_MS),
+    body: JSON.stringify({ model: graphId, instructions: JSON.stringify(input), input: userTurn, stream: false }),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? GRAPH_TIMEOUT_MS),
   });
-  if (!res.ok) throw new Error(`judge graph returned ${res.status}: ${clip(await res.text(), 200)}`);
+  if (!res.ok) throw new Error(`graph returned ${res.status}: ${clip(await res.text(), 200)}`);
   const body = (await res.json()) as Record<string, unknown>;
-  // A graph that stops to ask for a tool hasn't finished; this one has no tools.
+  // A graph that stops to ask for a tool hasn't finished; ours have no tools.
   if (body.status === "requires_action" || (Array.isArray(body.output) && (body.output as Record<string, unknown>[]).some((i) => i?.type === "function_call"))) {
-    throw new Error("judge graph paused for a tool call");
+    throw new Error("graph paused for a tool call");
   }
-  const parsed = parseJudgeReply(responseText(body));
-  const trail = graphTrail(body);
   const usage = body.usage as Record<string, unknown> | undefined;
+  return {
+    text: responseText(body),
+    steps: graphTrail(body),
+    runId: runIdOf(body, res.headers.get("x-openserv-request-id")),
+    usage: { inputTokens: Number(usage?.input_tokens) || 0, outputTokens: Number(usage?.output_tokens) || 0 },
+    ms: Date.now() - started,
+  };
+}
+
+/** One run of the judge graph. Throws on any failure; servJudge handles the fallback. */
+export async function servGraphCheck(prompt: string, criteria: string, output: string, graphId: string, fetchImpl: typeof fetch = fetch): Promise<GraphCheck> {
+  const run = await runGraph(graphId, JSON.parse(graphInput(prompt, criteria, output)), GRAPH_USER_TURN, { fetchImpl });
+  const parsed = parseJudgeReply(run.text);
   return {
     score: parsed.score,
     summary: parsed.summary,
-    graph: { graphId, runId: runIdOf(body, res.headers.get("x-openserv-request-id")), steps: trail.length ? trail : parsed.checks },
-    usage: { inputTokens: Number(usage?.input_tokens) || 0, outputTokens: Number(usage?.output_tokens) || 0 },
-    ms: Date.now() - started,
+    graph: { graphId, runId: run.runId, steps: run.steps.length ? run.steps : parsed.checks },
+    usage: run.usage,
+    ms: run.ms,
   };
 }
 
@@ -179,4 +204,67 @@ export async function servJudge(prompt: string, criteria: string, output: string
   }
   const [usual, r] = await Promise.all([check(prompt, criteria, output), runGraph]);
   return r ? { ...usual, graph: { ...r.graph, shown: { score: r.score, summary: r.summary } } } : usual;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Task writer graph: writes the test task a check starts with.            */
+/* ------------------------------------------------------------------------ */
+
+/** The task writer graph's id (SERV_TASK_GRAPH_ID), made from docs/graphs/task-writer-graph.md. Off when unset. */
+export function taskGraphId(): string | null {
+  const id = process.env.SERV_TASK_GRAPH_ID?.trim();
+  return id && /^gr_[A-Za-z0-9_-]+$/.test(id) ? id : null;
+}
+
+/** The task writer graph's input; the field names are the graph's input schema. */
+export interface TaskGraphInput {
+  agentName: string;
+  whatItDoes: string;
+  suggestedRequest: string;
+  tools: string;
+}
+
+/** The user turn sent with each task writer run. */
+export const TASK_GRAPH_USER_TURN = "Write the test task.";
+
+export interface GraphTask {
+  prompt: string;
+  criteria: string;
+  answerKeys?: string[];
+  wordBudget?: number;
+  graph: { graphId: string; runId?: string; steps: JudgeStep[] };
+  usage: GraphUsage;
+  ms: number;
+}
+
+/**
+ * Reads the task from the task writer graph's reply. Throws when the graph
+ * refused the task (its fairness check failed) or a field is missing, so the
+ * caller can fall back to the usual writer.
+ */
+export function parseTaskReply(text: string): { prompt: string; criteria: string; answerKeys?: string[]; wordBudget?: number; checks: JudgeStep[] } {
+  const match = text.match(/\{[\s\S]*\}/);
+  if (!match) throw new Error(`task graph reply wasn't JSON: ${clip(text, 200)}`);
+  let p: Record<string, unknown>;
+  try {
+    p = JSON.parse(match[0]) as Record<string, unknown>;
+  } catch {
+    throw new Error(`task graph reply wasn't JSON: ${clip(text, 200)}`);
+  }
+  const error = str(p.error);
+  if (error) throw new Error(`task graph gave no task: ${clip(error, 200)}`);
+  const prompt = str(p.prompt).slice(0, 4000);
+  const criteria = str(p.criteria).slice(0, 1000);
+  if (!prompt || !criteria) throw new Error("task graph left the request or criteria empty");
+  const keys = (Array.isArray(p.answer_keys) ? p.answer_keys : []).map((k) => String(k).trim().slice(0, 60)).filter((k) => k.length >= 2).slice(0, 3);
+  const words = Math.round(Number(p.word_budget));
+  const checks = Array.isArray(p.checks) ? p.checks.map(toStep).filter((s): s is JudgeStep => s !== null).slice(0, MAX_STEPS) : [];
+  return { prompt, criteria, ...(keys.length ? { answerKeys: keys } : {}), ...(words >= 10 && words <= 2000 ? { wordBudget: words } : {}), checks };
+}
+
+/** One run of the task writer graph. Throws on any failure; the caller falls back to its usual writer. */
+export async function servGraphTask(input: TaskGraphInput, graphId: string, opts: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}): Promise<GraphTask> {
+  const run = await runGraph(graphId, { ...input }, TASK_GRAPH_USER_TURN, opts);
+  const { checks, ...task } = parseTaskReply(run.text);
+  return { ...task, graph: { graphId, runId: run.runId, steps: run.steps.length ? run.steps : checks }, usage: run.usage, ms: run.ms };
 }
