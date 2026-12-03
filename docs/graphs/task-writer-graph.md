@@ -4,6 +4,8 @@ Every grade and every Polly Peek starts by writing one fair test task for the ag
 
 Used by the Lite Check (Polly Peek) when `SERV_TASK_GRAPH_ID` is set (`writeCoreTask` in `src/lib/lite.ts`, `servGraphTask` in `src/lib/servGraph.ts`). Any failure, including a task the graph's own fairness check refuses, falls back to the usual one-call writer. The graph's steps come back in the result as `taskWriter`.
 
+Current graph: `gr_7768a9598996af65` (made 3 Dec 2026). Try it with `SERV_TASK_GRAPH_ID=gr_… npx tsx scripts/task-graph-try.ts`.
+
 Input fields: `agentName`, `whatItDoes`, `suggestedRequest` (may be empty), `tools` (may be empty; read-only MCP tools, one per line).
 
 ## Description to paste
