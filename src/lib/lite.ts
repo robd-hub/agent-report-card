@@ -24,8 +24,9 @@ import { runAgent } from "./adapters";
 import { SCORING_RULES } from "./grade";
 import { connectMcp, isSafeTool, listTools, nextCall, resultText, textParam, type McpTool } from "./mcpClient";
 import { servChat } from "./serv";
+import { servGraphTask, taskGraphId, type GraphTask, type TaskGraphInput } from "./servGraph";
 import { taskShape, type TaskShape } from "./shape";
-import type { AgentConfig, TaskKind, TaskResult } from "./types";
+import type { AgentConfig, JudgeStep, TaskKind, TaskResult } from "./types";
 
 export const LITE_VERSION = "lite-1";
 /** The most SERV calls one lite run may make. */
@@ -39,6 +40,11 @@ export const LITE_MAX_TOKENS = 4000;
 export const LITE_AGENT_TIMEOUT_MS = 20_000;
 /** Agent answers are cut to this many characters before they are judged. */
 export const LITE_MAX_ANSWER_CHARS = 8000;
+/**
+ * Longest the task writer graph may take before the usual one-call writer takes over.
+ * The whole check has 60 seconds on Vercel, and a graph run took about 16.
+ */
+export const LITE_TASK_GRAPH_TIMEOUT_MS = 30_000;
 /**
  * SERV's price, in US dollars per million tokens, for the cost estimate.
  * Not a published price list: set LITE_USD_PER_MTOK_IN / _OUT once SERV's real
@@ -106,6 +112,8 @@ export interface LiteResult {
   tasks: LiteTaskResult[];
   findings: LiteFinding[];
   cost: { servCalls: number; inputTokens: number; outputTokens: number; estimatedUsd: number };
+  /** Set when the task writer graph (SERV_TASK_GRAPH_ID) wrote the core task: its steps, for showing the working. */
+  taskWriter?: { graphId: string; runId?: string; steps: JudgeStep[] };
   ms: number;
   checkedAt: string;
   note: string;
@@ -132,8 +140,13 @@ export type LiteChat = (system: string, user: string) => Promise<{ text: string;
 /** Asks a (non-MCP) agent one task and returns its answer. */
 export type LiteAsk = (prompt: string, signal: AbortSignal) => Promise<string>;
 
+/** Runs the task writer graph; throws when it can't give a usable task. */
+export type LiteTaskGraph = (input: TaskGraphInput) => Promise<GraphTask>;
+
 export interface LiteDeps {
   chat?: LiteChat;
+  /** The task writer graph. Defaults to SERV_TASK_GRAPH_ID's graph when that is set, else none. */
+  taskGraph?: LiteTaskGraph | null;
   ask?: LiteAsk;
   now?: () => number;
   /** Picks the pool tasks; defaults to the endpoint and the month. */
@@ -243,11 +256,28 @@ export const servLiteChat: LiteChat = async (system, user) => {
   };
 };
 
+/** The task writer graph from SERV_TASK_GRAPH_ID, or null when it isn't set. */
+function defaultTaskGraph(): LiteTaskGraph | null {
+  const id = taskGraphId();
+  return id ? (input) => servGraphTask(input, id, { timeoutMs: LITE_TASK_GRAPH_TIMEOUT_MS }) : null;
+}
+
 class Budget {
   calls = 0;
   inputTokens = 0;
   outputTokens = 0;
-  constructor(private readonly chat: LiteChat) {}
+  /** The task writer graph's working, when it wrote the core task. */
+  writer?: LiteResult["taskWriter"];
+  constructor(
+    private readonly chat: LiteChat,
+    readonly taskGraph: LiteTaskGraph | null = null,
+  ) {}
+  /** Counts a graph run as one call, with the tokens it reported (estimated when it didn't say). */
+  record(inputTokens: number, outputTokens: number) {
+    this.calls++;
+    this.inputTokens += inputTokens;
+    this.outputTokens += outputTokens;
+  }
   async ask(system: string, user: string): Promise<string> {
     if (this.calls >= LITE_MAX_SERV_CALLS) throw new Error("The lite check used up its AI calls");
     this.calls++;
@@ -282,6 +312,24 @@ async function judge(budget: Budget, prompt: string, criteria: string, answer: s
 
 /** SERV writes one core task for the agent (or cleans up the builder's suggestion). */
 async function writeCoreTask(budget: Budget, target: LiteTarget, tools?: McpTool[]): Promise<PoolTask> {
+  // The task writer graph goes first when it is set up. Any failure (an error, a
+  // timeout, a task its own fairness check refused) falls back to the usual writer.
+  if (budget.taskGraph && budget.calls < LITE_MAX_SERV_CALLS) {
+    const input: TaskGraphInput = {
+      agentName: (target.name ?? "").slice(0, 200),
+      whatItDoes: target.whatItDoes.slice(0, 2000),
+      suggestedRequest: (target.task ?? "").slice(0, 1000),
+      tools: tools ? tools.slice(0, 40).map((t) => `${t.name}: ${(t.description ?? "").replace(/\s+/g, " ").slice(0, 300)}`).join("\n") : "",
+    };
+    try {
+      const g = await budget.taskGraph(input);
+      budget.record(g.usage.inputTokens || estimateTokens(JSON.stringify(input)), g.usage.outputTokens || estimateTokens(g.prompt + g.criteria));
+      budget.writer = g.graph;
+      return { id: "lite-core", prompt: g.prompt, criteria: g.criteria, ...(g.answerKeys ? { answerKeys: g.answerKeys } : {}), ...(g.wordBudget ? { wordBudget: g.wordBudget } : {}) };
+    } catch (e) {
+      console.warn(`lite: task writer graph failed, using the usual writer: ${(e as Error).message.slice(0, 200)}`);
+    }
+  }
   const system =
     "You design one fair test task for an AI agent, for a quick check. " +
     (tools
@@ -417,6 +465,7 @@ function finish(
     tasks,
     findings: findings(checks, tasks),
     cost: budget.cost(),
+    ...(budget.writer ? { taskWriter: budget.writer } : {}),
     ms: now() - start,
     checkedAt: new Date(now()).toISOString(),
     note: LITE_NOTE,
@@ -454,7 +503,7 @@ export function findings(checks: LiteCheck[], tasks: LiteTaskResult[]): LiteFind
 
 /** Runs a lite check on an agent that answers prompts. */
 async function liteAgent(target: LiteTarget, deps: LiteDeps, start: number, now: () => number): Promise<LiteResult> {
-  const budget = new Budget(deps.chat ?? servLiteChat);
+  const budget = new Budget(deps.chat ?? servLiteChat, deps.taskGraph === undefined ? defaultTaskGraph() : deps.taskGraph);
   const ask = deps.ask ?? defaultAsk(target);
   const seed = deps.seed ?? defaultSeed(target, start);
   const format = pickFromPool(LITE_FORMAT_POOL, seed, "format");
@@ -541,7 +590,7 @@ async function liteAgent(target: LiteTarget, deps: LiteDeps, start: number, now:
 
 /** Runs a lite check on an MCP server. */
 async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: () => number): Promise<LiteResult> {
-  const budget = new Budget(deps.chat ?? servLiteChat);
+  const budget = new Budget(deps.chat ?? servLiteChat, deps.taskGraph === undefined ? defaultTaskGraph() : deps.taskGraph);
   const checks: LiteCheck[] = [];
   const tasks: LiteTaskResult[] = [];
   const signal = AbortSignal.timeout(LITE_AGENT_TIMEOUT_MS * 2);
