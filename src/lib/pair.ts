@@ -19,6 +19,8 @@ export const PAIR_CLOSE_BAND = 5;
 export const PAIR_GAP = 20;
 /** Jobs at or above this price always get the full check. */
 export const PAIR_FULL_CHECK_FROM_USD = 5;
+/** The pilot never checks a job worth more than this. */
+export const PAIR_MAX_JOB_USD = 25;
 /** One job in this many gets the full check anyway, to audit the pair. */
 export const PAIR_AUDIT_ONE_IN = 10;
 
