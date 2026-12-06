@@ -47,6 +47,12 @@ Each report is `data/results/<agentId>.json`: `{ agentId, runs }`, oldest first 
 - `POST /api/lite/` (`src/server/lite.ts`, Vercel only, `maxDuration` 60) needs `Authorization: Bearer <LITE_SECRET>` (16+ characters) and `SERV_API_KEY`; `LITE_ENABLED=0` switches it off. Agent Parrot does sign-in, per-agent and per-member limits and the monthly budget. OpenServ marketplace links are refused for now.
 - `npm run lite -- <agent id | https address "what it does" | --all>` tries it; `--all` compares each graded agent's band with its real letter (`bandOfLetter`).
 
+## Cheap judge pair (for checking paid jobs, not grades)
+
+`src/lib/pair.ts` (`pairCheck`) has two judges from different AI families (`PAIR_MODEL_A`, default `SERV_MODEL`; `PAIR_MODEL_B`, default `TIEBREAK_MODEL`; `modelFamily` refuses two of the same maker) score one answer on their own through `servCheck`. It answers `pass`, `fail` or `cannot-judge`. `cannot-judge` (and `escalate`) when the judges are `PAIR_GAP` (20) or more apart, land on different sides of `PAIR_PASS_MARK` (70), either is within `PAIR_CLOSE_BAND` (5) of it, or a judge did not answer; a score is never invented. `needsFullCheck` says when Reppo is the referee: an escalation, an appeal, a job of `PAIR_FULL_CHECK_FROM_USD` ($5) or more, or the steady 1 in `PAIR_AUDIT_ONE_IN` (10) audit (`inAudit`, from the job's reference).
+
+Nothing calls it yet: no route, workflow or grade uses it, and it never changes a saved grade. `npm run pair-replay` (dry by default; `--live --max N` makes one second-judge call per saved answer and reuses the saved SERV check as the first judge) compares the pair with the real task score and writes `data/pair-replay.json`. It never calls Reppo.
+
 ## Data on disk
 
 Committed JSON, not a database:
