@@ -16,10 +16,6 @@ on:
         description: "How many saved answers to replay"
         type: number
         default: 40
-  # One-off: lets the first replay run from the pull request's branch.
-  push:
-    branches: [claude/cheap-judge-pair]
-    paths: [.github/workflows/pair-replay.yml]
 
 permissions:
   contents: write
