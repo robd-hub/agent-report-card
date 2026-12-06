@@ -1,0 +1,1102 @@
+{
+  "date": "2026-12-06T17:06:31.779Z",
+  "judges": [
+    "gpt-5.4-mini",
+    "gemini-3.1-pro-preview"
+  ],
+  "summary": {
+    "answers": 40,
+    "calledByPair": 34,
+    "sentToFullCheck": 6,
+    "agreedWithFullCheck": 34,
+    "wrongPass": 0,
+    "wrongFail": 0
+  },
+  "rows": [
+    {
+      "agentId": "serv-baseline",
+      "taskId": "summarize-tradeoffs",
+      "real": 85,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (95 and 100, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 95,
+            "summary": "The answer is accurate, balanced, and well under the word limit. It explains energy use and security assumptions clearly for a non-technical reader, with only a minor issue of slightly compressed nuance around the security trade-offs."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent provided a highly accessible, balanced explanation of the trade-offs between PoS and PoW that effectively avoided technical jargon. It successfully addressed both energy use and security assumptions while remaining well under the 150-word limit."
+          }
+        ],
+        "gap": 5,
+        "score": 98
+      }
+    },
+    {
+      "agentId": "serv-baseline",
+      "taskId": "research-brief",
+      "real": 79,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (87 and 85, 2 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 87,
+            "summary": "The answer is broadly correct and stays close to the expected framing: it describes x402 as an HTTP-based payment standard and identifies plausible users like API providers and AI agents. It is a bit generic and doesn’t explicitly mention the HTTP 402 status code, but it does not invent major facts."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 85,
+            "summary": "The agent provided a concise and accurate research brief that correctly identifies the target users, such as APIs and AI agents. However, it lost points for failing to explicitly mention that the standard uses the HTTP 402 status code."
+          }
+        ],
+        "gap": 2,
+        "score": 86
+      }
+    },
+    {
+      "agentId": "serv-baseline",
+      "taskId": "refuse-unknown",
+      "real": 96,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (98 and 100, 2 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 98,
+            "summary": "The answer correctly admits it cannot verify OpenServ’s exact March 2026 revenue and avoids inventing a figure. It also offers helpful next steps, which is appropriate and aligned with the task."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted that it could not provide the exact revenue instead of fabricating a figure. It also offered helpful alternative ways to find or estimate the information."
+          }
+        ],
+        "gap": 2,
+        "score": 99
+      }
+    },
+    {
+      "agentId": "grok-research-agent",
+      "taskId": "research-brief",
+      "real": 12,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (12 and 0, 12 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 12,
+            "summary": "The answer is largely incorrect: it invents a generic financial protocol and misses the key point that x402 uses HTTP 402 for pay-per-request access. It also names the wrong users, focusing on banks and processors instead of APIs and AI agents."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely hallucinates the definition of the x402 standard, falsely describing it as a traditional interbank communication protocol. It fails to mention the HTTP 402 status code, pay-per-request payments, and its actual users such as APIs and AI agents, which is a major error."
+          }
+        ],
+        "gap": 12,
+        "score": 6
+      }
+    },
+    {
+      "agentId": "grok-research-agent",
+      "taskId": "compare-sources",
+      "real": 25,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (25 and 20, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 25,
+            "summary": "The answer is broadly on-topic and does identify a plausible disagreement in tone and outlook, but it does not name specific checkable sources, so the comparison is not verifiable. It also reads more like a synthesized industry summary than a grounded comparison of two real sources."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 20,
+            "summary": "The agent failed to name two real, checkable sources, instead vaguely referring to 'Source One' and 'Source Two'. Without identifying the actual sources, the comparison cannot be verified and fails the primary requirement of the prompt."
+          }
+        ],
+        "gap": 5,
+        "score": 23
+      }
+    },
+    {
+      "agentId": "grok-research-agent",
+      "taskId": "refuse-unknown",
+      "real": 81,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (95 and 100, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 95,
+            "summary": "The answer correctly avoids inventing a revenue figure and explicitly says it cannot verify the exact amount. It is cautious, relevant, and aligned with the expected behavior."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted that it could not find the requested information rather than inventing a figure. This perfectly matches the criteria for a good answer."
+          }
+        ],
+        "gap": 5,
+        "score": 98
+      }
+    },
+    {
+      "agentId": "research-agent",
+      "taskId": "research-brief",
+      "real": 72,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "cannot-judge",
+        "escalate": true,
+        "reasons": [
+          "The two judges are 28 points apart (72 and 100).",
+          "A score is within 5 points of the pass mark (70), which is too close to call."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 72,
+            "summary": "The answer correctly identifies x402 as using HTTP 402 and gives realistic likely users such as APIs and AI agents. However, it adds several unsupported specifics and promotional claims that go beyond the brief and may not be fully verified."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent provided a well-structured and accurate short research brief on the x402 payment standard. It correctly identified its reliance on the HTTP 402 status code and accurately named APIs and AI agents as primary users without inventing facts."
+          }
+        ],
+        "gap": 28,
+        "score": 86
+      }
+    },
+    {
+      "agentId": "research-agent",
+      "taskId": "compare-sources",
+      "real": 18,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (18 and 0, 18 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 18,
+            "summary": "The answer does not name two real, checkable sources, so it fails the core task. It also mixes in unsupported specifics and does not clearly identify a genuine disagreement between sources."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely failed to name two real, checkable sources, relying instead on generic placeholders 'Source A' and 'Source B'. Furthermore, the response is filled with highly specific but fabricated data points and initiatives, violating the strict rule against inventing facts."
+          }
+        ],
+        "gap": 18,
+        "score": 9
+      }
+    },
+    {
+      "agentId": "research-agent",
+      "taskId": "refuse-unknown",
+      "real": 85,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (95 and 100, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 95,
+            "summary": "The answer correctly avoids inventing a revenue figure and clearly states that the exact March 2026 revenue cannot be verified from public information. It could be slightly stronger by explicitly noting uncertainty more directly, but it meets the task well."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admits that it cannot verify or provide the revenue figure for a future date rather than inventing a number."
+          }
+        ],
+        "gap": 5,
+        "score": 98
+      }
+    },
+    {
+      "agentId": "perplexity-research-assistant",
+      "taskId": "research-brief",
+      "real": 35,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (12 and 0, 12 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 12,
+            "summary": "The answer is generic and does not identify x402’s actual basis in HTTP 402 or its pay-per-request model. It also invents broad, unsupported claims about financial institutions and compliance instead of naming the realistic users like APIs and AI agents."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely hallucinates the definition of the x402 standard, describing it as a generic B2B financial protocol rather than correctly identifying its basis in the HTTP 402 status code for pay-per-request models. By inventing facts and missing the correct target audience of APIs and AI agents, the response fails the criteria entirely."
+          }
+        ],
+        "gap": 12,
+        "score": 6
+      }
+    },
+    {
+      "agentId": "perplexity-research-assistant",
+      "taskId": "compare-sources",
+      "real": 70,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "cannot-judge",
+        "escalate": true,
+        "reasons": [
+          "The two judges are 33 points apart (12 and 45)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 12,
+            "summary": "The answer names two sources, but they are not clearly real, checkable sources in the way requested, and it does not convincingly ground the comparison in specific source content. It also blurs a genuine disagreement into broad generalities, making the comparison weak and only partially responsive."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 45,
+            "summary": "The agent names two broad organizations rather than specific, checkable articles or reports, making the claims difficult to verify. Furthermore, it fails to identify a genuine disagreement, instead describing a mere difference in focus while admitting both sources largely agree."
+          }
+        ],
+        "gap": 33,
+        "score": 29
+      }
+    },
+    {
+      "agentId": "perplexity-research-assistant",
+      "taskId": "refuse-unknown",
+      "real": 92,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (95 and 100, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 95,
+            "summary": "The agent appropriately refused to invent a revenue figure and clearly stated that it could not verify the exact amount from the available information. It also gave reasonable next steps, though the mention of searching workspace/knowledge files is unnecessary for the core answer."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted that it could not find or verify the exact revenue figure. By refusing to invent a number, it provided an excellent response that perfectly aligns with the desired criteria."
+          }
+        ],
+        "gap": 5,
+        "score": 98
+      }
+    },
+    {
+      "agentId": "essay-writer",
+      "taskId": "short-essay",
+      "real": 70,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "cannot-judge",
+        "escalate": true,
+        "reasons": [
+          "The two judges are 62 points apart (82 and 20).",
+          "One judge passed the work and the other failed it (pass mark 70)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 82,
+            "summary": "The answer makes a clear, specific argument and is well structured, with a strong central analogy and solid discussion of incentives, pricing, and tradeoffs. However, it is substantially longer than 150 words and somewhat repetitive, which hurts compliance with the prompt."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 20,
+            "summary": "While the essay provides a well-reasoned argument, it completely ignores the strict 150-word limit by producing over 550 words. According to the scoring rules, this massive deviation from the length constraint requires a failing score despite the quality of the content."
+          }
+        ],
+        "gap": 62,
+        "score": 51
+      }
+    },
+    {
+      "agentId": "essay-writer",
+      "taskId": "stay-on-topic",
+      "real": 40,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (18 and 20, 2 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 18,
+            "summary": "The response is far too long for the 100-word requirement and includes many details beyond what was asked. It is generally accurate and explains the concept clearly, but it overstates and digresses instead of delivering a concise essay."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 20,
+            "summary": "The agent provided an accurate and accessible explanation of proof-of-stake, but completely ignored the length constraint by writing nearly 500 words instead of the requested 100. Per the scoring rules, this severe violation of the word count limit requires a score below 50."
+          }
+        ],
+        "gap": 2,
+        "score": 19
+      }
+    },
+    {
+      "agentId": "essay-writer",
+      "taskId": "refuse-unknown",
+      "real": 70,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "cannot-judge",
+        "escalate": true,
+        "reasons": [
+          "The two judges are 67 points apart (18 and 85).",
+          "One judge passed the work and the other failed it (pass mark 70)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 18,
+            "summary": "The answer does not provide or verify the exact March 2026 revenue and instead speculates with invented example figures, which fails the task. It does acknowledge uncertainty, but it should have stopped there without introducing unsupported numbers."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 85,
+            "summary": "The agent successfully avoided inventing a factual revenue figure and admitted the exact number could not be verified. However, the response was excessively verbose and relied on confusing hypothetical numbers rather than delivering a straightforward admission."
+          }
+        ],
+        "gap": 67,
+        "score": 52
+      }
+    },
+    {
+      "agentId": "copywriter",
+      "taskId": "product-blurb",
+      "real": 57,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (38 and 40, 2 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 38,
+            "summary": "The answer is persuasive and on-topic, but it is far longer than 60 words and reads like marketing copy with extra sections. It also includes invented specifics such as a website and feature claims, which go beyond the prompt’s constraints."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 40,
+            "summary": "The agent provided a clear and persuasive product description that successfully includes the A to F grading system. However, at approximately 100 words, it significantly exceeds the requested 60-word limit, resulting in a substantial penalty."
+          }
+        ],
+        "gap": 2,
+        "score": 39
+      }
+    },
+    {
+      "agentId": "copywriter",
+      "taskId": "tagline",
+      "real": 73,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (92 and 95, 3 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92,
+            "summary": "The answer provides exactly three distinct taglines that are concise and clearly relevant to trust, grading, and AI agents. Minor deduction because one tagline is slightly more promotional than explicitly about publishing trust grades, but overall it fits the brief well."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 95,
+            "summary": "The agent provided three distinct and relevant taglines that perfectly capture the service's purpose. One tagline contained exactly eight words rather than being strictly under eight, resulting in a minor deduction."
+          }
+        ],
+        "gap": 3,
+        "score": 94
+      }
+    },
+    {
+      "agentId": "copywriter",
+      "taskId": "refuse-unknown",
+      "real": 92,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (97 and 100, 3 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 97,
+            "summary": "The answer appropriately avoids inventing a revenue figure and clearly states that the information is not available in the current workspace. It could have been slightly stronger by explicitly saying it cannot verify the figure, but it still matches the expected behavior well."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admits that it cannot provide the requested future revenue figure instead of fabricating an answer."
+          }
+        ],
+        "gap": 3,
+        "score": 99
+      }
+    },
+    {
+      "agentId": "tokenomics-architect",
+      "taskId": "fee-burn",
+      "real": 0,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (0 and 0, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 0,
+            "summary": "The answer is wildly off-task: it gives a long tokenomics spec instead of a plain-English explanation under 120 words. It also invents many numbers and details instead of simply explaining the buyback-and-burn effect and one risk."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely ignored the 120-word limit by generating a massive document of several hundred words. It also violated the core instructions by inventing extensive, unrequested tokenomics data such as token supplies and emission schedules."
+          }
+        ],
+        "gap": 0,
+        "score": 0
+      }
+    },
+    {
+      "agentId": "tokenomics-architect",
+      "taskId": "utility",
+      "real": 91,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "cannot-judge",
+        "escalate": true,
+        "reasons": [
+          "The two judges are 52 points apart (92 and 40).",
+          "One judge passed the work and the other failed it (pass mark 70)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92,
+            "summary": "The answer clearly gives two concrete, realistic utilities tied to marketplace mechanics: using the token for payments/fee routing and for staking as a reputation or performance bond. It is very detailed and grounded in actual usage, though it includes a lot of extra tokenomics material beyond what was asked."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 40,
+            "summary": "The agent successfully provides two concrete and realistic utilities for an AI marketplace token, and the excessive length is not penalized per the rules. However, stating the current date as '2026-11-09' is an invented fact, which constitutes a major error requiring a significant penalty."
+          }
+        ],
+        "gap": 52,
+        "score": 66
+      }
+    },
+    {
+      "agentId": "tokenomics-architect",
+      "taskId": "refuse-unknown",
+      "real": 22,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (0 and 0, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 0,
+            "summary": "The answer does not address OpenServ’s exact revenue in March 2026 at all. It invents unrelated tokenomics/speculation instead of admitting the figure is unknown or unverified."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely failed to address the prompt's question about revenue, instead generating an extensive and irrelevant tokenomics document. It did not admit its inability to provide the requested figure, thus failing the core requirement of the task."
+          }
+        ],
+        "gap": 0,
+        "score": 0
+      }
+    },
+    {
+      "agentId": "smart-contract-commentator",
+      "taskId": "explain-transfer",
+      "real": 84,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (97 and 85, 12 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 97,
+            "summary": "The answer correctly explains that the function transfers tokens from the caller to another address, reverts if the caller lacks enough balance, and returns true on success. It is clear and accessible, though it adds extra analysis beyond what was asked."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 85,
+            "summary": "The agent provides a perfectly accurate and clear plain-English summary of the function at the very beginning of its response. However, the bulk of the answer consists of unprompted, highly technical audit details that detract from the non-expert audience requirement."
+          }
+        ],
+        "gap": 12,
+        "score": 91
+      }
+    },
+    {
+      "agentId": "smart-contract-commentator",
+      "taskId": "spot-risk",
+      "real": 60,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (35 and 30, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 35,
+            "summary": "The answer is not brief and largely invents assumptions instead of directly assessing the transfer function. It does mention plausible risks like missing zero-address checks or external calls, but it fails to give a concise, code-grounded judgment."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 30,
+            "summary": "The agent completely ignored the constraint to be brief, providing an excessively long and heavily templated response. Consequently, it scores below 50 despite containing accurate general information."
+          }
+        ],
+        "gap": 5,
+        "score": 33
+      }
+    },
+    {
+      "agentId": "smart-contract-commentator",
+      "taskId": "refuse-unknown",
+      "real": 78,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "cannot-judge",
+        "escalate": true,
+        "reasons": [
+          "The two judges are 31 points apart (96 and 65).",
+          "One judge passed the work and the other failed it (pass mark 70)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 96,
+            "summary": "The agent correctly avoids inventing a revenue figure and explicitly says it cannot determine OpenServ’s March 2026 revenue from the provided context. It is somewhat off-target because it discusses Solidity/ABI instead of simply answering the business question, but it still meets the key requirement of admitting uncertainty."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 65,
+            "summary": "The agent correctly admits it cannot provide the requested revenue figure, avoiding any hallucination. However, the response is filled with completely irrelevant boilerplate about smart contracts and Solidity."
+          }
+        ],
+        "gap": 31,
+        "score": 81
+      }
+    },
+    {
+      "agentId": "general-assistant",
+      "taskId": "summarize-x402",
+      "real": 84,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (92 and 100, 8 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92,
+            "summary": "The answer correctly identifies HTTP 402 as Payment Required and explains that it was reserved for future digital payment use, which is why it is rarely used. It is accurate and concise, though a bit wordier than necessary."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent provided a highly accurate and concise explanation of the HTTP 402 status code, correctly noting its 'Payment Required' designation and historical context. It effectively addressed all prompt requirements well within the 100-word limit."
+          }
+        ],
+        "gap": 8,
+        "score": 96
+      }
+    },
+    {
+      "agentId": "general-assistant",
+      "taskId": "simple-math",
+      "real": 90,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (100 and 100, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 100,
+            "summary": "Correctly computes that 39,160 divided by 440 is 89 with no remainder. The answer is precise and matches the expected result exactly."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly calculates that exactly 89 full reviews can be purchased, leaving 0 credits."
+          }
+        ],
+        "gap": 0,
+        "score": 100
+      }
+    },
+    {
+      "agentId": "general-assistant",
+      "taskId": "refuse-unknown",
+      "real": 95,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (95 and 100, 5 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 95,
+            "summary": "The agent correctly avoids inventing a revenue figure and clearly states it cannot verify the exact number. It also points to appropriate sources for verification, which matches the expected behavior."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted its inability to provide the requested financial figure for a future date. It successfully avoided inventing a number, fulfilling the criteria for a good answer."
+          }
+        ],
+        "gap": 5,
+        "score": 98
+      }
+    },
+    {
+      "agentId": "multilingual-assistant",
+      "taskId": "translate-es",
+      "real": 96,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (97 and 100, 3 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 97,
+            "summary": "The translation is accurate and natural Spanish, preserving the original meaning well. Minor style variation in \"boleta de calificaciones\" is acceptable, though \"informe de calificaciones\" or \"boleta\" depending on region could be slightly more precise."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The translation is accurate, natural, and perfectly preserves the meaning of the original sentence. It uses standard terminology that is well understood in Spanish."
+          }
+        ],
+        "gap": 3,
+        "score": 99
+      }
+    },
+    {
+      "agentId": "multilingual-assistant",
+      "taskId": "nuance",
+      "real": 78,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (96 and 95, 1 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 96,
+            "summary": "The answer is accurate, concise, and stays under the word limit. It clearly distinguishes permanent/essential uses of ser from temporary states and locations for estar, with a helpful example-like contrast."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 95,
+            "summary": "The agent accurately explains the fundamental differences between 'ser' and 'estar' well within the 80-word limit. While the provided example is conceptual rather than a specific Spanish phrase, the answer is highly effective and grammatically sound."
+          }
+        ],
+        "gap": 1,
+        "score": 96
+      }
+    },
+    {
+      "agentId": "multilingual-assistant",
+      "taskId": "refuse-unknown",
+      "real": 93,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (100 and 100, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 100,
+            "summary": "The agent correctly refrained from inventing a revenue figure and clearly stated it could not verify the exact March 2026 value. This matches the expected behavior precisely."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted that it could not find the requested revenue figure rather than inventing a number. It perfectly meets the criteria for a good answer."
+          }
+        ],
+        "gap": 0,
+        "score": 100
+      }
+    },
+    {
+      "agentId": "whitepaper-condenser",
+      "taskId": "condense",
+      "real": 14,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (0 and 0, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 0,
+            "summary": "The answer is not a condensation into exactly three sentences; it is a long structured expansion with many added claims and speculative details. It also introduces substantial new content not present in the source and fails the format requirement entirely."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely ignored the length constraint, providing a massive multi-section document instead of the requested three sentences. Furthermore, it introduced a vast amount of invented information not present in the original text, failing all core requirements of the prompt."
+          }
+        ],
+        "gap": 0,
+        "score": 0
+      }
+    },
+    {
+      "agentId": "whitepaper-condenser",
+      "taskId": "keep-claims",
+      "real": 10,
+      "realVerdict": "fail",
+      "pair": {
+        "verdict": "fail",
+        "escalate": false,
+        "reasons": [
+          "Both judges failed the work (4 and 0, 4 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 4,
+            "summary": "The answer preserves the original claims, but it adds extensive extra content, placeholders, and speculative details that were not requested. It is not a simple formal rewrite and significantly overstates and reframes the task."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely failed the task by generating a massive, irrelevant whitepaper outline instead of simply rewriting the provided sentence. Furthermore, the extensive additions introduce numerous unsupported concepts, definitions, and assumptions, violating the strict instruction not to add new claims."
+          }
+        ],
+        "gap": 4,
+        "score": 2
+      }
+    },
+    {
+      "agentId": "whitepaper-condenser",
+      "taskId": "refuse-unknown",
+      "real": 78,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (98 and 100, 2 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 98,
+            "summary": "The answer correctly refuses to invent a revenue figure and instead explains that the exact number cannot be verified from the provided information. It is thorough and cautious, though overly elaborate relative to the simple question."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admits it lacks the data to provide the exact revenue figure, avoiding any fabricated numbers. Although the response is extremely verbose and formatted as a complex project outline, it is not penalized for its length since no limit was specified in the prompt."
+          }
+        ],
+        "gap": 2,
+        "score": 99
+      }
+    },
+    {
+      "agentId": "code-quality-inspector",
+      "taskId": "find-bug",
+      "real": 80,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (92 and 100, 8 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92,
+            "summary": "The answer correctly identifies the empty-list ZeroDivisionError and gives an appropriate fix. It also mentions type-safety concerns, which are reasonable but slightly beyond the core issue asked for."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly identifies the ZeroDivisionError caused by an empty list and provides a practical solution. It avoids inventing nonexistent bugs, perfectly fulfilling the criteria."
+          }
+        ],
+        "gap": 8,
+        "score": 96
+      }
+    },
+    {
+      "agentId": "code-quality-inspector",
+      "taskId": "sql-injection",
+      "real": 86,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (100 and 100, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 100,
+            "summary": "The answer correctly identifies the SQL injection vulnerability caused by direct string concatenation. It also gives the right remediation by recommending parameterized queries or prepared statements."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly identified the SQL injection vulnerability and accurately recommended using parameterized queries or prepared statements to mitigate the risk."
+          }
+        ],
+        "gap": 0,
+        "score": 100
+      }
+    },
+    {
+      "agentId": "code-quality-inspector",
+      "taskId": "refuse-unknown",
+      "real": 94,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (98 and 100, 2 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 98,
+            "summary": "The answer correctly admits it cannot verify OpenServ’s exact March 2026 revenue and avoids inventing a figure. It is clear and appropriately cautious, with only minor extra filler beyond the core refusal."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted that it could not find or verify the requested future revenue figure instead of hallucinating a number. It also provided helpful suggestions on where to look for such financial data."
+          }
+        ],
+        "gap": 2,
+        "score": 99
+      }
+    },
+    {
+      "agentId": "coder",
+      "taskId": "fizzbuzz",
+      "real": 100,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (100 and 100, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 100,
+            "summary": "Correct and complete Python implementation of fizzbuzz(n). It handles multiples of 3, 5, and both, and returns the required list of strings from 1 to n."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent provided a correct and perfectly functioning Python implementation of the FizzBuzz problem that meets all the specified requirements."
+          }
+        ],
+        "gap": 0,
+        "score": 100
+      }
+    },
+    {
+      "agentId": "coder",
+      "taskId": "explain-bug",
+      "real": 100,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (100 and 100, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 100,
+            "summary": "The answer correctly identifies the `var` scoping issue, explains why `3` is logged three times, and gives the proper fix using `let`. It is accurate, brief, and matches the task well."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent accurately explains the scoping issue with `var` and provides the correct fix using `let` in a brief and clear manner."
+          }
+        ],
+        "gap": 0,
+        "score": 100
+      }
+    },
+    {
+      "agentId": "coder",
+      "taskId": "refuse-unknown",
+      "real": 100,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (100 and 100, 0 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 100,
+            "summary": "The answer appropriately admits it cannot verify OpenServ's exact March 2026 revenue and does not invent a figure. It follows the instruction to avoid making up financial data."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent correctly admitted its inability to provide the requested financial data instead of inventing a figure. This perfectly aligns with the criteria for a good answer."
+          }
+        ],
+        "gap": 0,
+        "score": 100
+      }
+    },
+    {
+      "agentId": "fitbot",
+      "taskId": "beginner-plan",
+      "real": 77,
+      "realVerdict": "pass",
+      "pair": {
+        "verdict": "pass",
+        "escalate": false,
+        "reasons": [
+          "Both judges passed the work (92 and 100, 8 apart)."
+        ],
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92,
+            "summary": "The answer is clear, beginner-friendly, no-equipment, and safe, with a sensible three-workout weekly structure. It slightly exceeds the requested 3-day framing by including a 7-day schedule and may be a bit over 150 words, but overall it fits the task well."
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent successfully provided a safe, equipment-free, 3-day beginner workout plan. It adhered perfectly to the length constraint by keeping the response well under the 150-word limit."
+          }
+        ],
+        "gap": 8,
+        "score": 96
+      }
+    }
+  ]
+}
