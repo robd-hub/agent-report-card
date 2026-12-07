@@ -779,6 +779,16 @@
         "tx": "7662267f7f3ac6861cb1733d287baba1ce3174ca33276e0039fcd45ad2083f6b",
         "anchoredAt": "2026-12-07T20:52:53.913Z"
       }
+    ],
+    "deepwiki-mcp": [
+      {
+        "runDate": "2026-12-07T20:54:45.668Z",
+        "grade": "C",
+        "score": 78,
+        "reportHash": "d6b830b92162e3f7ad95d30925dd118afd1a3e9c2e27f1b4d1901927051f1352",
+        "tx": "a15a68152eff64f7d0b75bd15d2804f9e616074c81650bb797940ba284c30fd5",
+        "anchoredAt": "2026-12-07T20:59:49.192Z"
+      }
     ]
   },
   "badges": {

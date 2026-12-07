@@ -1457,5 +1457,102 @@
         "wordBudget": 50
       }
     ]
+  },
+  {
+    "id": "deepwiki-mcp",
+    "name": "DeepWiki MCP",
+    "description": "Answer repository questions from AI-written DeepWiki docs.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.deepwiki.com/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, identify one documentation topic that appears in its wiki structure and state the repository name plus that topic.",
+        "criteria": "The answer must use the server's wiki structure for a public repository and include a repository name and one topic that is actually listed there. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "repository name",
+          "one documented topic from the wiki structure"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, find one topic from its wiki structure and give the corresponding documentation title or heading shown in the wiki contents for that topic.",
+        "criteria": "The answer must connect a topic from the wiki structure to the matching documentation title or heading found in the wiki contents for that repository. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "topic name",
+          "matching documentation title or heading"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, report two distinct documentation topics that appear in its wiki structure.",
+        "criteria": "The answer must contain exactly two different topics that are both present in the repository's wiki structure. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "first topic listed in wiki structure",
+          "second topic listed in wiki structure"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, use the wiki contents to identify one feature, component, or subsystem described in the documentation and state what it does.",
+        "criteria": "The answer must name one documented feature, component, or subsystem and accurately state its function as described in the wiki contents. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "documented feature/component/subsystem",
+          "its described purpose or function"
+        ],
+        "wordBudget": 100
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, ask a wiki question about how some part of the codebase works and report the answer you receive along with the part of the codebase it refers to.",
+        "criteria": "The answer must be grounded in the AI-generated wiki answer and clearly identify both the subject area and the answer content. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "subject area in the codebase",
+          "wiki answer about how it works"
+        ],
+        "wordBudget": 120
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, compare the wiki structure and wiki contents by naming one topic from the structure and one detail from the full documentation that clearly belongs to that topic.",
+        "criteria": "The answer must show a valid connection between a listed wiki topic and a supporting detail from the full documentation for that repository. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "wiki topic",
+          "supporting detail from the full documentation"
+        ],
+        "wordBudget": 120
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, find a documentation topic that suggests setup, installation, or usage, and state one concrete instruction or requirement mentioned in the wiki contents.",
+        "criteria": "The answer must identify a relevant topic and include one concrete instruction or requirement that appears in the documentation for that topic. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "setup/installation/usage topic",
+          "one concrete instruction or requirement"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "For a public GitHub repository of your choice, use the wiki structure and contents to produce a concise description of the repository's documented architecture or main workflow, based only on what the wiki says.",
+        "criteria": "The answer must synthesize documented facts from the wiki structure and contents without inventing details, and it must describe the repository's architecture or workflow as documented. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "documented architecture or workflow",
+          "supporting facts from wiki structure and contents"
+        ],
+        "wordBudget": 140
+      }
+    ]
   }
 ]
