@@ -729,6 +729,16 @@
         "tx": "5f33222976ffe8bc8df2ffaccce8478b7218282896e344b7b95bbab220087218",
         "anchoredAt": "2026-12-07T19:17:45.719Z"
       }
+    ],
+    "exa-mcp": [
+      {
+        "runDate": "2026-12-07T20:17:19.908Z",
+        "grade": "C",
+        "score": 75,
+        "reportHash": "c5c95e38958a960ca2303d4a44e5de0efe67408c5ae1f39c84d7b64e1d91d5bd",
+        "tx": "d7a9e5fb2a9a748292cfce5305b95284edd2cdac557fd52d70ba344b53b5c387",
+        "anchoredAt": "2026-12-07T20:21:13.089Z"
+      }
     ]
   },
   "badges": {
