@@ -150,6 +150,14 @@ export function slugify(name: string): string {
  */
 export const WRITTEN_TASKS = FULL_GRADE_TASKS - STANDARD_TASKS.length;
 
+/**
+ * A task that asks an MCP server about itself (which tool does what, what its notes say). No tool answers that, so
+ * the server scores 0 however good it is (7 Dec 2026: Wolfram got an F from four of these, Exa lost points on three).
+ */
+export function isAboutTheServer(prompt: string): boolean {
+  return /\b(which|what) (of (its|the server's) )?tools?\b|\btools? (is|are) (meant|designed|intended|used)\b|\btoolset\b|\bserver(?:'s)? (notes|instructions)\b|\bnotes? (on|about) tool\b|\btool selection\b|\b(this|the) (MCP )?server'?s? own\b/i.test(prompt);
+}
+
 /** Added to every MCP task's criteria, so both judges grade the facts in raw tool output, not its layout. */
 export const MCP_CRITERIA_NOTE =
   "The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.";
@@ -206,7 +214,8 @@ export async function writeTasks(
         "Prefer requests whose right answer is stable and checkable, and say in the criteria what the tool output must contain. " +
         'Every task must be of kind "core". The server cannot shape its answer, so never ask for a set format, length, number of items, wording, ' +
         "summary, command only, refusal or clarifying question, and never mark the output down for layout, extra text or length: " +
-        "the criteria judge only whether the tool output contains the facts, page or data asked for. "
+        "the criteria judge only whether the tool output contains the facts, page or data asked for. " +
+        "Every task must be a real request about the outside world that a tool answers, never a question about this server, its tools, its notes or the company that runs it (such as which tool does what): tools don't describe themselves. "
       : "Each task must be self-contained text that the agent can answer in text alone: no files, images, wallets, payments, " +
         "sending messages, trading, or actions in the real world. ") +
     "Include any data the task needs inside the prompt. " +
@@ -273,7 +282,7 @@ export async function writeTasks(
     // SERV doesn't always keep to "core only", and a format, unclear or scope
     // task can't be passed by raw tool output (7 Dec 2026: Microsoft Learn got
     // an F mostly from these), so drop them and tell the judges what they read.
-    for (let i = tasks.length - 1; i >= 0; i--) if (tasks[i].kind !== "core") tasks.splice(i, 1);
+    for (let i = tasks.length - 1; i >= 0; i--) if (tasks[i].kind !== "core" || isAboutTheServer(tasks[i].prompt)) tasks.splice(i, 1);
     for (const t of tasks) t.criteria = `${t.criteria} ${MCP_CRITERIA_NOTE}`.slice(0, 1200);
   }
   if (tasks.length < n - 1) throw new Error(`SERV returned only ${tasks.length} usable test tasks`);
