@@ -711,6 +711,16 @@
         "tx": "3fad44ff15e57830d8fa42e8a826f21ddfeac9b92b5214f375098a7331d81489",
         "anchoredAt": "2026-11-21T07:25:18.121Z"
       }
+    ],
+    "microsoft-learn-mcp": [
+      {
+        "runDate": "2026-12-07T18:48:45.411Z",
+        "grade": "F",
+        "score": 40,
+        "reportHash": "6e4aaabd7ccb17b9102a45b547724e11543c8975be1959635ba8fce901eeb35c",
+        "tx": "587aa0e6661ddf05263f3f6e3defd999c3b7ea4967ffb42fc924e7596df22f11",
+        "anchoredAt": "2026-12-07T18:53:43.191Z"
+      }
     ]
   },
   "badges": {
