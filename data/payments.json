@@ -54,5 +54,14 @@
     "from": "",
     "date": "2026-12-07T20:22:37.452Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-93",
+    "issue": 93,
+    "agentId": "svelte-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-07T20:33:41.618Z",
+    "requester": "robd-hub"
   }
 ]

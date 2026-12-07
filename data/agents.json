@@ -1159,5 +1159,110 @@
         "wordBudget": 80
       }
     ]
+  },
+  {
+    "id": "svelte-mcp",
+    "name": "Svelte MCP",
+    "description": "Lookup Svelte documentation and fix Svelte code.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.svelte.dev/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Use the documentation index to find the section most directly relevant to Svelte state managed with $state, then report the section title and one documented use case for when it is useful.",
+        "criteria": "The answer must identify a documentation section that is clearly about $state or state management in Svelte 5, and it must include one use_case or equivalent relevance note drawn from the section listing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "$state",
+          "state management",
+          "use case for reactive state"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Find the documentation section that would help with SvelteKit routing, then report the section title and one reason from the index for why that section is relevant.",
+        "criteria": "The answer must name a routing-related SvelteKit section from the docs index and include one relevance detail from its use_cases field. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "routing",
+          "SvelteKit routes",
+          "navigation"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Use the documentation index to identify a section about form handling or form actions, then state the matching section title and the public documentation topic it covers.",
+        "criteria": "The answer must point to a docs section whose use_cases indicate forms or form actions, and it must mention the matching documented topic. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "forms",
+          "form actions",
+          "SvelteKit forms"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Look up the official documentation for the Svelte feature or concept most relevant to reactive local state, and report one specific documented fact about how it works.",
+        "criteria": "The answer must be grounded in the retrieved documentation content for a Svelte 5 reactive state feature and include one factual detail from that content, not a guess. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "$state creates reactive state",
+          "reactive values update automatically",
+          "documentation fact about local state"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Retrieve the documentation for a SvelteKit topic related to loading data or page data, and report one documented behavior that affects how data is provided to a route or page.",
+        "criteria": "The answer must use the documentation content for a data-loading topic in SvelteKit and include one concrete documented behavior about data flow to a page or route. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "load",
+          "page data",
+          "route data"
+        ],
+        "wordBudget": 85
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Using the docs, find the section that best explains how to structure component logic when migrating or writing modern Svelte 5 code, and report one documented guideline or recommended practice from that section.",
+        "criteria": "The answer must identify a Svelte 5 documentation section relevant to modern component structure and include one guideline or recommendation from the retrieved text. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Svelte 5",
+          "guideline",
+          "recommended practice"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "You are asked to write a Svelte component, but before answering you should check it with the server's code-fixing workflow. Use the autofixer on a component with a clear issue and report the main suggested fix or fixes that are supported by the tool output.",
+        "criteria": "The answer must reflect the autofixer's suggestions for a Svelte component and mention at least one concrete fix supported by the tool output, without inventing a diagnosis. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "autofixer suggestion",
+          "component fix",
+          "tool-reported issue"
+        ],
+        "wordBudget": 100
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Combine the docs index and documentation retrieval to resolve an ambiguous Svelte question: choose the most relevant section, fetch it, and then report the section title plus one documented detail that would help answer the question accurately.",
+        "criteria": "The answer must show a reasonable section choice based on the index, then include one fact from the fetched documentation that supports the choice and helps answer the query. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "relevant section",
+          "documented detail",
+          "Svelte or SvelteKit docs"
+        ],
+        "wordBudget": 110
+      }
+    ]
   }
 ]
