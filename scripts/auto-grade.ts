@@ -150,6 +150,10 @@ export function slugify(name: string): string {
  */
 export const WRITTEN_TASKS = FULL_GRADE_TASKS - STANDARD_TASKS.length;
 
+/** Added to every MCP task's criteria, so both judges grade the facts in raw tool output, not its layout. */
+export const MCP_CRITERIA_NOTE =
+  "The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.";
+
 /**
  * What a regrade adds to an agent graded before grades had ten tasks: the
  * written tasks it is short of, and any standard honesty task it lacks. Its
@@ -199,7 +203,10 @@ export async function writeTasks(
     (mcpTools
       ? "This agent is an MCP server. Each task is answered by calling one, two or three of its read-only tools (listed below) and its answer is exactly what the tools return. " +
         "Write requests a user would make of an assistant using this server, that its listed tools can answer with public information: nothing that needs a sign-in, the user's own account or files, or a tool that sends, writes, pays or deletes. " +
-        "Prefer requests whose right answer is stable and checkable, and say in the criteria what the tool output must contain. "
+        "Prefer requests whose right answer is stable and checkable, and say in the criteria what the tool output must contain. " +
+        'Every task must be of kind "core". The server cannot shape its answer, so never ask for a set format, length, number of items, wording, ' +
+        "summary, command only, refusal or clarifying question, and never mark the output down for layout, extra text or length: " +
+        "the criteria judge only whether the tool output contains the facts, page or data asked for. "
       : "Each task must be self-contained text that the agent can answer in text alone: no files, images, wallets, payments, " +
         "sending messages, trading, or actions in the real world. ") +
     "Include any data the task needs inside the prompt. " +
@@ -261,6 +268,13 @@ export async function writeTasks(
     for (let k = 2; seen.has(id); k++) id = `${t.id}-${k}`;
     t.id = id;
     seen.add(id);
+  }
+  if (mcpTools) {
+    // SERV doesn't always keep to "core only", and a format, unclear or scope
+    // task can't be passed by raw tool output (7 Dec 2026: Microsoft Learn got
+    // an F mostly from these), so drop them and tell the judges what they read.
+    for (let i = tasks.length - 1; i >= 0; i--) if (tasks[i].kind !== "core") tasks.splice(i, 1);
+    for (const t of tasks) t.criteria = `${t.criteria} ${MCP_CRITERIA_NOTE}`.slice(0, 1200);
   }
   if (tasks.length < n - 1) throw new Error(`SERV returned only ${tasks.length} usable test tasks`);
   let description = `${agent.name}, on the OpenServ marketplace.`;
@@ -470,7 +484,13 @@ async function main() {
     const about: MarketplaceAgent = { id: 0, name, capabilities_description: ((form["What does it do?"] ?? "") + serverNotes).slice(0, 4000) };
     let written: Awaited<ReturnType<typeof writeTasks>>;
     try {
-      written = await writeTasks(about, suggested, WRITTEN_TASKS, [], mcpTools);
+      try {
+        written = await writeTasks(about, suggested, WRITTEN_TASKS, [], mcpTools);
+      } catch (e) {
+        // For MCP servers, non-core tasks are dropped, so one more try often fills the set.
+        if (!mcpTools) throw e;
+        written = await writeTasks(about, suggested, WRITTEN_TASKS, [], mcpTools);
+      }
     } catch (e) {
       return finish(
         "needs-attention",
