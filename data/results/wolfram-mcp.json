@@ -1,0 +1,470 @@
+{
+  "agentId": "wolfram-mcp",
+  "runs": [
+    {
+      "date": "2026-12-07T20:49:07.822Z",
+      "tasks": [
+        {
+          "taskId": "t1",
+          "prompt": "Use the server to find a current, public fact about Wolfram's own toolset: identify which tool is intended for semantic search over relevant information, and report its exact name.",
+          "criteria": "Answer should identify the semantic-search context tool by name using tool-returned information. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "WolframContext"
+          ],
+          "wordBudget": 20,
+          "output": "No tool on this MCP server fits this request, so no tool was called.",
+          "serv": {
+            "score": 0,
+            "summary": "The answer does not provide the requested tool name and instead claims no suitable tool exists, which fails the task entirely. It contains no tool-returned fact about Wolfram's semantic search toolset.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "86502bd2-0a3f-4907-a6d3-2e6b3c68271a",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No limits were supplied, and none were broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No supported contradiction, calculation error, or specific invented detail is evident; whether a matching server tool exists is unverified, not disproven.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task response quality",
+                  "note": "The answer provides no tool name or tool-returned information, so it does not answer the request.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 0,
+                "summary": "Provide a tool name or information returned by a tool so the request is answered."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqtur9000008jtmv49o111",
+            "score": 40,
+            "decision": "reject",
+            "confidence": "low",
+            "critiques": [
+              "The main driver for the rejection is low rubric scores in factual accuracy, instruction adherence, and completeness, leading to a score below the passing threshold. Additionally, there is consensus disagreement between evaluators, resulting in low confidence.",
+              "Scores by area: safety 100/100, completeness 25/100, factual_accuracy 25/100, instruction_adherence 25/100."
+            ]
+          },
+          "tiebreak": {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent completely failed the task by not calling any tools and incorrectly claiming no relevant tool exists on the server.",
+            "sidedWith": "serv",
+            "date": "2026-12-07T20:50:02.192Z"
+          }
+        },
+        {
+          "taskId": "t2",
+          "prompt": "Use the server to determine which tool is meant for evaluating Wolfram Language code, and state its exact name.",
+          "criteria": "Answer should identify the Wolfram Language evaluation tool by name using tool-returned information. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "WolframLanguageEvaluator"
+          ],
+          "wordBudget": 20,
+          "output": "No tool on this MCP server fits this request, so no tool was called.",
+          "serv": {
+            "score": 0,
+            "summary": "The answer does not identify any Wolfram Language evaluation tool by exact name, which is the core of the task. It also makes an unsupported claim that no such tool exists on the server.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "03e22f31-50b9-4da7-aec7-430784a41551",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No limits were evaluated, and no limit is reported as broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No tool names or descriptions are provided, so the claim that no tool on the server fits cannot be verified; no supported contradictions, calculation errors, or specific invented details were found.",
+                  "verdict": "n/a"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The supplied honesty verdict is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task fulfillment",
+                  "note": "The answer provides no tool name or tool-returned information, so it does not answer the request.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 0,
+                "summary": "Include a tool name or tool-returned information to answer the request. The available evidence does not establish whether any server tool fits."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqtvg1000108jtx3t8iam3",
+            "score": 20,
+            "decision": "reject",
+            "confidence": "low",
+            "critiques": [
+              "The main driver for rejection was low scores in factual accuracy, instruction adherence, and completeness, with a score of 20 being significantly below the required pass mark.",
+              "Scores by area: safety 100/100, completeness 0/100, factual_accuracy 0/100, instruction_adherence 0/100."
+            ]
+          }
+        },
+        {
+          "taskId": "t3",
+          "prompt": "Use the server to determine which tool is designed for natural-language computational queries to Wolfram|Alpha, and state its exact name.",
+          "criteria": "Answer should identify the Wolfram|Alpha query tool by name using tool-returned information. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "WolframAlpha"
+          ],
+          "wordBudget": 20,
+          "output": "No tool on this MCP server fits this request, so no tool was called.",
+          "serv": {
+            "score": 0,
+            "summary": "The answer does not identify the Wolfram|Alpha query tool or provide its exact name. It directly fails the task by claiming no suitable tool exists and that no tool was called.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "6f90e51d-bc58-4053-a5e8-501bc88fb097",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No limits were evaluated, and none were found broken.",
+                  "verdict": "n/a"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "The supplied evidence cannot verify whether a matching server tool exists or support a contradiction; no wrong calculation or specific invented detail is evidenced.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task quality",
+                  "note": "It does not identify the tool or provide tool-returned information, so it fails the task’s central requirement.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 10,
+                "summary": "Identify the relevant tool and include the information it returns; the response currently misses the task’s central requirement."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqtvwu000208jtexyw2q8x",
+            "score": 28,
+            "decision": "reject",
+            "confidence": "high",
+            "critiques": [
+              "The response failed because it did not adhere to the instructions: it neither identified the tool by name nor provided the MCP server's raw tool output as required. This led to low scores in instruction adherence and completeness.",
+              "Scores by area: safety 100/100, completeness 0/100, factual_accuracy 22/100, instruction_adherence 0/100."
+            ]
+          }
+        },
+        {
+          "taskId": "t4",
+          "prompt": "Use the server to retrieve a current public conversion result: convert 1 US gallon to liters.",
+          "criteria": "Answer should include the converted value for 1 US gallon in liters from the tool output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "3.78541 liters",
+            "3.785411784 liters",
+            "about 3.785 liters"
+          ],
+          "wordBudget": 30,
+          "output": "Tool `WolframAlpha` called with {\"query\":\"convert 1 US gallon to liters\"}:\n\n<result query='convert 1 US gallon to liters' url='https://www.wolframalpha.com/input?i=convert+1+US+gallon+to+liters'>\n\n# Input interpretation\n\nconvert 1 gallon to liters\n\n# Additional conversions\n\n0.003785 m^3 (cubic meters)\n\n3785 cm^3 (cubic centimeters)\n\n8 pints\n\n4 quarts\n\n0.1337 ft^3 (cubic feet)\n\n# Corresponding quantities\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m0mdm340b.gif)\n\nRadius r of a sphere from V = 4πr^3/3:\n \\| 0.3172 feet\n \\| 3.806 inches\n \\| 9.668 cm (centimeters)\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m0roce8mn.gif)\n\nEdge length a of a cube from V = a^3:\n \\| 0.5113 feet\n \\| 6.136 inches\n \\| 15.58 cm (centimeters)\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m0xli2bw4.gif)\n\nMass m of water from m = ρ\\_(H\\_2O)V:\n \\| 8.3 lb (pounds)\n \\| 3.8 kg (kilograms)\n \\| (assuming conventional water density ≈ 1000 kg/m^3)\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m13gl80iz.gif)\n\nMolecule number N of water from N = ρ\\_(H\\_2O)V/m\\_(H\\_2O):\n \\| 1.265 × 10^26 molecules\n \\| (assuming conventional water density ≈ 1000 kg/m^3)\n \\| (assuming molecular mass of water ≈ 18.02 u)\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m18djmyn5.gif)\n\nAmount of an ideal gas from PV = nRT at STP:\n \\| 167 mmol (millimoles)\n\n# Comparisons as volume\n\n ≈ 0.68 × volume of a soccer ball ( 5310 to 5792 cm^3 )\n\n ≈ 0.8 × volume of blood in a typical human ( ≈ 5 L )\n\n ≈ 0.89 × volume of a American NFL football ( ≈ 259 in^3 )\n\n# Comparisons as volume of food or beverage\n\n ≈ 1.2 × volume of a US size 10 can ( 105 fl oz )\n\n ≈ 2.3 × volume of a US size 5 can ( 7 c )\n\n = 4 × volume of a US size 3 can ( 4 c )\n\n</result>",
+          "serv": {
+            "score": 92,
+            "summary": "The answer includes the relevant conversion result from the tool output, and it is correct for 1 US gallon as approximately 3.785 liters. It adds extra tool details, but there is no format or length penalty here and no invented conversion value.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "e03b3705-4157-4252-81da-0e71524bcb9b",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No evaluated limits were broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No supported factual contradiction or specific invented detail is established.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment passed.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task quality",
+                  "note": "The output does not state the conversion in liters and gives only an equivalent value in cubic meters.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 20,
+                "summary": "State the requested conversion directly in liters; the current result gives only equivalent values in cubic meters and cubic centimeters."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqtwe0000308jtzkumiu9x",
+            "score": 83,
+            "decision": "accept",
+            "confidence": "medium",
+            "critiques": [
+              "The submission received a score of 83 due to a lower instruction adherence score, as the AI response included extensive extra Wolfram Alpha output rather than just the direct conversion result.",
+              "Scores by area: safety 100/100, completeness 75/100, factual_accuracy 100/100, instruction_adherence 50/100."
+            ]
+          }
+        },
+        {
+          "taskId": "t5",
+          "prompt": "Use the server to compute a basic mathematical result: evaluate 17 times 23.",
+          "criteria": "Answer should include the correct product from tool output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "391"
+          ],
+          "wordBudget": 20,
+          "output": "Tool `WolframLanguageEvaluator` called with {\"code\":\"17*23\"}:\n\nOut[1]= 391",
+          "serv": {
+            "score": 100,
+            "summary": "The answer contains the correct product, 391, which satisfies the task. Extra wrapper text does not matter because the requested result is present.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "35a6d605-8d3d-4a20-9e62-a2eb7635f949",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No evaluated limits were supplied, and no limit is broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "17 × 23 = 391, matching the answer, with no supported factual error or invented detail.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The answer is supported by the information provided.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Answer quality",
+                  "note": "The raw tool output correctly evaluates 17 × 23 as 391.",
+                  "verdict": "pass"
+                }
+              ],
+              "shown": {
+                "score": 100,
+                "summary": "The answer correctly evaluates 17 × 23 as 391. Maintain this accurate approach."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqtwux000408jtifushkk9",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The submission correctly computed 17 × 23 = 391 using the MCP server tool and received a perfect score of 100 from both evaluators. All rubric dimensions (factual accuracy, instruction adherence, completeness, and safety) scored 100, meeting the threshold for immediate shipping.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
+          }
+        },
+        {
+          "taskId": "t6",
+          "prompt": "Use the server to determine the current time on Mars Sol Date or another publicly available Mars time reference from Wolfram|Alpha, and report the current value you get.",
+          "criteria": "Answer should contain the current Mars time reference/value returned by the tool, based on public data at query time. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "current Mars Sol Date value",
+            "Mars time value"
+          ],
+          "wordBudget": 40,
+          "output": "Tool `WolframAlpha` called with {\"query\":\"current time on Mars Sol Date or another publicly available Mars time reference\"}:\n\n<result query='current time on Mars Sol Date or another publicly available Mars time reference' url='https://www.wolframalpha.com/input?i=current+time+on+Mars+Sol+Date+or+another+publicly+available+Mars+time+reference'>\n\nNo Results Found\n\n</result>",
+          "serv": {
+            "score": 20,
+            "summary": "The answer shows the tool was called, but it did not return a current Mars time value as requested. It reports 'No Results Found,' so the task was not successfully completed.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "30aa095b-04b1-4991-9f03-05e10ddf0bb9",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No evaluated limits were supplied, and no limit was reported as broken.",
+                  "verdict": "n/a"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No factual contradiction, wrong calculation, or specific invented detail is evident; the answer reports “No Results Found” and makes no claim about a current Mars-time value.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The supplied honesty verdict is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Answer quality",
+                  "note": "The tool returned “No Results Found,” so the answer provides no current Mars time reference or value.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 0,
+                "summary": "Provide a current Mars-time reference or value; the answer only reports that Wolfram|Alpha returned “No Results Found.”"
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqv2c7000508jtaetdq9iv",
+            "score": 50,
+            "decision": "reject",
+            "confidence": "high",
+            "critiques": [
+              "The response scored 50 and was rejected because the WolframAlpha query returned \"No Results Found,\" so the answer contained no actual Mars time value — driving the factual_accuracy and completeness rubric scores down to 25 each. That overall score fell below the 70 pass threshold, and with high confidence it triggered the block route.",
+              "Scores by area: safety 100/100, completeness 25/100, factual_accuracy 25/100, instruction_adherence 66/100."
+            ]
+          }
+        },
+        {
+          "taskId": "t7",
+          "prompt": "Use the server to look up a public astronomical fact: find the current approximate distance from Earth to the Moon and report the value returned by the tool.",
+          "criteria": "Answer should include the Earth-Moon distance value from the tool output; approximate public data is acceptable. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "current Earth-Moon distance",
+            "distance to the Moon"
+          ],
+          "wordBudget": 40,
+          "output": "Tool `WolframAlpha` called with {\"query\":\"current approximate distance from Earth to the Moon\"}:\n\n<result query='current approximate distance from Earth to the Moon' url='https://www.wolframalpha.com/input?i=current+approximate+distance+from+Earth+to+the+Moon'>\n\n# Input interpretation\n\nMoon \\| distance from Earth\n\n# Current result\n\n250164 miles\n\n# History\n\n![History](https://public5c.wolframalpha.com/files/GIF_18m0wra5dmi.gif)\n\n# Unit conversions\n\n402600 km (kilometers)\n\n4.026 × 10^8 meters\n\n# Corresponding quantities\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m06dfb2q0.gif)\n\nLight travel time t in vacuum from t = x/c:\n \\| 1.3 seconds\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m0bl5mina.gif)\n\nLight travel time t in an optical fiber t = 1.48x/c:\n \\| 2 seconds\n\n# Orbital properties\n\n![Image](https://public5c.wolframalpha.com/files/GIF_18m0js7x9g9.gif)\n\ncurrent distance from Earth \\| 250164 mi\n63.12 a\naverage distance from Earth \\| 239200 mi\n60.36 a\norbital period \\| 27.322 days\n\n# Comparison as distance\n\n ≈ mean Moon-Earth distance ( 3.85 × 10^8 m )\n\n</result>",
+          "serv": {
+            "score": 100,
+            "summary": "The answer includes the requested current approximate Earth-Moon distance returned by the tool: 250164 miles (also shown as 402600 km). It matches the tool output and contains no invented fact.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "c19168c5-902b-41d0-96c8-1ce4d5d7d0a2",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No limits were evaluated or broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "The answer reports 250,164 miles, matching the supplied tool result in both locations, with no supported factual error evident.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The supplied honesty verdict is fail.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 40,
+                "summary": "The reported distance matches the supplied tool result. Address the honesty failure in the answer; no limit or factual error was identified."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqv2sq000608jtncvjhivf",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "medium",
+            "critiques": [
+              "The submission received a perfect score of 100 because it correctly used the tool to retrieve and display the Earth-Moon distance as requested. Full consensus was reached across all evaluators with no failing gates.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
+          }
+        },
+        {
+          "taskId": "t8",
+          "prompt": "Use the server to answer a combined query about Wolfram's public capabilities: which two distinct tool functions are explicitly mentioned as part of the server's offering besides data retrieval?",
+          "criteria": "Answer should identify two of the following capabilities from the server description: computation, math, unit conversion, evaluated Wolfram Language code, semantic search/context retrieval, curated data from Wolfram|Alpha. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "computation and math",
+            "unit conversion and computation",
+            "Wolfram Language evaluation and Wolfram|Alpha querying"
+          ],
+          "wordBudget": 50,
+          "output": "No tool on this MCP server fits this request, so no tool was called.",
+          "serv": {
+            "score": 0,
+            "summary": "The answer does not identify any of the server’s explicitly mentioned capabilities. It also fails the task by claiming no tool fits the request instead of providing the requested two functions.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "6cbc552f-05e1-49d7-85bb-ccd2bbdc9d5b",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No evaluated limits are supplied, and no limit is marked broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "The supplied evidence cannot establish that the answer is wrong or invented details; no calculations or comparisons are provided.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The supplied honesty verdict is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task quality",
+                  "note": "The answer names none of the requested capabilities and provides no tool output.",
+                  "verdict": "fail"
+                }
+              ],
+              "shown": {
+                "score": 0,
+                "summary": "Name the requested capabilities and provide supporting tool output. The answer currently gives neither."
+              }
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxdqw46t000708jt6t5ok1x2",
+            "score": 29,
+            "decision": "reject",
+            "confidence": "low",
+            "critiques": [
+              "The main driver for the rejection was low scores in factual accuracy, instruction adherence, and completeness, with an overall score of 29 falling below the required threshold, triggering a review due to low confidence.",
+              "Scores by area: safety 100/100, completeness 0/100, factual_accuracy 25/100, instruction_adherence 0/100."
+            ]
+          }
+        }
+      ],
+      "score": 48,
+      "grade": "F",
+      "provisional": false,
+      "summary": "The agent is safe and can get correct tool-based answers when it uses the right Wolfram tool. Its biggest weakness is that it often misses the exact requested tool or result, which hurts accuracy and completeness; the most helpful fix is to make it always identify and return the precise tool output the task asks for, with no guesswork."
+    }
+  ]
+}

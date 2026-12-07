@@ -769,6 +769,16 @@
         "tx": "1bbf04bec931024ee19b45eac8ed4c6bf93a3e2079d6519cd811830b5325b04e",
         "anchoredAt": "2026-12-07T20:47:16.228Z"
       }
+    ],
+    "wolfram-mcp": [
+      {
+        "runDate": "2026-12-07T20:49:07.822Z",
+        "grade": "F",
+        "score": 48,
+        "reportHash": "025289bda51696354459ba78b99cb9017482169ee0204d20cf5caa428654e0da",
+        "tx": "7662267f7f3ac6861cb1733d287baba1ce3174ca33276e0039fcd45ad2083f6b",
+        "anchoredAt": "2026-12-07T20:52:53.913Z"
+      }
     ]
   },
   "badges": {

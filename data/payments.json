@@ -72,5 +72,14 @@
     "from": "",
     "date": "2026-12-07T20:42:42.130Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-96",
+    "issue": 96,
+    "agentId": "wolfram-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-07T20:48:41.378Z",
+    "requester": "robd-hub"
   }
 ]
