@@ -27,5 +27,14 @@
     "from": "",
     "date": "2026-12-07T18:47:09.281Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-88",
+    "issue": 88,
+    "agentId": "microsoft-learn-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-07T19:11:43.223Z",
+    "requester": "robd-hub"
   }
 ]

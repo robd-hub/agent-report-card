@@ -845,5 +845,109 @@
       }
     ],
     "concordiumBadge": "JyP9YGLug2S48Zqp7H82e"
+  },
+  {
+    "id": "microsoft-learn-mcp",
+    "name": "Microsoft Learn MCP",
+    "description": "Searches Microsoft documentation and fetches official pages.",
+    "adapter": "mcp",
+    "endpoint": "https://learn.microsoft.com/api/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Find a Microsoft Learn page about Azure Functions triggers and identify one supported trigger type mentioned there.",
+        "criteria": "The answer must name one trigger type that is explicitly supported on the Microsoft Learn page about Azure Functions triggers, and it must be grounded in the retrieved documentation. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "HTTP trigger",
+          "Timer trigger",
+          "Blob trigger"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Use Microsoft documentation to locate the page for Azure Key Vault secrets management and identify the main service or resource being managed.",
+        "criteria": "The answer must state the Microsoft service/resource discussed in the documentation page and that it is used for secrets management. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Azure Key Vault",
+          "Key Vault"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Search Microsoft Learn for a code sample showing how to create an Azure storage account or similar Azure resource using code, and identify the programming language used in the sample.",
+        "criteria": "The answer must give the programming language shown in an official Microsoft Learn code sample, based on the retrieved code snippet. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "C#",
+          "JavaScript",
+          "Python"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Find Microsoft documentation for Azure App Service deployment and identify one deployment method or publishing option mentioned there.",
+        "criteria": "The answer must name one deployment or publishing method explicitly mentioned in the documentation. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "GitHub Actions",
+          "Zip deploy",
+          "Azure DevOps"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Use Microsoft Learn search and fetch to find the documentation page for Azure Monitor alerts. Identify one type of alert or signal described on the page.",
+        "criteria": "The answer must identify one alert type or signal category explicitly described in the fetched Microsoft Learn content. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "metric alert",
+          "log alert",
+          "activity log alert"
+        ],
+        "wordBudget": 100
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Search Microsoft documentation for Microsoft Entra ID app registrations and identify one prerequisite or capability mentioned on the relevant page.",
+        "criteria": "The answer must provide one prerequisite, requirement, or capability explicitly stated in the documentation about app registrations. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "tenant",
+          "application object",
+          "redirect URI"
+        ],
+        "wordBudget": 110
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Find a Microsoft Learn page about Azure Virtual Machines and identify one operating system family or image type that is supported or discussed there.",
+        "criteria": "The answer must name one OS family or image type directly supported by the documentation content. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Windows",
+          "Linux",
+          "Ubuntu"
+        ],
+        "wordBudget": 110
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Using Microsoft Learn documentation, determine one official recommendation or best practice related to securing an Azure resource or service, and identify the resource or service it applies to.",
+        "criteria": "The answer must include one security best practice or recommendation that is explicitly stated in Microsoft documentation and the related Azure/Microsoft service or resource. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "use managed identities",
+          "store secrets in Key Vault",
+          "enable authentication"
+        ],
+        "wordBudget": 120
+      }
+    ]
   }
 ]
