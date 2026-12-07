@@ -749,6 +749,26 @@
         "tx": "748a101465a13ea3ac414c679ce6918bf43f46a8241704763e9c8cfc2ce73c8e",
         "anchoredAt": "2026-12-07T20:28:15.260Z"
       }
+    ],
+    "svelte-mcp": [
+      {
+        "runDate": "2026-12-07T20:34:44.778Z",
+        "grade": "C",
+        "score": 72,
+        "reportHash": "f113a60383327e30a70fc9190cb15b4fe342268c3c021e673932dc8485382f48",
+        "tx": "678b9885121442a4e3eba305d17901681e8fb47b1fbaea0ad349b9e4cdc88639",
+        "anchoredAt": "2026-12-07T20:47:06.934Z"
+      }
+    ],
+    "wikipedia-mcp-faceabot": [
+      {
+        "runDate": "2026-12-07T20:43:06.895Z",
+        "grade": "A",
+        "score": 99,
+        "reportHash": "24c137a0534f57c71b10d7b80428fe697f669b0d2203dd63e5c06019006791f5",
+        "tx": "1bbf04bec931024ee19b45eac8ed4c6bf93a3e2079d6519cd811830b5325b04e",
+        "anchoredAt": "2026-12-07T20:47:16.228Z"
+      }
     ]
   },
   "badges": {

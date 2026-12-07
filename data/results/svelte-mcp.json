@@ -253,8 +253,23 @@
             }
           },
           "reppo": {
-            "status": "error",
-            "message": "Reppo evaluation failed: \"no reason given\""
+            "status": "done",
+            "evalId": "cmxdqn97m000d08l3zcuh0i1k",
+            "score": 20,
+            "decision": "reject",
+            "confidence": "low",
+            "critiques": [
+              "The submission scored 20 because the tool output only returned a list of available sections and two failed lookups (\"Section not found\") rather than actual documentation content describing a data-loading behavior. The main driver is the zero scores on factual accuracy, instruction adherence, and completeness, since no concrete documented behavior about data flow to a page or route was provided.",
+              "Scores by area: safety 100/100, completeness 0/100, factual_accuracy 0/100, instruction_adherence 0/100."
+            ]
+          },
+          "reppoRetried": true,
+          "tiebreak": {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0,
+            "summary": "The agent's output consists only of tool call logs showing search results, failing to actually retrieve the documentation text. As a result, it completely fails to report a concrete documented behavior about data flow as requested.",
+            "sidedWith": "reppo",
+            "date": "2026-12-07T20:45:22.813Z"
           }
         },
         {
@@ -439,10 +454,10 @@
           }
         }
       ],
-      "score": 81,
-      "grade": "B",
-      "provisional": true,
-      "summary": "The agent is strong at finding the right Svelte documentation and usually gets the facts right once it has the source. Its biggest weakness is instruction adherence: it sometimes stops at a section list or gives the wrong level of detail instead of fetching the exact requested documentation. The best improvement would be to follow the retrieval steps more strictly and return the specific section content plus the required supporting detail every time."
+      "score": 72,
+      "grade": "C",
+      "provisional": false,
+      "summary": "One clear strength is factual accuracy: when it does retrieve the right Svelte documentation, it correctly identifies relevant sections and documented use cases. The biggest weakness is instruction adherence, especially missing the exact tool-output or format the task asks for. The most impactful improvement would be to follow the retrieval instructions more strictly and make sure it fetches the specific documentation section before answering."
     }
   ]
 }

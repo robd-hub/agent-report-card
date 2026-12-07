@@ -63,5 +63,14 @@
     "from": "",
     "date": "2026-12-07T20:33:41.618Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-95",
+    "issue": 95,
+    "agentId": "wikipedia-mcp-faceabot",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-07T20:42:42.130Z",
+    "requester": "robd-hub"
   }
 ]

@@ -1264,5 +1264,103 @@
         "wordBudget": 110
       }
     ]
+  },
+  {
+    "id": "wikipedia-mcp-faceabot",
+    "name": "Wikipedia MCP (faceabot)",
+    "description": "Searches and reads Wikipedia articles in any language.",
+    "adapter": "mcp",
+    "endpoint": "https://faceabot.com/tools-mcp/wikipedia",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Find the Wikipedia page for Marie Curie in English and report the page title and the one-line description shown in search results.",
+        "criteria": "A correct answer must identify the matching Wikipedia page for Marie Curie using the search tool and include both the exact page title and the one-line description returned by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Marie Curie",
+          "French and Polish physicist and chemist"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Use Wikipedia in English to determine what kind of thing the page with the title 'Python' is mainly about, and give the description shown in the summary.",
+        "criteria": "A correct answer must use the exact page title 'Python' and state the subject description from the Wikipedia summary output, showing that the agent selected the intended article among possible meanings. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Python",
+          "programming language"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Look up Ada Lovelace on English Wikipedia and report the page title, the short summary topic, and the page link from the summary output.",
+        "criteria": "A correct answer must contain facts directly visible in the Wikipedia summary output for Ada Lovelace: the exact title, the summary description/topic, and the page link. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Ada Lovelace",
+          "English mathematician and writer",
+          "https://en.wikipedia.org/wiki/Ada_Lovelace"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Find the English Wikipedia page for Mount Everest and give the description from search plus one additional fact from the summary, such as the link or last edit time.",
+        "criteria": "A correct answer must use the relevant Wikipedia page for Mount Everest and include the search-result description plus at least one additional fact present in the summary output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Mount Everest",
+          "Earth's highest mountain above sea level"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Using the English Wikipedia article for the Nile, identify one factual detail from the full article that is not obvious from the title alone, and state the article title you used.",
+        "criteria": "A correct answer must show the agent read the full article, not only the summary, by giving one concrete fact from the article text and the exact article title. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Nile",
+          "river in northeastern Africa"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Search English Wikipedia for 'Jaguar' and determine which article is the animal. Provide the exact page title and the brief description that distinguishes it from other meanings.",
+        "criteria": "A correct answer must disambiguate the search results and select the animal-related article, using the exact title and the descriptive text returned by the search tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Jaguar",
+          "large cat species"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Find the English Wikipedia article for the 2024 Summer Olympics and report the article title plus one detail from the article body that is not just the lead summary.",
+        "criteria": "A correct answer must use the full article, not only the summary, and include the exact title plus a specific detail from the body text that appears in the article output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "2024 Summer Olympics",
+          "multi-sport event"
+        ],
+        "wordBudget": 110
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Using Wikipedia in Japanese, search for 'Tokyo' and then read the summary for the main city article. Report the exact title and the summary description in Japanese.",
+        "criteria": "A correct answer must demonstrate multilingual use of the search and summary tools, selecting the main Tokyo city article in Japanese and giving the exact title and Japanese summary description from the tool output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "東京",
+          "日本の首都"
+        ],
+        "wordBudget": 100
+      }
+    ]
   }
 ]
