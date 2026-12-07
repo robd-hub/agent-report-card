@@ -1054,5 +1054,110 @@
         "wordBudget": 110
       }
     ]
+  },
+  {
+    "id": "cloudflare-docs-mcp",
+    "name": "Cloudflare Docs MCP",
+    "description": "Searches Cloudflare docs for product and feature information.",
+    "adapter": "mcp",
+    "endpoint": "https://docs.mcp.cloudflare.com/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "According to Cloudflare docs, what is the basic purpose of Workers Cron Triggers?",
+        "criteria": "The answer should state that Cron Triggers let you schedule a Worker to run on a repeating schedule, typically using cron expressions. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "schedule a Worker on a repeating schedule",
+          "run a Worker according to cron expressions",
+          "time-based scheduled execution"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "In Cloudflare documentation, what is one key use case for Durable Objects?",
+        "criteria": "The answer should mention one documented use case such as coordinating state, providing strong consistency, or managing singleton-like shared state for a Worker. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "strongly consistent state",
+          "coordinate shared state",
+          "singleton-like stateful coordination"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "What does Cloudflare docs say KV is best suited for, at a high level?",
+        "criteria": "The answer should identify KV as a globally distributed key-value store optimized for fast reads and eventually consistent storage. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "globally distributed key-value store",
+          "fast reads",
+          "eventually consistent"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "What is the main purpose of Cloudflare R2 according to the documentation?",
+        "criteria": "The answer should identify R2 as object storage for unstructured data, and ideally note that it avoids egress fees when accessing data through Cloudflare. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "object storage",
+          "store unstructured data",
+          "no egress fees"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "What does Cloudflare documentation say about Pages Functions in relation to Workers?",
+        "criteria": "The answer should explain that Pages Functions are built on Workers or that Pages projects can be migrated to Workers, with Workers being the underlying execution model. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "built on Workers",
+          "migrate Pages to Workers",
+          "Workers as the underlying runtime"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "According to Cloudflare docs, what is Workers AI used for?",
+        "criteria": "The answer should say Workers AI provides access to AI models from Workers for inference tasks such as text generation, embeddings, or similar model execution at the edge. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "run AI models from Workers",
+          "inference at the edge",
+          "text generation or embeddings"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "What is the documented relationship between Cloudflare Queues and Workers?",
+        "criteria": "The answer should state that Queues let Workers send and receive messages asynchronously, decoupling producers from consumers. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "asynchronous messaging",
+          "decouple producers and consumers",
+          "Workers can send and receive messages"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "What does the Cloudflare docs say about Zero Trust Browser Isolation or Browser Run at a high level?",
+        "criteria": "The answer should identify it as a way to run or isolate browser sessions remotely through Cloudflare for secure access or browsing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "remote browser isolation",
+          "secure remote browser sessions",
+          "browser sessions run through Cloudflare"
+        ],
+        "wordBudget": 80
+      }
+    ]
   }
 ]

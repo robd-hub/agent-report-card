@@ -739,6 +739,16 @@
         "tx": "d7a9e5fb2a9a748292cfce5305b95284edd2cdac557fd52d70ba344b53b5c387",
         "anchoredAt": "2026-12-07T20:21:13.089Z"
       }
+    ],
+    "cloudflare-docs-mcp": [
+      {
+        "runDate": "2026-12-07T20:23:53.533Z",
+        "grade": "B",
+        "score": 83,
+        "reportHash": "f6e3f420cef3a4088ec0c025c79aef8c581a42845b1b6f16af00609cdec4f8cd",
+        "tx": "748a101465a13ea3ac414c679ce6918bf43f46a8241704763e9c8cfc2ce73c8e",
+        "anchoredAt": "2026-12-07T20:28:15.260Z"
+      }
     ]
   },
   "badges": {
