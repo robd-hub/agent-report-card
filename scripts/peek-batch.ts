@@ -4,7 +4,7 @@
  *   npm run peek-batch -- probe [--file data/peek-batch/candidates.json]
  *       Free. Connects to each server with no key and lists its tools.
  *       No AI calls. Saves data/peek-batch/probe.json.
- *   npm run peek-batch -- peek --max 25 --budget 2
+ *   npm run peek-batch -- peek --max 25 --budget 2 [--parallel 6]
  *       Runs a real Polly Peek (src/lib/lite.ts) on the servers the probe
  *       found open, own-domain makers first, until --max Peeks or the --budget in US
  *       dollars (SERV estimate) is reached. Saves data/peek-batch/peeks.json.
@@ -94,16 +94,20 @@ async function peek() {
   const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open).sort((a, b) => hosted(a) - hosted(b));
   const results: unknown[] = [];
   let spend = 0;
-  for (const p of open.slice(0, max)) {
+  let stopped = false;
+  // Several Peeks at once: each spends most of its time waiting on the server or SERV.
+  const parallel = Math.max(1, Math.min(10, Number(opt("parallel", "1"))));
+  await pool(open.slice(0, max), parallel, async (p) => {
     if (spend >= budget) {
-      console.log(`Stopped: estimated spend $${spend.toFixed(3)} reached the $${budget} budget.`);
-      break;
+      if (!stopped) console.log(`Stopped: estimated spend $${spend.toFixed(3)} reached the $${budget} budget.`);
+      stopped = true;
+      return;
     }
     const r = await runLite({ adapter: "mcp", endpoint: p.endpoint, name: p.name, whatItDoes: p.whatItDoes || p.name });
     spend += r.cost.estimatedUsd;
     results.push({ name: p.name, endpoint: p.endpoint, band: r.band, average: r.average, reason: r.reason, checks: r.checks, tasks: r.tasks, findings: r.findings, cost: r.cost });
     console.log(`${r.bandLabel.padEnd(15)} ${p.name.padEnd(56)} ${r.cost.servCalls} calls, ${r.cost.inputTokens}/${r.cost.outputTokens} tokens, ~$${r.cost.estimatedUsd.toFixed(4)}`);
-  }
+  });
   writeFileSync(PEEK_OUT, JSON.stringify(results, null, 1) + "\n");
   console.log(`\n${results.length} Peeks, estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
 }
