@@ -6,7 +6,7 @@
  *       No AI calls. Saves data/peek-batch/probe.json.
  *   npm run peek-batch -- peek --max 25 --budget 2
  *       Runs a real Polly Peek (src/lib/lite.ts) on the servers the probe
- *       found open, in list order, until --max Peeks or the --budget in US
+ *       found open, own-domain makers first, until --max Peeks or the --budget in US
  *       dollars (SERV estimate) is reached. Saves data/peek-batch/peeks.json.
  *
  * No Reppo, no grade, no GitHub issue, nothing on Agent Parrot. Bands stay
@@ -89,7 +89,9 @@ async function peek() {
   const max = Number(opt("max", "25"));
   const budget = Number(opt("budget", "2"));
   if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
-  const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open);
+  // Servers on their own domain (a real maker) before ones on a free app host (app.vercel..., app.netlify...).
+  const hosted = (p: Probe) => (p.name.startsWith("app.") ? 1 : 0);
+  const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open).sort((a, b) => hosted(a) - hosted(b));
   const results: unknown[] = [];
   let spend = 0;
   for (const p of open.slice(0, max)) {

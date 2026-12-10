@@ -24,11 +24,11 @@ on:
       max:
         description: "Most Peeks to run"
         type: number
-        default: 25
+        default: 70
       budget:
         description: "Stop when the estimated SERV spend reaches this many US dollars"
         type: string
-        default: "2"
+        default: "3"
 
 permissions:
   contents: write
@@ -60,7 +60,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '```'; head -n 150 "$RUNNER_TEMP/probe.txt" 2>/dev/null; echo; cat "$RUNNER_TEMP/peek.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; head -n 150 "$RUNNER_TEMP/probe.txt" 2>/dev/null || true; echo; cat "$RUNNER_TEMP/peek.txt" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Save the result to the branch
         if: always() && github.ref_name != 'main'
         run: |
