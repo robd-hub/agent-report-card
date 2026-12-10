@@ -1,0 +1,70 @@
+# Polly Peek a batch of listed MCP servers (scripts/peek-batch.ts).
+#
+# "probe" is free: it connects with no key and lists tools, no AI calls.
+# It runs by itself when the candidate list or script changes on a
+# claude/peek-batch* branch, so a new list can be checked at no cost.
+#
+# "peek" spends SERV (estimated a few US cents a server, never Reppo).
+# Started by hand only (Actions, "Peek batch", Run workflow) with a max
+# and a budget. Results go in the run summary and, off main, are saved
+# to the branch under data/peek-batch/.
+name: Peek batch
+
+on:
+  push:
+    branches: ["claude/peek-batch*"]
+    paths: ["data/peek-batch/candidates.json", "scripts/peek-batch.ts"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe (free) or peek (spends SERV)"
+        type: choice
+        options: [probe, peek]
+        default: probe
+      max:
+        description: "Most Peeks to run"
+        type: number
+        default: 25
+      budget:
+        description: "Stop when the estimated SERV spend reaches this many US dollars"
+        type: string
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: peek-batch
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Free probe
+        run: npm run peek-batch -- probe | tee "$RUNNER_TEMP/probe.txt"
+      - name: Peek
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'peek'
+        run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" | tee "$RUNNER_TEMP/peek.txt"
+        env:
+          MAX: ${{ inputs.max }}
+          BUDGET: ${{ inputs.budget }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; head -n 150 "$RUNNER_TEMP/probe.txt" 2>/dev/null; echo; cat "$RUNNER_TEMP/peek.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the result to the branch
+        if: always() && github.ref_name != 'main'
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/peek-batch/
+          git diff --cached --quiet || { git commit -m "Peek batch $(date -u +%Y-%m-%d)"; git push origin "HEAD:$GITHUB_REF_NAME"; }
