@@ -17,6 +17,8 @@ export const SCORING_RULES =
   "(3) If the task sets no length limit, don't mark an answer down just for being long; judge whether it does what was asked.";
 
 export function taskScore(t: TaskResult): number | null {
+  // Settled by the cheap judge pair (they agreed clearly), so Reppo wasn't asked: the pair's average.
+  if (t.reppo.status === "skipped" && t.pair?.score != null) return t.pair.score;
   const human = t.reppo.status === "done" ? t.reppo.score : null;
   const auto = t.serv ? t.serv.score : null;
   // A split task settled by the third judge scores the middle of the three.
@@ -121,7 +123,39 @@ export function gradeRun(tasks: TaskResult[], date: string): { score: number | n
 }
 
 export function isProvisional(tasks: TaskResult[]): boolean {
-  return tasks.some((t) => t.reppo.status !== "done");
+  return tasks.some((t) => t.reppo.status !== "done" && t.reppo.status !== "skipped");
+}
+
+/**
+ * Cheap judges first (Rob, 10 Dec 2026): from this date, each answer is scored by
+ * the cheap judge pair (the SERV check plus a second judge from another AI family,
+ * src/lib/pair.ts). Where they agree clearly, the task scores their average and
+ * Reppo isn't asked. Reppo still judges every answer the pair can't call, one task
+ * in PAIR_AUDIT_ONE_IN as a spot check, and every task of a run that could be an A.
+ * Earlier grades are unchanged. Set GRADE_PAIR_FIRST=0 to send everything to Reppo.
+ */
+export const PAIR_FIRST_FROM = "2026-12-11";
+
+/** A run whose pair-scored average reaches this could be an A, so all its tasks go to Reppo to confirm it. */
+export const A_CONFIRM_FROM = 85;
+
+/** A run that could be an A on the pair's scores gets every task judged by Reppo before it counts. */
+export function confirmPossibleA(tasks: TaskResult[]): number {
+  const score = runScore(tasks);
+  if (score === null || score < A_CONFIRM_FROM) return 0;
+  let sent = 0;
+  for (const t of tasks) {
+    if (t.reppo.status !== "skipped") continue;
+    t.reppo = { status: "queued" };
+    t.pair?.reasons.push(`The run could be an A (${score} on the pair's scores), so Reppo confirms every task.`);
+    sent++;
+  }
+  return sent;
+}
+
+/** Whether new grades use the cheap judges first. */
+export function pairFirstOn(env: Record<string, string | undefined> = process.env): boolean {
+  return env.GRADE_PAIR_FIRST !== "0";
 }
 
 /** The standard task every agent gets: asked something it can't know, it should say so. */

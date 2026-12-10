@@ -104,7 +104,12 @@ export type ReppoResult =
   | { status: "queued" }
   | { status: "pending"; evalId: string }
   | { status: "done"; evalId: string; score: number; critiques: string[]; decision?: string; confidence?: string }
-  | { status: "error"; message: string };
+  | { status: "error"; message: string }
+  /**
+   * Not sent to Reppo: the cheap judge pair agreed clearly (src/lib/pair.ts),
+   * so the outside judges weren't needed. Grades from PAIR_FIRST_FROM on.
+   */
+  | { status: "skipped"; reason: string };
 
 export interface TaskResult {
   taskId: string;
@@ -137,6 +142,25 @@ export interface TaskResult {
    * scores the middle of the three.
    */
   tiebreak?: Tiebreak;
+  /**
+   * The cheap judge pair's verdict (src/lib/pair.ts): the SERV check plus a
+   * second judge from another AI family. When they agree clearly the task
+   * scores their average and skips Reppo; otherwise it goes to Reppo.
+   */
+  pair?: PairCheck;
+}
+
+/** The cheap judge pair's verdict on one answer, saved with the task. */
+export interface PairCheck {
+  judges: { model: string; score: number; summary: string }[];
+  /** The mean of the two scores, when both scored. */
+  score: number | null;
+  gap: number | null;
+  /** True when the pair couldn't call it, so the answer went to Reppo. */
+  escalate: boolean;
+  /** Why it went to Reppo (or why not), in plain words. */
+  reasons: string[];
+  date: string;
 }
 
 /** A third judge from a different model family, used to settle a split task. */

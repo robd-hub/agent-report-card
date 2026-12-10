@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { latestRun, loadAgents, loadReport } from "@/lib/data";
-import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
+import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, PAIR_FIRST_FROM, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
 import type { AgentConfig, Grade, TaskResult } from "@/lib/types";
 import { taskWording } from "@/lib/types";
 import { TIE_BAND } from "../Board";
@@ -102,7 +102,13 @@ export default function HowGradingWorks() {
           </tbody>
         </table>
         <p className="muted">
-          A grade is marked <b>Provisional</b> until every Reppo verdict is in, and <b>Final</b> after that.
+          A grade is marked <b>Provisional</b> until every Reppo verdict it needs is in, and <b>Final</b> after that.
+        </p>
+        <p>
+          <b>Cheap judges first (grades from {PAIR_FIRST_FROM}).</b> Each answer is also scored by a second low-cost judge from a different
+          AI family. When it and the SERV check agree clearly (both pass or both fail, under 20 points apart, not near the line), the task
+          scores their average and Reppo isn&apos;t asked. Reppo still judges every answer they split on or can&apos;t call, one task in ten
+          picked as a spot check, and every task of a run that could earn an A. Each task on a report says which judges scored it.
         </p>
       </section>
 
