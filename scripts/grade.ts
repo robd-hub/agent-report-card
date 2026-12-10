@@ -9,17 +9,23 @@
  *   npm run grade -- --rebuild    # recompute the latest grade and summary from saved results
  *   npm run grade -- --disagreements  # list tasks where Reppo and SERV are far apart (no API calls)
  *
+ * Cheap judges first (from PAIR_FIRST_FROM in src/lib/grade.ts): each answer is
+ * also scored by a second cheap judge from another AI family. When the pair
+ * agree clearly, Reppo isn't asked; split or close calls, a 1-in-10 spot check
+ * and every task of a possible A still go to Reppo. GRADE_PAIR_FIRST=0 turns it off.
+ *
  * Reppo scores each answer in about 30-90 seconds. Answers are queued and
  * sent a few at a time, so a big batch doesn't reserve all our credits at once.
  */
 import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
-import { DISAGREEMENT_GAP, disagreement, gradeRun, isProvisional } from "../src/lib/grade";
+import { DISAGREEMENT_GAP, confirmPossibleA, disagreement, gradeRun, isProvisional, pairFirstOn } from "../src/lib/grade";
+import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
-import type { AgentConfig, GradingRun, TaskResult } from "../src/lib/types";
+import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 
 /** Runs one task, trying once more if the agent errors or times out. */
@@ -39,6 +45,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   // the tasks run side by side, so parallel tasks don't each create one.
   await prepareAgent(agent);
   let failed = false;
+  const runDate = new Date().toISOString();
+  const pairFirst = pairFirstOn() && servConfigured() && reppoConfigured();
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
       let output = "";
@@ -51,16 +59,47 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
         return null as unknown as TaskResult;
       }
       const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
-      const reppo: TaskResult["reppo"] = reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
-      console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}, Reppo ${reppo.status}`);
-      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(meta ? { meta } : {}) };
+      let reppo: ReppoResult = reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
+      let pair: PairCheck | undefined;
+      if (pairFirst && serv) {
+        pair = await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate);
+        if (pair && !pair.escalate) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
+      }
+      console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}`);
+      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}) };
     }),
   );
   // A grade with a missing task wouldn't be fair, so don't save a partial run.
   if (failed) return;
+  if (pairFirst) {
+    const sent = confirmPossibleA(tasks);
+    if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);
+  }
   const report = loadReport(agent.id);
-  report.runs.push(await buildRun(agent, tasks));
+  report.runs.push(await buildRun(agent, tasks, runDate));
   saveReport(report);
+}
+
+/**
+ * The cheap judge pair on one answer. The SERV check already scored it, so only
+ * the second judge is paid for. Null if the pair can't run (then Reppo judges as before).
+ */
+async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string): Promise<PairCheck | undefined> {
+  try {
+    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary } });
+    const audit = !p.escalate && inAudit(ref);
+    return {
+      judges: p.judges,
+      score: p.score,
+      gap: p.gap,
+      escalate: p.escalate || audit,
+      reasons: audit ? [...p.reasons, `Picked for the 1 in ${PAIR_AUDIT_ONE_IN} spot check, so Reppo judges it anyway.`] : p.reasons,
+      date,
+    };
+  } catch (e) {
+    console.log(`  cheap judge pair unavailable (${(e as Error).message}); sending to Reppo`);
+    return undefined;
+  }
 }
 
 /** How many Reppo evaluations may be in flight at once. */

@@ -657,7 +657,7 @@ async function main() {
   const previous = report.runs.length > 1 ? report.runs.at(-2)! : null;
   const lines = run.tasks.map((t) => {
     const task = taskWording(t, agent!);
-    const reppo = t.reppo.status === "done" ? `${t.reppo.score}/100` : "not finished";
+    const reppo = t.reppo.status === "done" ? `${t.reppo.score}/100` : t.reppo.status === "skipped" ? `not needed (cheap judges agreed: ${t.pair?.score ?? "-"}/100)` : "not finished";
     const now = taskScore(t);
     const was = previous?.tasks.find((p) => p.taskId === t.taskId);
     const before = was ? taskScore(was) : null;

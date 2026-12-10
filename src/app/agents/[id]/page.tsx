@@ -192,6 +192,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                   <Meter label="Independent judges (Reppo)" value={reppoScore} tone="violet" />
                   <Meter label="SERV Reasoning check" value={t.serv?.score ?? null} />
                   {t.tiebreak && <Meter label="Third judge (tie-breaker)" value={t.tiebreak.score} />}
+                  {t.pair && t.pair.judges[1] && <Meter label={`Second cheap judge (${t.pair.judges[1].model})`} value={t.pair.judges[1].score} />}
                 </div>
                 <ShapeLine s={shape?.tasks.find((x) => x.taskId === t.taskId) ?? null} />
                 {split && (
@@ -219,8 +220,16 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                     <ul>{t.reppo.critiques.map((c, j) => <li key={j}>{c}</li>)}</ul>
                   </div>
                 )}
-                {t.reppo.status !== "done" && (
+                {t.reppo.status === "skipped" && t.pair && (
+                  <p className="muted">
+                    <b>Settled by the cheap judge pair:</b> {t.pair.reasons.join(" ")} The task scores their average, {t.pair.score}. Reppo wasn&apos;t needed.
+                  </p>
+                )}
+                {t.reppo.status !== "done" && t.reppo.status !== "skipped" && (
                   <p className="muted">Reppo review: {t.reppo.status === "error" ? "error" : t.reppo.status}</p>
+                )}
+                {t.pair && t.reppo.status !== "skipped" && t.pair.escalate && (
+                  <p className="muted"><b>Sent to Reppo:</b> {t.pair.reasons.join(" ")}</p>
                 )}
                 {t.serv && <p className="muted"><b>SERV:</b> {t.serv.summary}</p>}
                 {t.serv?.graph && t.serv.graph.steps.length > 0 && (
