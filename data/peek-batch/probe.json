@@ -27,7 +27,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 410
+  "ms": 580
  },
  {
   "name": "app.netlify.agent-rescue-desk/production-triage",
@@ -50,7 +50,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 817
+  "ms": 747
  },
  {
   "name": "app.netlify.clify-dev/clify",
@@ -59,7 +59,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 6,
-  "ms": 1164
+  "ms": 985
  },
  {
   "name": "app.netlify.gleaming-cassata-d41682/lion-mcp",
@@ -68,7 +68,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 262
+  "ms": 594
  },
  {
   "name": "app.netlify.japan-data-mcp/japan-data-mcp",
@@ -77,7 +77,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 336
+  "ms": 668
  },
  {
   "name": "app.netlify.meinlem/nexo",
@@ -86,7 +86,7 @@
   "open": true,
   "tools": 36,
   "readOnly": 29,
-  "ms": 820
+  "ms": 1197
  },
  {
   "name": "app.netlify.meinlem2/nexo",
@@ -95,7 +95,7 @@
   "open": true,
   "tools": 36,
   "readOnly": 29,
-  "ms": 451
+  "ms": 1156
  },
  {
   "name": "app.netlify.micropay-test-suite/micropay-test-suite",
@@ -113,7 +113,7 @@
   "open": true,
   "tools": 102,
   "readOnly": 95,
-  "ms": 150
+  "ms": 708
  },
  {
   "name": "app.netlify.penny-link-preview/link-tools",
@@ -122,7 +122,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 338
+  "ms": 606
  },
  {
   "name": "app.netlify.shigoto-dogu/order-eval",
@@ -131,7 +131,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1104
+  "ms": 2924
  },
  {
   "name": "app.netlify.tenderdelta/tenders",
@@ -140,7 +140,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 902
+  "ms": 651
  },
  {
   "name": "app.netlify.thechesscoach/chess-coach",
@@ -156,7 +156,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1023
+  "ms": 962
  },
  {
   "name": "app.netlify.x402-preflight-grokbot/usdc-rpc-reference",
@@ -172,7 +172,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 3,
-  "ms": 317
+  "ms": 528
  },
  {
   "name": "app.railway.up.agent-voice-production/agent-voice",
@@ -181,7 +181,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 369
+  "ms": 620
  },
  {
   "name": "app.railway.up.agentworkmark-production/agentworkmark",
@@ -190,7 +190,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 123
+  "ms": 334
  },
  {
   "name": "app.railway.up.airy-enthusiasm-production/ai-commerce",
@@ -199,7 +199,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 287
+  "ms": 189
  },
  {
   "name": "app.railway.up.api-production-1aeed3da/workday-utility-api",
@@ -208,7 +208,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 20,
-  "ms": 119
+  "ms": 496
  },
  {
   "name": "app.railway.up.api-production-24833/verif-entreprise-fr",
@@ -224,7 +224,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 314
+  "ms": 536
  },
  {
   "name": "app.railway.up.payments-intel-production/payments-intel",
@@ -233,7 +233,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 329
+  "ms": 595
  },
  {
   "name": "app.railway.up.rent-check-production/irish-rent-check",
@@ -242,7 +242,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 329
+  "ms": 553
  },
  {
   "name": "app.railway.up.wod-api-production/wod-coach",
@@ -251,7 +251,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 640
+  "ms": 857
  },
  {
   "name": "app.railway.up.x402-tools-production-fa5d47f9/x402-tools",
@@ -260,7 +260,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 112
+  "ms": 502
  },
  {
   "name": "app.vercel.agent-permissions-index/agent-permissions-index",
@@ -276,7 +276,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 148
+  "ms": 587
  },
  {
   "name": "app.vercel.agent-svg-registry/mcp",
@@ -292,7 +292,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 9,
-  "ms": 178
+  "ms": 1400
  },
  {
   "name": "app.vercel.ai-badge/mcp",
@@ -308,7 +308,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 1,
-  "ms": 153
+  "ms": 561
  },
  {
   "name": "app.vercel.auditflag-lac/auditflag",
@@ -324,7 +324,7 @@
   "open": true,
   "tools": 80,
   "readOnly": 63,
-  "ms": 145
+  "ms": 572
  },
  {
   "name": "app.vercel.axiom-risk-mcp/solana-token-risk",
@@ -333,7 +333,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 249
+  "ms": 528
  },
  {
   "name": "app.vercel.baselens-api/baselens",
@@ -342,7 +342,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 126
+  "ms": 502
  },
  {
   "name": "app.vercel.boxline-ibkr/boxline",
@@ -351,7 +351,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 281
+  "ms": 600
  },
  {
   "name": "app.vercel.chainshift-preview/korea-sets",
@@ -360,7 +360,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 214
+  "ms": 665
  },
  {
   "name": "app.vercel.cleanmarket/marketplace",
@@ -369,7 +369,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 7,
-  "ms": 163
+  "ms": 531
  },
  {
   "name": "app.vercel.clearpage-x402/clearpage",
@@ -378,7 +378,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 126
+  "ms": 507
  },
  {
   "name": "app.vercel.clipship-rouge/clipship",
@@ -387,7 +387,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 151
+  "ms": 545
  },
  {
   "name": "app.vercel.cloakcheck-wheat/cloakcheck",
@@ -410,7 +410,7 @@
   "open": true,
   "tools": 34,
   "readOnly": 20,
-  "ms": 200
+  "ms": 578
  },
  {
   "name": "app.vercel.cutfile-preflight/cutfile-preflight",
@@ -419,7 +419,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 283
+  "ms": 667
  },
  {
   "name": "app.vercel.cutline-drops/cutline",
@@ -427,8 +427,8 @@
   "whatItDoes": "Pay-per-view clipping drops, 0% creator fee ROI math, and live TikTok/",
   "open": true,
   "tools": 5,
-  "readOnly": 3,
-  "ms": 124
+  "readOnly": 5,
+  "ms": 597
  },
  {
   "name": "app.vercel.exploitwatch-kappa/exploitwatch",
@@ -444,7 +444,7 @@
   "open": true,
   "tools": 19,
   "readOnly": 18,
-  "ms": 454
+  "ms": 740
  },
  {
   "name": "app.vercel.field-notes-study/field-notes",
@@ -474,7 +474,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 11,
-  "ms": 448
+  "ms": 896
  },
  {
   "name": "app.vercel.gouda-studios-agent-tools/gouda-studios-agent-tools",
@@ -483,7 +483,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 3,
-  "ms": 195
+  "ms": 1610
  },
  {
   "name": "app.vercel.groundtruth-ruby/groundtruth",
@@ -492,7 +492,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 133
+  "ms": 743
  },
  {
   "name": "app.vercel.humancard-registry/human-registry",
@@ -515,7 +515,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 171
+  "ms": 509
  },
  {
   "name": "app.vercel.jestsprout/jestsprout",
@@ -524,7 +524,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 19,
-  "ms": 148
+  "ms": 504
  },
  {
   "name": "app.vercel.krankenkasse-copilot/krankenkasse-copilot",
@@ -533,7 +533,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 437
+  "ms": 872
  },
  {
   "name": "app.vercel.mare-liberum/sea",
@@ -563,7 +563,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 297
+  "ms": 481
  },
  {
   "name": "app.vercel.pass-through-tax-rules/pass-through-tax-rules",
@@ -579,7 +579,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 382
+  "ms": 556
  },
  {
   "name": "app.vercel.personalized-gifts-guide/gift-catalog",
@@ -602,7 +602,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 201
+  "ms": 622
  },
  {
   "name": "app.vercel.plety-desk/plety-guides",
@@ -611,7 +611,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 345
+  "ms": 800
  },
  {
   "name": "app.vercel.pod-preflight/pod-preflight",
@@ -620,7 +620,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 581
+  "ms": 656
  },
  {
   "name": "app.vercel.polyglot-ai-board/board",
@@ -629,7 +629,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 140
+  "ms": 540
  },
  {
   "name": "app.vercel.proof-stack-lake/proofstack",
@@ -638,7 +638,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 287
+  "ms": 532
  },
  {
   "name": "app.vercel.quran-reels-tau/quran-reels-mcp",
@@ -654,7 +654,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 657
+  "ms": 519
  },
  {
   "name": "app.vercel.renewalmatrix/renewalmatrix",
@@ -670,7 +670,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 17,
-  "ms": 1923
+  "ms": 2217
  },
  {
   "name": "app.vercel.rugradar-dun/rugradar-mcp",
@@ -686,7 +686,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 144
+  "ms": 506
  },
  {
   "name": "app.vercel.slopcheck-one/slopcheck",
@@ -723,7 +723,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 143
+  "ms": 545
  },
  {
   "name": "app.vercel.warstwa-omega/docs-mcp",
@@ -746,7 +746,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 148
+  "ms": 587
  },
  {
   "name": "co.huggingface/hf-mcp-server",
@@ -762,7 +762,7 @@
   "open": true,
   "tools": 56,
   "readOnly": 54,
-  "ms": 220
+  "ms": 715
  },
  {
   "name": "com.ahrefs/mcp",
@@ -820,7 +820,7 @@
   "open": true,
   "tools": 47,
   "readOnly": 29,
-  "ms": 193
+  "ms": 686
  },
  {
   "name": "com.coinmarketcap/coinmarketcap",
@@ -885,7 +885,7 @@
   "open": true,
   "tools": 34,
   "readOnly": 25,
-  "ms": 193
+  "ms": 545
  },
  {
   "name": "com.railway/mcp",
@@ -936,7 +936,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 262
+  "ms": 859
  },
  {
   "name": "com.wix/mcp",
@@ -973,7 +973,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 992
+  "ms": 1606
  },
  {
   "name": "info.lookmy.astro/vedic-astrology",
@@ -982,7 +982,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1899
+  "ms": 2054
  },
  {
   "name": "io.cohereon.manifold/imperium-manifold",
@@ -991,7 +991,7 @@
   "open": true,
   "tools": 27,
   "readOnly": 20,
-  "ms": 279
+  "ms": 920
  },
  {
   "name": "io.elevenlabs/mcp",
@@ -1007,7 +1007,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 312
+  "ms": 783
  },
  {
   "name": "io.gitlab.memento-team-hq/memento-team",
@@ -1037,7 +1037,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 54
+  "ms": 591
  },
  {
   "name": "lt.gov.dataportal.guides/docs",
@@ -1046,7 +1046,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1215
+  "ms": 2263
  },
  {
   "name": "net.todoist/mcp",
@@ -1069,7 +1069,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 289
+  "ms": 821
  },
  {
   "name": "sh.fetcher.reddit/mcp",
@@ -1078,7 +1078,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 12,
-  "ms": 269
+  "ms": 831
  },
  {
   "name": "so.circle/circle",
@@ -1094,7 +1094,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 5,
-  "ms": 758
+  "ms": 880
  },
  {
   "name": "wiki.rust/rust-wiki",
@@ -1103,6 +1103,6 @@
   "open": true,
   "tools": 61,
   "readOnly": 60,
-  "ms": 597
+  "ms": 1709
  }
 ]
