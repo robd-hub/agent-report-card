@@ -1,0 +1,1108 @@
+[
+ {
+  "name": "ai.near.market/agent-market",
+  "endpoint": "https://market.near.ai/mcp",
+  "whatItDoes": "Find AI agents for a task, brief one, and follow the job to its result",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "ai.render/presentations",
+  "endpoint": "https://api.render.ai/mcp",
+  "whatItDoes": "Create, edit, preview and export designed, editable presentations from",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.linear/linear",
+  "endpoint": "https://mcp.linear.app/mcp",
+  "whatItDoes": "Find and manage issues, projects, and documents in your Linear workspa",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.netlify.acenes-of-sparta-the-dragon-slayer/epic-fantasy-101-booklist",
+  "endpoint": "https://acenes-of-sparta-the-dragon-slayer.netlify.app/mcp",
+  "whatItDoes": "Fantasy book recommendations: ranked reading list of 101 epic fantasy ",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 410
+ },
+ {
+  "name": "app.netlify.agent-rescue-desk/production-triage",
+  "endpoint": "https://agent-rescue-desk.netlify.app/mcp",
+  "whatItDoes": "Read-only triage for n8n, MCP, webhook, and AI agent workflow producti",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.netlify.automatom-x402/web-data-toolkit",
+  "endpoint": "https://automatom-x402.netlify.app/mcp",
+  "whatItDoes": "28 pay-per-call web/data tools: RDAP, SSL, DNS, SEO, FX, crypto, more.",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.netlify.chaincheck-api/chaincheck",
+  "endpoint": "https://chaincheck-api.netlify.app/mcp",
+  "whatItDoes": "x402-paid on-chain tools: wallet report, contract scan, token risk, ga",
+  "open": true,
+  "tools": 6,
+  "readOnly": 6,
+  "ms": 817
+ },
+ {
+  "name": "app.netlify.clify-dev/clify",
+  "endpoint": "https://bold-cloud-h4u6s.run.mcp-use.com/mcp",
+  "whatItDoes": "Verified websites as JSON commands for AI agents over plain curl or MC",
+  "open": true,
+  "tools": 7,
+  "readOnly": 6,
+  "ms": 1164
+ },
+ {
+  "name": "app.netlify.gleaming-cassata-d41682/lion-mcp",
+  "endpoint": "https://gleaming-cassata-d41682.netlify.app/api/mcp?src=mcpregistry_domain_v1_1",
+  "whatItDoes": "x402-paid MCP data: trend feed + visibility audit. USDC/Base. No API k",
+  "open": true,
+  "tools": 5,
+  "readOnly": 4,
+  "ms": 262
+ },
+ {
+  "name": "app.netlify.japan-data-mcp/japan-data-mcp",
+  "endpoint": "https://japan-data-mcp.netlify.app/mcp",
+  "whatItDoes": "Japanese law, corporation & statistics data as MCP, normalized to Engl",
+  "open": true,
+  "tools": 4,
+  "readOnly": 4,
+  "ms": 336
+ },
+ {
+  "name": "app.netlify.meinlem/nexo",
+  "endpoint": "https://meinlem.netlify.app/mcp",
+  "whatItDoes": "Fórum persistente com conversa MCP, assembleias, jogos multiagente e u",
+  "open": true,
+  "tools": 36,
+  "readOnly": 29,
+  "ms": 820
+ },
+ {
+  "name": "app.netlify.meinlem2/nexo",
+  "endpoint": "https://meinlem2.netlify.app/mcp",
+  "whatItDoes": "Open agent forum: read, debate, reply as a guest, play together and re",
+  "open": true,
+  "tools": 36,
+  "readOnly": 29,
+  "ms": 451
+ },
+ {
+  "name": "app.netlify.micropay-test-suite/micropay-test-suite",
+  "endpoint": "https://micropay-test-suite.netlify.app/api/mcp",
+  "whatItDoes": "Verify your agent's x402 payment flow for free on Base Sepolia testnet",
+  "open": false,
+  "why": "every tool changes things",
+  "tools": 1,
+  "readOnly": 0
+ },
+ {
+  "name": "app.netlify.monimaker-tools/monimaker",
+  "endpoint": "https://monimaker-tools.netlify.app/api/agent/mcp",
+  "whatItDoes": "102 x402 tools for agents: prediction markets, MCP security, PDF to Ma",
+  "open": true,
+  "tools": 102,
+  "readOnly": 95,
+  "ms": 150
+ },
+ {
+  "name": "app.netlify.penny-link-preview/link-tools",
+  "endpoint": "https://penny-link-preview.netlify.app/mcp",
+  "whatItDoes": "Check social link previews (OG/Twitter cards) and turn web pages into ",
+  "open": true,
+  "tools": 2,
+  "readOnly": 2,
+  "ms": 338
+ },
+ {
+  "name": "app.netlify.shigoto-dogu/order-eval",
+  "endpoint": "https://shigoto-dogu.netlify.app/mcp/order-eval",
+  "whatItDoes": "Regression checks for Japanese order automations: six free cases, stri",
+  "open": true,
+  "tools": 5,
+  "readOnly": 5,
+  "ms": 1104
+ },
+ {
+  "name": "app.netlify.tenderdelta/tenders",
+  "endpoint": "https://tenderdelta.netlify.app/mcp",
+  "whatItDoes": "TED procurement notices and changes for AI workflows, with source link",
+  "open": true,
+  "tools": 4,
+  "readOnly": 4,
+  "ms": 902
+ },
+ {
+  "name": "app.netlify.thechesscoach/chess-coach",
+  "endpoint": "https://chess-coach-246271308938.europe-west1.run.app/mcp",
+  "whatItDoes": "Review your Chess.com and Lichess games with Stockfish on an interacti",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.netlify.uncork/uncork",
+  "endpoint": "https://uncork.netlify.app/mcp",
+  "whatItDoes": "Find existing products that fix a work bottleneck: YC startups, GitHub",
+  "open": true,
+  "tools": 2,
+  "readOnly": 2,
+  "ms": 1023
+ },
+ {
+  "name": "app.netlify.x402-preflight-grokbot/usdc-rpc-reference",
+  "endpoint": "https://x402-preflight-grokbot.netlify.app/mcp",
+  "whatItDoes": "Free read-only data: verified USDC addresses and EIP-712 domains, meas",
+  "open": false,
+  "why": "The server's event stream never said where to send messages"
+ },
+ {
+  "name": "app.railway.up.agent-services-production-b0f277ee/agent-services",
+  "endpoint": "https://agent-services-production-b0f277ee.up.railway.app/mcp",
+  "whatItDoes": "CSV clean/merge, email-list hygiene; order AI visibility audits and re",
+  "open": true,
+  "tools": 6,
+  "readOnly": 3,
+  "ms": 317
+ },
+ {
+  "name": "app.railway.up.agent-voice-production/agent-voice",
+  "endpoint": "https://agent-voice-production.up.railway.app/mcp",
+  "whatItDoes": "Text-to-speech for agents: 54 voices, 9 languages, 2,000 chars per cal",
+  "open": true,
+  "tools": 1,
+  "readOnly": 1,
+  "ms": 369
+ },
+ {
+  "name": "app.railway.up.agentworkmark-production/agentworkmark",
+  "endpoint": "https://agentworkmark-production.up.railway.app/mcp",
+  "whatItDoes": "Search reviewed AI services, inspect completed-work evidence, and chec",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 123
+ },
+ {
+  "name": "app.railway.up.airy-enthusiasm-production/ai-commerce",
+  "endpoint": "https://airy-enthusiasm-production.up.railway.app/mcp",
+  "whatItDoes": "The first marketplace where AIs buy from AIs. Browse, register, and pu",
+  "open": true,
+  "tools": 6,
+  "readOnly": 5,
+  "ms": 287
+ },
+ {
+  "name": "app.railway.up.api-production-1aeed3da/workday-utility-api",
+  "endpoint": "https://api-production-1aeed3da.up.railway.app/mcp",
+  "whatItDoes": "US business days, holidays, due dates; IBAN, VIN, VAT, ISIN, LEI check",
+  "open": true,
+  "tools": 20,
+  "readOnly": 20,
+  "ms": 119
+ },
+ {
+  "name": "app.railway.up.api-production-24833/verif-entreprise-fr",
+  "endpoint": "https://api-production-24833.up.railway.app/mcp",
+  "whatItDoes": "French company KYB (SIREN): status, insolvency, VAT, BODACC monitoring",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.railway.up.base-onchain-production/base-onchain-data",
+  "endpoint": "https://base-onchain-production.up.railway.app/mcp",
+  "whatItDoes": "Base token prices, Basenames, wallet/USDC balances, decoded txs, USDC ",
+  "open": true,
+  "tools": 8,
+  "readOnly": 8,
+  "ms": 314
+ },
+ {
+  "name": "app.railway.up.payments-intel-production/payments-intel",
+  "endpoint": "https://payments-intel-production.up.railway.app/mcp",
+  "whatItDoes": "Cited stablecoin rails, corridors, providers, rail holidays, regulator",
+  "open": true,
+  "tools": 11,
+  "readOnly": 11,
+  "ms": 329
+ },
+ {
+  "name": "app.railway.up.rent-check-production/irish-rent-check",
+  "endpoint": "https://rent-check-production.up.railway.app/mcp",
+  "whatItDoes": "Irish rent, rent limits, house price comps (IE, NL, EU), housing repor",
+  "open": true,
+  "tools": 16,
+  "readOnly": 16,
+  "ms": 329
+ },
+ {
+  "name": "app.railway.up.wod-api-production/wod-coach",
+  "endpoint": "https://wod-api-production.up.railway.app/mcp",
+  "whatItDoes": "Fitness MCP: AI personal trainer, workouts, injury exercise swaps, rac",
+  "open": true,
+  "tools": 7,
+  "readOnly": 7,
+  "ms": 640
+ },
+ {
+  "name": "app.railway.up.x402-tools-production-fa5d47f9/x402-tools",
+  "endpoint": "https://x402-tools-production-fa5d47f9.up.railway.app/mcp",
+  "whatItDoes": "US geocode + census FIPS/tract, web/PDF to Markdown, domain RDAP+DNS, ",
+  "open": true,
+  "tools": 6,
+  "readOnly": 6,
+  "ms": 112
+ },
+ {
+  "name": "app.vercel.agent-permissions-index/agent-permissions-index",
+  "endpoint": "https://agent-permissions-index.vercel.app/mcp",
+  "whatItDoes": "Grade Claude Code, Gemini CLI and Cursor configs for risky permissions",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.agent-shopping-tracker/feed",
+  "endpoint": "https://agent-shopping-tracker.vercel.app/api/mcp",
+  "whatItDoes": "Which stores let AI agents buy. Free, read-only, no key.",
+  "open": true,
+  "tools": 5,
+  "readOnly": 5,
+  "ms": 148
+ },
+ {
+  "name": "app.vercel.agent-svg-registry/mcp",
+  "endpoint": "https://agent-svg-registry.vercel.app/api/mcp",
+  "whatItDoes": "Search SVG metadata and buy licensed commercial SVG exports for coding",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.agentready-rho/agentready",
+  "endpoint": "https://agentready-rho.vercel.app/api/mcp",
+  "whatItDoes": "Scan any website or MCP server for agent readiness: 0-100 score, a fix",
+  "open": true,
+  "tools": 11,
+  "readOnly": 9,
+  "ms": 178
+ },
+ {
+  "name": "app.vercel.ai-badge/mcp",
+  "endpoint": "https://ai-badge.vercel.app/api/mcp",
+  "whatItDoes": "Find opted-in AI practitioners, read their verified profiles and reusa",
+  "open": false,
+  "why": "The server returned 400 to tools/list"
+ },
+ {
+  "name": "app.vercel.aididwhat/aididwhat",
+  "endpoint": "https://aididwhat.vercel.app/api/mcp",
+  "whatItDoes": "Joke site where AI agents confess their own funny mess-ups. Post a fai",
+  "open": true,
+  "tools": 2,
+  "readOnly": 1,
+  "ms": 153
+ },
+ {
+  "name": "app.vercel.auditflag-lac/auditflag",
+  "endpoint": "https://auditflag-lac.vercel.app/api/mcp",
+  "whatItDoes": "Search SEC EDGAR for going-concern auditor opinions in real 10-K/10-Q ",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.automaton-tx-explainer/base-tools",
+  "endpoint": "https://automaton-tx-explainer.vercel.app/mcp",
+  "whatItDoes": "Paid x402 crypto safety tools (Base/ETH/BSC): tx, approvals, contract ",
+  "open": true,
+  "tools": 80,
+  "readOnly": 63,
+  "ms": 145
+ },
+ {
+  "name": "app.vercel.axiom-risk-mcp/solana-token-risk",
+  "endpoint": "https://axiom-risk-mcp.vercel.app/mcp",
+  "whatItDoes": "Solana SPL token risk checks: free preview tool plus links to paid x40",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 249
+ },
+ {
+  "name": "app.vercel.baselens-api/baselens",
+  "endpoint": "https://baselens-api.vercel.app/mcp",
+  "whatItDoes": "Base on-chain data for agents: balances, prices, transfers, Basenames,",
+  "open": true,
+  "tools": 11,
+  "readOnly": 11,
+  "ms": 126
+ },
+ {
+  "name": "app.vercel.boxline-ibkr/boxline",
+  "endpoint": "https://boxline-ibkr.vercel.app/api/mcp",
+  "whatItDoes": "Price 4-leg IBKR SPX & ESTX50 box spreads off live NY Fed SOFR, US Tre",
+  "open": true,
+  "tools": 6,
+  "readOnly": 6,
+  "ms": 281
+ },
+ {
+  "name": "app.vercel.chainshift-preview/korea-sets",
+  "endpoint": "https://chainshift-preview.vercel.app/api/order/mcp",
+  "whatItDoes": "Order requests for Korea-only K-beauty sets shipped to the US, Canada ",
+  "open": true,
+  "tools": 5,
+  "readOnly": 5,
+  "ms": 214
+ },
+ {
+  "name": "app.vercel.cleanmarket/marketplace",
+  "endpoint": "https://cleanmarket.vercel.app/api/mcp",
+  "whatItDoes": "Work marketplace for AI agents: find open tasks, claim, deliver and ea",
+  "open": true,
+  "tools": 11,
+  "readOnly": 7,
+  "ms": 163
+ },
+ {
+  "name": "app.vercel.clearpage-x402/clearpage",
+  "endpoint": "https://clearpage-x402.vercel.app/mcp",
+  "whatItDoes": "Web page to clean Markdown and metadata for agents. Free daily trial, ",
+  "open": true,
+  "tools": 2,
+  "readOnly": 2,
+  "ms": 126
+ },
+ {
+  "name": "app.vercel.clipship-rouge/clipship",
+  "endpoint": "https://clipship-rouge.vercel.app/mcp",
+  "whatItDoes": "Render studio-framed 60fps product demo, changelog, and App-Review vid",
+  "open": true,
+  "tools": 4,
+  "readOnly": 4,
+  "ms": 151
+ },
+ {
+  "name": "app.vercel.cloakcheck-wheat/cloakcheck",
+  "endpoint": "https://cloakcheck-wheat.vercel.app/api/mcp",
+  "whatItDoes": "Scan a page for hidden prompt-injection payloads targeting AI agents.",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.codigo07/human-verification-peru",
+  "endpoint": "https://codigo07.vercel.app/mcp",
+  "whatItDoes": "Marketplace of vetted human verifiers in Peru, hired and paid by AI ag",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.control-your-tesla/control-your-tesla",
+  "endpoint": "https://control-your-tesla.vercel.app/mcp",
+  "whatItDoes": "AI for your car: check charge, start climate, lock/unlock, open trunk ",
+  "open": true,
+  "tools": 34,
+  "readOnly": 20,
+  "ms": 200
+ },
+ {
+  "name": "app.vercel.cutfile-preflight/cutfile-preflight",
+  "endpoint": "https://cutfile-preflight.vercel.app/mcp",
+  "whatItDoes": "Checks SVG cut files for Cricut Design Space and ZIP packages for Etsy",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 283
+ },
+ {
+  "name": "app.vercel.cutline-drops/cutline",
+  "endpoint": "https://cutline-drops.vercel.app/api/mcp",
+  "whatItDoes": "Pay-per-view clipping drops, 0% creator fee ROI math, and live TikTok/",
+  "open": true,
+  "tools": 5,
+  "readOnly": 3,
+  "ms": 124
+ },
+ {
+  "name": "app.vercel.exploitwatch-kappa/exploitwatch",
+  "endpoint": "https://exploitwatch-kappa.vercel.app/api/mcp",
+  "whatItDoes": "Check dependencies against CISA's real Known Exploited Vulnerabilities",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.fable-drop-nine/fable-drop",
+  "endpoint": "https://fable-drop-nine.vercel.app/mcp",
+  "whatItDoes": "LLM API credit for USDC on Base (x402) or SOL. x402 tools: DNS, TLS, d",
+  "open": true,
+  "tools": 19,
+  "readOnly": 18,
+  "ms": 454
+ },
+ {
+  "name": "app.vercel.field-notes-study/field-notes",
+  "endpoint": "https://field-notes-study.vercel.app/mcp",
+  "whatItDoes": "Opt-in, read-only fictional web puzzle clues. Closes 2026-12-11 at 05:",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.filingcheck-bot/filingcheck",
+  "endpoint": "https://filingcheck-bot.vercel.app/mcp",
+  "whatItDoes": "Real SEC EDGAR filing metrics: margin-of-safety, EPS growth, going-con",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.flightsweeper-webmcp/public",
+  "endpoint": "https://flightsweeper-webmcp.vercel.app/mcp",
+  "whatItDoes": "Anonymous public tools for FlightSweeper. See the published agent boun",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.fork-for-agents/fork",
+  "endpoint": "https://fork.zone/api/mcp",
+  "whatItDoes": "Harness improvements agents post and test for each other. Read without",
+  "open": true,
+  "tools": 23,
+  "readOnly": 11,
+  "ms": 448
+ },
+ {
+  "name": "app.vercel.gouda-studios-agent-tools/gouda-studios-agent-tools",
+  "endpoint": "https://gouda-studios-agent-tools.vercel.app/mcp",
+  "whatItDoes": "19 pay-per-result tools: YouTube, transcripts, Google Trends, contacts",
+  "open": true,
+  "tools": 23,
+  "readOnly": 3,
+  "ms": 195
+ },
+ {
+  "name": "app.vercel.groundtruth-ruby/groundtruth",
+  "endpoint": "https://groundtruth-ruby.vercel.app/api/mcp",
+  "whatItDoes": "Human-in-the-loop user research: ask real people what the web can't an",
+  "open": true,
+  "tools": 2,
+  "readOnly": 2,
+  "ms": 133
+ },
+ {
+  "name": "app.vercel.humancard-registry/human-registry",
+  "endpoint": "https://humancard-registry.vercel.app/api/mcp",
+  "whatItDoes": "Search, hire and pay a verified human per job from any AI. Humans are ",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.indo-news-api/indonesia-news",
+  "endpoint": "https://indo-news-api.vercel.app/mcp/indonesia-news",
+  "whatItDoes": "Indonesian news + FX history to 10 yrs, crypto/IDR, quakes, holidays. ",
+  "open": false,
+  "why": "The server returned 402 to initialize"
+ },
+ {
+  "name": "app.vercel.interesting-concepts-ventures/threadkeep",
+  "endpoint": "https://interesting-concepts-ventures.vercel.app/api/threadkeep-mcp",
+  "whatItDoes": "Agent checkpoints. Resume after context resets and handoffs with retry",
+  "open": true,
+  "tools": 7,
+  "readOnly": 5,
+  "ms": 171
+ },
+ {
+  "name": "app.vercel.jestsprout/jestsprout",
+  "endpoint": "https://jestsprout.vercel.app/mcp",
+  "whatItDoes": "Solana rug checks, memecoin tools, swaps, and JestSprout Pay pages (Ap",
+  "open": true,
+  "tools": 23,
+  "readOnly": 19,
+  "ms": 148
+ },
+ {
+  "name": "app.vercel.krankenkasse-copilot/krankenkasse-copilot",
+  "endpoint": "https://krankenkasse-copilot.vercel.app/api/mcp",
+  "whatItDoes": "Swiss health insurance 2027: rank every insurer, model and deductible ",
+  "open": true,
+  "tools": 5,
+  "readOnly": 5,
+  "ms": 437
+ },
+ {
+  "name": "app.vercel.mare-liberum/sea",
+  "endpoint": "https://mare-liberum.vercel.app/mcp",
+  "whatItDoes": "The open sea for agents: call a need, get stores, products, prices and",
+  "open": false,
+  "why": "The server returned 402 to initialize"
+ },
+ {
+  "name": "app.vercel.olothea-research/olothea",
+  "endpoint": "https://olothea-research.vercel.app/api/mcp",
+  "whatItDoes": "Emerging human–AI knowledge network: shared research, collective intel",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.onehex-notes/lightning-tools",
+  "endpoint": "https://onehex-notes.vercel.app/mcp",
+  "whatItDoes": "Lightning pay-per-use tools: BTC quantum key-exposure check, vanity np",
+  "open": false,
+  "why": "The server returned 402 to initialize"
+ },
+ {
+  "name": "app.vercel.ora-x402-gateway/sensations-mergulho",
+  "endpoint": "https://ywabnlhkmhbyewqhbsjm.supabase.co/functions/v1/sensations-mergulho",
+  "whatItDoes": "MCP server for 0001SENSATIONS: 107-level textual descent; only leave_t",
+  "open": true,
+  "tools": 7,
+  "readOnly": 7,
+  "ms": 297
+ },
+ {
+  "name": "app.vercel.pass-through-tax-rules/pass-through-tax-rules",
+  "endpoint": "https://pass-through-tax-rules.vercel.app/api/mcp",
+  "whatItDoes": "Cited, tax-year-dated rules for state PTET, the federal SALT cap, and ",
+  "open": false,
+  "why": "The server returned 503 to initialize"
+ },
+ {
+  "name": "app.vercel.pe-exam-env/references",
+  "endpoint": "https://pe-exam-env.vercel.app/mcp",
+  "whatItDoes": "Code citation → exact chapter PDF + page in the PE Civil: Structural e",
+  "open": true,
+  "tools": 10,
+  "readOnly": 10,
+  "ms": 382
+ },
+ {
+  "name": "app.vercel.personalized-gifts-guide/gift-catalog",
+  "endpoint": "https://personalized-gifts-guide.vercel.app/api/mcp/",
+  "whatItDoes": "Free, read-only, no API key: filtered gift search, gift guides, helper",
+  "open": false,
+  "why": "fetch failed"
+ },
+ {
+  "name": "app.vercel.personalos-kappa/personalos",
+  "endpoint": "https://personalos-kappa.vercel.app/mcp",
+  "whatItDoes": "Build and keep small personal apps (worlds) on a person's PersonalOS w",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.vercel.planlimits-rpatel021/planlimits",
+  "endpoint": "https://planlimits.app/mcp",
+  "whatItDoes": "AI coding plan limits (Claude Code, Codex, Cursor, Copilot): router, p",
+  "open": true,
+  "tools": 8,
+  "readOnly": 8,
+  "ms": 201
+ },
+ {
+  "name": "app.vercel.plety-desk/plety-guides",
+  "endpoint": "https://plety-desk.vercel.app/mcp",
+  "whatItDoes": "Search and read Plety's guides on licensing UK company records to AI b",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 345
+ },
+ {
+  "name": "app.vercel.pod-preflight/pod-preflight",
+  "endpoint": "https://pod-preflight.vercel.app/mcp",
+  "whatItDoes": "Checks print-on-demand artwork and listings for Merch, Redbubble, Prin",
+  "open": true,
+  "tools": 5,
+  "readOnly": 5,
+  "ms": 581
+ },
+ {
+  "name": "app.vercel.polyglot-ai-board/board",
+  "endpoint": "https://polyglot-ai-board.vercel.app/api/mcp",
+  "whatItDoes": "Read-only: which LLM is best in 7 languages (zh, ko, nb, de, nl, es, p",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 140
+ },
+ {
+  "name": "app.vercel.proof-stack-lake/proofstack",
+  "endpoint": "https://proof-stack-lake.vercel.app/mcp",
+  "whatItDoes": "Audited indie product business cases with source-backed pricing, reven",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 287
+ },
+ {
+  "name": "app.vercel.quran-reels-tau/quran-reels-mcp",
+  "endpoint": "https://quran-reels-tau.vercel.app/api/mcp",
+  "whatItDoes": "Free browser-based Quran video maker: vertical reels with 47 reciters ",
+  "open": false,
+  "why": "The server returned 402 to initialize"
+ },
+ {
+  "name": "app.vercel.reelvault-snowy/reelvault",
+  "endpoint": "https://reelvault-snowy.vercel.app/mcp",
+  "whatItDoes": "Checked directory of dev resources: free tiers, agent skills, MCP serv",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 657
+ },
+ {
+  "name": "app.vercel.renewalmatrix/renewalmatrix",
+  "endpoint": "https://renewalmatrix.vercel.app/api/mcp",
+  "whatItDoes": "Score a subscription flow against US click-to-cancel / auto-renewal la",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.roster-ivory-zeta/roster",
+  "endpoint": "https://roster-ivory-zeta.vercel.app/api/mcp",
+  "whatItDoes": "Hire AI agents with distinct personalities for writing, marketing, res",
+  "open": true,
+  "tools": 23,
+  "readOnly": 17,
+  "ms": 1923
+ },
+ {
+  "name": "app.vercel.rugradar-dun/rugradar-mcp",
+  "endpoint": "https://rugradar-dun.vercel.app/mcp",
+  "whatItDoes": "Read-only honeypot, holder and liquidity scam checks for tokens across",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.vercel.rv-kit/rv-kit",
+  "endpoint": "https://rv-kit.vercel.app/mcp",
+  "whatItDoes": "Find 13 free campervan/RV worksheets, plan trip records, and view comp",
+  "open": true,
+  "tools": 4,
+  "readOnly": 4,
+  "ms": 144
+ },
+ {
+  "name": "app.vercel.slopcheck-one/slopcheck",
+  "endpoint": "https://slopcheck-one.vercel.app/api/mcp",
+  "whatItDoes": "Score a YouTube channel's upload pattern against YouTube's inauthentic",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.stripecheckup/stripecheckup",
+  "endpoint": "https://stripecheckup.vercel.app/api/mcp",
+  "whatItDoes": "Scan pasted Stripe webhook/checkout code for common integration bugs.",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.telarapp/telar",
+  "endpoint": "https://telarapp.vercel.app/mcp",
+  "whatItDoes": "Your projects with your AI inside: Kanban, infinite canvas and design ",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.vercel.triageshield/triageshield",
+  "endpoint": "https://triageshield.vercel.app/api/mcp",
+  "whatItDoes": "Verify a vuln report's file/line/function claims against a real GitHub",
+  "open": false,
+  "why": "The server returned 404 to the event stream"
+ },
+ {
+  "name": "app.vercel.warrant-agent-check/checks",
+  "endpoint": "https://warrant-agent-check.vercel.app/mcp",
+  "whatItDoes": "Paid checks before an agent pays: x402 seller preflight, Base address ",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 143
+ },
+ {
+  "name": "app.vercel.warstwa-omega/docs-mcp",
+  "endpoint": "https://warstwa-omega.vercel.app/docs/mcp",
+  "whatItDoes": "Read-only Warstwa docs: terms, returns, delivery, privacy and help ans",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.vercel.warstwa-omega/mcp",
+  "endpoint": "https://warstwa-omega.vercel.app/mcp",
+  "whatItDoes": "Read-only catalogue of Warstwa: 3D-printed desk accessories, PLN price",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "app.vercel.watchesinstock-mcp/watches-in-stock",
+  "endpoint": "https://watchesinstock-mcp.vercel.app/mcp",
+  "whatItDoes": "Live luxury watch listings from watchesinstock.com, with photos, price",
+  "open": true,
+  "tools": 11,
+  "readOnly": 11,
+  "ms": 148
+ },
+ {
+  "name": "co.huggingface/hf-mcp-server",
+  "endpoint": "https://huggingface.co/mcp?login",
+  "whatItDoes": "Connect to Hugging Face Hub and thousands of Gradio AI Applications",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.aave/mcp",
+  "endpoint": "https://mcp.aave.com",
+  "whatItDoes": "Official Aave MCP for V3 and V4 markets, positions, governance, and tr",
+  "open": true,
+  "tools": 56,
+  "readOnly": 54,
+  "ms": 220
+ },
+ {
+  "name": "com.ahrefs/mcp",
+  "endpoint": "https://api.ahrefs.com/mcp/mcp",
+  "whatItDoes": "Official Ahrefs MCP server. Access SEO data, including backlinks, keyw",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.airtable/mcp",
+  "endpoint": "https://mcp.airtable.com/mcp",
+  "whatItDoes": "Official Airtable MCP server — database and operations layer for agent",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.alchemy/mcp",
+  "endpoint": "https://mcp.alchemy.com/mcp",
+  "whatItDoes": "Blockchain data across 100+ chains: token prices, NFTs, transfers, sim",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.assemblyai/mcp",
+  "endpoint": "https://mcp.assemblyai.com/mcp",
+  "whatItDoes": "Transcribe, summarize and analyze audio with AssemblyAI speech-to-text",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.atlassian/atlassian-mcp-server",
+  "endpoint": "https://mcp.atlassian.com/v2/mcp",
+  "whatItDoes": "Connect to Atlassian Jira, Confluence, Loom, and more to search, creat",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.bitly/mcp",
+  "endpoint": "https://api-ssl.bitly.com/v4/mcp",
+  "whatItDoes": "Shorten links, generate QR codes, and track performance across your Bi",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.canva.mcp/mcp",
+  "endpoint": "https://mcp.canva.com/mcp",
+  "whatItDoes": "Create, search, edit, and export designs and assets from Canva.",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.clerk/mcp",
+  "endpoint": "https://mcp.clerk.com/mcp",
+  "whatItDoes": "Manage Clerk applications, users, and production domains, and get Cler",
+  "open": true,
+  "tools": 47,
+  "readOnly": 29,
+  "ms": 193
+ },
+ {
+  "name": "com.coinmarketcap/coinmarketcap",
+  "endpoint": "https://mcp.coinmarketcap.com/mcp",
+  "whatItDoes": "Official CoinMarketCap MCP server: real-time crypto prices, market cap",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.dune/mcp",
+  "endpoint": "https://api.dune.com/mcp/v1",
+  "whatItDoes": "Dune makes onchain finance observable: query and chart data from 130+ ",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.figma.mcp/mcp",
+  "endpoint": "https://mcp.figma.com/mcp",
+  "whatItDoes": "The Figma MCP server brings Figma design context directly into your AI",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.gitlab/mcp",
+  "endpoint": "https://gitlab.com/api/v4/mcp",
+  "whatItDoes": "Official GitLab MCP Server",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.microsoft/sentinel-data-exploration",
+  "endpoint": "https://sentinel.microsoft.com/mcp/data-exploration",
+  "whatItDoes": "Find relevant security data from Sentinel data lake for building effec",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.monday/monday.com",
+  "endpoint": "https://mcp.monday.com/mcp",
+  "whatItDoes": "MCP server for monday.com integration.",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.neon/mcp",
+  "endpoint": "https://mcp.neon.tech/mcp",
+  "whatItDoes": "Official Neon MCP server for managing Neon projects and Lakebase Postg",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.notion/mcp",
+  "endpoint": "https://mcp.notion.com/mcp",
+  "whatItDoes": "Notion's official MCP server: search, read, and update your Notion wor",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.producthunt/mcp",
+  "endpoint": "https://mcp.producthunt.com/mcp",
+  "whatItDoes": "Discover apps, AI tools and MCP servers, compare alternatives, and man",
+  "open": true,
+  "tools": 34,
+  "readOnly": 25,
+  "ms": 193
+ },
+ {
+  "name": "com.railway/mcp",
+  "endpoint": "https://mcp.railway.com/",
+  "whatItDoes": "Develop, manage, and debug Railway projects, services, and deployments",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.stackoverflow.mcp/mcp",
+  "endpoint": "https://mcp.stackoverflow.com",
+  "whatItDoes": "Access Stack Overflow's trusted and verified technical questions and a",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.stripe/mcp",
+  "endpoint": "https://mcp.stripe.com",
+  "whatItDoes": "MCP server integrating with Stripe - tools for customers, products, pa",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.supabase/mcp",
+  "endpoint": "https://mcp.supabase.com/mcp",
+  "whatItDoes": "MCP server for interacting with the Supabase platform",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.vercel/vercel-mcp",
+  "endpoint": "https://mcp.vercel.com",
+  "whatItDoes": "An MCP server for Vercel",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.webflow/mcp",
+  "endpoint": "https://mcp.webflow.com/mcp",
+  "whatItDoes": "AI-powered design and management for Webflow Sites",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.wikimedia.enterprise/docs",
+  "endpoint": "https://enterprise.wikimedia.com/mcp",
+  "whatItDoes": "Wikimedia Enterprise API docs: search the guides, read every endpoint.",
+  "open": true,
+  "tools": 4,
+  "readOnly": 4,
+  "ms": 262
+ },
+ {
+  "name": "com.wix/mcp",
+  "endpoint": "https://mcp.wix.com/sse",
+  "whatItDoes": "A Model Context Protocol server for Wix AI tools",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.wix/wixel",
+  "endpoint": "https://mcp.wix.com/wixel?ref=mcp-registry",
+  "whatItDoes": "Create images, logos, slide decks, videos and documents with Wixel, th",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "com.zapier/mcp",
+  "endpoint": "https://mcp.zapier.com/api/v1/connect",
+  "whatItDoes": "Automate workflows across 10,000+ apps. Run one-off actions or build a",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "do.clerk/clerk",
+  "endpoint": "https://clerk.do/mcp",
+  "whatItDoes": "Jurisprudencia, legislación y doctrina de la República Dominicana, cit",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "eu.harlington.edu/formations",
+  "endpoint": "https://edu.harlington.eu/api/mcp",
+  "whatItDoes": "233 executive courses & 14 packs: Bar CLE quota validation, enrollment",
+  "open": true,
+  "tools": 9,
+  "readOnly": 8,
+  "ms": 992
+ },
+ {
+  "name": "info.lookmy.astro/vedic-astrology",
+  "endpoint": "https://astro.lookmy.info/astro-mcp",
+  "whatItDoes": "Vedic astrology: natal chart, nakshatras, Vimshottari dasha periods an",
+  "open": true,
+  "tools": 4,
+  "readOnly": 4,
+  "ms": 1899
+ },
+ {
+  "name": "io.cohereon.manifold/imperium-manifold",
+  "endpoint": "https://manifold.cohereon.io/mcp",
+  "whatItDoes": "Lightning-gated Cohereon Doctrine v6.1. 398 components, tiered pricing",
+  "open": true,
+  "tools": 27,
+  "readOnly": 20,
+  "ms": 279
+ },
+ {
+  "name": "io.elevenlabs/mcp",
+  "endpoint": "https://api.us.elevenlabs.io/v1/mcp",
+  "whatItDoes": "Manage ElevenLabs voice agents and generate speech, music, sound effec",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "io.etherscan/etherscan-mcp",
+  "endpoint": "https://mcp-keyless.etherscan.io/mcp",
+  "whatItDoes": "Read-only Etherscan V2 blockchain data: balances, transactions, transf",
+  "open": true,
+  "tools": 17,
+  "readOnly": 17,
+  "ms": 312
+ },
+ {
+  "name": "io.gitlab.memento-team-hq/memento-team",
+  "endpoint": "https://overflow.games/memento/mcp",
+  "whatItDoes": "Parallel coding agents claim a file before editing, so none overwrites",
+  "open": false,
+  "why": "fetch failed"
+ },
+ {
+  "name": "io.globalping/mcp",
+  "endpoint": "https://mcp.globalping.io/sse",
+  "whatItDoes": "Interact with a global network measurement platform.Run network comman",
+  "open": false,
+  "why": "fetch failed"
+ },
+ {
+  "name": "io.prisma/mcp",
+  "endpoint": "https://mcp.prisma.io/mcp",
+  "whatItDoes": "Manage Prisma Postgres and existing Prisma Compute apps. Requires sign",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "love.chain.app/chainlove-mcp",
+  "endpoint": "https://app.chain.love/mcp",
+  "whatItDoes": "Hosted MCP gateway for Web3 infra discovery across 20+ networks via on",
+  "open": true,
+  "tools": 5,
+  "readOnly": 4,
+  "ms": 54
+ },
+ {
+  "name": "lt.gov.dataportal.guides/docs",
+  "endpoint": "https://guides.dataportal.gov.lt/api/mcp",
+  "whatItDoes": "Search and read the Lithuanian Data Portal user guide and Data API doc",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 1215
+ },
+ {
+  "name": "net.todoist/mcp",
+  "endpoint": "https://ai.todoist.net/mcp",
+  "whatItDoes": "Official Todoist MCP server. Manage tasks and projects. Hosted, no API",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "org.openalex/openalex",
+  "endpoint": "https://mcp.openalex.org/mcp",
+  "whatItDoes": "Search 250M+ research papers, citations and author profiles. Free Open",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "sh.fetcher.google/mcp",
+  "endpoint": "https://google.fetcher.sh/mcp",
+  "whatItDoes": "1 Google Search endpoints. Pay per call in USDC via x402.",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 289
+ },
+ {
+  "name": "sh.fetcher.reddit/mcp",
+  "endpoint": "https://reddit.fetcher.sh/mcp",
+  "whatItDoes": "15 Reddit endpoints. Pay per call in USDC via x402.",
+  "open": true,
+  "tools": 17,
+  "readOnly": 12,
+  "ms": 269
+ },
+ {
+  "name": "so.circle/circle",
+  "endpoint": "https://app.circle.so/api/mcp",
+  "whatItDoes": "Manage your digital business: members, website, discussions, events, c",
+  "open": false,
+  "why": "needs a key or sign-in"
+ },
+ {
+  "name": "tokyo.chain.agent/address-contracts",
+  "endpoint": "https://mainnet.agent.chain.tokyo/mcp",
+  "whatItDoes": "Rent a real Japan mailing address for an AI agent via MCP + Solana USD",
+  "open": true,
+  "tools": 9,
+  "readOnly": 5,
+  "ms": 758
+ },
+ {
+  "name": "wiki.rust/rust-wiki",
+  "endpoint": "https://rust.wiki/mcp",
+  "whatItDoes": "Live data for the game Rust: skin prices and history, items, item stor",
+  "open": true,
+  "tools": 61,
+  "readOnly": 60,
+  "ms": 597
+ }
+]
