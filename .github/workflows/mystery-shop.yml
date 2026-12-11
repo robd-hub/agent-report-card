@@ -1,6 +1,6 @@
 # Polly Mystery Shopper (scripts/mystery-shop.ts, src/lib/mysteryShop.ts).
 #
-# A dry run: picks 10 live, paid agents on the NEAR AI Agent Market and
+# A dry run: picks 5 live, paid agents on the NEAR AI Agent Market and
 # Virtuals ACP (never ours or the grader), has the SERV task writer graph write
 # one harmless job for each, and pays nothing. The table for Rob goes in the
 # run's summary and in data/mystery-shop/dry-run.md.

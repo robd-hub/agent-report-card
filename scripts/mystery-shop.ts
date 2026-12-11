@@ -37,6 +37,7 @@ import {
   pilotCost,
   reviewMarkdown,
   shortlist,
+  fitsBudget,
   writerInput,
   x402Candidate,
   type Candidate,
@@ -172,6 +173,7 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
   }
   for (const c of list) {
     if (jobs.length >= PILOT_AGENTS) break;
+    if (!fitsBudget(jobs.map((j) => j.candidate), c)) continue;
     let reason = "";
     for (let attempt = 0; attempt < 2 && runs < MAX_GRAPH_RUNS; attempt++) {
       runs++;

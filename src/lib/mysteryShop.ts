@@ -8,7 +8,8 @@
  * The network calls are in scripts/mystery-shop.ts.
  *
  * Pilot rules (handover of 11 Dec 2026):
- *   - $2 a job, $5 an agent, $30 for the whole pilot; each agent is shopped twice.
+ *   - $2 a job, $5 an agent, $5 for the whole pilot (cut from $30 on 11 Dec
+ *     2026: 5 agents, cheapest first); each agent is shopped twice.
  *   - Never our own agents or the grader.
  *   - Jobs are harmless: no personal data, nothing sent to real people.
  *   - The switch (repository variable MYSTERY_SHOP) starts off: a dry run pays nothing.
@@ -17,11 +18,11 @@ import { PAY_ADDRESS, PAGES_URL, SITE_URL } from "./links";
 
 export const JOB_MAX_USD = 2;
 export const AGENT_MAX_USD = 5;
-export const PILOT_MAX_USD = 30;
+export const PILOT_MAX_USD = 5;
 /** Each agent is shopped this many times, two weeks apart. */
 export const SHOPS_PER_AGENT = 2;
 /** How many agents the pilot shops. */
-export const PILOT_AGENTS = 10;
+export const PILOT_AGENTS = 5;
 
 /** The task writer graph (docs/graphs/task-writer-graph.md). SERV_TASK_GRAPH_ID overrides it. */
 export const DEFAULT_TASK_GRAPH = "gr_7768a9598996af65";
@@ -405,41 +406,35 @@ export function virtualsCandidate(a: AcpListing, ownWallets: string[] = [], now 
 /* Picking                                                                   */
 /* ------------------------------------------------------------------------ */
 
-/** Best first: the most evidence of real use, then the cheaper one. */
+/** Best first: the cheapest (Rob, 11 Dec 2026: a small $5 pilot), then the most evidence of real use. */
 export function rank(a: Candidate, b: Candidate): number {
-  return b.liveness - a.liveness || a.priceUsd - b.priceUsd || a.name.localeCompare(b.name);
+  return a.priceUsd - b.priceUsd || b.liveness - a.liveness || a.name.localeCompare(b.name);
 }
 
 /**
- * Orders the candidates the pilot would try: one agent per seller, best first,
- * split evenly between the pilot's markets (a short market topped up from
- * the others), kept inside the budget for every shop of every agent.
- * Returns more than `want` so a job the writer refuses can be replaced.
+ * Orders the candidates the pilot would try: one agent per seller, from the
+ * pilot's markets, cheapest first, none dearer than the agent limit across all
+ * its shops. The whole-pilot limit is applied as jobs are written
+ * (`fitsBudget`), so a spare can replace an agent whose job the writer refused.
  */
 export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, markets: Market[] = PILOT_MARKETS): Candidate[] {
   const seen = new Set<string>();
-  const unique = [...cands].sort(rank).filter((c) => {
-    if (!markets.includes(c.market)) return false;
-    const key = `${c.market}:${c.seller}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-  const per = Math.ceil(want / markets.length);
-  const first = markets.flatMap((m) => unique.filter((c) => c.market === m).slice(0, per));
-  const rest = unique.filter((c) => !first.includes(c));
-  const ordered = [...first, ...rest];
-  const out: Candidate[] = [];
-  let committed = 0;
-  for (const c of ordered) {
-    const cost = c.priceUsd * SHOPS_PER_AGENT;
-    if (cost > AGENT_MAX_USD) continue;
-    if (committed + cost > PILOT_MAX_USD) continue;
-    out.push(c);
-    committed += cost;
-    if (out.length >= want + spare) break;
-  }
-  return out;
+  return [...cands]
+    .sort(rank)
+    .filter((c) => {
+      if (!markets.includes(c.market)) return false;
+      if (c.priceUsd * SHOPS_PER_AGENT > AGENT_MAX_USD) return false;
+      const key = `${c.market}:${c.seller}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, want + spare);
+}
+
+/** True when one more agent still fits the whole-pilot limit, every shop counted. */
+export function fitsBudget(picked: { priceUsd: number }[], next: { priceUsd: number }): boolean {
+  return pilotCost([...picked, next]) <= PILOT_MAX_USD + 1e-9;
 }
 
 /** The final pick: the first `want` with a written job, still inside the budget. */

@@ -5,6 +5,7 @@ import {
   JOB_MAX_USD,
   PILOT_MAX_USD,
   isSkip,
+  fitsBudget,
   jobBody,
   jobProblem,
   nearCandidate,
@@ -91,20 +92,17 @@ test("x402 services that are ours, unpaid, unused, risky or too dear are left ou
   assert.equal(reason(x402({ extensions: { bazaar: { info: { input: { method: "GET", queryParams: { symbol: "ETH" } } } } } })), "takes no plain-text request");
 });
 
-test("the shortlist keeps one agent per seller, splits the markets and stays inside the budget", () => {
+test("the shortlist keeps one agent per seller, cheapest first, and the pilot stays inside the budget", () => {
   const mk = (market: "near" | "x402", i: number, price: number, seller = `${market}-s${i}`): Candidate => ({
     market, id: `${market}-${i}`, name: `${market} ${i}`, link: "https://x", seller, priceUsd: price, liveness: 100 - i, livenessLabel: "", whatItDoes: "", suggestedRequest: "",
   });
-  const all = [
-    ...Array.from({ length: 8 }, (_, i) => mk("near", i, 2)),
-    mk("near", 20, 1, "near-s0"), // same seller as near 0
-    ...Array.from({ length: 3 }, (_, i) => mk("x402", i, 1.5)),
-  ];
-  const list = shortlist(all, 10, 4, ["near", "x402"]);
-  assert.equal(list.filter((c) => c.seller === "near-s0").length, 1, "one per seller");
-  assert.equal(list.slice(0, 5).every((c) => c.market === "near"), true);
-  assert.equal(list.slice(5, 8).every((c) => c.market === "x402"), true, "x402 has only 3, so NEAR fills the rest");
-  assert.ok(pilotCost(list) <= PILOT_MAX_USD);
+  const all = [mk("near", 0, 2), mk("near", 1, 0.5), mk("near", 2, 0.1, "near-s1"), mk("x402", 0, 0.15), mk("x402", 1, 3)];
+  const list = shortlist(all, 5, 10, ["near", "x402"]);
+  assert.deepEqual(list.map((c) => c.id), ["near-2", "x402-0", "near-0"], "cheapest first, one per seller, none over the agent limit");
+  const picked: Candidate[] = [];
+  for (const c of list) if (fitsBudget(picked, c)) picked.push(c);
+  assert.ok(pilotCost(picked) <= PILOT_MAX_USD);
+  assert.equal(fitsBudget([mk("near", 5, 2)], mk("near", 6, 1)), false, "$4 + $2 is over $5");
   for (const c of list) assert.ok(c.priceUsd <= JOB_MAX_USD && c.priceUsd * 2 <= AGENT_MAX_USD);
 });
 
