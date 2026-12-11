@@ -41,6 +41,12 @@ export interface AgentConfig {
   /** Agents regraded on a schedule by .github/workflows/weekly-grade.yml (monthly since Dec 2026; "weekly" kept for old data). */
   schedule?: "weekly" | "monthly";
   /**
+   * Set when the rating is withdrawn: the agent can no longer be reached, so its grade can't be
+   * checked again. The report stays public, marked withdrawn, but the agent leaves rankings,
+   * lookups, Trust Check, who's best and re-ratings (src/lib/data.ts ratedAgents).
+   */
+  withdrawn?: { date: string; reason: string };
+  /**
    * The agent's own Concordium Agent Registry badge (base58 CIS-2 token
    * address), when it has one. Its grade is written on-chain against it.
    */

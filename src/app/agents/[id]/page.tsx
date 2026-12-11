@@ -21,6 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const agent = loadAgents().find((a) => a.id === id);
   const run = agent ? latestRun(loadReport(agent.id)) : null;
   if (!agent) return { title: "Agent Report Card" };
+  if (agent.withdrawn) {
+    const title = `${agent.name}: rating withdrawn · Agent Report Card`;
+    const description = `${agent.name}'s rating was withdrawn on ${agent.withdrawn.date}: ${agent.withdrawn.reason}`;
+    return { title, description, robots: { index: false }, alternates: { canonical: `${SITE_URL}/agents/${agent.id}/` } };
+  }
   const title = `${agent.name}: ${run?.grade ?? "not graded"} · Agent Report Card`;
   const description = run?.grade
     ? `${agent.name} scored ${run.score}/100 (${run.grade}) on ${run.tasks.length} real tasks, judged independently on Reppo and checked by SERV Reasoning. See every answer and critique.`
@@ -55,8 +60,15 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
     <main>
       <p><Link href="/" className="back">← All agents</Link></p>
 
+      {agent.withdrawn && (
+        <div className="withdrawn-note" role="note">
+          <b>Rating withdrawn on {new Date(agent.withdrawn.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</b> {agent.withdrawn.reason} The last grade below is kept as a record only.
+          It is not a current rating, and the agent is left out of rankings and lookups.
+        </div>
+      )}
+
       <section className="agent-hero">
-        <GradeRing grade={run?.grade ?? null} score={run?.score ?? null} size={132} />
+        <GradeRing grade={agent.withdrawn ? null : run?.grade ?? null} score={agent.withdrawn ? null : run?.score ?? null} size={132} />
         <div>
           <div className="kicker">Report card</div>
           <h1>{agent.name}</h1>

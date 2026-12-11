@@ -15,7 +15,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { latestRun, loadAgents, loadReport } from "../src/lib/data";
+import { latestRun, loadAgents, loadReport, ratedAgents } from "../src/lib/data";
 import {
   ARC_BADGE,
   ARC_CARD_URL,
@@ -132,7 +132,7 @@ async function anchor(ids: string[]) {
     console.log("Concordium is switched off (CONCORDIUM_ENABLED isn't 1), so no grades were written on-chain.");
     return;
   }
-  const agents = loadAgents();
+  const agents = ratedAgents();
   const picked: AgentConfig[] = ids.includes("--all") || ids.length === 0 ? agents : agents.filter((a) => ids.includes(a.id));
   const data = loadCcd();
   let written = 0;
@@ -198,7 +198,7 @@ async function status() {
   const badge = await checkBadge(ARC_BADGE);
   console.log(`Agent Report Card: agent ${ARC_TOKEN_ID}, badge ${ARC_BADGE}, verified=${badge.verified} (${badgeCheckUrl(ARC_BADGE)})`);
   const data = loadCcd();
-  const behind = loadAgents().filter((a) => {
+  const behind = ratedAgents().filter((a) => {
     const run = latestRun(loadReport(a.id));
     return run && run.grade && !run.provisional && !anchorFor(a.id, run, data);
   });

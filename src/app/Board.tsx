@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { latestRun, loadAgents, loadReport } from "@/lib/data";
+import { latestRun, loadReport, ratedAgents } from "@/lib/data";
 import { CATEGORIES, categoryOf, type CategoryId } from "@/lib/categories";
 import type { AgentConfig, GradingRun } from "@/lib/types";
 import { GradeRing } from "./GradeBox";
@@ -8,7 +8,7 @@ export interface BoardRow { agent: AgentConfig; run: GradingRun | null }
 
 /** Every agent with its latest run, best score first, optionally only one category. */
 export function boardRows(category?: CategoryId): BoardRow[] {
-  return loadAgents()
+  return ratedAgents()
     .filter((agent) => !category || categoryOf(agent) === category)
     .map((agent) => ({ agent, run: latestRun(loadReport(agent.id)) }))
     .sort((a, b) => (b.run?.score ?? -1) - (a.run?.score ?? -1));
@@ -84,7 +84,7 @@ export function Board({ rows }: { rows: BoardRow[] }) {
 
 /** Links to each category's leaderboard, with how many agents are in it. */
 export function CategoryTabs({ current }: { current?: CategoryId }) {
-  const all = loadAgents();
+  const all = ratedAgents();
   return (
     <nav className="cat-tabs" aria-label="Leaderboard by category">
       <Link href="/#leaderboard" className={current ? "" : "on"}>All <span className="mono">{all.length}</span></Link>

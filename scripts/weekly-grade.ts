@@ -17,7 +17,7 @@
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { loadAgents, loadReport, saveReport } from "../src/lib/data";
+import { loadReport, ratedAgents, saveReport } from "../src/lib/data";
 import { SITE_URL } from "../src/lib/links";
 import type { AgentConfig, GradingRun } from "../src/lib/types";
 
@@ -92,7 +92,7 @@ function setOutput(name: string, value: string): void {
 async function main() {
   const checkOnly = process.argv.includes("--check");
   const finish = process.argv.includes("--finish");
-  const agents = loadAgents().filter((a) => a.schedule);
+  const agents = ratedAgents().filter((a) => a.schedule);
   if (agents.length === 0) {
     console.log("No agents are marked for scheduled grading.");
     return;

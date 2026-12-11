@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { latestRun, loadAgents, loadReport } from "@/lib/data";
+import { latestRun, ratedAgents, loadReport } from "@/lib/data";
 import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, PAIR_FIRST_FROM, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
 import type { AgentConfig, Grade, TaskResult } from "@/lib/types";
 import { taskWording } from "@/lib/types";
@@ -16,7 +16,7 @@ interface Example { agent: AgentConfig; task: TaskResult; prompt: string; reppo:
 /** Every finished task from the latest grades, with both judges' scores. */
 function scoredTasks(): Example[] {
   const out: Example[] = [];
-  for (const agent of loadAgents()) {
+  for (const agent of ratedAgents()) {
     const run = latestRun(loadReport(agent.id));
     for (const t of run?.tasks ?? []) {
       const g = judgeGap(t);
