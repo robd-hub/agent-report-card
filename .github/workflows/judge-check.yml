@@ -1,0 +1,80 @@
+# The judge check (scripts/judge-check.ts): the two cheap judges score the
+# planted-error set in data/judge-check/set.json, to measure how many flaws
+# they catch and how many clean answers they wrongly fail.
+#
+# Cost: two SERV calls per answer (150 answers, 300 calls), estimated at a few
+# US dollars and stopped at the budget. It never calls Reppo and never
+# changes a grade.
+#
+# By hand: Actions, "Judge check", Run workflow ("dry" only prints the
+# estimate). Quarterly: 03:00 UTC on 2 January, April, July and October, but
+# only once the repository variable JUDGE_CHECK_QUARTERLY is set to 1.
+# A full run saves data/judge-check/ to the branch it ran on.
+name: Judge check
+
+on:
+  schedule:
+    - cron: "0 3 2 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry (free, estimate only) or live (spends SERV)"
+        type: choice
+        options: [dry, live]
+        default: dry
+      limit:
+        description: "Judge only the first N answers (blank for all; a part run is saved as a trial)"
+        type: string
+        default: ""
+      budget:
+        description: "Stop when the estimated SERV spend reaches this many US dollars"
+        type: string
+        default: "6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: judge-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || vars.JUDGE_CHECK_QUARTERLY == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Judge check
+        env:
+          MODE: ${{ inputs.mode || 'live' }}
+          LIMIT: ${{ inputs.limit }}
+          BUDGET: ${{ inputs.budget || '6' }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          SERV_MODEL: ${{ vars.SERV_MODEL }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+        run: |
+          set -o pipefail
+          ARGS=(--max-usd "$BUDGET")
+          [ "$MODE" = "live" ] && ARGS+=(--live)
+          [ -n "$LIMIT" ] && ARGS+=(--limit "$LIMIT")
+          npm run judge-check -- "${ARGS[@]}" | tee "$RUNNER_TEMP/judge-check.txt"
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; tail -n 40 "$RUNNER_TEMP/judge-check.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the result
+        if: (inputs.mode || 'live') == 'live'
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/judge-check/
+          git diff --cached --quiet && exit 0
+          git commit -m "Judge check $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1

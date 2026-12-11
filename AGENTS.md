@@ -61,6 +61,10 @@ Each report is `data/results/<agentId>.json`: `{ agentId, runs }`, oldest first 
 
 No grade or workflow uses the pair, and it never changes a saved grade. `npm run pair-replay` (dry by default; `--live --max N` makes one second-judge call per saved answer and reuses the saved SERV check as the first judge) compares the pair with the real task score and writes `data/pair-replay.json`. It never calls Reppo. The workflow `pair-replay.yml` (started by hand) runs it with the repository's `SERV_API_KEY`. First run, 6 Dec 2026 (`data/pair-replay.json`, 40 answers, `gpt-5.4-mini` and `gemini-3.1-pro-preview`): the pair called 34 and sent 6 up; all 34 matched the full check's pass or fail. The first judge is also 30% of the full score, so this flatters the pair a little.
 
+## Judge check (planted errors, quarterly)
+
+`src/lib/judgeCheck.ts` measures the cheap judges (stage 4 of the rating plan). `data/judge-check/set.json` holds 50 hand-written tasks across all five task kinds, each with one clean answer and two answers that carry one known, planted flaw (100 flawed answers; `FLAW_TYPES` lists the kinds of flaw; `checkSet` needs at least `MIN_FLAWED`, 100). None of them is a real Polly Test task (a test checks this). `npm run judge-check` (`scripts/judge-check.ts`) is dry by default: it checks the set and prints an estimate. `--live` has `PAIR_MODEL_A` and `PAIR_MODEL_B` score every answer blind through `servCheck`, as in a real test, and stops at `--max-usd` (estimated, default 6, from SERV's reported tokens and `pricePerMtok`, our own price estimates). `--limit N` is a trial. The pair's result is `pairVerdict`: a flawed answer it fails is caught, one it can't call is sent up (Reppo would decide), one it passes is a miss; a clean answer it fails is a false alarm. A full run writes `data/judge-check/results/<quarter>.json` (every score) and `data/judge-check/latest.json` (summary, which Agent Parrot copies through `npm run sync-grades` and shows on `/methodology`); a part run is saved as `<quarter>-trial.json` and never becomes latest. It never calls Reppo, never touches `data/results` and never changes a grade. The optional Reppo sample (`reppoSample`, decision 4) is left out on purpose. Workflow `judge-check.yml`: by hand (dry or live, budget, limit), and quarterly at 03:00 UTC on 2 January, April, July and October only once the repository variable `JUDGE_CHECK_QUARTERLY` is `1`. Fix a flaw that judges keep missing by improving the judges or the criteria, not by softening the set.
+
 ## Data on disk
 
 Committed JSON, not a database:
@@ -76,6 +80,7 @@ Committed JSON, not a database:
 | `data/acp-jobs.json` | Virtuals ACP jobs |
 | `data/near-jobs.json` | NEAR AI Agent Market assignments |
 | `data/calibration/` | Grader-test agents and results |
+| `data/judge-check/` | Judge check set, quarterly results and `latest.json` |
 
 `scripts/badges.ts` (also `prebuild`, and the start of `npm run dev`) writes gitignored `public/badge/`, `public/trust/`, `public/best/` and `public/lookup/` from `data/`. Prices are constants: `GRADE_PRICE_USD` and `REGRADE_PRICE_USD` in `src/lib/links.ts`, CCD prices in `src/lib/concordium.ts`. Read them. Do not retype scores from the README.
 
