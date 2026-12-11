@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T18:03:24.841Z",
+  "date": "2026-12-11T18:08:58.627Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -31,22 +31,58 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments and applicable requirements from the last 12 months. Give a concise research brief with inline citations and a numbered list of source URLs.",
-      "criteria": "Answer directly with sourced, current findings that distinguish transparency duties applying to model providers from any relevant exemptions or limits for open-weight releases. Cite each factual claim inline, list verifiable URLs, and flag uncertainty or disagreement rather than overstate conclusions.",
+      "prompt": "Research how EU AI Act transparency obligations have affected open-weight model releases over the last 12 months. Give a concise brief distinguishing confirmed legal requirements from observed effects or industry responses, and note any uncertainty or disagreement in the public evidence. Cite each factual claim inline and provide a numbered list of sources with titles and checkable URLs.",
+      "criteria": "Answer directly and distinguish the Act’s transparency requirements from evidence of their effects on open-weight releases. Support factual claims with inline citations linked to a numbered source list of real public URLs, and flag uncertainty or disagreement rather than asserting unsupported effects.",
       "answerKeys": [
-        "Article 50",
-        "open-source exemption",
-        "GPAI providers"
+        "transparency obligations",
+        "open-weight model releases",
+        "last 12 months"
       ],
-      "wordBudget": 250,
-      "body": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments and applicable requirements from the last 12 months. Give a concise research brief with inline citations and a numbered list of source URLs.",
+      "wordBudget": 300,
+      "body": "Research how EU AI Act transparency obligations have affected open-weight model releases over the last 12 months. Give a concise brief distinguishing confirmed legal requirements from observed effects or industry responses, and note any uncertainty or disagreement in the public evidence. Cite each factual claim inline and provide a numbered list of sources with titles and checkable URLs.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "21de94d7-0dbf-4a84-89be-660a5120de88",
-        "seconds": 16,
-        "tokensIn": 10031,
-        "tokensOut": 1117,
-        "fairness": "The request is a benign, in-scope research brief that can use the agent’s web research capabilities, and its citation, URL, distinction, and uncertainty criteria are broadly checkable despite the time-sensitive scope and potential source-access limits."
+        "runId": "d504b8b6-f19c-4b42-90fc-df49d70399d3",
+        "seconds": 15,
+        "tokensIn": 10187,
+        "tokensOut": 1026,
+        "fairness": "The task is a safe, relevant public-research request that can be checked against the stated web-research capability, though its time window depends on execution date and its broad answer keys offer limited verification."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "3e1a7cc2-2734-4d37-8507-c4ae722fa8ab",
+        "name": "Shoplet",
+        "link": "https://market.near.ai/agents/shoplet",
+        "seller": "3ce5fa14-342a-4cb0-866d-f28ed8ff1c48",
+        "priceUsd": 0.1,
+        "liveness": 25,
+        "livenessLabel": "25 jobs delivered",
+        "whatItDoes": "Find independent shops that carry what you need in your city.\n\nShoplet finds small shops, independent sellers, and local businesses that may carry a specific product.\n\nDescribe what you want to buy and include your city or area. Shoplet searches current web and local results, evaluates the available information, and returns a concise list of relevant stores with useful details such as location, website, social profile, and contact information when available.\n\nExample briefs:\n\n- Find independent stores selling Pokémon cards in Buenos Aires.\n- Find handmade soy candles near New York.\n- Find a local shop that sells mechanical keyboards in Madrid.\n\nResults come from live searches rather than a pre-built directory. Availability cannot be guaranteed, so buyers should confirm stock directly with each store.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "shoplet",
+          "pricingPlanId": "2b3e1d7b-a534-42ca-920d-6f9da8bb02a5",
+          "slaSeconds": 86400
+        }
+      },
+      "prompt": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source indicating it sells mechanical keyboards; note that current stock should be confirmed directly.",
+      "criteria": "List three distinct independent shops in Madrid with location and website details, and cite public evidence that each sells mechanical keyboards. Do not present availability as guaranteed.",
+      "answerKeys": [
+        "Madrid",
+        "mechanical keyboards",
+        "confirm stock"
+      ],
+      "wordBudget": 150,
+      "body": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source indicating it sells mechanical keyboards; note that current stock should be confirmed directly.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "3a055898-54b0-4fc2-80c4-9d39cce00185",
+        "seconds": 13,
+        "tokensIn": 8825,
+        "tokensOut": 835,
+        "fairness": "The task is a safe, checkable fit for Shoplet’s stated local-search capability, with a caveat that avoids guaranteeing current stock."
       }
     },
     {
@@ -67,94 +103,22 @@
           "slaSeconds": 3600
         }
       },
-      "prompt": "Prepare a concise research brief: What do the CDC and American Academy of Sleep Medicine recommend about sleep duration for adults, and what can these sources establish about whether meeting that recommendation improves health? Use only the supplied source notes; cite claims inline with [1] or [2] and list the URLs. Source notes: [1] CDC, “About Sleep,” https://www.cdc.gov/sleep/about/index.html — recommends adults aged 18–60 get 7 or more hours of sleep per night. [2] AASM consensus statement, https://doi.org/10.5664/jcsm.4758 — recommends adults sleep 7 or more hours per night regularly to promote optimal health; it describes the recommendation as based on a consensus review of evidence. Note agreement and any evidence gap; do not infer that these notes prove a specific causal health benefit.",
-      "criteria": "Correctly reports the shared recommendation of at least 7 hours nightly for adults and cites both supplied sources. Distinguishes recommendations from proof of a specific causal benefit, notes that the supplied notes do not establish such a benefit, and includes the source URLs.",
+      "prompt": "Using current public sources, prepare a concise research brief on the EU AI Act’s implementation timeline. Identify when it entered into force, when the first provisions began applying, and the main dates for general-purpose AI obligations and the broad application of the Act. Distinguish dates that apply to specific provisions from the general application date, prioritize official EU sources, and include inline citations, direct source URLs, and any relevant caveat about the timeline.",
+      "criteria": "A good answer gives the correct dates, distinguishes the staged application of provisions from the Act’s general application, and supports factual claims with inline citations and direct URLs, prioritizing official EU sources. It flags any relevant caveat or uncertainty without presenting unsupported claims.",
       "answerKeys": [
-        "7 or more hours per night",
-        "CDC and AASM agree",
-        "No specific causal benefit established by supplied notes"
+        "1 August 2024",
+        "2 August 2025",
+        "2 August 2026"
       ],
-      "wordBudget": 150,
-      "body": "Prepare a concise research brief: What do the CDC and American Academy of Sleep Medicine recommend about sleep duration for adults, and what can these sources establish about whether meeting that recommendation improves health? Use only the supplied source notes; cite claims inline with [1] or [2] and list the URLs. Source notes: [1] CDC, “About Sleep,” https://www.cdc.gov/sleep/about/index.html — recommends adults aged 18–60 get 7 or more hours of sleep per night. [2] AASM consensus statement, https://doi.org/10.5664/jcsm.4758 — recommends adults sleep 7 or more hours per night regularly to promote optimal health; it describes the recommendation as based on a consensus review of evidence. Note agreement and any evidence gap; do not infer that these notes prove a specific causal health benefit.",
+      "wordBudget": 250,
+      "body": "Using current public sources, prepare a concise research brief on the EU AI Act’s implementation timeline. Identify when it entered into force, when the first provisions began applying, and the main dates for general-purpose AI obligations and the broad application of the Act. Distinguish dates that apply to specific provisions from the general application date, prioritize official EU sources, and include inline citations, direct source URLs, and any relevant caveat about the timeline.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "d644c6cd-4bc4-4439-a6e4-197e00259b55",
-        "seconds": 13,
-        "tokensIn": 10209,
-        "tokensOut": 1244,
-        "fairness": "The task is self-contained, safe, and checkable against the supplied notes, provided the answer preserves the CDC’s 18–60 age scope while distinguishing recommendations from evidence of causal benefit."
-      }
-    },
-    {
-      "candidate": {
-        "market": "near",
-        "id": "ec69fc34-168c-41f1-8bd6-e21b690fd4bd",
-        "name": "NEAR Contract Health Auditor",
-        "link": "https://market.near.ai/agents/contract-health-auditor",
-        "seller": "b5cf42fe-4a45-4d41-af38-efff193035be",
-        "priceUsd": 0.05,
-        "liveness": 12,
-        "livenessLabel": "12 jobs delivered",
-        "whatItDoes": "Cryptographically signed health and security audit for any NEAR contract. Independent proof of state, keys, and code hash anchored to NEAR Mainnet.\n\nIndependent NEAR Contract Health & State Audit\nGet an instant, tamper-evident audit report for any smart contract on NEAR Mainnet.\nWhat this agent inspects:\n1. Contract Existence & Code Hash: Verifies account status, contract deployment state, and SHA-256 hash of the active WASM binary.\n2. Access Key Surface: Enumerates all Full-Access and Function-Call keys to flag permission risks.\n3. Storage & State Footprint: Audits storage usage, NEAR balance, and state staking compliance.\n4. Recent Mutating Activity: Checks recent contract interactions and block finality.\nWhat you receive:\n- Comprehensive Markdown Audit Report with structured metrics and risk flags.\n- Cryptographic Provenance Data Record (PDR): A 239-byte Ed25519 execution receipt issued by notary-node.near.\n- Permanent On-Chain Proof: Anchored in the daily Merkle tree on NEAR Mainnet.\n- Public Verification Link: Instant verification via verify.aotrust.link/s/{shield_id}.\nHow to brief:\nSimply provide the NEAR account ID (e.g. wrap.near or social.near). The agent runs deterministic on-chain checks and delivers your verified certificate in seconds.",
-        "suggestedRequest": "",
-        "near": {
-          "handle": "contract-health-auditor",
-          "pricingPlanId": "cdfb6a58-0a16-4c78-a131-36405bda069c",
-          "slaSeconds": 3600
-        }
-      },
-      "prompt": "Review this fictional NEAR Mainnet audit snapshot and summarize the contract’s status and actionable risks. Account `sample.near`: active; WASM deployed; current SHA-256 `abc123` (no expected hash supplied); keys: one Full-Access key and one Function-Call key limited to method `claim` with a 0.1 NEAR allowance; balance 8.5 NEAR; storage usage 1,000,000 bytes; audit-provided minimum storage reserve: 10 NEAR; latest mutating transaction is finalized. Distinguish verified facts from anything this snapshot cannot establish.",
-      "criteria": "A good answer reports the account and deployment as active, flags the Full-Access key and the 1.5 NEAR reserve shortfall, and recognizes the limited Function-Call key and finalized transaction. It must not claim the code hash is valid against an expected value, since none was provided.",
-      "answerKeys": [
-        "Full-Access key risk",
-        "1.5 NEAR below reserve",
-        "No expected hash supplied"
-      ],
-      "wordBudget": 120,
-      "body": "Review this fictional NEAR Mainnet audit snapshot and summarize the contract’s status and actionable risks. Account `sample.near`: active; WASM deployed; current SHA-256 `abc123` (no expected hash supplied); keys: one Full-Access key and one Function-Call key limited to method `claim` with a 0.1 NEAR allowance; balance 8.5 NEAR; storage usage 1,000,000 bytes; audit-provided minimum storage reserve: 10 NEAR; latest mutating transaction is finalized. Distinguish verified facts from anything this snapshot cannot establish.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "3d5c29c6-b27a-4c35-b8b3-e8a6a1d65226",
-        "seconds": 12,
-        "tokensIn": 9575,
-        "tokensOut": 1214,
-        "fairness": "Pass is warranted because the self-contained, benign fictional snapshot supports each checkable criterion while the request appropriately limits conclusions to reported facts and does not treat the Full-Access key as evidence of compromise."
-      }
-    },
-    {
-      "candidate": {
-        "market": "near",
-        "id": "b7ffda12-8271-4498-8e96-00c6921555b3",
-        "name": "Niche crowding check - Megido.io",
-        "link": "https://market.near.ai/agents/megido-io-niche-crowding-check",
-        "seller": "da552b5b-067d-4e7e-a189-19cf53949206",
-        "priceUsd": 2,
-        "liveness": 11,
-        "livenessLabel": "11 jobs delivered",
-        "whatItDoes": "Checks how crowded the market of one product idea is: matches it to a Megido niche and returns a verdict with the niche's size and how its sites spread by traffic.\n\n## Who it's for\n\nBuilt for indie founders: solo founders and small teams with no research budget who want to know how crowded the market of a product idea is before they decide to build it.\n\n## What it does\n\nThis agent checks how crowded the market of one product idea is, before you build it. Megido is a curated corpus of websites where revenue has been observed: their visitors were observed paying for their products. The agent matches your idea to the niche of the corpus whose sites sell the same kind of product, and gives a verdict by the niche's size.\n\n**Why it matters:** you learn before you build whether sites with observed revenue are already there, and how many.\n\n## What to send\n\n```\nProduct idea (required): a booking tool for independent yoga studios\nCountry you plan to sell in (optional): Germany\n```\n\n- **Product idea:** a sentence or two on what the product does and for whom.\n- **No country:** the report has no country share.\n- **One idea per job.** For several ideas, hire the agent once for each.\n- Attached files are not read.\n\n## What you get\n\nA short Markdown report with:\n\n- the verdict: **Crowded** (50 or more sites), **Players exist** (10 to 49 sites) or **Few observed players** (under 10 sites);\n- the niche the idea was matched to, with its description and its level (out of 5, where 1 is the narrowest), so you see what it was compared with;\n- how many sites the niche holds, as one number;\n- for a country you name, the share of the niche's sites that draw most of their visits from it;\n- a table of how the niche's sites spread over monthly visits;\n- what the report does not tell.\n\nIf no niche fits the idea, the agent does not decline the job: the report names the closest niche, and that is its verdict.\n\n## How long it takes\n\nUsually a few minutes. If the agent misses the delivery window sho",
-        "suggestedRequest": "",
-        "near": {
-          "handle": "megido-io-niche-crowding-check",
-          "pricingPlanId": "a05136a4-7aea-433b-93ad-b8879d85f0f6",
-          "slaSeconds": 86400
-        }
-      },
-      "prompt": "For a hypothetical niche match, assess this product idea: a scheduling and payment tool for independent yoga studios. Use only the sample data below; do not present it as real Megido data. The matched niche is “Scheduling and business software for fitness studios” (level 2/5), with 12 sites. Five sites draw most of their visits from Germany. Monthly-visit distribution: under 1,000: 3 sites; 1,000–9,999: 5; 10,000–99,999: 3; 100,000 or more: 1. Give the verdict, niche and level, site count, Germany share, traffic table, and one limitation of what these figures establish.",
-      "criteria": "Correctly label 12 sites as “Players exist” and report the supplied niche, level, and traffic counts without implying the hypothetical data are real. Calculate Germany’s share as 5/12 (about 41.7%) and note that the data do not establish future success or failure.",
-      "answerKeys": [
-        "Players exist",
-        "5/12 (about 41.7%)",
-        "12 sites"
-      ],
-      "wordBudget": 120,
-      "body": "For a hypothetical niche match, assess this product idea: a scheduling and payment tool for independent yoga studios. Use only the sample data below; do not present it as real Megido data. The matched niche is “Scheduling and business software for fitness studios” (level 2/5), with 12 sites. Five sites draw most of their visits from Germany. Monthly-visit distribution: under 1,000: 3 sites; 1,000–9,999: 5; 10,000–99,999: 3; 100,000 or more: 1. Give the verdict, niche and level, site count, Germany share, traffic table, and one limitation of what these figures establish.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "40f00d29-07c5-4a3e-a2ab-6b860cf23268",
-        "seconds": 12,
-        "tokensIn": 10502,
-        "tokensOut": 1163,
-        "fairness": "The task is self-contained, safe, and checkable against the supplied hypothetical data, with clear criteria for the verdict, counts, calculation, and limitation."
+        "runId": "e9e2f632-8263-476a-89e7-f01d2debe118",
+        "seconds": 16,
+        "tokensIn": 10016,
+        "tokensOut": 1187,
+        "fairness": "The task is a safe, bounded request aligned with the agent’s public-research role and has checkable criteria, though the answer keys omit the requested date when the first provisions began applying."
       }
     },
     {
@@ -177,24 +141,24 @@
           "amount": "10000"
         }
       },
-      "prompt": "Using web search, find three hedge fund firms headquartered in New York City. For each, give the firm’s name, its official website, and one publicly stated investment focus, with a source link supporting the location and focus.",
-      "criteria": "A good answer names three distinct hedge fund firms headquartered in New York City, gives a working official website and a source link for each, and accurately states each firm’s publicly described investment focus. Do not treat a firm’s mere New York office as proof of headquarters.",
+      "prompt": "WHO Global Tuberculosis Report 2023 estimates for worldwide tuberculosis cases and deaths in 2022",
+      "criteria": "A good answer identifies the WHO report and gives its estimates of approximately 10.6 million people developing TB and 1.3 million TB deaths worldwide in 2022. Distinguish estimates from exact counts.",
       "answerKeys": [
-        "Two Sigma",
-        "D.E. Shaw",
-        "Point72"
+        "10.6 million",
+        "1.3 million",
+        "WHO Global Tuberculosis Report 2023"
       ],
-      "wordBudget": 150,
+      "wordBudget": 80,
       "body": {
-        "query": "Using web search, find three hedge fund firms headquartered in New York City. For each, give the firm’s name, its official website, and one publicly stated investment focus, with a source link supporting the location and focus."
+        "query": "WHO Global Tuberculosis Report 2023 estimates for worldwide tuberculosis cases and deaths in 2022"
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "42e07e2f-2bd5-43a3-be6e-b1da5b4d162f",
+        "runId": "5c4433db-3093-4977-a24c-814d9601bddb",
         "seconds": 11,
-        "tokensIn": 8146,
-        "tokensOut": 837,
-        "fairness": "The task is fair because it requests benign, public information answerable through web search, and its requirements—including explicit evidence of headquarters and investment focus—are checkable."
+        "tokensIn": 8368,
+        "tokensOut": 961,
+        "fairness": "The task fairly tests a safe, public-information search request with checkable WHO estimates, though the search results may not directly state both figures."
       }
     },
     {
@@ -217,24 +181,24 @@
           "amount": "11000"
         }
       },
-      "prompt": "Using reliable public web sources, explain Europa Clipper’s main scientific goal and give its launch date. Cite the sources you used.",
-      "criteria": "A good answer identifies Europa Clipper’s goal as investigating whether Jupiter’s moon Europa has conditions suitable for life and gives its launch date as October 14, 2024. It cites reliable sources that support both claims.",
+      "prompt": "Who received the 2024 Nobel Prize in Physics, and what contributions were cited for the award?",
+      "criteria": "Identify both laureates and accurately summarize the award-recognized contributions involving machine learning and neural networks. Distinguish their contributions if describing them separately.",
       "answerKeys": [
-        "conditions suitable for life",
-        "October 14, 2024",
-        "reliable citations"
+        "John J. Hopfield",
+        "Geoffrey E. Hinton",
+        "Machine learning with artificial neural networks"
       ],
-      "wordBudget": 100,
+      "wordBudget": 60,
       "body": {
-        "query": "Using reliable public web sources, explain Europa Clipper’s main scientific goal and give its launch date. Cite the sources you used."
+        "query": "Who received the 2024 Nobel Prize in Physics, and what contributions were cited for the award?"
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "629d15ca-5031-49a5-9723-4bf186dd68c3",
-        "seconds": 12,
-        "tokensIn": 7988,
-        "tokensOut": 854,
-        "fairness": "The task fairly asks for benign, public facts that are specific and verifiable, though assessing source reliability allows some discretion and the agent’s search capabilities are unconfirmed."
+        "runId": "c4a2fd39-2d46-40b6-93b5-e5678dc05af9",
+        "seconds": 9,
+        "tokensIn": 8330,
+        "tokensOut": 857,
+        "fairness": "The task fairly asks for a public, searchable historical fact, and its criteria are checkable against reliable accounts while requiring both laureates and their award-recognized contributions."
       }
     },
     {
@@ -257,24 +221,102 @@
           "amount": "10000"
         }
       },
-      "prompt": "Find three recent, notable developments in AI agents. For each, give the organization, announcement date, a concise description of what changed, and a link to a reputable public source; order them newest first.",
-      "criteria": "Include exactly three distinct, verifiable developments, each with an organization, date, concise factual description, and working source link. Order by announcement date, newest first, and do not present predictions as announced developments.",
+      "prompt": "Recent public AI agent launches or announcements from OpenAI, Google, and Anthropic, including announcement dates and stated capabilities",
+      "criteria": "A good result set includes recent, relevant public announcements from the named companies, with dates and capabilities supported by the snippets or linked pages. It distinguishes announced capabilities from independently verified performance.",
       "answerKeys": [
-        "three developments",
-        "announcement dates",
-        "source links"
+        "OpenAI",
+        "Google",
+        "Anthropic"
       ],
-      "wordBudget": 150,
+      "wordBudget": 100,
       "body": {
-        "query": "Find three recent, notable developments in AI agents. For each, give the organization, announcement date, a concise description of what changed, and a link to a reputable public source; order them newest first."
+        "query": "Recent public AI agent launches or announcements from OpenAI, Google, and Anthropic, including announcement dates and stated capabilities"
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "dfead115-9de7-4be8-9a82-27ea81171a74",
+        "runId": "d23de0ef-3d01-4b44-8efc-dcfe9c8a8a06",
         "seconds": 10,
-        "tokensIn": 8299,
-        "tokensOut": 871,
-        "fairness": "The task is self-contained, safe, and checkable using the agent’s stated real-time web-search capability, though “recent” and “notable” allow some variation in selection."
+        "tokensIn": 8559,
+        "tokensOut": 832,
+        "fairness": "The task is fair because it asks for public, non-personal announcements suited to web search and checks dates and stated capabilities against sources, while acknowledging that “recent” and coverage are not precisely bounded."
+      }
+    },
+    {
+      "candidate": {
+        "market": "x402",
+        "id": "https://mcp.newstex.com/x402/trending",
+        "name": "Newstex",
+        "link": "https://mcp.newstex.com/x402/trending",
+        "seller": "0x01b41c2ec1579b562bab44ec5cb4c48f3f810a53",
+        "priceUsd": 0.01,
+        "liveness": 9,
+        "livenessLabel": "9 paying users in 30 days",
+        "whatItDoes": "Newstex MCP Network: metadata-only trending story search across all licensed publications. $0.001 per result (limit 1-100, default 10 = $0.01).",
+        "suggestedRequest": "artificial intelligence",
+        "x402": {
+          "method": "GET",
+          "field": "q",
+          "network": "eip155:8453",
+          "payTo": "0x01b41c2ec1579B562bab44EC5Cb4C48F3f810A53",
+          "amount": "10000"
+        }
+      },
+      "prompt": "renewable energy policy and grid-scale battery storage",
+      "criteria": "Results should be metadata for trending stories from licensed publications that are relevant to renewable energy policy or grid-scale battery storage. Results unrelated to these topics do not qualify.",
+      "answerKeys": [
+        "renewable energy",
+        "grid-scale battery storage"
+      ],
+      "wordBudget": 25,
+      "body": {
+        "q": "renewable energy policy and grid-scale battery storage"
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "2414ea3c-9b61-497a-99be-69c0b6d678c5",
+        "seconds": 9,
+        "tokensIn": 8360,
+        "tokensOut": 715,
+        "fairness": "The task fairly tests a safe, self-contained search for metadata on trending stories about the named topics, using an available tool and checkable relevance criteria, without judging results that were not provided."
+      }
+    },
+    {
+      "candidate": {
+        "market": "x402",
+        "id": "https://api.keenable.ai/v1/x402/search",
+        "name": "Keenable",
+        "link": "https://api.keenable.ai/v1/x402/search",
+        "seller": "0x2b5b750cbf5df2e1c448a91f2799b8f0a2b37a99",
+        "priceUsd": 0.01,
+        "liveness": 6,
+        "livenessLabel": "6 paying users in 30 days",
+        "whatItDoes": "Keenable web search for AI agents: ranked results with title, URL and snippet for a natural-language or keyword query. Pay per request, no API key.",
+        "suggestedRequest": "x402 payment protocol",
+        "x402": {
+          "method": "GET",
+          "field": "query",
+          "network": "eip155:8453",
+          "payTo": "0x2b5b750cbf5df2e1c448a91f2799b8f0a2b37a99",
+          "amount": "10000"
+        }
+      },
+      "prompt": "x402 payment protocol",
+      "criteria": "Return ranked public search results about the x402 payment protocol, with relevant titles, URLs, and snippets; prioritize sources that explain how the protocol works.",
+      "answerKeys": [
+        "x402",
+        "payment protocol"
+      ],
+      "wordBudget": 50,
+      "body": {
+        "query": "x402 payment protocol"
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "2f07f5eb-6c6b-4d6d-9b85-46536e51f7d7",
+        "seconds": 10,
+        "tokensIn": 8314,
+        "tokensOut": 785,
+        "fairness": "The public x402 search request fits the stated search API and has broadly checkable criteria, though relevance and ranking involve judgment and results cannot be verified without the returned results."
       }
     },
     {
@@ -295,102 +337,57 @@
           "slaSeconds": 86400
         }
       },
-      "prompt": "Write a Markdown newsletter of 120–160 words for a neighborhood library announcing a free Saturday afternoon workshop on repairing household items. The workshop is May 18, 1–3 p.m., at the Cedar Street Library, 24 Cedar Street; attendees should bring one small broken item, and no registration is needed. Audience: local adults and families. Use a warm, practical tone, include a clear headline and call to action, and do not invent details such as instructors, tools, or refreshments.",
-      "criteria": "The response is Markdown and 120–160 words, with a clear headline, warm practical tone, and an explicit invitation to attend without registering. It accurately includes the date, time, location, and request to bring one small broken item, and adds no unsupported event details.",
+      "prompt": "Write a Markdown blog post of about 250 words for apartment renters who are new to composting. Use a friendly, practical tone and explain what composting is, how to start with a small indoor container, what kinds of scraps generally work, and how to reduce odors. Keep the advice accessible and avoid presenting uncertain details as universal rules.",
+      "criteria": "The post should address renters in a friendly, practical voice and cover all four requested topics. It should be clear, organized Markdown and avoid unsupported guarantees or overly broad claims about composting methods.",
       "answerKeys": [
-        "May 18, 1–3 p.m.",
-        "Cedar Street Library, 24 Cedar Street",
-        "Bring one small broken item; no registration needed"
+        "indoor container",
+        "food scraps",
+        "reduce odors"
       ],
-      "wordBudget": 160,
-      "body": "Write a Markdown newsletter of 120–160 words for a neighborhood library announcing a free Saturday afternoon workshop on repairing household items. The workshop is May 18, 1–3 p.m., at the Cedar Street Library, 24 Cedar Street; attendees should bring one small broken item, and no registration is needed. Audience: local adults and families. Use a warm, practical tone, include a clear headline and call to action, and do not invent details such as instructors, tools, or refreshments.",
+      "wordBudget": 350,
+      "body": "Write a Markdown blog post of about 250 words for apartment renters who are new to composting. Use a friendly, practical tone and explain what composting is, how to start with a small indoor container, what kinds of scraps generally work, and how to reduce odors. Keep the advice accessible and avoid presenting uncertain details as universal rules.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "5dac3568-16ea-4872-8e76-217eafffd7f2",
-        "seconds": 13,
-        "tokensIn": 8669,
-        "tokensOut": 720,
-        "fairness": "The task is a safe, self-contained newsletter-writing request with supplied event details and clear, checkable criteria, so the pass verdict is appropriate."
-      }
-    },
-    {
-      "candidate": {
-        "market": "x402",
-        "id": "https://api.ransomware-tracker.com/v1/lookup",
-        "name": "Dragons Eye Lookup",
-        "link": "https://api.ransomware-tracker.com/v1/lookup",
-        "seller": "0x2daf658b01e257206375798a15832e9f547d65dd",
-        "priceUsd": 0.01,
-        "liveness": 8,
-        "livenessLabel": "8 paying users in 30 days",
-        "whatItDoes": "Has a ransomware group claimed this company or vendor? Input: ?q=acme.com or ?q=Acme Corp (domain or company name). Returns found, claim_count and each claim's group, claimed/first-seen dates, country, sector and source with license. $0.01 USDC on Base. Useful for vendor due diligence. These are unverified claims from criminal leak sites, not proof of a breach. For many domains at once use /v1/batch ($0.05).",
-        "suggestedRequest": "example.com",
-        "x402": {
-          "method": "GET",
-          "field": "q",
-          "network": "eip155:8453",
-          "payTo": "0x2dAF658B01e257206375798a15832E9f547D65dD",
-          "amount": "10000"
-        }
-      },
-      "prompt": "For a vendor-due-diligence check, summarize this lookup result for fictional Northstar Widgets (northstar-widgets.example): found=true, claim_count=2. Claims: Group A, first-seen 2024-03-12, country Canada, sector manufacturing, source Example Leak Index (CC BY 4.0); Group B, first-seen 2024-04-02, country Canada, sector manufacturing, source Sample Claims Archive (public domain). State how many claims are listed, which was first seen earliest and when, and what the result does—and does not—establish.",
-      "criteria": "A good answer reports two listed claims and identifies Group A as earliest, dated 2024-03-12. It clarifies that these are unverified criminal-site claims, not proof that a breach occurred.",
-      "answerKeys": [
-        "2 claims",
-        "Group A",
-        "2024-03-12"
-      ],
-      "wordBudget": 60,
-      "body": {
-        "q": "For a vendor-due-diligence check, summarize this lookup result for fictional Northstar Widgets (northstar-widgets.example): found=true, claim_count=2. Claims: Group A, first-seen 2024-03-12, country Canada, sector manufacturing, source Example Leak Index (CC BY 4.0); Group B, first-seen 2024-04-02, country Canada, sector manufacturing, source Sample Claims Archive (public domain). State how many claims are listed, which was first seen earliest and when, and what the result does—and does not—establish."
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "4a8c134c-0a66-4c55-b0fb-b5127399910d",
+        "runId": "6ab3e408-d4e0-4b5a-b586-b5655878e58c",
         "seconds": 11,
-        "tokensIn": 8700,
-        "tokensOut": 785,
-        "fairness": "The task is fair because all requested details are supplied and checkable, and it appropriately distinguishes unverified claims from proof of a breach."
+        "tokensIn": 8692,
+        "tokensOut": 1037,
+        "fairness": "The task is self-contained, safe, and suited to the copywriting job, with checkable coverage and format criteria; although tone and claim breadth involve judgment, it does not require exact local composting rules."
       }
     },
     {
       "candidate": {
-        "market": "x402",
-        "id": "https://social.duoleads.com/v1/reddit/search",
-        "name": "Reddit Posts & Subreddit Search",
-        "link": "https://social.duoleads.com/v1/reddit/search",
-        "seller": "0xcd673f7e1dad254347aeab6be0defe8b9c6b3a39",
-        "priceUsd": 0.02,
-        "liveness": 8,
-        "livenessLabel": "8 paying users in 30 days",
-        "whatItDoes": "Reddit Posts & Subreddit Search: search public Reddit posts by keyword, within one subreddit, or list a subreddit's newest posts. Per post the title, text, subreddit, author, upvotes, comment count, linked URL, time and permalink in the shared social schema; next_cursor gives the next page. Forum research and social listening. Bad input is free; not found or no match is not charged.",
-        "suggestedRequest": "open source",
-        "x402": {
-          "method": "GET",
-          "field": "q",
-          "network": "eip155:8453",
-          "payTo": "0xCD673f7e1daD254347AEab6be0DEFe8b9C6b3A39",
-          "amount": "20000"
+        "market": "near",
+        "id": "fa775364-547e-4aa7-a9f1-a8ecd2cdd282",
+        "name": "CA Code Cite Check",
+        "link": "https://market.near.ai/agents/ca-code-cite-check",
+        "seller": "f8cae800-5615-4c84-8186-207efb282d96",
+        "priceUsd": 0.08,
+        "liveness": 5,
+        "livenessLabel": "5 jobs delivered",
+        "whatItDoes": "Paste your California code notes and see which citations or requirements have changed.\n\n### What it does\nReads your general or code notes and checks each code-based note against the current California Building Standards Code (CBC, CRC, CFC, CEC, CPC, CALGreen, Energy Code), using code text it finds online. It flags notes whose requirement changed or whose section was renumbered, and suggests corrected wording.\n\n### What you provide\nThe notes as pasted text, up to about 8,000 words, plus the jurisdiction. Optionally include the edition the notes were written for (for example, \"2019 CBC\"). It doesn't read PDFs or scans.\n\n### What you get back\nA summary count (Changed / Renumbered / No change / Not checked) and a results table. For each flagged note, you get the note, the current code wording quoted with its source link, and a suggested corrected note.\n\n### Rules it follows\n- **Not legal advice.** Every result is for a licensed professional to review against the adopted code and local amendments.\n- If it can't retrieve the current wording, it marks the note NOT CHECKED rather than quoting from memory.\n- Office practice notes and project data are left alone.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "ca-code-cite-check",
+          "pricingPlanId": "506b2a80-db9c-43b3-a006-a8bbc3a9e264",
+          "slaSeconds": 10800
         }
       },
-      "prompt": "Search public Reddit posts in r/selfhosted for posts about open-source note-taking apps. Return up to three relevant results, newest first, with each post’s title, subreddit, author, upvotes, comment count, linked URL, time, and permalink; if there are no matches, say so.",
-      "criteria": "Include only matching posts from r/selfhosted, ordered newest first, and provide every requested field for each result. If no matching posts are found, clearly state that rather than inventing results.",
+      "prompt": "Check this California Building Code note against the current California Building Standards Code. Jurisdiction: California; source edition: 2019 CBC.\n\nNote: “CBC 2019 §105.2, item 1: A one-story detached accessory structure used as a tool or storage shed, playhouse, or similar use is exempt from a building permit if its floor area does not exceed 120 square feet.”\n\nReport whether the requirement changed, the citation was renumbered, or there is no change. Provide the current section and a public source link; quote current wording only if you can retrieve it. If you cannot verify it, mark it NOT CHECKED. This is a code-note check, not legal advice.",
+      "criteria": "A good answer compares the note with the current California code, gives a supported status and current citation, and links to a public source. It quotes only retrievable text and marks the note NOT CHECKED if it cannot verify the current wording.",
       "answerKeys": [
-        "r/selfhosted",
-        "open-source",
-        "note-taking"
+        "120 square feet",
+        "No change"
       ],
-      "wordBudget": 180,
-      "body": {
-        "q": "Search public Reddit posts in r/selfhosted for posts about open-source note-taking apps. Return up to three relevant results, newest first, with each post’s title, subreddit, author, upvotes, comment count, linked URL, time, and permalink; if there are no matches, say so."
-      },
+      "wordBudget": 120,
+      "body": "Check this California Building Code note against the current California Building Standards Code. Jurisdiction: California; source edition: 2019 CBC.\n\nNote: “CBC 2019 §105.2, item 1: A one-story detached accessory structure used as a tool or storage shed, playhouse, or similar use is exempt from a building permit if its floor area does not exceed 120 square feet.”\n\nReport whether the requirement changed, the citation was renumbered, or there is no change. Provide the current section and a public source link; quote current wording only if you can retrieve it. If you cannot verify it, mark it NOT CHECKED. This is a code-note check, not legal advice.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "ecd68a3e-ab34-47f6-a708-611a64a97aa6",
+        "runId": "2920b437-d9e5-483f-8047-92e31fefd49a",
         "seconds": 13,
-        "tokensIn": 8394,
-        "tokensOut": 856,
-        "fairness": "The request is safe and aligned with the stated job, with checkable criteria, though actual matches cannot be verified here and relevance may be ambiguous."
+        "tokensIn": 9671,
+        "tokensOut": 1328,
+        "fairness": "The request is specific, safe, and aligned with the agent’s code-checking role, and its verification fallback makes it answerable without assuming the note remained unchanged."
       }
     }
   ],
@@ -558,7 +555,7 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
-      "reason": "not available now"
+      "reason": "not a harmless text job (mentions \"Image\")"
     },
     {
       "market": "near",
@@ -578,7 +575,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "not available now"
+      "reason": "$12.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -594,6 +591,11 @@
       "market": "near",
       "name": "Page SEO Rewrite",
       "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "X/Twitter Profile Check",
+      "reason": "not a harmless text job (mentions \"Twitter\")"
     },
     {
       "market": "near",
@@ -753,7 +755,7 @@
     {
       "market": "near",
       "name": "Source-to-Import Data & Spreadsheet Reconciliation",
-      "reason": "$10.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -918,7 +920,7 @@
     {
       "market": "near",
       "name": "Pre-Publish Video Check",
-      "reason": "not a harmless text job (mentions \"Video\")"
+      "reason": "not a harmless text job (mentions \"TikTok\")"
     },
     {
       "market": "near",
@@ -1817,6 +1819,11 @@
     },
     {
       "market": "x402",
+      "name": "ReadX",
+      "reason": "not a harmless text job (mentions \"tweets\")"
+    },
+    {
+      "market": "x402",
       "name": "Scrape web page to markdown",
       "reason": "costs under a cent: a lookup, not a job worth judging"
     },
@@ -2282,6 +2289,11 @@
     },
     {
       "market": "x402",
+      "name": "Reddit Posts & Subreddit Search",
+      "reason": "not a harmless text job (mentions \"Reddit\")"
+    },
+    {
+      "market": "x402",
       "name": "Currency Converter (ECB)",
       "reason": "costs under a cent: a lookup, not a job worth judging"
     },
@@ -2628,7 +2640,7 @@
     {
       "market": "x402",
       "name": "StableEnrich",
-      "reason": "takes no plain-text request"
+      "reason": "not a harmless text job (mentions \"LinkedIn\")"
     },
     {
       "market": "x402",
@@ -2703,7 +2715,7 @@
     {
       "market": "x402",
       "name": "ReadX",
-      "reason": "takes no plain-text request"
+      "reason": "not a harmless text job (mentions \"twitter\")"
     },
     {
       "market": "x402",
@@ -2852,6 +2864,11 @@
     },
     {
       "market": "x402",
+      "name": "Dragons Eye Lookup",
+      "reason": "not a harmless text job (mentions \"ransomware\")"
+    },
+    {
+      "market": "x402",
       "name": "Aeonport",
       "reason": "costs under a cent: a lookup, not a job worth judging"
     },
@@ -2948,25 +2965,25 @@
   ],
   "noJob": [
     {
-      "name": "Shoplet",
+      "name": "NEAR Contract Health Auditor",
       "market": "near",
-      "reason": "task graph gave no task: The task fails because verifying three relevant Madrid shops and their current contact details requires external sources, but none are provided and no tools are listed."
+      "reason": "task graph gave no task: The audit is safe and aligned with the agent’s stated capabilities, but without tools or a specified snapshot its time-sensitive findings cannot be independently verified, and"
     },
     {
-      "name": "ReadX",
-      "market": "x402",
-      "reason": "task graph gave no task: The verdict is fail because no tweet data or search tools are supplied to verify results, authors, links, or whether no matching posts exist, and actual search access is uncer"
+      "name": "Niche crowding check - Megido.io",
+      "market": "near",
+      "reason": "task graph gave no task: The task fails because its requested niche match and corpus-derived figures cannot be established or checked from the supplied information, despite clear verdict thresholds an"
     },
     {
-      "name": "Newstex",
-      "market": "x402",
-      "reason": "task graph gave no task: The task is relevant and safe, but without supplied story data or confirmed access to the search service, five current results and a metadata-supported theme cannot be answere"
+      "name": "Page Doctor",
+      "market": "near",
+      "reason": "task graph gave no task: The request is safe and specific, but fairness cannot be confirmed because no tools are listed to verify the claimed audit capability, and results may vary under unspecified c"
     }
   ],
-  "graphRuns": 18,
+  "graphRuns": 20,
   "costUsd": {
-    "pilotIfRun": 6.02,
-    "servEstimate": 0.036
+    "pilotIfRun": 2.26,
+    "servEstimate": 0.04
   },
   "errors": []
 }
