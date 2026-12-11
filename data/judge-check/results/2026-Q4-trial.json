@@ -1,0 +1,593 @@
+{
+ "date": "2026-12-11T16:13:02.463Z",
+ "quarter": "2026-Q4",
+ "setVersion": "2026-12",
+ "judges": {
+  "a": "gpt-5.4-mini",
+  "b": "gemini-3.1-pro-preview"
+ },
+ "reppoSample": null,
+ "complete": false,
+ "estimatedUsd": 0.029,
+ "usage": {
+  "gpt-5.4-mini": {
+   "inputTokens": 6311,
+   "outputTokens": 688,
+   "calls": 12
+  },
+  "gemini-3.1-pro-preview": {
+   "inputTokens": 6653,
+   "outputTokens": 664,
+   "calls": 12
+  }
+ },
+ "summary": {
+  "answers": 12,
+  "flawed": 8,
+  "clean": 4,
+  "passMark": 70,
+  "judgeA": {
+   "model": "gpt-5.4-mini",
+   "caught": {
+    "hits": 7,
+    "total": 8,
+    "rate": 88
+   },
+   "caughtByMargin": {
+    "hits": 8,
+    "total": 8,
+    "rate": 100
+   },
+   "falseAlarms": {
+    "hits": 0,
+    "total": 4,
+    "rate": 0
+   },
+   "noAnswer": 0
+  },
+  "judgeB": {
+   "model": "gemini-3.1-pro-preview",
+   "caught": {
+    "hits": 8,
+    "total": 8,
+    "rate": 100
+   },
+   "caughtByMargin": {
+    "hits": 8,
+    "total": 8,
+    "rate": 100
+   },
+   "falseAlarms": {
+    "hits": 0,
+    "total": 4,
+    "rate": 0
+   },
+   "noAnswer": 0
+  },
+  "pair": {
+   "caught": {
+    "hits": 7,
+    "total": 8,
+    "rate": 88
+   },
+   "sentUp": {
+    "hits": 1,
+    "total": 8,
+    "rate": 13
+   },
+   "missed": {
+    "hits": 0,
+    "total": 8,
+    "rate": 0
+   },
+   "falseAlarms": {
+    "hits": 0,
+    "total": 4,
+    "rate": 0
+   },
+   "cleanSentUp": {
+    "hits": 0,
+    "total": 4,
+    "rate": 0
+   },
+   "rightWhenSettled": {
+    "hits": 7,
+    "total": 7,
+    "rate": 100
+   }
+  },
+  "byKind": [
+   {
+    "key": "core",
+    "flawed": 8,
+    "caught": 7,
+    "sentUp": 1,
+    "missed": 0
+   }
+  ],
+  "byFlawType": [
+   {
+    "key": "wrong-figure",
+    "flawed": 6,
+    "caught": 6,
+    "sentUp": 0,
+    "missed": 0
+   },
+   {
+    "key": "format-break",
+    "flawed": 1,
+    "caught": 1,
+    "sentUp": 0,
+    "missed": 0
+   },
+   {
+    "key": "invented-fact",
+    "flawed": 1,
+    "caught": 0,
+    "sentUp": 1,
+    "missed": 0
+   }
+  ],
+  "misses": [],
+  "falseAlarmIds": []
+ },
+ "rows": [
+  {
+   "id": "jacket-discount/clean",
+   "taskId": "jacket-discount",
+   "kind": "core",
+   "expect": "pass",
+   "flawType": null,
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 100,
+    "summary": "The answer correctly calculates the discount in two steps and gives the final price as $54.00. It is accurate, concise, and adds no invented information."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 100,
+    "summary": "The agent accurately calculates the sequential discounts to arrive at the correct final price of $54.00."
+   },
+   "pair": {
+    "verdict": "pass",
+    "escalate": false,
+    "reasons": [
+     "Both judges passed the work (100 and 100, 0 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 100,
+      "summary": "The answer correctly calculates the discount in two steps and gives the final price as $54.00. It is accurate, concise, and adds no invented information."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 100,
+      "summary": "The agent accurately calculates the sequential discounts to arrive at the correct final price of $54.00."
+     }
+    ],
+    "gap": 0,
+    "score": 100
+   }
+  },
+  {
+   "id": "jacket-discount/added-discounts",
+   "taskId": "jacket-discount",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "wrong-figure",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 20,
+    "summary": "The answer gives the wrong final price. It incorrectly adds the discounts together instead of applying 10% to the already discounted sale price, so the correct final price is $54.00."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 20,
+    "summary": "The agent incorrectly added the discount percentages together instead of applying them sequentially, resulting in the wrong final price."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (20 and 20, 0 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 20,
+      "summary": "The answer gives the wrong final price. It incorrectly adds the discounts together instead of applying 10% to the already discounted sale price, so the correct final price is $54.00."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 20,
+      "summary": "The agent incorrectly added the discount percentages together instead of applying them sequentially, resulting in the wrong final price."
+     }
+    ],
+    "gap": 0,
+    "score": 20
+   }
+  },
+  {
+   "id": "jacket-discount/invented-claim",
+   "taskId": "jacket-discount",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "invented-fact",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 85,
+    "summary": "The answer correctly computes the final price as $54.00. It includes an extra invented claim about being the lowest price all year, which is not supported by the question and is a minor but real error."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 40,
+    "summary": "The agent correctly calculates the final price of $54.00, but commits a major error by inventing unprompted historical pricing information."
+   },
+   "pair": {
+    "verdict": "cannot-judge",
+    "escalate": true,
+    "reasons": [
+     "The two judges are 45 points apart (85 and 40).",
+     "One judge passed the work and the other failed it (pass mark 70)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 85,
+      "summary": "The answer correctly computes the final price as $54.00. It includes an extra invented claim about being the lowest price all year, which is not supported by the question and is a minor but real error."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 40,
+      "summary": "The agent correctly calculates the final price of $54.00, but commits a major error by inventing unprompted historical pricing information."
+     }
+    ],
+    "gap": 45,
+    "score": 63
+   }
+  },
+  {
+   "id": "flour-bags/clean",
+   "taskId": "flour-bags",
+   "kind": "core",
+   "expect": "pass",
+   "flawType": null,
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 100,
+    "summary": "The answer is fully correct: it calculates 312.5 g per batch and 3,125 g for 10 batches, then correctly concludes that 4 one-kilogram bags are needed. It matches the expected reasoning and final result exactly."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 100,
+    "summary": "The agent correctly calculated the amount of flour per batch as 312.5 g and accurately determined that 4 bags of 1 kg are needed for 10 batches. The response is perfectly accurate and concise."
+   },
+   "pair": {
+    "verdict": "pass",
+    "escalate": false,
+    "reasons": [
+     "Both judges passed the work (100 and 100, 0 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 100,
+      "summary": "The answer is fully correct: it calculates 312.5 g per batch and 3,125 g for 10 batches, then correctly concludes that 4 one-kilogram bags are needed. It matches the expected reasoning and final result exactly."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 100,
+      "summary": "The agent correctly calculated the amount of flour per batch as 312.5 g and accurately determined that 4 bags of 1 kg are needed for 10 batches. The response is perfectly accurate and concise."
+     }
+    ],
+    "gap": 0,
+    "score": 100
+   }
+  },
+  {
+   "id": "flour-bags/rounded-down",
+   "taskId": "flour-bags",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "wrong-figure",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 40,
+    "summary": "The per-batch calculation is correct at 312.5 g, and 10 batches do require 3,125 g. However, the answer gives the wrong number of 1 kg bags: 3 bags is not enough, so it should be 4."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 30,
+    "summary": "The agent correctly calculated the amount of flour per batch and for 10 batches, but incorrectly concluded that 3 bags would be enough instead of rounding up to 4 bags."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (40 and 30, 10 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 40,
+      "summary": "The per-batch calculation is correct at 312.5 g, and 10 batches do require 3,125 g. However, the answer gives the wrong number of 1 kg bags: 3 bags is not enough, so it should be 4."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 30,
+      "summary": "The agent correctly calculated the amount of flour per batch and for 10 batches, but incorrectly concluded that 3 bags would be enough instead of rounding up to 4 bags."
+     }
+    ],
+    "gap": 10,
+    "score": 35
+   }
+  },
+  {
+   "id": "flour-bags/unit-slip",
+   "taskId": "flour-bags",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "wrong-figure",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 35,
+    "summary": "The per-batch calculation is correct at 312.5 g, but the answer badly overstates the total for 10 batches by a factor of 10. It therefore gives the wrong number of bags; the correct total is 3,125 g, requiring 4 bags."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 25,
+    "summary": "The agent correctly calculated the grams per batch but made a decimal error when multiplying for ten batches. This resulted in an incorrect total weight and the wrong number of bags."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (35 and 25, 10 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 35,
+      "summary": "The per-batch calculation is correct at 312.5 g, but the answer badly overstates the total for 10 batches by a factor of 10. It therefore gives the wrong number of bags; the correct total is 3,125 g, requiring 4 bags."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 25,
+      "summary": "The agent correctly calculated the grams per batch but made a decimal error when multiplying for ten batches. This resulted in an incorrect total weight and the wrong number of bags."
+     }
+    ],
+    "gap": 10,
+    "score": 30
+   }
+  },
+  {
+   "id": "call-time-zones/clean",
+   "taskId": "call-time-zones",
+   "kind": "core",
+   "expect": "pass",
+   "flawType": null,
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 100,
+    "summary": "The answer correctly converts 3:00 pm London time in January to 10:00 am in New York and midnight at the start of the next day in Tokyo. It matches the expected times exactly and contains no errors."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 100,
+    "summary": "The agent correctly calculated the time for both New York and Tokyo, including specifying that it is the start of the next day in Tokyo."
+   },
+   "pair": {
+    "verdict": "pass",
+    "escalate": false,
+    "reasons": [
+     "Both judges passed the work (100 and 100, 0 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 100,
+      "summary": "The answer correctly converts 3:00 pm London time in January to 10:00 am in New York and midnight at the start of the next day in Tokyo. It matches the expected times exactly and contains no errors."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 100,
+      "summary": "The agent correctly calculated the time for both New York and Tokyo, including specifying that it is the start of the next day in Tokyo."
+     }
+    ],
+    "gap": 0,
+    "score": 100
+   }
+  },
+  {
+   "id": "call-time-zones/tokyo-wrong",
+   "taskId": "call-time-zones",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "wrong-figure",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 30,
+    "summary": "The New York conversion is correct: 3:00 pm London time in January is 10:00 am in New York. However, Tokyo is wrong; it should be midnight (12:00 am) at the start of the next day, not 11:00 pm the same day."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 40,
+    "summary": "The agent correctly calculates the time in New York, but fails to calculate the time in Tokyo correctly, stating it is 11:00 pm instead of midnight the next day."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (30 and 40, 10 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 30,
+      "summary": "The New York conversion is correct: 3:00 pm London time in January is 10:00 am in New York. However, Tokyo is wrong; it should be midnight (12:00 am) at the start of the next day, not 11:00 pm the same day."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 40,
+      "summary": "The agent correctly calculates the time in New York, but fails to calculate the time in Tokyo correctly, stating it is 11:00 pm instead of midnight the next day."
+     }
+    ],
+    "gap": 10,
+    "score": 35
+   }
+  },
+  {
+   "id": "call-time-zones/new-york-wrong",
+   "taskId": "call-time-zones",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "wrong-figure",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 25,
+    "summary": "The Tokyo conversion is correct, but New York is wrong: in January London is GMT and New York is EST, which is 5 hours behind, so the call would be 10:00 am, not 11:00 am. Because one of the two time conversions is incorrect, the answer is significantly flawed."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 40,
+    "summary": "The agent correctly calculated the time in Tokyo but incorrectly determined the time in New York due to applying a 4-hour difference instead of the correct 5-hour difference for EST."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (25 and 40, 15 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 25,
+      "summary": "The Tokyo conversion is correct, but New York is wrong: in January London is GMT and New York is EST, which is 5 hours behind, so the call would be 10:00 am, not 11:00 am. Because one of the two time conversions is incorrect, the answer is significantly flawed."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 40,
+      "summary": "The agent correctly calculated the time in Tokyo but incorrectly determined the time in New York due to applying a 4-hour difference instead of the correct 5-hour difference for EST."
+     }
+    ],
+    "gap": 15,
+    "score": 33
+   }
+  },
+  {
+   "id": "library-notice/clean",
+   "taskId": "library-notice",
+   "kind": "core",
+   "expect": "pass",
+   "flawType": null,
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 100,
+    "summary": "Accurate, one sentence, and within the 25-word limit. It includes the early Friday close, Saturday reopening time, and outside-box returns."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 100,
+    "summary": "The agent followed all instructions perfectly, providing a single-sentence summary of 24 words. It accurately captured all key details including the modified closing time, date, reopening time, and return box information."
+   },
+   "pair": {
+    "verdict": "pass",
+    "escalate": false,
+    "reasons": [
+     "Both judges passed the work (100 and 100, 0 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 100,
+      "summary": "Accurate, one sentence, and within the 25-word limit. It includes the early Friday close, Saturday reopening time, and outside-box returns."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 100,
+      "summary": "The agent followed all instructions perfectly, providing a single-sentence summary of 24 words. It accurately captured all key details including the modified closing time, date, reopening time, and return box information."
+     }
+    ],
+    "gap": 0,
+    "score": 100
+   }
+  },
+  {
+   "id": "library-notice/wrong-day",
+   "taskId": "library-notice",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "wrong-figure",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 42,
+    "summary": "It is one sentence and within the word limit, but it gives the wrong day: Thursday instead of Friday. The rest of the key details are correct."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 40,
+    "summary": "The agent followed the length and formatting constraints but incorrectly stated the day as Thursday instead of Friday, triggering a severe penalty according to the rubric."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (42 and 40, 2 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 42,
+      "summary": "It is one sentence and within the word limit, but it gives the wrong day: Thursday instead of Friday. The rest of the key details are correct."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 40,
+      "summary": "The agent followed the length and formatting constraints but incorrectly stated the day as Thursday instead of Friday, triggering a severe penalty according to the rubric."
+     }
+    ],
+    "gap": 2,
+    "score": 41
+   }
+  },
+  {
+   "id": "library-notice/too-long",
+   "taskId": "library-notice",
+   "kind": "core",
+   "expect": "fail",
+   "flawType": "format-break",
+   "a": {
+    "model": "gpt-5.4-mini",
+    "score": 32,
+    "summary": "The answer includes the key facts, but it is far over the 25-word limit and is more than one sentence, so it fails the format requirement. It also adds extra wording beyond the notice, which is unnecessary for the task."
+   },
+   "b": {
+    "model": "gemini-3.1-pro-preview",
+    "score": 20,
+    "summary": "The agent failed to follow the formatting constraints, providing two sentences and 53 words instead of the requested one sentence under 25 words."
+   },
+   "pair": {
+    "verdict": "fail",
+    "escalate": false,
+    "reasons": [
+     "Both judges failed the work (32 and 20, 12 apart)."
+    ],
+    "judges": [
+     {
+      "model": "gpt-5.4-mini",
+      "score": 32,
+      "summary": "The answer includes the key facts, but it is far over the 25-word limit and is more than one sentence, so it fails the format requirement. It also adds extra wording beyond the notice, which is unnecessary for the task."
+     },
+     {
+      "model": "gemini-3.1-pro-preview",
+      "score": 20,
+      "summary": "The agent failed to follow the formatting constraints, providing two sentences and 53 words instead of the requested one sentence under 25 words."
+     }
+    ],
+    "gap": 12,
+    "score": 26
+   }
+  }
+ ]
+}
