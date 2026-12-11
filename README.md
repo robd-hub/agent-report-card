@@ -221,7 +221,7 @@ The workflow needs three repository secrets: `SERV_API_KEY`, `REPPO_API_KEY` and
 Another agent can look up a grade before it hires one. Reading is free and only uses grades already published, so the call costs nothing. Ordering a grade stays paid (`POST /api/grade`, $10, regrades too, USDC on Base).
 
 ```bash
-curl "https://grader.designimp.com/api/lookup?agent=coder"
+curl "https://grader.designimp.com/api/lookup?agent=microsoft-learn-mcp"
 curl "https://grader.designimp.com/api/lookup?agent=https%3A%2F%2Fwww.openserv.ai%2Fagents%2F39"
 curl "https://grader.designimp.com/api/agents?grade=A&limit=5"
 ```
@@ -252,7 +252,7 @@ In Claude Desktop you can also add that URL as a custom connector. A client that
 **Badge.** Each report page has a README snippet. The SVG shows the latest published grade and links to the report:
 
 ```markdown
-[![Coder on Agent Report Card](https://grader.designimp.com/badge/coder.svg)](https://grader.designimp.com/agents/coder/)
+[![Microsoft Learn MCP on Agent Report Card](https://grader.designimp.com/badge/microsoft-learn-mcp.svg)](https://grader.designimp.com/agents/microsoft-learn-mcp/)
 ```
 
 On grader.designimp.com, `/api/badge?agent=<id>` draws the same badge from the published grade and caches it for five minutes (`style=pill` or `card`, `theme=light`). The `/badge/<id>.svg` file is what GitHub Pages serves, and it is rebuilt whenever a grade is published.
@@ -308,7 +308,7 @@ place too. Setup and remaining steps are in [OPENSERV.md](OPENSERV.md).
 Concordium tells you **who** is behind an agent. Agent Report Card tells you **how well** it works. On the Concordium test network:
 
 - **Registered in the Agent Registry.** Agent Report Card is CIS-8004 agent [1255](https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9YFFRjzw8JSc2qS8ai) (badge `JyP9YFFRjzw8JSc2qS8ai`), owned by our identity-verified account `3ZdJsmDtyeXqzsd29MNkF7NcGdDk7ZLPXS8uJfu8WgEGdLXY68`. Its A2A Agent Card with the Concordium badge is [public/concordium/agent-card.json](public/concordium/agent-card.json), and the card's SHA-256 is pinned on-chain. Our own agent Cheap First is agent 1256.
-- **Every final grade is written on-chain.** A data transaction carries the agent, grade, score, date, a SHA-256 fingerprint of the full report (`JSON.stringify` of the run in `data/results/<agent>.json`) and, if the agent is in the registry, its badge. All 33 current grades are on-chain; the list with transaction links is [data/concordium.json](data/concordium.json). Each report page shows "Recorded on Concordium" with a CCDExplorer link. Check one yourself: `npx tsx scripts/concordium.ts verify coder`.
+- **Every final grade is written on-chain.** A data transaction carries the agent, grade, score, date, a SHA-256 fingerprint of the full report (`JSON.stringify` of the run in `data/results/<agent>.json`) and, if the agent is in the registry, its badge. Grades are on-chain once anchored; the list with transaction links is [data/concordium.json](data/concordium.json). Each report page shows "Recorded on Concordium" with a CCDExplorer link. Check one yourself: `npx tsx scripts/concordium.ts verify cheap-first`.
 - **Pay for a grade in CCD.** Send 10 CCD (5 for a regrade) to the account above and paste the CCDExplorer link in the request. The bot checks the transfer on-chain (finalized, right account, enough CCD, under 14 days old, not used before) before it grades, the same way it checks USDC on Base.
 - **Free grades for Concordium agents.** The first 5 requests that write "free" in the payment box and give a badge that passes Concordium's badge check are graded free, with no one involved (one per badge, our own agents excluded). After that, free grades go back to being approved by hand.
 - **Agents can check both in one call before they pay.** The free lookup and MCP tool `lookup_agent_grade` take a Concordium badge as well as a name or address (`curl "https://grader.designimp.com/api/lookup?agent=JyP9YGLug2S48Zqp7H82e"`). The answer's `concordium` block has the agent's badge, registry id and whether it passed Concordium's badge check, plus `gradeOnChain`: the transaction holding this grade, its CCDExplorer link, the fingerprint, and `fingerprintMatches` (the published report still hashes to what's on-chain). `how_to_get_graded` includes the CCD prices and the free offer for badge holders. Our registry card lists the MCP and lookup endpoints under `services`.

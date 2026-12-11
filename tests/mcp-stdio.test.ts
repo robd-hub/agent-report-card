@@ -69,10 +69,10 @@ test("stdio MCP reads a published index and matches the lookup library", { timeo
     assert.equal((init.result as { serverInfo?: { name?: string } }).serverInfo?.name, "agent-report-card");
     server.send({ jsonrpc: "2.0", method: "notifications/initialized" });
 
-    server.send({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "lookup_agent_grade", arguments: { agent: "https://www.openserv.ai/agents/39" } } });
+    server.send({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "lookup_agent_grade", arguments: { agent: "https://cheap-first.vercel.app/api/ask" } } });
     const looked = payload(await server.next());
-    const expected = answerLookup("https://www.openserv.ai/agents/39", index);
-    assert.equal(looked.agent.id, "coder");
+    const expected = answerLookup("https://cheap-first.vercel.app/api/ask", index);
+    assert.equal(looked.agent.id, "cheap-first");
     assert.equal(looked.grade, expected.grade);
     assert.equal(looked.score, expected.score);
     assert.equal(looked.recommendation, expected.recommendation);
