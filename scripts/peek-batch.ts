@@ -9,12 +9,16 @@
  *       found open, own-domain makers first, until --max Peeks or the --budget in US
  *       dollars (SERV estimate) is reached. Saves data/peek-batch/peeks.json.
  *
- * No Reppo, no grade, no GitHub issue, nothing on Agent Parrot. Bands stay
- * private: they are only for picking which servers deserve a full test.
+ * No Reppo, no grade, no GitHub issue. Bands stay private: this repo is public,
+ * so the notes never go in a file here. With PEEK_BATCH_SECRET set, each Peek's
+ * notes (band, checks, tasks, findings) are sent to Agent Parrot's private
+ * POST /api/peek-batch, where only a verified owner can read their own server's.
+ * Agent Parrot still shows only Strong in public. Without the secret nothing is sent.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { connectMcp, isSafeTool, listTools } from "../src/lib/mcpClient";
-import { runLite } from "../src/lib/lite";
+import { PEEK_CLIENT, runLite } from "../src/lib/lite";
+import { PARROT_URL } from "../src/lib/links";
 
 interface Candidate {
   name: string;
@@ -43,7 +47,7 @@ async function probeOne(c: Candidate): Promise<Probe> {
   const t0 = Date.now();
   let conn;
   try {
-    conn = await connectMcp(c.endpoint, AbortSignal.timeout(20_000));
+    conn = await connectMcp(c.endpoint, AbortSignal.timeout(20_000), PEEK_CLIENT);
     const tools = await listTools(conn);
     if (!tools.length) return { ...c, open: false, why: "lists no tools" };
     const readOnly = tools.filter(isSafeTool).length;
@@ -109,7 +113,38 @@ async function peek() {
     console.log(`${r.bandLabel.padEnd(15)} ${p.name.padEnd(56)} ${r.cost.servCalls} calls, ${r.cost.inputTokens}/${r.cost.outputTokens} tokens, ~$${r.cost.estimatedUsd.toFixed(4)}`);
   });
   writeFileSync(PEEK_OUT, JSON.stringify(results, null, 1) + "\n");
+  await sendToParrot(results as PeekNote[]);
   console.log(`\n${results.length} Peeks, estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
+}
+
+type PeekNote = Record<string, unknown> & { name: string; endpoint: string; band: string };
+
+/** Cuts long strings (answers, judge notes) so one batch stays well under the site's body limit. */
+function clip(v: unknown, max = 1500): unknown {
+  if (typeof v === "string") return v.length > max ? `${v.slice(0, max)}…` : v;
+  if (Array.isArray(v)) return v.slice(0, 20).map((x) => clip(x, max));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clip(x, max)]));
+  return v;
+}
+
+/** Sends the notes to Agent Parrot, 50 at a time. Off without PEEK_BATCH_SECRET. A failure is logged, never fatal. */
+async function sendToParrot(results: PeekNote[]) {
+  const secret = process.env.PEEK_BATCH_SECRET;
+  if (!secret) return console.log("PEEK_BATCH_SECRET not set: notes kept in the run's artifact only.");
+  const url = `${process.env.PARROT_URL || PARROT_URL}/api/peek-batch`;
+  const date = new Date().toISOString().slice(0, 10);
+  let sent = 0;
+  for (let i = 0; i < results.length; i += 50) {
+    const peeks = results.slice(i, i + 50).map((r) => clip({ name: r.name, endpoint: r.endpoint, band: r.band, average: r.average, reason: r.reason, checks: r.checks, tasks: r.tasks, findings: r.findings }));
+    try {
+      const res = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" }, body: JSON.stringify({ date, peeks }), signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) console.log(`Agent Parrot refused notes ${i + 1}-${i + peeks.length}: ${res.status}`);
+      else sent += peeks.length;
+    } catch (e) {
+      console.log(`Could not send notes ${i + 1}-${i + peeks.length}: ${(e as Error).message}`);
+    }
+  }
+  console.log(`Sent ${sent} of ${results.length} Peek notes to Agent Parrot (private).`);
 }
 
 const run = mode === "probe" ? probe() : mode === "peek" ? peek() : Promise.reject(new Error("Usage: peek-batch probe | peek --max N --budget USD"));

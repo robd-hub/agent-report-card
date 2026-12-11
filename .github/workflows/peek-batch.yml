@@ -7,7 +7,8 @@
 # "peek" spends SERV (estimated a few US cents a server, never Reppo).
 # Started by hand only (Actions, "Peek batch", Run workflow) with a max
 # and a budget. Results go in the run summary and, off main, are saved
-# to the branch under data/peek-batch/.
+# to the branch under data/peek-batch/. With the PEEK_BATCH_SECRET secret
+# set, each Peek's notes also go to Agent Parrot's private store.
 name: Peek batch
 
 on:
@@ -64,6 +65,8 @@ jobs:
           MAX: ${{ inputs.max }}
           BUDGET: ${{ inputs.budget }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          # Optional. Set, each Peek's notes go to Agent Parrot's private store (same value in Agent Parrot's Vercel).
+          PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}
       - name: Summary
         if: always()
         run: |

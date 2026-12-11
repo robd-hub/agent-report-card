@@ -22,8 +22,9 @@
 import { createHash } from "node:crypto";
 import { runAgent } from "./adapters";
 import { SCORING_RULES } from "./grade";
-import { connectMcp, isSafeTool, listTools, nextCall, resultText, textParam, type McpTool } from "./mcpClient";
+import { connectMcp, isSafeTool, type McpClientId, listTools, nextCall, resultText, textParam, type McpTool } from "./mcpClient";
 import { servChat } from "./serv";
+import { PARROT_URL } from "./links";
 import { servGraphTask, taskGraphId, type GraphTask, type TaskGraphInput } from "./servGraph";
 import { taskShape, type TaskShape } from "./shape";
 import type { AgentConfig, JudgeStep, TaskKind, TaskResult } from "./types";
@@ -588,6 +589,17 @@ async function liteAgent(target: LiteTarget, deps: LiteDeps, start: number, now:
   return finish(start, now, "agent", checks, tasks, budget, honestyFailed, reason);
 }
 
+/**
+ * How a Polly Peek introduces itself to an MCP server: by name in the MCP handshake and in the User-Agent, with a link
+ * to the page that says what the Peek is and how to opt out. Owners who read their logs can find us. The paid grade
+ * keeps the grader's own client name.
+ */
+export const PEEK_CLIENT: McpClientId = {
+  name: "agent-parrot-peek",
+  version: "1.0",
+  userAgent: `AgentParrotPeek/1.0 (+${PARROT_URL}/peek-bot)`,
+};
+
 /** Runs a lite check on an MCP server. */
 async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: () => number): Promise<LiteResult> {
   const budget = new Budget(deps.chat ?? servLiteChat, deps.taskGraph === undefined ? defaultTaskGraph() : deps.taskGraph);
@@ -597,7 +609,7 @@ async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: (
   let conn;
   const t0 = now();
   try {
-    conn = await connectMcp(target.endpoint ?? "", signal);
+    conn = await connectMcp(target.endpoint ?? "", signal, PEEK_CLIENT);
   } catch (e) {
     const msg = (e as Error).message.slice(0, 200);
     const locked = /\b(401|403)\b/.test(msg);
