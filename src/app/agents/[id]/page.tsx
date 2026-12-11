@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { STEADY_SPREAD } from "@/lib/repeats";
 import { notFound } from "next/navigation";
 import { latestRun, loadAgents, loadReport } from "@/lib/data";
 import { disagreement, disagreementNote, excerpt, GRADE_MEANING, honestyParts, taskScore, weakestTask } from "@/lib/grade";
@@ -121,6 +122,9 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
             )}
             {run.aWithheld?.length ? (
               <p className="meaning"><b>Held at B:</b> it scored {run.score}, enough for an A, but {run.aWithheld.join(", and ")}. <Link href="/how-grading-works/#strict-a">The rules for an A</Link></p>
+            ) : null}
+            {run.consistency ? (
+              <p className="meaning"><b>Consistency: {run.consistency.label}.</b> Each task was answered {run.consistency.runs} times and the middle answer was graded. {run.consistency.steady} of {run.consistency.tasks} tasks scored within {STEADY_SPREAD} points every time (average spread {run.consistency.avgSpread} points). This doesn't change the score.</p>
             ) : null}
             <p className="verdict">{run.summary || "No summary yet."}</p>
             {kinds.length > 2 && (

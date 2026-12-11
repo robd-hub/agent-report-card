@@ -14,6 +14,10 @@
  * agree clearly, Reppo isn't asked; split or close calls, a 1-in-10 spot check
  * and every task of a possible A still go to Reppo. GRADE_PAIR_FIRST=0 turns it off.
  *
+ * Repeat runs (src/lib/repeats.ts, GRADE_REPEATS, off by default): each task is
+ * answered several times, the cheap judges score every answer, and only the middle
+ * one is kept and sent to Reppo. The spread is saved as a consistency figure.
+ *
  * Reppo scores each answer in about 30-90 seconds. Answers are queued and
  * sent a few at a time, so a big batch doesn't reserve all our credits at once.
  */
@@ -22,6 +26,7 @@ import { DISAGREEMENT_GAP, confirmPossibleA, disagreement, gradeRun, isProvision
 import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor } from "../src/lib/rulebook";
+import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servConfigured } from "../src/lib/serv";
@@ -48,26 +53,37 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   let failed = false;
   const runDate = new Date().toISOString();
   const pairFirst = pairFirstOn() && servConfigured() && reppoConfigured();
+  const runs = repeatsFor(agent);
+  if (runs > 1) console.log(`  Answering each task ${runs} times; the middle answer is kept (repeat runs).`);
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
-      let output = "";
-      let meta: TaskResult["meta"];
-      try {
-        ({ answer: output, meta } = await runWithRetry(agent, task.prompt));
-      } catch (e) {
-        console.log(`  ${task.id}: could not run (${(e as Error).message})`);
+      // Each answer is judged by the cheap judges; with repeat runs the middle one is kept.
+      const answers: { output: string; meta: TaskResult["meta"]; serv: TaskResult["serv"]; pair?: PairCheck; score: number | null }[] = [];
+      const errors: string[] = [];
+      for (let i = 0; i < runs; i++) {
+        let output = "";
+        let meta: TaskResult["meta"];
+        try {
+          ({ answer: output, meta } = await runWithRetry(agent, task.prompt));
+        } catch (e) {
+          errors.push((e as Error).message);
+          continue;
+        }
+        const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
+        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate) : undefined;
+        answers.push({ output, meta, serv, pair, score: pair?.score ?? serv?.score ?? null });
+      }
+      if (!answers.length) {
+        console.log(`  ${task.id}: could not run (${errors.at(-1)})`);
         failed = true;
         return null as unknown as TaskResult;
       }
-      const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
+      const record = runs > 1 ? repeatRecord([...answers.map((a) => ({ output: a.output, score: a.score })), ...errors.map((m) => ({ output: `(no answer: ${m})`, score: null }))]) : undefined;
+      const { output, meta, serv, pair } = answers[record?.kept ?? 0];
       let reppo: ReppoResult = reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
-      let pair: PairCheck | undefined;
-      if (pairFirst && serv) {
-        pair = await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate);
-        if (pair && !pair.escalate) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
-      }
-      console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}`);
-      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}) };
+      if (pair && !pair.escalate) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
+      console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
+      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}), ...(record ? { repeats: record } : {}) };
     }),
   );
   // A grade with a missing task wouldn't be fair, so don't save a partial run.
@@ -184,6 +200,7 @@ async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date
     // Which rules and judges made this grade, so it can be compared with others (src/lib/rulebook.ts).
     rulebook: rulebookFor(date).version,
     judges: currentJudges(),
+    ...(consistencyOf(tasks) ? { consistency: consistencyOf(tasks) } : {}),
   };
 }
 

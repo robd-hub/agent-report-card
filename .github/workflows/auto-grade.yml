@@ -66,6 +66,8 @@ jobs:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
           SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
+          # Repeat runs (src/lib/repeats.ts): answers per task; empty or 1 means off.
+          GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
           # Second cheap judge (src/lib/pair.ts); empty means the default.
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
