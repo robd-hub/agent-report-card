@@ -107,12 +107,12 @@ async function main() {
       ["GET", "/api/mcp/", 405, undefined, "text/event-stream"],
       ["OPTIONS", "/api/mcp", 204],
       ["OPTIONS", "/api/mcp/", 204],
-      ["GET", "/api/lookup?agent=Coder", 200],
-      ["GET", "/api/lookup/?agent=Coder", 200],
+      ["GET", "/api/lookup?agent=Cheap First", 200],
+      ["GET", "/api/lookup/?agent=Cheap First", 200],
       ["GET", "/api/agents", 200],
       ["GET", "/api/agents/", 200],
-      ["GET", "/api/badge?agent=coder", 200],
-      ["GET", "/api/badge/?agent=coder", 200],
+      ["GET", "/api/badge?agent=cheap-first", 200],
+      ["GET", "/api/badge/?agent=cheap-first", 200],
     ];
     for (const [method, path, status, body, accept] of direct) {
       const res = await hit(method, path, body, accept);
@@ -121,7 +121,7 @@ async function main() {
       if (!assertStatus(label, res, status)) continue;
       if (path.startsWith("/api/lookup")) {
         const json = await res.json();
-        if (json.agent?.id !== "coder") fail(`${label}: expected coder, got ${JSON.stringify(json).slice(0, 200)}`);
+        if (json.agent?.id !== "cheap-first") fail(`${label}: expected cheap-first, got ${JSON.stringify(json).slice(0, 200)}`);
       }
       if (path.startsWith("/api/badge")) {
         const type = res.headers.get("content-type") ?? "";
@@ -136,16 +136,16 @@ async function main() {
       }
     }
 
-    const lookupPost = await hit("POST", "/api/lookup?agent=Coder", "{}");
-    assertNoRedirect("POST /api/lookup?agent=Coder", lookupPost);
+    const lookupPost = await hit("POST", "/api/lookup?agent=Cheap First", "{}");
+    assertNoRedirect("POST /api/lookup?agent=Cheap First", lookupPost);
 
     const kept = [
       ["GET", "/for-agents", 308, "/for-agents/"],
       ["GET", "/for-agents/", 200, null],
-      ["GET", "/agents/coder", 308, "/agents/coder/"],
-      ["GET", "/agents/coder/", 200, null],
-      ["GET", "/badge/coder.svg", 200, null],
-      ["GET", "/badge/coder.svg/", 308, "/badge/coder.svg"],
+      ["GET", "/agents/cheap-first", 308, "/agents/cheap-first/"],
+      ["GET", "/agents/cheap-first/", 200, null],
+      ["GET", "/badge/cheap-first.svg", 200, null],
+      ["GET", "/badge/cheap-first.svg/", 308, "/badge/cheap-first.svg"],
       ["GET", "/api/grade", 308, "/api/grade/"],
     ];
     for (const [method, path, status, locationPath] of kept) {
@@ -159,13 +159,13 @@ async function main() {
       } else if (res.headers.get("location")) {
         fail(`${label}: unexpected location ${res.headers.get("location")}`);
       }
-      if (path === "/badge/coder.svg") {
+      if (path === "/badge/cheap-first.svg") {
         const type = res.headers.get("content-type") ?? "";
         if (!type.includes("image/svg+xml")) fail(`${label}: content-type ${type}`);
       }
-      if (path === "/agents/coder/") {
+      if (path === "/agents/cheap-first/") {
         const html = await res.text();
-        if (!html.includes("Coder")) fail(`${label}: report page did not render`);
+        if (!html.includes("Cheap First")) fail(`${label}: report page did not render`);
       }
     }
   } finally {

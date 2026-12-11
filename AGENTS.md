@@ -41,6 +41,8 @@ The catalogue is `data/agents.json`. `src/lib/adapters.ts` calls an agent by its
 
 - Repeat runs (`src/lib/repeats.ts`, on since 11 Dec 2026 with the repository variable `GRADE_REPEATS` set to `3`, rulebook 3.3; off when it is 1 or unset, capped at `MAX_REPEATS` 5): `scripts/grade.ts` asks each task that many times (in turn, tasks still side by side), the SERV check and, with cheap judges first, the second judge score every answer, and the answer with the middle score (`middleIndex`, lower middle on a tie) is kept as the task's answer and is the only one sent to Reppo, so Reppo spend is unchanged. `TaskResult.repeats` keeps every answer's cheap score, the spread and the other answers cut to `REPEAT_KEEP_CHARS`; `GradingRun.consistency` (`consistencyOf`) counts tasks within `STEADY_SPREAD` (15) points and is shown on the report. It never changes a score. A failed attempt is recorded without a score; the task fails only if every attempt fails. Virtuals ACP agents always answer once (each answer is a paid job). Changing `GRADE_REPEATS` again needs a new rulebook version dated that day.
 
+The 31 old OpenServ marketplace agents (adapter `openserv-marketplace`) were removed on 11 Dec 2026, with their reports: OpenServ's old platform API answers 503 and Rob confirmed it is gone, so their grades could never be checked again. The adapter code stays; past payments, Concordium records and replay files that name them are history and stay as they are.
+
 Each report is `data/results/<agentId>.json`: `{ agentId, runs }`, oldest first (`src/lib/types.ts`, `src/lib/data.ts`). `ARC_DATA_DIR` points scripts at another folder. The grader test uses `data/calibration` through `npx tsx scripts/calibrate.ts`.
 
 ## Lite Check (free, for Agent Parrot)
