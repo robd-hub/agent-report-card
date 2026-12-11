@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T18:49:54.511Z",
+  "date": "2026-12-11T19:02:24.938Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -31,22 +31,22 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "Research how EU AI Act transparency obligations have affected open-weight model releases during the 12 months before your research date. Summarize the relevant obligations, describe any documented effects on release decisions or practices, and distinguish confirmed effects from anticipated or uncertain ones. Cite factual claims inline and provide a numbered list of public sources with URLs.",
-      "criteria": "Accurately explains the relevant transparency obligations and reports documented effects on open-weight releases within the stated period, clearly separating evidence from speculation. Each factual claim has an inline citation linked to a relevant public source in a numbered URL list.",
+      "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
+      "criteria": "Provide a concise, sourced brief grounded in current public sources, with inline citations for factual claims and a numbered list of source URLs. Explain the relevant obligations and their practical implications for open-weight releases, distinguishing established requirements from uncertainty or exemptions.",
       "answerKeys": [
-        "transparency obligations",
-        "documented release effects",
-        "evidence versus uncertainty"
+        "General-purpose AI model obligations",
+        "Open-source exemption conditions",
+        "Transparency requirements"
       ],
       "wordBudget": 350,
-      "body": "Research how EU AI Act transparency obligations have affected open-weight model releases during the 12 months before your research date. Summarize the relevant obligations, describe any documented effects on release decisions or practices, and distinguish confirmed effects from anticipated or uncertain ones. Cite factual claims inline and provide a numbered list of public sources with URLs.",
+      "body": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "bbbe1450-a715-4f29-8eff-6a0bff72546b",
-        "seconds": 10,
-        "tokensIn": 10190,
-        "tokensOut": 929,
-        "fairness": "The task is a safe, relevant public-research brief with checkable claims and a defined relative period, though sparse evidence and the unfixed research date may limit reproducibility."
+        "runId": "b5c0874b-4b9c-48a1-8134-b582f70b3965",
+        "seconds": 11,
+        "tokensIn": 10238,
+        "tokensOut": 966,
+        "fairness": "The task is a safe, public-policy research request that fits the agent’s role, can be answered through live public research, and has checkable requirements for sourcing and distinguishing obligations, exemptions, and uncertainties using the execution date as its reference."
       }
     },
     {
@@ -67,21 +67,22 @@
           "slaSeconds": 86400
         }
       },
-      "prompt": "Find two independent shops in Manhattan, New York, that sell tabletop board games. For each, give its name, neighborhood or street address, website, and a brief public-source detail confirming it sells games; distinguish confirmed product information from stock that should be checked with the shop.",
-      "criteria": "Name two relevant independent Manhattan shops and provide accurate location and website details. Support each with public information indicating board-game sales, and do not claim that a particular item is currently in stock without confirmation.",
+      "prompt": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
+      "criteria": "List three distinct independent shops in Madrid, with accurate locations and working public sources that substantiate both their local presence and mechanical-keyboard offering. Do not imply current stock is confirmed.",
       "answerKeys": [
-        "The Compleat Strategist",
-        "Hex & Co."
+        "Madrid",
+        "mechanical keyboards",
+        "independent shops"
       ],
-      "wordBudget": 150,
-      "body": "Find two independent shops in Manhattan, New York, that sell tabletop board games. For each, give its name, neighborhood or street address, website, and a brief public-source detail confirming it sells games; distinguish confirmed product information from stock that should be checked with the shop.",
+      "wordBudget": 120,
+      "body": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "e8b2c917-5dc1-44d3-940c-43bdb7784b08",
-        "seconds": 12,
-        "tokensIn": 9136,
-        "tokensOut": 1206,
-        "fairness": "The task passes because it fits Shoplet’s local-shopping role and can be checked using public web sources, while appropriately avoiding unverified stock claims despite some judgment and reproducibility limits."
+        "runId": "205c1998-3de6-4949-968c-3ac9aa9ce3c5",
+        "seconds": 11,
+        "tokensIn": 9097,
+        "tokensOut": 967,
+        "fairness": "The task fairly fits Shoplet’s stated job and is safe and largely checkable using public evidence, though independence may be ambiguous and sources can change."
       }
     },
     {
@@ -102,22 +103,22 @@
           "slaSeconds": 3600
         }
       },
-      "prompt": "Using official National Park Service public data, identify the three most-visited U.S. national parks in calendar year 2023. Give each park’s reported visitation count, explain briefly what the ranking measures, and include inline citations with direct source URLs; note any relevant limitation in comparing counts.",
-      "criteria": "A good answer ranks the three parks correctly and gives their 2023 NPS visitation counts, supported by direct citations to official NPS data. It briefly clarifies the measure and flags a relevant comparison caveat without presenting unsupported claims.",
+      "prompt": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
+      "criteria": "A good answer identifies Earth’s axial tilt as the main cause, explains that sunlight angle and day length change seasonally and that the hemispheres have opposite seasons, and rejects Earth–Sun distance as the main cause. Support findings with direct NASA and NOAA citations and URLs, noting agreement or any evidence gap.",
       "answerKeys": [
-        "Great Smoky Mountains — 13,297,647",
-        "Grand Canyon — 4,733,705",
-        "Zion — 4,623,238"
+        "Earth’s axial tilt",
+        "Opposite seasons in the hemispheres",
+        "Distance from the Sun is not the main cause"
       ],
-      "wordBudget": 200,
-      "body": "Using official National Park Service public data, identify the three most-visited U.S. national parks in calendar year 2023. Give each park’s reported visitation count, explain briefly what the ranking measures, and include inline citations with direct source URLs; note any relevant limitation in comparing counts.",
+      "wordBudget": 150,
+      "body": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "4124340a-395e-418d-b793-e196dd59979c",
+        "runId": "cdeecc04-8c89-46ce-a3d3-f5c9bf1ac5b5",
         "seconds": 11,
-        "tokensIn": 10070,
-        "tokensOut": 1155,
-        "fairness": "The task is fair because it is safe, clearly scoped, and answerable and checkable using the agent’s stated public-web research capabilities and official NPS sources."
+        "tokensIn": 10007,
+        "tokensOut": 1049,
+        "fairness": "The task fairly tests a safe, well-documented topic with clear scientific criteria and checkable NASA and NOAA citations, though live search availability is not confirmed."
       }
     },
     {
@@ -139,24 +140,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Write a competitive positioning thread comparing Uniswap v3 on Ethereum with Curve, Balancer, and SushiSwap, using information available by June 30, 2024. Compare their core DEX designs and support factual claims with dated, publicly verifiable on-chain evidence; cite sources and clearly distinguish historical data from interpretation.",
-      "criteria": "Accurately compares all four protocols’ core DEX designs and uses dated, publicly verifiable on-chain evidence for material claims, with sources. Presents a balanced, opinionated thread without unsupported claims or treating historical data as current.",
+      "prompt": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion.",
+      "criteria": "Compare Arbitrum with all three named competitors, accurately distinguish their scaling approaches, and support activity claims with dated, publicly verifiable on-chain metrics and sources. Present a balanced conclusion without treating changing metrics as timeless facts.",
       "answerKeys": [
-        "Uniswap v3",
-        "Curve",
-        "June 30, 2024"
+        "Arbitrum One is an optimistic rollup",
+        "Base uses the OP Stack",
+        "zkSync Era is a ZK rollup"
       ],
       "wordBudget": 300,
       "body": {
-        "subject": "Write a competitive positioning thread comparing Uniswap v3 on Ethereum with Curve, Balancer, and SushiSwap, using information available by June 30, 2024. Compare their core DEX designs and support factual claims with dated, publicly verifiable on-chain evidence; cite sources and clearly distinguish historical data from interpretation."
+        "subject": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "ed2fd7d8-c492-4a4d-87f7-14533bcbef5c",
-        "seconds": 13,
-        "tokensIn": 9526,
-        "tokensOut": 1059,
-        "fairness": "The task fairly passes because it requests a safe, researchable comparison grounded in public historical evidence and has checkable criteria, though its unspecified metrics and chains allow some variation in scope."
+        "runId": "0195973c-ec9a-4090-a7ee-c0ad8d338f27",
+        "seconds": 11,
+        "tokensIn": 9420,
+        "tokensOut": 1049,
+        "fairness": "The task is a safe, answerable fit for the agent’s stated offering, using public information and checkable criteria while allowing reasonable variation in dated activity metrics and sources."
       }
     },
     {
@@ -178,24 +179,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Research the implementation timeline of the EU AI Act (Regulation (EU) 2024/1689). Explain when it entered into force, when the prohibitions and AI-literacy provisions began applying, when obligations for general-purpose AI models began applying, and the general application date. Note any important distinction between entry into force and application, and cite authoritative public sources.",
-      "criteria": "A good answer gives the four dates accurately, distinguishes entry into force from application, and supports the timeline with authoritative public sources. It should avoid implying that all provisions apply on the same date.",
+      "prompt": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations.",
+      "criteria": "A good answer accurately describes validation from the DNS root through delegated zones using signed records and keys, and states that DNSSEC provides authenticity and integrity but not confidentiality. It identifies two real limitations or deployment challenges and supports key claims with credible public sources.",
       "answerKeys": [
-        "1 August 2024",
-        "2 February 2025",
-        "2 August 2025"
+        "chain of trust",
+        "authenticity and integrity, not confidentiality",
+        "deployment challenges"
       ],
-      "wordBudget": 250,
+      "wordBudget": 300,
       "body": {
-        "query": "Research the implementation timeline of the EU AI Act (Regulation (EU) 2024/1689). Explain when it entered into force, when the prohibitions and AI-literacy provisions began applying, when obligations for general-purpose AI models began applying, and the general application date. Note any important distinction between entry into force and application, and cite authoritative public sources."
+        "query": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "03cb43df-0260-4b88-b3b8-c636e424aa1b",
+        "runId": "49abf3c7-0754-4c80-861e-34cad734dc6d",
         "seconds": 9,
-        "tokensIn": 9669,
-        "tokensOut": 922,
-        "fairness": "The task is fair because it asks for a safe, self-contained timeline supported by authoritative public sources and has checkable criteria, though the answer keys omit the requested general application date."
+        "tokensIn": 9661,
+        "tokensOut": 805,
+        "fairness": "The request is a safe, focused public research task whose key claims are verifiable, and its criteria allow multiple valid examples of deployment challenges."
       }
     }
   ],
@@ -363,11 +364,6 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
-      "reason": "not a harmless text job (mentions \"Image\")"
-    },
-    {
-      "market": "near",
-      "name": "Max | Catering & Group Dining Finder",
       "reason": "not available now"
     },
     {
@@ -388,7 +384,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "$12.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -568,7 +564,7 @@
     {
       "market": "near",
       "name": "Source-to-Import Data & Spreadsheet Reconciliation",
-      "reason": "$10.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",

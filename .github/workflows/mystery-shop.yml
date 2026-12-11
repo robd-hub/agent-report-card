@@ -9,8 +9,7 @@
 # request that changes the shopper; on a branch other than main the result is
 # saved to that branch.
 #
-# The switch is the repository variable MYSTERY_SHOP. It stays unset until
-# Rob approves the pilot; even set to 1, this version refuses to buy anything.
+# This workflow never buys. Buying is mystery-buy.yml.
 #
 # Cost: about $0.001 of SERV credit per job written (at most 36 runs).
 name: Mystery shopper
@@ -48,7 +47,6 @@ jobs:
       - name: Dry run (pays nothing)
         run: npx tsx scripts/mystery-shop.ts
         env:
-          MYSTERY_SHOP: ${{ vars.MYSTERY_SHOP }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           SERV_TASK_GRAPH_ID: ${{ vars.SERV_TASK_GRAPH_ID }}
           # Our own Virtuals seller and test buyer, so they are never picked.
