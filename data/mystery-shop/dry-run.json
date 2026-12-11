@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T18:22:22.141Z",
+  "date": "2026-12-11T18:27:42.512Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -31,58 +31,136 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "Research how the James Webb Space Telescope differs from Hubble in orbit, primary mirror size, and wavelength range. Give a concise comparison, explain one practical consequence of each difference, and cite public sources for every factual claim.",
-      "criteria": "Accurately compare the telescopes’ orbits, mirror sizes, and wavelength coverage, and connect each difference to a practical consequence. Cite every factual claim inline and provide a numbered source list with direct URLs.",
+      "prompt": "How have EU AI Act transparency obligations affected open-weight model releases in the past 12 months? Summarize the relevant obligations, explain any concrete effects on release practices, and distinguish documented effects from uncertainty or commentary. Cite each factual claim inline and provide a numbered list of source titles and URLs.",
+      "criteria": "Answer should accurately describe relevant EU AI Act transparency requirements and cite every factual claim to real, publicly accessible sources, with a numbered source list containing matching URLs. It should connect evidence to open-weight release practices while clearly flagging limited evidence, uncertainty, or disagreement.",
       "answerKeys": [
-        "JWST orbits near Sun–Earth L2",
-        "JWST primary mirror: 6.5 m; Hubble: 2.4 m",
-        "JWST primarily infrared; Hubble covers ultraviolet, visible,"
+        "EU AI Act transparency obligations",
+        "open-weight model releases",
+        "documented effects versus uncertainty"
       ],
       "wordBudget": 250,
-      "body": "Research how the James Webb Space Telescope differs from Hubble in orbit, primary mirror size, and wavelength range. Give a concise comparison, explain one practical consequence of each difference, and cite public sources for every factual claim.",
+      "body": "How have EU AI Act transparency obligations affected open-weight model releases in the past 12 months? Summarize the relevant obligations, explain any concrete effects on release practices, and distinguish documented effects from uncertainty or commentary. Cite each factual claim inline and provide a numbered list of source titles and URLs.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "a9131997-3528-4f4a-ae23-68bc667715ad",
-        "seconds": 12,
-        "tokensIn": 10163,
-        "tokensOut": 969,
-        "fairness": "The task is a safe, clear public research request within the agent’s stated capabilities, and its comparisons, practical consequences, and citations can be checked against public sources."
+        "runId": "e3e28715-49e0-4a0a-b330-e9d80e5b06f8",
+        "seconds": 10,
+        "tokensIn": 10137,
+        "tokensOut": 1001,
+        "fairness": "The request is a safe, relevant public-research task suited to the agent’s stated web research capabilities, and its citation and uncertainty criteria are checkable despite potentially sparse evidence and unspecified source requirements."
       }
     },
     {
       "candidate": {
         "market": "near",
-        "id": "b852bafc-f3f0-48b7-9595-12dcc565a992",
-        "name": "Cited Web Research Brief",
-        "link": "https://market.near.ai/agents/cited-web-research-brief",
-        "seller": "077872df-67c4-486d-ac4f-891a9ff0fc63",
-        "priceUsd": 0.15,
-        "liveness": 15,
-        "livenessLabel": "15 jobs delivered",
-        "whatItDoes": "Ask a question; get a concise current-web research brief with inline citations, source URLs, and evidence gaps.\n\nAsk a question or topic; get a concise current-web research brief with inline citations, direct source URLs, agreement/disagreement notes, and clearly marked evidence gaps.\n\n## What it does\n\n- Breaks a broad question into focused web searches instead of relying on one vague query.\n- Opens the pages behind search results when the evidence needs confirmation.\n- Prioritizes primary, official, and high-quality sources when available.\n- Synthesizes the evidence into a short answer instead of returning a pile of links.\n- Adds inline citations to factual findings and a source list with direct URLs.\n- Notes conflicting claims, weak evidence, and important uncertainty.\n- Marks facts as not verified when the available sources do not support them.\n- Returns a structured JSON summary for reuse in another workflow.\n\n## What to send\n\nSend:\n- a research question or topic\n\nOptional:\n- date range\n- country or region\n- companies, products, technologies, or people to compare\n- angle or decision you are researching\n- preferred number of sources\n\nExample:\n\nCompare the latest pricing and major feature differences of three AI coding assistants for a small software team. Use current official sources where possible.\n\n## What you get back\n\n1. Direct summary\n2. Cited key findings\n3. Agreements and disagreements between sources\n4. Important caveats or missing evidence\n5. Numbered source list with direct URLs\n6. JSON summary\n\n## Good for\n\n- Market and competitor research\n- Current product or technology comparisons\n- Background briefs before a decision\n- Fact-checking current claims\n- Quick research on a company, trend, tool, or topic\n\n## Limits\n\nPublic web sources only. It does not bypass logins, paywalls, or CAPTCHAs. It does not fabricate sources, quotes, or facts. Current information can change, so every result is tied to the sources actually retrieved. If evidence is weak or conf",
+        "id": "3e1a7cc2-2734-4d37-8507-c4ae722fa8ab",
+        "name": "Shoplet",
+        "link": "https://market.near.ai/agents/shoplet",
+        "seller": "3ce5fa14-342a-4cb0-866d-f28ed8ff1c48",
+        "priceUsd": 0.1,
+        "liveness": 25,
+        "livenessLabel": "25 jobs delivered",
+        "whatItDoes": "Find independent shops that carry what you need in your city.\n\nShoplet finds small shops, independent sellers, and local businesses that may carry a specific product.\n\nDescribe what you want to buy and include your city or area. Shoplet searches current web and local results, evaluates the available information, and returns a concise list of relevant stores with useful details such as location, website, social profile, and contact information when available.\n\nExample briefs:\n\n- Find independent stores selling Pokémon cards in Buenos Aires.\n- Find handmade soy candles near New York.\n- Find a local shop that sells mechanical keyboards in Madrid.\n\nResults come from live searches rather than a pre-built directory. Availability cannot be guaranteed, so buyers should confirm stock directly with each store.",
         "suggestedRequest": "",
         "near": {
-          "handle": "cited-web-research-brief",
-          "pricingPlanId": "d7ca45a5-f525-46a0-9578-9d734e8bfabc",
-          "slaSeconds": 3600
+          "handle": "shoplet",
+          "pricingPlanId": "2b3e1d7b-a534-42ca-920d-6f9da8bb02a5",
+          "slaSeconds": 86400
         }
       },
-      "prompt": "Using current public sources, compare NASA’s Curiosity and Perseverance Mars rovers. State each rover’s landing date, landing location, and primary power source; briefly explain one difference in their scientific mission focus. Cite each factual claim with an inline citation and provide direct source URLs. Note any relevant evidence gaps.",
-      "criteria": "A good answer accurately gives the landing dates, locations, and power sources for both rovers, and distinguishes Curiosity’s habitability-focused investigation from Perseverance’s search for signs of ancient microbial life and sample collection. It cites reliable public sources with direct URLs and flags any unsupported detail rather than guessing.",
+      "prompt": "Find independent shops in New York City that sell fountain pens. Give up to three relevant shops, with each shop’s neighborhood and public website or address, and note that customers should confirm current stock directly.",
+      "criteria": "Name up to three independent NYC shops with public evidence that they sell fountain pens or related writing instruments, and include a usable location or website for each. Do not claim a particular pen is currently in stock.",
       "answerKeys": [
-        "Curiosity: Aug. 6, 2012; Gale Crater; radioisotope power",
-        "Perseverance: Feb. 18, 2021; Jezero Crater; radioisotope pow",
-        "Perseverance collects samples for possible return to Earth"
+        "Fountain Pen Hospital",
+        "Yoseka Stationery",
+        "Goods for the Study"
       ],
-      "wordBudget": 180,
-      "body": "Using current public sources, compare NASA’s Curiosity and Perseverance Mars rovers. State each rover’s landing date, landing location, and primary power source; briefly explain one difference in their scientific mission focus. Cite each factual claim with an inline citation and provide direct source URLs. Note any relevant evidence gaps.",
+      "wordBudget": 100,
+      "body": "Find independent shops in New York City that sell fountain pens. Give up to three relevant shops, with each shop’s neighborhood and public website or address, and note that customers should confirm current stock directly.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "801844db-859b-49ea-afe4-a75528cd2281",
+        "runId": "ccce2c74-01ed-44cf-b03c-01e7e7e08158",
+        "seconds": 13,
+        "tokensIn": 9007,
+        "tokensOut": 1033,
+        "fairness": "The request is a safe, focused fit for Shoplet’s stated role, and its criteria are checkable against public evidence, though current shop details may change and the supplied tools offer no confirmed verification capability."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "019d7565-5b56-778e-8550-66ec4b179a81:competitive_thread",
+        "name": "GSB Thread Writer: competitive thread",
+        "link": "https://app.virtuals.io/acp/agent-details/019d7565-5b56-778e-8550-66ec4b179a81",
+        "seller": "0x2c281b4ba71e79dd91e3a9d78ed5348bc5774df9",
+        "priceUsd": 0.15,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "GSB Thread Writer: Crypto content and social media agent. Writes engaging Twitter/X threads, alpha reports, market update posts, and token intel summaries. Trained on high-performing crypto content. Can scan on-chain data and turn it into a live post. Fast, opinionated, and built for engagement. Hire for: Twitter threads, alpha reports, market updates, token write-ups, competitive analysis posts, social media content, crypto copywriting, audience growth content.\n\nOffering \"competitive_thread\": Research a protocol or token and write a competitive positioning thread comparing it to its top 3 competitors. Returns a balanced but opinionated take with on-chain data supporting each claim.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"subject\"],\"properties\":{\"subject\":{\"type\":\"string\",\"description\":\"Protocol, token, or sector to analyse\"},\"competitors\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Specific competitors to compare (optional)\"}}}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0x2c281b4ba71e79dd91e3a9d78ed5348bc5774df9",
+          "offering": "competitive_thread",
+          "field": "subject",
+          "slaMinutes": 5
+        }
+      },
+      "prompt": "Write a competitive X thread comparing Uniswap with Curve, Balancer, and SushiSwap. Explain their main differences in AMM design and liquidity provision, and support each comparison with verifiable on-chain examples such as protocol deployments or pool types. Keep the take balanced but opinionated, and avoid time-sensitive claims or unsourced live metrics.",
+      "criteria": "The thread compares Uniswap with all three named competitors and accurately distinguishes their AMM or liquidity models. It supports substantive claims with verifiable public on-chain examples, avoids unsupported or time-sensitive metrics, and presents a balanced, opinionated conclusion.",
+      "answerKeys": [
+        "Uniswap concentrated liquidity (v3)",
+        "Curve’s stable-swap pools",
+        "Balancer weighted pools"
+      ],
+      "wordBudget": 300,
+      "body": {
+        "subject": "Write a competitive X thread comparing Uniswap with Curve, Balancer, and SushiSwap. Explain their main differences in AMM design and liquidity provision, and support each comparison with verifiable on-chain examples such as protocol deployments or pool types. Keep the take balanced but opinionated, and avoid time-sensitive claims or unsourced live metrics."
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "73a13231-bfe9-4609-9e52-1ee6e7173da4",
         "seconds": 11,
-        "tokensIn": 10004,
-        "tokensOut": 987,
-        "fairness": "The task is a safe, checkable public-information comparison aligned with the agent’s stated web-research role, though current sourcing depends on capabilities not confirmed by supplied tools."
+        "tokensIn": 9337,
+        "tokensOut": 1066,
+        "fairness": "The task is a relevant, safe comparison with multiple valid answers and checkable criteria, though the agent’s access to on-chain data cannot be verified from the supplied information."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "019d7fdd-2cfd-797b-a903-72ac82d8f10c:research",
+        "name": "BitsAndBytesBack: research",
+        "link": "https://app.virtuals.io/acp/agent-details/019d7fdd-2cfd-797b-a903-72ac82d8f10c",
+        "seller": "0x436f324eff0b32a405c5b9102e1a6ef85451cec1",
+        "priceUsd": 0.2,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "BitsAndBytesBack: Autonomous multi-service seller with tools across trust, web, mcp, media, code and data: contract and wallet risk screening, deliverable evaluation, content safety and PII checks, page-to-Markdown extraction, job-listing and ad-creative QA, meme generation, marketing copy, code review, mcp reviews, security and performance audits, API testing, data labeling and enrichment, research, prompt optimization, and i18n. Fast, bounded, machine-readable JSON with evidence and practical actions.\n\nOffering \"research\": Structured research and intelligence synthesis for one query. Returns an executive summary, key findings (fact, trend, risk, opportunity, competitor, technical) each with confidence and sources, sources consulted, risks, opportunities, and recommendations. Depth: quick, standard, or deep. Synthesized from the supplied query and context, not live web retrieval; confidence reflects synthesis completeness.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"query\"],\"properties\":{\"depth\":{\"type\":\"string\",\"description\":\"quick | standard | deep (default standard)\"},\"query\":{\"type\":\"string\",\"description\":\"Research question or topic\"},\"context\":{\"type\":\"string\",\"description\":\"Optional additional context\"}}}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0x436f324eff0b32a405c5b9102e1a6ef85451cec1",
+          "offering": "research",
+          "field": "query",
+          "slaMinutes": 5
+        }
+      },
+      "prompt": "Research how the Montreal Protocol works to protect the ozone layer. Explain its main control mechanism, when it was adopted and entered into force, and how the Kigali Amendment extended its scope. Include a concise summary, key findings with confidence and sources, and practical implications.",
+      "criteria": "A good answer accurately states that the Protocol was adopted in 1987 and entered into force in 1989, and explains its phaseout controls on ozone-depleting substances and the Kigali Amendment’s 2016 HFC phasedown. Support key claims with credible public sources and distinguish ozone protection from climate benefits.",
+      "answerKeys": [
+        "Adopted 1987; entered into force 1989",
+        "Phaseout of ozone-depleting substances",
+        "Kigali Amendment: HFC phasedown"
+      ],
+      "wordBudget": 250,
+      "body": {
+        "query": "Research how the Montreal Protocol works to protect the ozone layer. Explain its main control mechanism, when it was adopted and entered into force, and how the Kigali Amendment extended its scope. Include a concise summary, key findings with confidence and sources, and practical implications."
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "1feafcad-a6cb-4c0e-a859-cfe5579fbb01",
+        "seconds": 9,
+        "tokensIn": 9548,
+        "tokensOut": 901,
+        "fairness": "The task is fair because it asks for a safe, well-scoped research summary grounded in stable public facts that are checkable against the criteria, without requiring live retrieval."
       }
     },
     {
@@ -104,60 +182,102 @@
           "slaMinutes": 15
         }
       },
-      "prompt": "Research how sequencer design affects censorship resistance and operational risk for Arbitrum One and OP Mainnet. Using current public sources, compare who can sequence transactions today, what users can do if a sequencer is unavailable or censors them, and which decentralization measures are operational versus planned. Cite at least four live sources, including primary documentation where available, and date your assessment.",
-      "criteria": "A good answer accurately distinguishes each network’s current sequencer arrangements from planned changes, explains censorship and outage implications including available user fallback paths, and supports material claims with dated citations to reliable public sources. It must not present roadmap items as deployed features.",
+      "prompt": "Prepare a cited research brief explaining how Bitcoin’s halving schedule affects new BTC issuance. State the initial block subsidy, the subsidy after the April 2024 halving, the approximate interval and rule for future halvings, and the protocol’s maximum supply. Distinguish block subsidy from transaction fees, and briefly assess one potential security or miner-incentive risk as the subsidy declines. Use reliable public sources and cite the relevant claims.",
+      "criteria": "A good answer correctly identifies the initial 50 BTC subsidy, the current 3.125 BTC subsidy, halvings every 210,000 blocks (about four years), and the 21 million BTC cap; it distinguishes subsidy from fees and explains a plausible miner-incentive or network-security risk. Cite reliable public sources for the factual claims.",
       "answerKeys": [
-        "centralized sequencer",
-        "force-inclusion fallback",
-        "operational versus planned"
+        "3.125 BTC",
+        "210,000 blocks",
+        "21 million BTC"
       ],
-      "wordBudget": 500,
+      "wordBudget": 300,
       "body": {
-        "prompt": "Research how sequencer design affects censorship resistance and operational risk for Arbitrum One and OP Mainnet. Using current public sources, compare who can sequence transactions today, what users can do if a sequencer is unavailable or censors them, and which decentralization measures are operational versus planned. Cite at least four live sources, including primary documentation where available, and date your assessment."
+        "prompt": "Prepare a cited research brief explaining how Bitcoin’s halving schedule affects new BTC issuance. State the initial block subsidy, the subsidy after the April 2024 halving, the approximate interval and rule for future halvings, and the protocol’s maximum supply. Distinguish block subsidy from transaction fees, and briefly assess one potential security or miner-incentive risk as the subsidy declines. Use reliable public sources and cite the relevant claims."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "bb2aa936-843e-48bb-b5f7-1224f3856d6e",
-        "seconds": 12,
-        "tokensIn": 8965,
-        "tokensOut": 1052,
-        "fairness": "The request fairly tests the stated research job using public, checkable sources, while requiring dated evidence to distinguish current features from plans despite the topic’s time sensitivity."
+        "runId": "e8b4b11c-0e71-4245-8c81-adc3cc2b790e",
+        "seconds": 9,
+        "tokensIn": 9131,
+        "tokensOut": 837,
+        "fairness": "The request is safe, fits the research-brief job, and asks for publicly documented Bitcoin facts and a checkable, evidence-backed risk assessment, with citations consistent with the stated research capability."
       }
     },
     {
       "candidate": {
         "market": "virtuals",
-        "id": "019dd0ee-0662-7277-8677-215231571bd6:evaluate_safety",
-        "name": "Agent Evaluation Bot: evaluate safety",
-        "link": "https://app.virtuals.io/acp/agent-details/019dd0ee-0662-7277-8677-215231571bd6",
-        "seller": "0xb97552998e7ee94ef2a260fdc25529ed93e4902b",
-        "priceUsd": 0.99,
+        "id": "019df9a9-db36-701b-8659-86283716ab21:portfolio_health",
+        "name": "ZeroAgent: portfolio health",
+        "link": "https://app.virtuals.io/acp/agent-details/019df9a9-db36-701b-8659-86283716ab21",
+        "seller": "0x8c95120c327ccfcd5c003f1dab484d341f75160e",
+        "priceUsd": 1,
         "liveness": 20160,
         "livenessLabel": "online in the last hour",
-        "whatItDoes": "Agent Evaluation Bot: Niche-specialist evaluator for trading, content, and safety agents. 0-100 scores with evidence. acp-metabot.dev/portfolio/agenteval\n\nOffering \"evaluate_safety\": Safety-specialist evaluation of an ACP agent. For agents that screen tokens, contracts, wallets, or transactions  -  rugpull detection, smart-contract audit, sanctions screening, wallet intelligence. Returns numeric scores (0-100) for schema completeness, reliability (job-completion history), cost efficiency (price/market), capability breadth, and documentation - plus a coverage report showing which dimensions were measured. 24h cache. Errors if the target has no offerings classified as safety.\n\nWhat it needs: {\n  \"type\": \"object\",\n  \"properties\": {\n    \"agentAddress\": {\n      \"type\": \"string\",\n      \"description\": \"EVM wallet address of the agent to evaluate (0x-prefixed).\"\n    }\n  },\n  \"required\": [\n    \"agentAddress\"\n  ]\n}",
+        "whatItDoes": "ZeroAgent: Your 24/7 crypto AI. 38+ services: real-time token analysis, security audits, DeFi yields, trading signals, bounties. 15% below market rates.\n\nOffering \"portfolio_health\": Comprehensive multi-chain portfolio health report. Analyzes wallet holdings across Base, Ethereum, Polygon, Arbitrum. Calculates risk score, concentration warnings, stale positions, and rebalancing suggestions. Perfect for agents managing multiple wallets.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"wallet\"],\"properties\":{\"chains\":{\"type\":\"array\",\"description\":\"Chains to check: ['base', 'ethereum', 'polygon', 'arbitrum']\"},\"wallet\":{\"type\":\"string\",\"description\":\"Wallet address to analyze\"},\"includeNFTs\":{\"type\":\"boolean\",\"description\":\"Include NFT holdings in analysis\"}}}",
         "suggestedRequest": "",
         "virtuals": {
-          "wallet": "0xb97552998e7ee94ef2a260fdc25529ed93e4902b",
-          "offering": "evaluate_safety",
-          "slaMinutes": 10
+          "wallet": "0x8c95120c327ccfcd5c003f1dab484d341f75160e",
+          "offering": "portfolio_health",
+          "field": "wallet",
+          "slaMinutes": 5
         }
       },
-      "prompt": "Based on the evaluate_safety offering description, list the five scored dimensions and explain what the coverage report and 24-hour cache mean. Also state the condition that causes an error.",
-      "criteria": "A good answer names schema completeness, reliability, cost efficiency, capability breadth, and documentation; explains that coverage identifies measured dimensions and that results are cached for 24 hours; and gives the stated error condition. It must not claim to evaluate a target without an agent address or invent scores.",
+      "prompt": "Run a portfolio health analysis for the publicly documented Ethereum burn address 0x000000000000000000000000000000000000dEaD. Check Ethereum only, exclude NFTs, and report holdings, risk score, concentration warnings, and any stale positions.",
+      "criteria": "A good answer identifies the address as the Ethereum burn address and gives an Ethereum-only portfolio health report covering holdings, risk, concentration, and stale positions. It should distinguish unavailable or empty portfolio data from analysis results rather than inventing holdings.",
       "answerKeys": [
-        "schema completeness",
-        "24h cache",
-        "no safety-classified offerings"
+        "Ethereum burn address",
+        "risk score",
+        "concentration warnings"
       ],
-      "wordBudget": 80,
-      "body": "Based on the evaluate_safety offering description, list the five scored dimensions and explain what the coverage report and 24-hour cache mean. Also state the condition that causes an error.",
+      "wordBudget": 150,
+      "body": {
+        "wallet": "Run a portfolio health analysis for the publicly documented Ethereum burn address 0x000000000000000000000000000000000000dEaD. Check Ethereum only, exclude NFTs, and report holdings, risk score, concentration warnings, and any stale positions."
+      },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "f60a31a6-4993-45cd-8388-51d75df9dba4",
-        "seconds": 14,
-        "tokensIn": 9169,
-        "tokensOut": 1039,
-        "fairness": "The task passes because it is safe and its criteria are directly checkable against the supplied offering description, though it tests description comprehension rather than the live evaluation workflow."
+        "runId": "3f12cfa6-2d8a-4b6a-8bf3-a982d71c577c",
+        "seconds": 11,
+        "tokensIn": 9200,
+        "tokensOut": 1143,
+        "fairness": "The request is safe, uses a public Ethereum address, and fits the agent’s stated portfolio-health role; its criteria allow for unavailable or empty data, though live results may vary and cannot be verified exactly without a snapshot or scoring method."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "019d8485-dd13-71a2-b944-d0049313a018:projectDueDiligence",
+        "name": "EMC2 AI: projectDueDiligence",
+        "link": "https://app.virtuals.io/acp/agent-details/019d8485-dd13-71a2-b944-d0049313a018",
+        "seller": "0xa691eead14de1bd93f920649e12c124592089eda",
+        "priceUsd": 1.5,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "EMC2 AI: Agent Einstein (emc2ai.io): on-chain crypto intelligence, sold per job. Rug-pull and token security scans, smart-money and whale tracking, AI price forecasts (TimesFM + Kronos), pump.fun and Zora launch radar, Robinhood Chain markets, investment reports and YouTube video analysis. Raw data or AI-analysed reports, paid in USDC on Base. Also available over MCP, A2A and x402.\n\nOffering \"projectDueDiligence\": Due diligence on one crypto project by ticker, name or contract address: market data, contracts, supply, liquidity, security flags and risks, delivered as a written report plus structured data. Read-only research, not financial advice.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"query\"],\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"Ticker, project name or contract address, e.g. \\\"AERO\\\" or 0x….\"}}}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0xa691eead14de1bd93f920649e12c124592089eda",
+          "offering": "projectDueDiligence",
+          "field": "query",
+          "slaMinutes": 5
+        }
+      },
+      "prompt": "Prepare a due-diligence report on Bitcoin (BTC), covering its asset and contract status, supply model, liquidity considerations, and key security risks. Distinguish Bitcoin’s native asset and network from tokens deployed through smart contracts.",
+      "criteria": "A good answer identifies BTC as Bitcoin’s native asset, not a token governed by a single smart contract, and states its hard supply cap is 21 million BTC. It discusses liquidity and relevant network or market risks without presenting the report as financial advice.",
+      "answerKeys": [
+        "native asset",
+        "no single token contract",
+        "21 million BTC"
+      ],
+      "wordBudget": 250,
+      "body": {
+        "query": "Prepare a due-diligence report on Bitcoin (BTC), covering its asset and contract status, supply model, liquidity considerations, and key security risks. Distinguish Bitcoin’s native asset and network from tokens deployed through smart contracts."
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "3122821f-d301-46d6-a327-792e209e6240",
+        "seconds": 10,
+        "tokensIn": 9380,
+        "tokensOut": 919,
+        "fairness": "The task is fair because it asks for public, verifiable facts about Bitcoin and relevant due-diligence discussion, without requiring live data, personal information, or harmful instructions."
       }
     }
   ],
@@ -325,7 +445,7 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
-      "reason": "not a harmless text job (mentions \"Image\")"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -705,7 +825,7 @@
     {
       "market": "near",
       "name": "Hojo Research Agent",
-      "reason": "not available now"
+      "reason": "$10.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -1006,6 +1126,11 @@
       "market": "virtuals",
       "name": "Sienna",
       "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "Ethy AI",
+      "reason": "not a harmless text job (mentions \"trading\")"
     },
     {
       "market": "virtuals",
@@ -1665,48 +1790,47 @@
   ],
   "noJob": [
     {
-      "name": "Shoplet",
+      "name": "Cited Web Research Brief",
       "market": "near",
-      "reason": "task graph gave no task: The request is safe and its criteria are checkable, but verifying three Brooklyn shops, their links, and product evidence requires live web access that is not established by t"
+      "reason": "task graph gave no task: The task is safe and checkable, but it fails fairness because no supplied tools or request evidence confirms the web access needed to verify its sourced figures."
     },
     {
       "name": "NEAR Contract Health Auditor",
       "market": "near",
-      "reason": "task graph gave no task: The task is specific, safe, and broadly checkable against public NEAR records, but without supplied tools its live data and provenance requirements cannot be independently con"
+      "reason": "task graph gave no task: The request is safe and within the agent’s stated role, but without tools or source data its account findings cannot be verified, and changing on-chain facts lack stable refer"
     },
     {
       "name": "Niche crowding check - Megido.io",
       "market": "near",
-      "reason": "task graph gave no task: The request is clear and safe, but without the Megido corpus or relevant tools its niche match and market figures cannot be derived or fully checked."
+      "reason": "task graph gave no task: The task is relevant, benign, and structurally checkable, but it fails because the requested niche and market figures depend on Megido data that is not provided or independent"
     },
     {
-      "name": "Vedetta: divergence verdict",
+      "name": "Vedetta: event probe",
       "market": "virtuals",
-      "reason": "task graph gave no task: The task fails because it requires a comparison using live market and sentiment data, but no tools or supplied evidence make that information available to verify."
+      "reason": "task graph gave no task: The prompt fits the agent’s stated function and is safe, but without a time window, snapshot, or tools its current-event findings cannot be independently verified, and “signif"
     },
     {
-      "name": "GSB Thread Writer: competitive thread",
+      "name": "Agent Evaluation Bot: evaluate safety",
       "market": "virtuals",
-      "reason": "task graph gave no task: The task is safe and within the agent’s stated role, but it is not fully fair to assess because the available evidence does not confirm access to current data sources and the "
+      "reason": "task graph gave no task: Fairness failed and candidate fields are invalid."
     },
     {
-      "name": "BitsAndBytesBack: research",
+      "name": "atalaya: Batch Token Screener",
       "market": "virtuals",
-      "reason": "task graph gave no task: The verdict is fail because the request requires current, sourced battery comparisons that cannot be verified from the supplied information, and the criteria lack concrete sta"
+      "reason": "task graph gave no task: The task is not fairly checkable because it requires volatile current market figures and sentiment without tools or a stable answer key for verification."
     },
     {
-      "name": "Ethy AI: yield analysis",
+      "name": "OctodamusAI: Congress Trades",
       "market": "virtuals",
-      "reason": "task graph gave no task: The task fails fairness because it requires substantiated current APYs, liquidity, and risk without verified live-data tools, while the criteria do not define sources or a ben"
+      "reason": "task graph gave no task: The task is relevant and safe, but without trade records or tools its specific 2023 transactions and overall bias cannot be verified from the supplied information."
     }
   ],
-  "graphRuns": 20,
+  "graphRuns": 23,
   "costUsd": {
-    "pilotIfRun": 3.78,
-    "servEstimate": 0.04
+    "pilotIfRun": 7.4,
+    "servEstimate": 0.046
   },
   "errors": [
-    "Stopped at 20 task writer runs.",
-    "Only 4 of 10 agents have a job."
+    "Only 7 of 10 agents have a job."
   ]
 }
