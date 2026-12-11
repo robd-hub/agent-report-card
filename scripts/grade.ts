@@ -21,6 +21,7 @@
  * Reppo scores each answer in about 30-90 seconds. Answers are queued and
  * sent a few at a time, so a big batch doesn't reserve all our credits at once.
  */
+import fs from "node:fs";
 import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
 import { DISAGREEMENT_GAP, confirmPossibleA, disagreement, gradeRun, isProvisional, pairFirstOn } from "../src/lib/grade";
 import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
@@ -33,6 +34,17 @@ import { servChat, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
 import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
+
+/**
+ * With GRADE_ERRORS_FILE set (auto-grade.ts sets it), why a task could not run is written there too,
+ * so the grade request reply can say what went wrong. Long tokens are blanked and each line is cut short.
+ */
+function noteFailure(taskId: string, message: string): void {
+  const file = process.env.GRADE_ERRORS_FILE;
+  if (!file) return;
+  const clean = message.replace(/[A-Za-z0-9_\-]{32,}/g, "[hidden]").replace(/\s+/g, " ").slice(0, 300);
+  fs.appendFileSync(file, `${taskId}: ${clean}\n`);
+}
 
 /** Runs one task, trying once more if the agent errors or times out. */
 async function runWithRetry(agent: AgentConfig, prompt: string): Promise<AgentReply> {
@@ -75,6 +87,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
       }
       if (!answers.length) {
         console.log(`  ${task.id}: could not run (${errors.at(-1)})`);
+        noteFailure(task.id, errors.at(-1) ?? "unknown error");
         failed = true;
         return null as unknown as TaskResult;
       }

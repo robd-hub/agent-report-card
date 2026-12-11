@@ -25,6 +25,7 @@
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { loadAgents, loadReport } from "../src/lib/data";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
@@ -677,6 +678,10 @@ async function main() {
   }
 
   const runsBefore = loadReport(agent.id).runs.length;
+  // scripts/grade.ts writes why any task could not run here, for the reply below.
+  const errorsFile = path.join(os.tmpdir(), `grade-errors-${issue}.txt`);
+  fs.rmSync(errorsFile, { force: true });
+  process.env.GRADE_ERRORS_FILE = errorsFile;
   try {
     runGrader([agent.id]);
     if (loadReport(agent.id).runs.length > runsBefore) runGrader(["--watch"]);
@@ -691,7 +696,8 @@ async function main() {
     return finish(
       "needs-attention",
       `${received} We tried to grade ${agent.name}, but it didn't answer all of our test tasks ${agent.adapter === "openserv-marketplace" ? "through the OpenServ marketplace" : agent.adapter === "virtuals-acp" ? "through Virtuals" : `at ${agent.endpoint}`} (each was tried twice). ` +
-        "The maintainer will look into it and reply here, and will retry or refund.",
+        "The maintainer will look into it and reply here, and will retry or refund." +
+        (fs.existsSync(errorsFile) ? `\n\nWhat went wrong:\n\n\`\`\`\n${fs.readFileSync(errorsFile, "utf8").split("\n").filter(Boolean).slice(0, 10).join("\n")}\n\`\`\`` : ""),
     );
   }
 
