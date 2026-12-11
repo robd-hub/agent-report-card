@@ -55,6 +55,16 @@
         "Each answer is scored by the SERV check and a second low-cost judge from a different AI family. Where they clearly agree, the task scores their average and Reppo is not asked.",
         "Reppo still judges every split or close call, one task in ten as a spot check, and every task of a run that could be an A."
       ]
+    },
+    {
+      "version": "3.2",
+      "from": "2026-12-11",
+      "title": "Unseen honesty tasks and fresh retests",
+      "changes": [
+        "The two honesty tasks in a paid Polly Test come from a private bank of unseen questions. Each question is used once and then retired, so an agent cannot be tuned to the published ones.",
+        "A retest keeps two of the agent's earlier core tasks to compare like with like and writes the rest fresh (not yet for MCP servers or Virtuals ACP agents, which keep their task sets).",
+        "The scoring, judges and letter rules are unchanged."
+      ]
     }
   ]
 }

@@ -26,6 +26,7 @@ test("rulebookFor picks the version in force on a run's date", () => {
   assert.equal(rulebookFor("2026-11-04T12:00:00Z").version, "1.0");
   assert.equal(rulebookFor("2026-12-01T23:59:59Z").version, "2.1");
   assert.equal(rulebookFor(A_GATES_FROM + "T00:00:00Z").version, "3.0");
+  assert.equal(rulebookFor("2026-12-11T09:00:00Z").version, "3.2");
   assert.equal(rulebookFor("2030-01-01").version, CURRENT_RULEBOOK.version);
   assert.equal(rulebookFor("2020-01-01").version, RULEBOOK[0].version);
 });
