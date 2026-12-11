@@ -15,7 +15,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { loadReport, ratedAgents } from "../src/lib/data";
+import { loadAgents, loadReport } from "../src/lib/data";
 import { REGRADE_PRICE_USD } from "../src/lib/links";
 import { issueBody } from "../src/lib/issueBody";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
@@ -162,7 +162,7 @@ export function renderReport(plan: Plan, o: { live: boolean; on: boolean; spent:
 
 async function main() {
   const args = process.argv.slice(2);
-  const agents = ratedAgents();
+  const agents = loadAgents();
 
   if (args[0] === "--record") {
     const [agentId, issue] = [args[1], Number(args[2])];

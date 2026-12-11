@@ -11,7 +11,7 @@
  * file (src/app/api/trust/route.ts) there. The same records are also static
  * files at /trust/<id>.json on both copies of the site.
  */
-import { ratedAgents, loadReport } from "@/lib/data";
+import { loadAgents, loadReport } from "@/lib/data";
 import { GRADE_PRICE_USD, SITE_URL } from "@/lib/links";
 import { findTrust, isStale, trustRecord, type TrustRecord } from "@/lib/trust";
 import { ccdFacts, loadCcd } from "@/lib/concordium";
@@ -32,7 +32,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 function records(): TrustRecord[] {
-  return (() => { const ccd = loadCcd(); return ratedAgents().map((a) => { const runs = loadReport(a.id).runs; return trustRecord(a, runs, SITE, ccdFacts(a.id, runs, ccd)); }); })();
+  return (() => { const ccd = loadCcd(); return loadAgents().map((a) => { const runs = loadReport(a.id).runs; return trustRecord(a, runs, SITE, ccdFacts(a.id, runs, ccd)); }); })();
 }
 
 /** Adds what depends on today's date: whether the grade is out of date. */

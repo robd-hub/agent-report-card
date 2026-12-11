@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ratedAgents, loadReport } from "@/lib/data";
+import { loadAgents, loadReport } from "@/lib/data";
 import { loadCcd } from "@/lib/concordium";
 import { answerLookup, LIVE_API, lookupIndex, PAGES_SITE, RECOMMENDATION_RULE, searchAgents, parseSearch, siteBase } from "@/lib/lookup";
 
@@ -13,7 +13,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function ForAgents() {
   const site = siteBase();
-  const index = lookupIndex(ratedAgents(), (id) => loadReport(id).runs, site, Date.now(), loadCcd());
+  const index = lookupIndex(loadAgents(), (id) => loadReport(id).runs, site, Date.now(), loadCcd());
   const coder = answerLookup("coder", index);
   const parsedTop = parseSearch({ grade: "A", limit: "3" });
   if (!parsedTop.ok) throw new Error(parsedTop.error);

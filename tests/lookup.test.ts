@@ -185,20 +185,16 @@ test("search filters by grade, category, recommendation, and words", () => {
 test("the HTTP lookup and search handlers answer, cache, and rate limit", async () => {
   resetRateLimits();
   const headers = { "x-real-ip": "203.0.113.10" };
-  const hit = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=cheap-first", { headers }));
+  const hit = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=coder", { headers }));
   assert.equal(hit.status, 200);
   assert.match(hit.headers.get("cache-control") ?? "", /max-age=60/);
   const body = await hit.json();
-  assert.equal(body.agent.id, "cheap-first");
+  assert.equal(body.agent.id, "coder");
   assert.equal(body.free, true);
 
   const miss = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=not-a-real-agent", { headers }));
   assert.equal(miss.status, 200);
   assert.equal((await miss.json()).status, "not_graded");
-
-  // A withdrawn rating is no longer given out.
-  const gone = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=coder", { headers }));
-  assert.equal((await gone.json()).status, "not_graded");
 
   const tooLong = await lookupGet(new Request(`https://grader.designimp.com/api/lookup?agent=${"x".repeat(501)}`, { headers }));
   assert.equal(tooLong.status, 400);
@@ -214,7 +210,7 @@ test("the HTTP lookup and search handlers answer, cache, and rate limit", async 
 
   const limitedIp = "203.0.113.99";
   for (let i = 0; i < LIMITS.lookup; i++) rateLimit(`lookup:${limitedIp}`, LIMITS.lookup, 60_000);
-  const blocked = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=cheap-first", { headers: { "x-real-ip": limitedIp } }));
+  const blocked = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=coder", { headers: { "x-real-ip": limitedIp } }));
   assert.equal(blocked.status, 429);
   assert.ok(blocked.headers.get("retry-after"));
   const blockedBody = await blocked.json();

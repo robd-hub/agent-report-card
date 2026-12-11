@@ -13,11 +13,6 @@ export function loadAgents(): AgentConfig[] {
   return JSON.parse(fs.readFileSync(path.join(DATA, "agents.json"), "utf8")) as AgentConfig[];
 }
 
-/** Agents whose rating stands: every agent except those withdrawn. Use this for rankings, lookups and re-ratings. */
-export function ratedAgents(): AgentConfig[] {
-  return loadAgents().filter((a) => !a.withdrawn);
-}
-
 export function loadReport(agentId: string): AgentReport {
   const file = path.join(DATA, "results", `${agentId}.json`);
   if (!fs.existsSync(file)) return { agentId, runs: [] };

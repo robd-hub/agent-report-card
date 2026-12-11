@@ -15,8 +15,8 @@ function link(inner: string, href?: string): string {
 }
 
 /** The small "Report Card | B" badge agents can show on their own sites. */
-export function badgeSvg(run: GradingRun | null, href?: string, withdrawn = false): string {
-  const grade = withdrawn ? "Withdrawn" : run?.grade ?? "N/A";
+export function badgeSvg(run: GradingRun | null, href?: string): string {
+  const grade = run?.grade ?? "N/A";
   const color = COLORS[grade] ?? "#8a8a85";
   const label = run?.provisional ? "Report Card (provisional)" : "Report Card";
   // The month it was graded, so a reader can tell an old grade from a fresh one.
@@ -47,11 +47,11 @@ function gradedOn(run: GradingRun): string {
 }
 
 /** A rounded pill: grade letter on the left, score on the right. Sized for a footer or README. */
-export function badgePillSvg(run: GradingRun | null, theme: BadgeTheme, href?: string, withdrawn = false): string {
+export function badgePillSvg(run: GradingRun | null, theme: BadgeTheme, href?: string): string {
   const t = THEMES[theme];
   const grade = run?.grade ?? "–";
   const tile = GRADE_TILE[grade] ?? "#5b6275";
-  const right = withdrawn ? "withdrawn" : run ? `${run.score}/100` : "not graded";
+  const right = run ? `${run.score}/100` : "not graded";
   const w = 36 + 118 + right.length * 7.4 + 14;
   const drawing = `<rect x=".5" y=".5" width="${Math.round(w) - 1}" height="31" rx="16" fill="${t.bg}" stroke="${t.line}"/>
 <rect x="4" y="4" width="24" height="24" rx="12" fill="${tile}"/>
@@ -65,12 +65,12 @@ ${link(drawing, href)}
 }
 
 /** A larger card with the big letter, score and date. Made to sit in a hero or sidebar. */
-export function badgeCardSvg(run: GradingRun | null, theme: BadgeTheme, href?: string, withdrawn = false): string {
+export function badgeCardSvg(run: GradingRun | null, theme: BadgeTheme, href?: string): string {
   const t = THEMES[theme];
   const grade = run?.grade ?? "–";
   const tile = GRADE_TILE[grade] ?? "#5b6275";
   const score = run ? String(run.score) : "–";
-  const when = withdrawn ? "Rating withdrawn" : run ? `Graded ${gradedOn(run)}` : "Not graded yet";
+  const when = run ? `Graded ${gradedOn(run)}` : "Not graded yet";
   const drawing = `<rect x=".5" y=".5" width="299" height="123" rx="16" fill="${t.bg}" stroke="${t.line}"/>
 <text x="20" y="30" font-family="${FONT}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${t.muted}">INDEPENDENTLY GRADED</text>
 <rect x="20" y="44" width="60" height="60" rx="14" fill="${tile}"/>

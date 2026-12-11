@@ -9,7 +9,7 @@
  * Its tools only read the published grades, so answering costs us nothing.
  */
 import { after } from "next/server";
-import { ratedAgents, latestRun, loadReport } from "@/lib/data";
+import { loadAgents, latestRun, loadReport } from "@/lib/data";
 import { honestyCheck } from "@/lib/grade";
 import { GRADE_PRICE_USD, GRADE_REQUEST_URL, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
 import { adviceFor } from "@/lib/trust";
@@ -26,7 +26,7 @@ interface Graded {
 }
 
 function graded(): Graded[] {
-  return ratedAgents().map((agent) => ({ agent, run: latestRun(loadReport(agent.id)) }));
+  return loadAgents().map((agent) => ({ agent, run: latestRun(loadReport(agent.id)) }));
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

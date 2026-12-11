@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ratedAgents, loadReport } from "@/lib/data";
+import { loadAgents, loadReport } from "@/lib/data";
 import { bestAnswer, CATEGORIES, FRESH_DAYS, trustRecord, VERIFY_URL } from "@/lib/trust";
 import { TrustSearch } from "./TrustSearch";
 import { ccdFacts, loadCcd } from "@/lib/concordium";
@@ -15,7 +15,7 @@ const SITE = (process.env.NEXT_PUBLIC_SITE_URL || SITE_URL).replace(/\/$/, "");
 const API = SITE_URL;
 
 export default function TrustCheck() {
-  const records = (() => { const ccd = loadCcd(); return ratedAgents().map((a) => { const runs = loadReport(a.id).runs; return trustRecord(a, runs, SITE, ccdFacts(a.id, runs, ccd)); }); })();
+  const records = (() => { const ccd = loadCcd(); return loadAgents().map((a) => { const runs = loadReport(a.id).runs; return trustRecord(a, runs, SITE, ccdFacts(a.id, runs, ccd)); }); })();
   const best = CATEGORIES.map((c) => bestAnswer(c.id, records));
   const example = records.find((r) => r.agent.id === "cheap-first") ?? records[0];
   const sample = JSON.stringify(

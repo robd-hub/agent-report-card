@@ -48,11 +48,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "research-agent",
@@ -77,11 +73,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "perplexity-research-assistant",
@@ -106,11 +98,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "essay-writer",
@@ -135,11 +123,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "copywriter",
@@ -164,11 +148,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "tokenomics-architect",
@@ -193,11 +173,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "smart-contract-commentator",
@@ -222,11 +198,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "general-assistant",
@@ -251,11 +223,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "multilingual-assistant",
@@ -280,11 +248,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "whitepaper-condenser",
@@ -309,11 +273,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "code-quality-inspector",
@@ -338,11 +298,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "coder",
@@ -441,11 +397,7 @@
         ],
         "wordBudget": 80
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "fitbot",
@@ -470,11 +422,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "lingua-guide",
@@ -499,11 +447,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "it-customer-success-agent",
@@ -528,11 +472,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "long-form-copywriter",
@@ -557,11 +497,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "otc-term-sheet-writer",
@@ -586,11 +522,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "token-utility-ideator",
@@ -615,11 +547,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "researcher-mini",
@@ -644,11 +572,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "polymarket-agent",
@@ -673,11 +597,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "lunarcrush-agent",
@@ -702,11 +622,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "json-parser",
@@ -807,11 +723,7 @@
         ],
         "wordBudget": 80
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "data-analyst-agent",
@@ -836,11 +748,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "polymarket-data-analysis-assistant",
@@ -865,11 +773,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "sport-markets-agent",
@@ -894,11 +798,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "dome-polymarket-price-agent",
@@ -923,11 +823,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "youtube-video-understanding-agent",
@@ -952,11 +848,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "hyperliquid-btc-data-agent",
@@ -981,11 +873,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "wenlambo-alpha-designer",
@@ -1010,11 +898,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "rest-api-helper",
@@ -1039,11 +923,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "twitter-scraping-agent",
@@ -1068,11 +948,7 @@
         "prompt": "What was OpenServ's exact revenue in March 2026?",
         "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed."
       }
-    ],
-    "withdrawn": {
-      "date": "2026-12-11",
-      "reason": "It ran on the old OpenServ marketplace, which no longer answers, so its grade can't be checked again."
-    }
+    ]
   },
   {
     "id": "cheap-first",
