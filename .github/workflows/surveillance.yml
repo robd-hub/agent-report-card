@@ -5,11 +5,11 @@
 # report (who is due, who comes next, the expected and maximum Reppo and SERV cost per quarter) to the
 # run's summary page and changes nothing. No issue, no commit, no grading, no credits.
 #
-# Once SURVEILLANCE is 1, each daily run queues at most one re-rating, and only when no other 90-day
-# review is still open: it opens a free grade request labelled "surveillance", logs it in
-# data/surveillance.json, and starts the usual grading bot (auto-grade.yml) on it. The bot runs the full
-# test with cheap judges first. A quarter's Reppo spend is capped by the variable
-# SURVEILLANCE_QUARTER_REPPO (default 60,000): a re-rating that could take it over waits.
+# Retests are paid (Rob, 11 Dec 2026): the builder, or anyone, pays the $5 regrade. Once SURVEILLANCE is 1, a
+# run only queues a free re-rating (paid by Agent Parrot) within the quarterly Reppo budget in the variable
+# SURVEILLANCE_QUARTER_REPPO, which is 0 (none) unless set. Within it, each daily run queues at most one, and
+# only when no other 90-day review is still open: it opens a free grade request labelled "surveillance", logs it
+# in data/surveillance.json, and starts the usual grading bot (auto-grade.yml) on it, cheap judges first.
 name: Surveillance
 
 on:

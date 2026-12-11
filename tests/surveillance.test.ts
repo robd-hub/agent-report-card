@@ -50,10 +50,19 @@ test("surveillance is off unless SURVEILLANCE is 1", () => {
   assert.equal(surveillanceOn({ SURVEILLANCE: "1" }), true);
 });
 
-test("the quarter cap defaults, and takes a positive whole number", () => {
-  assert.equal(quarterCap({}), DEFAULT_QUARTER_REPPO);
-  assert.equal(quarterCap({ SURVEILLANCE_QUARTER_REPPO: "-5" }), DEFAULT_QUARTER_REPPO);
+test("free re-ratings have no budget unless one is set, because retests are paid", () => {
+  assert.equal(DEFAULT_QUARTER_REPPO, 0);
+  assert.equal(quarterCap({}), 0);
+  assert.equal(quarterCap({ SURVEILLANCE_QUARTER_REPPO: "" }), 0);
+  assert.equal(quarterCap({ SURVEILLANCE_QUARTER_REPPO: "-5" }), 0);
   assert.equal(quarterCap({ SURVEILLANCE_QUARTER_REPPO: "20000" }), 20000);
+});
+
+test("with no budget, a due rating is never queued for free: it waits for a paid retest", () => {
+  const plan = planSurveillance([agent("a1")], reports([["a1", [run("A", 95, daysAgo(120))]]]), NOW);
+  const none = pickNext(plan, 0, 0);
+  assert.equal(none.row, null);
+  assert.match(none.why, /paid \$5 retest/);
 });
 
 test("an A, or a B the pair could score 85+, costs every task; other B ratings the audit plus escalations", () => {
@@ -177,7 +186,8 @@ test("the dry-run report says it is off and changed nothing, and lists costs", (
   const text = renderReport(plan, { live: false, on: false, spent: 0, cap: 60_000, busyKnown: true, outcome: "Would queue: A1" });
   assert.match(text, /dry run/);
   assert.match(text, /\*\*off\*\*/);
-  assert.match(text, /Cost per quarter/);
+  assert.match(text, /What re-rating them would cost us/);
+  assert.match(text, /retests are paid/);
   assert.match(text, /\| A1 \| A 95 \|/);
   assert.match(text, /5,720/); // 4,400 for the A plus 1,320 for the B
 });
