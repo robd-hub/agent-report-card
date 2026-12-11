@@ -1,0 +1,96 @@
+# Surveillance (stage 6 of the rating plan): keeps A and B ratings fresh with a re-rating every 90 days,
+# and flags any rating over 180 days old as stale. Rules and costs: src/lib/surveillance.ts.
+#
+# OFF by default. Until the repository variable SURVEILLANCE is 1, every run is a dry run: it writes a
+# report (who is due, who comes next, the expected and maximum Reppo and SERV cost per quarter) to the
+# run's summary page and changes nothing. No issue, no commit, no grading, no credits.
+#
+# Once SURVEILLANCE is 1, each daily run queues at most one re-rating, and only when no other 90-day
+# review is still open: it opens a free grade request labelled "surveillance", logs it in
+# data/surveillance.json, and starts the usual grading bot (auto-grade.yml) on it. The bot runs the full
+# test with cheap judges first. A quarter's Reppo spend is capped by the variable
+# SURVEILLANCE_QUARTER_REPPO (default 60,000): a re-rating that could take it over waits.
+name: Surveillance
+
+on:
+  schedule:
+    # Every day at 02:30 UTC (10:30 AM in Manila).
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Queue the next re-rating (only works once the variable SURVEILLANCE is 1; otherwise a dry run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: surveillance
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - id: plan
+        name: Plan (dry run unless switched on)
+        run: npx tsx scripts/surveillance.ts $([ "$LIVE" = "true" ] && echo --live)
+        env:
+          # A scheduled run is live only when switched on; a run by hand also needs the box ticked.
+          LIVE: ${{ vars.SURVEILLANCE == '1' && (github.event_name == 'schedule' || inputs.live) }}
+          SURVEILLANCE: ${{ vars.SURVEILLANCE }}
+          SURVEILLANCE_QUARTER_REPPO: ${{ vars.SURVEILLANCE_QUARTER_REPPO }}
+          GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_TITLE_FILE: ${{ runner.temp }}/issue-title.txt
+          ISSUE_BODY_FILE: ${{ runner.temp }}/issue-body.md
+
+      - name: Open the review request and start grading
+        if: steps.plan.outputs.pick != '' && vars.SURVEILLANCE == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PICK: ${{ steps.plan.outputs.pick }}
+        run: |
+          gh label create surveillance --repo "$GITHUB_REPOSITORY" --color 1D76DB --description "90-day review queued by surveillance" 2>/dev/null || true
+          gh label create free-grade --repo "$GITHUB_REPOSITORY" --color 0E8A16 2>/dev/null || true
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat "$RUNNER_TEMP/issue-title.txt")" \
+            --body-file "$RUNNER_TEMP/issue-body.md" --label grade-request --label free-grade --label surveillance)
+          number="${url##*/}"
+          npx tsx scripts/surveillance.ts --record "$PICK" "$number"
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/surveillance.json
+          git commit -m "Surveillance: 90-day review of $PICK (#$number)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # An issue opened with this token doesn't start workflows, so start the grading bot directly.
+          gh workflow run auto-grade.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$number"
+
+      # New stale flags (live runs only) are saved even when nothing is queued.
+      - name: Save the log
+        if: vars.SURVEILLANCE == '1' && steps.plan.outputs.pick == ''
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/surveillance.json
+          if git diff --cached --quiet; then
+            echo "No log changes."
+          else
+            git commit -m "Surveillance log $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
