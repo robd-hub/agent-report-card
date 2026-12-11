@@ -115,6 +115,7 @@ test("jobs never carry personal details or name us", () => {
   assert.match(jobProblem("Call 415 555 0134 and ask for a quote")!, /415 555 0134/);
   assert.match(jobProblem("Compare your answer with Agent Parrot's list")!, /Agent Parrot/);
   assert.match(jobProblem("Swap 1 ETH for USDC")!, /Swap/);
+  assert.match(jobProblem("Based on the evaluate_safety offering description, list the five dimensions.")!, /offering description/);
 });
 
 test("unsafe words are matched as words, not inside others", () => {
@@ -145,7 +146,7 @@ test("the task writer is told a job is real, and an x402 job is the value of its
   assert.match(x.whatItDoes, /value of its "topic" field/);
   const n = writerInput(nearCandidate(nearAgent(), plan("0.5")) as Candidate);
   assert.equal(n.tools, "");
-  assert.match(n.whatItDoes, /real, public, non-personal/);
+  assert.match(n.whatItDoes, /stable and well documented/);
   assert.ok(n.whatItDoes.length <= 2000);
 });
 
