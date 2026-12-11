@@ -13,9 +13,13 @@ name: Peek batch
 on:
   push:
     branches: ["claude/peek-batch*"]
-    paths: ["data/peek-batch/candidates.json", "scripts/peek-batch.ts"]
+    paths: ["data/peek-batch/*.json", "!data/peek-batch/probe.json", "!data/peek-batch/peeks.json", "scripts/peek-batch.ts"]
   workflow_dispatch:
     inputs:
+      file:
+        description: "Candidate list"
+        type: string
+        default: data/peek-batch/candidates.json
       mode:
         description: "probe (free) or peek (spends SERV)"
         type: choice
@@ -40,7 +44,7 @@ concurrency:
 jobs:
   batch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,10 +53,13 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Free probe
-        run: npm run peek-batch -- probe | tee "$RUNNER_TEMP/probe.txt"
+        env:
+          # On a push, the newest list on the branch; by hand, the one picked.
+          FILE: ${{ inputs.file || 'data/peek-batch/wave2.json' }}
+        run: npm run peek-batch -- probe --file "$FILE" | tee "$RUNNER_TEMP/probe.txt"
       - name: Peek
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'peek'
-        run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" | tee "$RUNNER_TEMP/peek.txt"
+        run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
         env:
           MAX: ${{ inputs.max }}
           BUDGET: ${{ inputs.budget }}
@@ -61,6 +68,13 @@ jobs:
         if: always()
         run: |
           { echo '```'; head -n 150 "$RUNNER_TEMP/probe.txt" 2>/dev/null || true; echo; cat "$RUNNER_TEMP/peek.txt" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: peek-batch
+          path: data/peek-batch/
+          if-no-files-found: ignore
       - name: Save the result to the branch
         if: always() && github.ref_name != 'main'
         run: |
