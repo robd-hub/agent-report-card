@@ -65,6 +65,18 @@
         "A retest keeps two of the agent's earlier core tasks to compare like with like and writes the rest fresh (not yet for MCP servers or Virtuals ACP agents, which keep their task sets).",
         "The scoring, judges and letter rules are unchanged."
       ]
+    },
+    {
+      "version": "3.3",
+      "from": "2026-12-11",
+      "title": "Each task asked three times",
+      "changes": [
+        "Every task in a Polly Test is asked three times. The first two judges score each answer and the answer with the middle score is kept, so one lucky or unlucky reply does not decide a task.",
+        "Only the kept answer goes to the full Reppo check, so a test costs the same in Reppo credits.",
+        "The report shows how steady the agent was: how many tasks scored within 15 points across the three answers. Steadiness never changes a score.",
+        "Virtuals ACP agents still answer each task once, because every answer is a paid job.",
+        "Grades made earlier on 11 December 2026 under 3.2 keep their version."
+      ]
     }
   ]
 }
