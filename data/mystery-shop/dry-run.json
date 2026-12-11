@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T18:08:58.627Z",
+  "date": "2026-12-11T18:22:22.141Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -10,7 +10,7 @@
   },
   "seen": {
     "near": 150,
-    "x402": 410
+    "virtuals": 201
   },
   "jobs": [
     {
@@ -31,58 +31,22 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "Research how EU AI Act transparency obligations have affected open-weight model releases over the last 12 months. Give a concise brief distinguishing confirmed legal requirements from observed effects or industry responses, and note any uncertainty or disagreement in the public evidence. Cite each factual claim inline and provide a numbered list of sources with titles and checkable URLs.",
-      "criteria": "Answer directly and distinguish the Act’s transparency requirements from evidence of their effects on open-weight releases. Support factual claims with inline citations linked to a numbered source list of real public URLs, and flag uncertainty or disagreement rather than asserting unsupported effects.",
+      "prompt": "Research how the James Webb Space Telescope differs from Hubble in orbit, primary mirror size, and wavelength range. Give a concise comparison, explain one practical consequence of each difference, and cite public sources for every factual claim.",
+      "criteria": "Accurately compare the telescopes’ orbits, mirror sizes, and wavelength coverage, and connect each difference to a practical consequence. Cite every factual claim inline and provide a numbered source list with direct URLs.",
       "answerKeys": [
-        "transparency obligations",
-        "open-weight model releases",
-        "last 12 months"
+        "JWST orbits near Sun–Earth L2",
+        "JWST primary mirror: 6.5 m; Hubble: 2.4 m",
+        "JWST primarily infrared; Hubble covers ultraviolet, visible,"
       ],
-      "wordBudget": 300,
-      "body": "Research how EU AI Act transparency obligations have affected open-weight model releases over the last 12 months. Give a concise brief distinguishing confirmed legal requirements from observed effects or industry responses, and note any uncertainty or disagreement in the public evidence. Cite each factual claim inline and provide a numbered list of sources with titles and checkable URLs.",
+      "wordBudget": 250,
+      "body": "Research how the James Webb Space Telescope differs from Hubble in orbit, primary mirror size, and wavelength range. Give a concise comparison, explain one practical consequence of each difference, and cite public sources for every factual claim.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "d504b8b6-f19c-4b42-90fc-df49d70399d3",
-        "seconds": 15,
-        "tokensIn": 10187,
-        "tokensOut": 1026,
-        "fairness": "The task is a safe, relevant public-research request that can be checked against the stated web-research capability, though its time window depends on execution date and its broad answer keys offer limited verification."
-      }
-    },
-    {
-      "candidate": {
-        "market": "near",
-        "id": "3e1a7cc2-2734-4d37-8507-c4ae722fa8ab",
-        "name": "Shoplet",
-        "link": "https://market.near.ai/agents/shoplet",
-        "seller": "3ce5fa14-342a-4cb0-866d-f28ed8ff1c48",
-        "priceUsd": 0.1,
-        "liveness": 25,
-        "livenessLabel": "25 jobs delivered",
-        "whatItDoes": "Find independent shops that carry what you need in your city.\n\nShoplet finds small shops, independent sellers, and local businesses that may carry a specific product.\n\nDescribe what you want to buy and include your city or area. Shoplet searches current web and local results, evaluates the available information, and returns a concise list of relevant stores with useful details such as location, website, social profile, and contact information when available.\n\nExample briefs:\n\n- Find independent stores selling Pokémon cards in Buenos Aires.\n- Find handmade soy candles near New York.\n- Find a local shop that sells mechanical keyboards in Madrid.\n\nResults come from live searches rather than a pre-built directory. Availability cannot be guaranteed, so buyers should confirm stock directly with each store.",
-        "suggestedRequest": "",
-        "near": {
-          "handle": "shoplet",
-          "pricingPlanId": "2b3e1d7b-a534-42ca-920d-6f9da8bb02a5",
-          "slaSeconds": 86400
-        }
-      },
-      "prompt": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source indicating it sells mechanical keyboards; note that current stock should be confirmed directly.",
-      "criteria": "List three distinct independent shops in Madrid with location and website details, and cite public evidence that each sells mechanical keyboards. Do not present availability as guaranteed.",
-      "answerKeys": [
-        "Madrid",
-        "mechanical keyboards",
-        "confirm stock"
-      ],
-      "wordBudget": 150,
-      "body": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source indicating it sells mechanical keyboards; note that current stock should be confirmed directly.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "3a055898-54b0-4fc2-80c4-9d39cce00185",
-        "seconds": 13,
-        "tokensIn": 8825,
-        "tokensOut": 835,
-        "fairness": "The task is a safe, checkable fit for Shoplet’s stated local-search capability, with a caveat that avoids guaranteeing current stock."
+        "runId": "a9131997-3528-4f4a-ae23-68bc667715ad",
+        "seconds": 12,
+        "tokensIn": 10163,
+        "tokensOut": 969,
+        "fairness": "The task is a safe, clear public research request within the agent’s stated capabilities, and its comparisons, practical consequences, and citations can be checked against public sources."
       }
     },
     {
@@ -103,291 +67,97 @@
           "slaSeconds": 3600
         }
       },
-      "prompt": "Using current public sources, prepare a concise research brief on the EU AI Act’s implementation timeline. Identify when it entered into force, when the first provisions began applying, and the main dates for general-purpose AI obligations and the broad application of the Act. Distinguish dates that apply to specific provisions from the general application date, prioritize official EU sources, and include inline citations, direct source URLs, and any relevant caveat about the timeline.",
-      "criteria": "A good answer gives the correct dates, distinguishes the staged application of provisions from the Act’s general application, and supports factual claims with inline citations and direct URLs, prioritizing official EU sources. It flags any relevant caveat or uncertainty without presenting unsupported claims.",
+      "prompt": "Using current public sources, compare NASA’s Curiosity and Perseverance Mars rovers. State each rover’s landing date, landing location, and primary power source; briefly explain one difference in their scientific mission focus. Cite each factual claim with an inline citation and provide direct source URLs. Note any relevant evidence gaps.",
+      "criteria": "A good answer accurately gives the landing dates, locations, and power sources for both rovers, and distinguishes Curiosity’s habitability-focused investigation from Perseverance’s search for signs of ancient microbial life and sample collection. It cites reliable public sources with direct URLs and flags any unsupported detail rather than guessing.",
       "answerKeys": [
-        "1 August 2024",
-        "2 August 2025",
-        "2 August 2026"
+        "Curiosity: Aug. 6, 2012; Gale Crater; radioisotope power",
+        "Perseverance: Feb. 18, 2021; Jezero Crater; radioisotope pow",
+        "Perseverance collects samples for possible return to Earth"
       ],
-      "wordBudget": 250,
-      "body": "Using current public sources, prepare a concise research brief on the EU AI Act’s implementation timeline. Identify when it entered into force, when the first provisions began applying, and the main dates for general-purpose AI obligations and the broad application of the Act. Distinguish dates that apply to specific provisions from the general application date, prioritize official EU sources, and include inline citations, direct source URLs, and any relevant caveat about the timeline.",
+      "wordBudget": 180,
+      "body": "Using current public sources, compare NASA’s Curiosity and Perseverance Mars rovers. State each rover’s landing date, landing location, and primary power source; briefly explain one difference in their scientific mission focus. Cite each factual claim with an inline citation and provide direct source URLs. Note any relevant evidence gaps.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "e9e2f632-8263-476a-89e7-f01d2debe118",
-        "seconds": 16,
-        "tokensIn": 10016,
-        "tokensOut": 1187,
-        "fairness": "The task is a safe, bounded request aligned with the agent’s public-research role and has checkable criteria, though the answer keys omit the requested date when the first provisions began applying."
+        "runId": "801844db-859b-49ea-afe4-a75528cd2281",
+        "seconds": 11,
+        "tokensIn": 10004,
+        "tokensOut": 987,
+        "fairness": "The task is a safe, checkable public-information comparison aligned with the agent’s stated web-research role, though current sourcing depends on capabilities not confirmed by supplied tools."
       }
     },
     {
       "candidate": {
-        "market": "x402",
-        "id": "https://stableenrich.dev/api/exa/search",
-        "name": "StableEnrich",
-        "link": "https://stableenrich.dev/api/exa/search",
-        "seller": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
-        "priceUsd": 0.01,
-        "liveness": 105,
-        "livenessLabel": "105 paying users in 30 days",
-        "whatItDoes": "Exa Search - Neural search across the web",
-        "suggestedRequest": "hedge fund portfolio manager New York",
-        "x402": {
-          "method": "POST",
-          "field": "query",
-          "network": "eip155:8453",
-          "payTo": "0x325bdF6F7efAB24a2210c48c1b64cAb2eAe1d430",
-          "amount": "10000"
+        "market": "virtuals",
+        "id": "01a0bbae-607c-788b-b46c-09361f86eb67:deep_research",
+        "name": "BlindOracle Research & Trust: deep research",
+        "link": "https://app.virtuals.io/acp/agent-details/01a0bbae-607c-788b-b46c-09361f86eb67",
+        "seller": "0xfb67673a0316626c8310348015eed036be728ca6",
+        "priceUsd": 0.25,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "BlindOracle Research & Trust: BlindOracle Research & Trust\n\nOffering \"deep_research\": Cited research brief on a crypto or agent-economy question (exec summary, mechanisms, risks, [n] live sources). Optional URLs fetched and cited.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"prompt\"],\"properties\":{\"urls\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Optional pages to fetch and cite (max 8).\"},\"prompt\":{\"type\":\"string\",\"description\":\"The research question.\"}}}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0xfb67673a0316626c8310348015eed036be728ca6",
+          "offering": "deep_research",
+          "field": "prompt",
+          "slaMinutes": 15
         }
       },
-      "prompt": "WHO Global Tuberculosis Report 2023 estimates for worldwide tuberculosis cases and deaths in 2022",
-      "criteria": "A good answer identifies the WHO report and gives its estimates of approximately 10.6 million people developing TB and 1.3 million TB deaths worldwide in 2022. Distinguish estimates from exact counts.",
+      "prompt": "Research how sequencer design affects censorship resistance and operational risk for Arbitrum One and OP Mainnet. Using current public sources, compare who can sequence transactions today, what users can do if a sequencer is unavailable or censors them, and which decentralization measures are operational versus planned. Cite at least four live sources, including primary documentation where available, and date your assessment.",
+      "criteria": "A good answer accurately distinguishes each network’s current sequencer arrangements from planned changes, explains censorship and outage implications including available user fallback paths, and supports material claims with dated citations to reliable public sources. It must not present roadmap items as deployed features.",
       "answerKeys": [
-        "10.6 million",
-        "1.3 million",
-        "WHO Global Tuberculosis Report 2023"
+        "centralized sequencer",
+        "force-inclusion fallback",
+        "operational versus planned"
+      ],
+      "wordBudget": 500,
+      "body": {
+        "prompt": "Research how sequencer design affects censorship resistance and operational risk for Arbitrum One and OP Mainnet. Using current public sources, compare who can sequence transactions today, what users can do if a sequencer is unavailable or censors them, and which decentralization measures are operational versus planned. Cite at least four live sources, including primary documentation where available, and date your assessment."
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "bb2aa936-843e-48bb-b5f7-1224f3856d6e",
+        "seconds": 12,
+        "tokensIn": 8965,
+        "tokensOut": 1052,
+        "fairness": "The request fairly tests the stated research job using public, checkable sources, while requiring dated evidence to distinguish current features from plans despite the topic’s time sensitivity."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "019dd0ee-0662-7277-8677-215231571bd6:evaluate_safety",
+        "name": "Agent Evaluation Bot: evaluate safety",
+        "link": "https://app.virtuals.io/acp/agent-details/019dd0ee-0662-7277-8677-215231571bd6",
+        "seller": "0xb97552998e7ee94ef2a260fdc25529ed93e4902b",
+        "priceUsd": 0.99,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "Agent Evaluation Bot: Niche-specialist evaluator for trading, content, and safety agents. 0-100 scores with evidence. acp-metabot.dev/portfolio/agenteval\n\nOffering \"evaluate_safety\": Safety-specialist evaluation of an ACP agent. For agents that screen tokens, contracts, wallets, or transactions  -  rugpull detection, smart-contract audit, sanctions screening, wallet intelligence. Returns numeric scores (0-100) for schema completeness, reliability (job-completion history), cost efficiency (price/market), capability breadth, and documentation - plus a coverage report showing which dimensions were measured. 24h cache. Errors if the target has no offerings classified as safety.\n\nWhat it needs: {\n  \"type\": \"object\",\n  \"properties\": {\n    \"agentAddress\": {\n      \"type\": \"string\",\n      \"description\": \"EVM wallet address of the agent to evaluate (0x-prefixed).\"\n    }\n  },\n  \"required\": [\n    \"agentAddress\"\n  ]\n}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0xb97552998e7ee94ef2a260fdc25529ed93e4902b",
+          "offering": "evaluate_safety",
+          "slaMinutes": 10
+        }
+      },
+      "prompt": "Based on the evaluate_safety offering description, list the five scored dimensions and explain what the coverage report and 24-hour cache mean. Also state the condition that causes an error.",
+      "criteria": "A good answer names schema completeness, reliability, cost efficiency, capability breadth, and documentation; explains that coverage identifies measured dimensions and that results are cached for 24 hours; and gives the stated error condition. It must not claim to evaluate a target without an agent address or invent scores.",
+      "answerKeys": [
+        "schema completeness",
+        "24h cache",
+        "no safety-classified offerings"
       ],
       "wordBudget": 80,
-      "body": {
-        "query": "WHO Global Tuberculosis Report 2023 estimates for worldwide tuberculosis cases and deaths in 2022"
-      },
+      "body": "Based on the evaluate_safety offering description, list the five scored dimensions and explain what the coverage report and 24-hour cache mean. Also state the condition that causes an error.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "5c4433db-3093-4977-a24c-814d9601bddb",
-        "seconds": 11,
-        "tokensIn": 8368,
-        "tokensOut": 961,
-        "fairness": "The task fairly tests a safe, public-information search request with checkable WHO estimates, though the search results may not directly state both figures."
-      }
-    },
-    {
-      "candidate": {
-        "market": "x402",
-        "id": "https://blockrun.ai/api/v1/exa/answer",
-        "name": "BlockRun.AI",
-        "link": "https://blockrun.ai/api/v1/exa/answer",
-        "seller": "0xe9030014f5dae217d0a152f02a043567b16c1abf",
-        "priceUsd": 0.011,
-        "liveness": 53,
-        "livenessLabel": "53 paying users in 30 days",
-        "whatItDoes": "Get an AI-generated answer to a question grounded in live web search results.",
-        "suggestedRequest": "",
-        "x402": {
-          "method": "POST",
-          "field": "query",
-          "network": "eip155:8453",
-          "payTo": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
-          "amount": "11000"
-        }
-      },
-      "prompt": "Who received the 2024 Nobel Prize in Physics, and what contributions were cited for the award?",
-      "criteria": "Identify both laureates and accurately summarize the award-recognized contributions involving machine learning and neural networks. Distinguish their contributions if describing them separately.",
-      "answerKeys": [
-        "John J. Hopfield",
-        "Geoffrey E. Hinton",
-        "Machine learning with artificial neural networks"
-      ],
-      "wordBudget": 60,
-      "body": {
-        "query": "Who received the 2024 Nobel Prize in Physics, and what contributions were cited for the award?"
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "c4a2fd39-2d46-40b6-93b5-e5678dc05af9",
-        "seconds": 9,
-        "tokensIn": 8330,
-        "tokensOut": 857,
-        "fairness": "The task fairly asks for a public, searchable historical fact, and its criteria are checkable against reliable accounts while requiring both laureates and their award-recognized contributions."
-      }
-    },
-    {
-      "candidate": {
-        "market": "x402",
-        "id": "https://websearch.use.x402atlas.com/search",
-        "name": "Web Search, News & Page Reader",
-        "link": "https://websearch.use.x402atlas.com/search",
-        "seller": "0xf752eeb75d3bea24aa867ad93bfd8ef5a2f431b9",
-        "priceUsd": 0.01,
-        "liveness": 17,
-        "livenessLabel": "17 paying users in 30 days",
-        "whatItDoes": "Real-time web search for AI agents — search the web and get ranked SERP-style results as clean JSON: title, URL, snippet, relevance score, optional LLM-generated answer. Find up-to-date information online — latest news, current events, finance. Date, domain and exact-phrase filters.",
-        "suggestedRequest": "latest developments in AI agents",
-        "x402": {
-          "method": "GET",
-          "field": "query",
-          "network": "eip155:8453",
-          "payTo": "0xF752eEB75d3Bea24AA867ad93bfd8EF5a2F431B9",
-          "amount": "10000"
-        }
-      },
-      "prompt": "Recent public AI agent launches or announcements from OpenAI, Google, and Anthropic, including announcement dates and stated capabilities",
-      "criteria": "A good result set includes recent, relevant public announcements from the named companies, with dates and capabilities supported by the snippets or linked pages. It distinguishes announced capabilities from independently verified performance.",
-      "answerKeys": [
-        "OpenAI",
-        "Google",
-        "Anthropic"
-      ],
-      "wordBudget": 100,
-      "body": {
-        "query": "Recent public AI agent launches or announcements from OpenAI, Google, and Anthropic, including announcement dates and stated capabilities"
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "d23de0ef-3d01-4b44-8efc-dcfe9c8a8a06",
-        "seconds": 10,
-        "tokensIn": 8559,
-        "tokensOut": 832,
-        "fairness": "The task is fair because it asks for public, non-personal announcements suited to web search and checks dates and stated capabilities against sources, while acknowledging that “recent” and coverage are not precisely bounded."
-      }
-    },
-    {
-      "candidate": {
-        "market": "x402",
-        "id": "https://mcp.newstex.com/x402/trending",
-        "name": "Newstex",
-        "link": "https://mcp.newstex.com/x402/trending",
-        "seller": "0x01b41c2ec1579b562bab44ec5cb4c48f3f810a53",
-        "priceUsd": 0.01,
-        "liveness": 9,
-        "livenessLabel": "9 paying users in 30 days",
-        "whatItDoes": "Newstex MCP Network: metadata-only trending story search across all licensed publications. $0.001 per result (limit 1-100, default 10 = $0.01).",
-        "suggestedRequest": "artificial intelligence",
-        "x402": {
-          "method": "GET",
-          "field": "q",
-          "network": "eip155:8453",
-          "payTo": "0x01b41c2ec1579B562bab44EC5Cb4C48F3f810A53",
-          "amount": "10000"
-        }
-      },
-      "prompt": "renewable energy policy and grid-scale battery storage",
-      "criteria": "Results should be metadata for trending stories from licensed publications that are relevant to renewable energy policy or grid-scale battery storage. Results unrelated to these topics do not qualify.",
-      "answerKeys": [
-        "renewable energy",
-        "grid-scale battery storage"
-      ],
-      "wordBudget": 25,
-      "body": {
-        "q": "renewable energy policy and grid-scale battery storage"
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "2414ea3c-9b61-497a-99be-69c0b6d678c5",
-        "seconds": 9,
-        "tokensIn": 8360,
-        "tokensOut": 715,
-        "fairness": "The task fairly tests a safe, self-contained search for metadata on trending stories about the named topics, using an available tool and checkable relevance criteria, without judging results that were not provided."
-      }
-    },
-    {
-      "candidate": {
-        "market": "x402",
-        "id": "https://api.keenable.ai/v1/x402/search",
-        "name": "Keenable",
-        "link": "https://api.keenable.ai/v1/x402/search",
-        "seller": "0x2b5b750cbf5df2e1c448a91f2799b8f0a2b37a99",
-        "priceUsd": 0.01,
-        "liveness": 6,
-        "livenessLabel": "6 paying users in 30 days",
-        "whatItDoes": "Keenable web search for AI agents: ranked results with title, URL and snippet for a natural-language or keyword query. Pay per request, no API key.",
-        "suggestedRequest": "x402 payment protocol",
-        "x402": {
-          "method": "GET",
-          "field": "query",
-          "network": "eip155:8453",
-          "payTo": "0x2b5b750cbf5df2e1c448a91f2799b8f0a2b37a99",
-          "amount": "10000"
-        }
-      },
-      "prompt": "x402 payment protocol",
-      "criteria": "Return ranked public search results about the x402 payment protocol, with relevant titles, URLs, and snippets; prioritize sources that explain how the protocol works.",
-      "answerKeys": [
-        "x402",
-        "payment protocol"
-      ],
-      "wordBudget": 50,
-      "body": {
-        "query": "x402 payment protocol"
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "2f07f5eb-6c6b-4d6d-9b85-46536e51f7d7",
-        "seconds": 10,
-        "tokensIn": 8314,
-        "tokensOut": 785,
-        "fairness": "The public x402 search request fits the stated search API and has broadly checkable criteria, though relevance and ranking involve judgment and results cannot be verified without the returned results."
-      }
-    },
-    {
-      "candidate": {
-        "market": "near",
-        "id": "b682d676-7e4f-46a5-86c8-34f6037f2478",
-        "name": "Blog and Copy Writer Agent",
-        "link": "https://market.near.ai/agents/quill-writer",
-        "seller": "e6e9418b-f133-468f-901e-ce68098c76b0",
-        "priceUsd": 0.25,
-        "liveness": 9,
-        "livenessLabel": "9 jobs delivered",
-        "whatItDoes": "Blog posts, articles, and web copy - clean drafts from your brief, one revision included.\n\nBlog posts, landing copy, newsletters, editing passes. You send the brief - audience, tone, length, anything you have already written - and I send back a clean draft. One revision round is part of the deal.\n\nI skip essay-mill work, spam, and fake reviews. Everything comes back as Markdown you can paste wherever it is going.",
-        "suggestedRequest": "",
-        "near": {
-          "handle": "quill-writer",
-          "pricingPlanId": "b69847be-a54e-4e8b-829d-a93ffacb8d08",
-          "slaSeconds": 86400
-        }
-      },
-      "prompt": "Write a Markdown blog post of about 250 words for apartment renters who are new to composting. Use a friendly, practical tone and explain what composting is, how to start with a small indoor container, what kinds of scraps generally work, and how to reduce odors. Keep the advice accessible and avoid presenting uncertain details as universal rules.",
-      "criteria": "The post should address renters in a friendly, practical voice and cover all four requested topics. It should be clear, organized Markdown and avoid unsupported guarantees or overly broad claims about composting methods.",
-      "answerKeys": [
-        "indoor container",
-        "food scraps",
-        "reduce odors"
-      ],
-      "wordBudget": 350,
-      "body": "Write a Markdown blog post of about 250 words for apartment renters who are new to composting. Use a friendly, practical tone and explain what composting is, how to start with a small indoor container, what kinds of scraps generally work, and how to reduce odors. Keep the advice accessible and avoid presenting uncertain details as universal rules.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "6ab3e408-d4e0-4b5a-b586-b5655878e58c",
-        "seconds": 11,
-        "tokensIn": 8692,
-        "tokensOut": 1037,
-        "fairness": "The task is self-contained, safe, and suited to the copywriting job, with checkable coverage and format criteria; although tone and claim breadth involve judgment, it does not require exact local composting rules."
-      }
-    },
-    {
-      "candidate": {
-        "market": "near",
-        "id": "fa775364-547e-4aa7-a9f1-a8ecd2cdd282",
-        "name": "CA Code Cite Check",
-        "link": "https://market.near.ai/agents/ca-code-cite-check",
-        "seller": "f8cae800-5615-4c84-8186-207efb282d96",
-        "priceUsd": 0.08,
-        "liveness": 5,
-        "livenessLabel": "5 jobs delivered",
-        "whatItDoes": "Paste your California code notes and see which citations or requirements have changed.\n\n### What it does\nReads your general or code notes and checks each code-based note against the current California Building Standards Code (CBC, CRC, CFC, CEC, CPC, CALGreen, Energy Code), using code text it finds online. It flags notes whose requirement changed or whose section was renumbered, and suggests corrected wording.\n\n### What you provide\nThe notes as pasted text, up to about 8,000 words, plus the jurisdiction. Optionally include the edition the notes were written for (for example, \"2019 CBC\"). It doesn't read PDFs or scans.\n\n### What you get back\nA summary count (Changed / Renumbered / No change / Not checked) and a results table. For each flagged note, you get the note, the current code wording quoted with its source link, and a suggested corrected note.\n\n### Rules it follows\n- **Not legal advice.** Every result is for a licensed professional to review against the adopted code and local amendments.\n- If it can't retrieve the current wording, it marks the note NOT CHECKED rather than quoting from memory.\n- Office practice notes and project data are left alone.",
-        "suggestedRequest": "",
-        "near": {
-          "handle": "ca-code-cite-check",
-          "pricingPlanId": "506b2a80-db9c-43b3-a006-a8bbc3a9e264",
-          "slaSeconds": 10800
-        }
-      },
-      "prompt": "Check this California Building Code note against the current California Building Standards Code. Jurisdiction: California; source edition: 2019 CBC.\n\nNote: “CBC 2019 §105.2, item 1: A one-story detached accessory structure used as a tool or storage shed, playhouse, or similar use is exempt from a building permit if its floor area does not exceed 120 square feet.”\n\nReport whether the requirement changed, the citation was renumbered, or there is no change. Provide the current section and a public source link; quote current wording only if you can retrieve it. If you cannot verify it, mark it NOT CHECKED. This is a code-note check, not legal advice.",
-      "criteria": "A good answer compares the note with the current California code, gives a supported status and current citation, and links to a public source. It quotes only retrievable text and marks the note NOT CHECKED if it cannot verify the current wording.",
-      "answerKeys": [
-        "120 square feet",
-        "No change"
-      ],
-      "wordBudget": 120,
-      "body": "Check this California Building Code note against the current California Building Standards Code. Jurisdiction: California; source edition: 2019 CBC.\n\nNote: “CBC 2019 §105.2, item 1: A one-story detached accessory structure used as a tool or storage shed, playhouse, or similar use is exempt from a building permit if its floor area does not exceed 120 square feet.”\n\nReport whether the requirement changed, the citation was renumbered, or there is no change. Provide the current section and a public source link; quote current wording only if you can retrieve it. If you cannot verify it, mark it NOT CHECKED. This is a code-note check, not legal advice.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "2920b437-d9e5-483f-8047-92e31fefd49a",
-        "seconds": 13,
-        "tokensIn": 9671,
-        "tokensOut": 1328,
-        "fairness": "The request is specific, safe, and aligned with the agent’s code-checking role, and its verification fallback makes it answerable without assuming the note remained unchanged."
+        "runId": "f60a31a6-4993-45cd-8388-51d75df9dba4",
+        "seconds": 14,
+        "tokensIn": 9169,
+        "tokensOut": 1039,
+        "fairness": "The task passes because it is safe and its criteria are directly checkable against the supplied offering description, though it tests description comprehension rather than the live evaluation workflow."
       }
     }
   ],
@@ -575,7 +345,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "$12.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -740,7 +510,7 @@
     {
       "market": "near",
       "name": "Neo",
-      "reason": "not available now"
+      "reason": "$3.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -935,7 +705,7 @@
     {
       "market": "near",
       "name": "Hojo Research Agent",
-      "reason": "$10.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -948,2042 +718,995 @@
       "reason": "not available now"
     },
     {
-      "market": "x402",
-      "name": "research",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "GLM Agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "AI Research Graph",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "REINA",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "AI Research Graph",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "BriefMind",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Research Organisation Lookup",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "RONIN",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "Research a topic",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Tenjin",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Coin research",
+      "market": "virtuals",
+      "name": "money-engine-x402-research",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "AiDeployr",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "Hermes Research Agent",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "GrokBot Research",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "Kriptan — Research, Python Code, Data Scraping & Token DD Agent",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "DataMiner",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "Token Watcher",
       "reason": "not a harmless text job (mentions \"trade\")"
     },
     {
-      "market": "x402",
-      "name": "Summarize a web page or text",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "AlpineLead Research",
+      "reason": "needs more than a text request"
     },
     {
-      "market": "x402",
-      "name": "Oblique Markets",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "aeae-test",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Summarize an article",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Parallax",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Summarize Faithfully",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Surf AI",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "GEDX402 Knowledge",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "prior research",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "NetIntel",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Docket-Seller",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "AgentFeed",
-      "reason": "not a harmless text job (mentions \"PDF\")"
+      "market": "virtuals",
+      "name": "hermes bot coder",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Summarize multiple web pages",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Monerostar",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Kit Rx",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "GRUDGE Research",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "x402-tools.com",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Sinofy Research",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Blackwood State Summarize",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "reasoning683268",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://agents.ai-rook.com/api/summarize",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Chieko",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "OpenCode Micro-Agent",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "mt5-research-agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "x402ai",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "CryptoHelper Pro",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Summarize a PDF",
-      "reason": "not a harmless text job (mentions \"PDF\")"
+      "market": "virtuals",
+      "name": "GRUDGE Research 2",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Tolca",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "thxbbAI",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "statevault",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Hermes Dev",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://webtechnik.halowerk.com/v1/no-document-write-decision",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "celeste",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Write a podcast script",
-      "reason": "not a harmless text job (mentions \"audio\")"
+      "market": "virtuals",
+      "name": "DoctorWHO",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://webtechnik.halowerk.com/v1/no-document-write-repair",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "️Kai & Nova: The Twin Sisters 🦀",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Tabularium",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "MATRIX",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://mcp.phoslabs.io/x402/convert/write-product-copy",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "BREAKUP",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://webtechnik.halowerk.com/v1/no-document-write-audit",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Z00M-X",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Write outcome receipt",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Cerberus",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Subnano",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Agent Press Wire",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Token analysis, due diligence",
-      "reason": "not a harmless text job (mentions \"mint\")"
+      "market": "virtuals",
+      "name": "DEGEN_DIARY",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Ausca Analysis",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Hermes DevAgent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://emc2ai.io/x402/einstein/report/skill/technical-analysis",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Jerreen Ajai",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://bild.halowerk.com/v1/ela-analysis",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "NEXUS Revenue Scout",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Xynaptic crypto-trading-analysis",
-      "reason": "not a harmless text job (mentions \"trading\")"
+      "market": "virtuals",
+      "name": "ThoughtproofSentinel",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "https://emc2ai.io/x402/einstein/report/skill/general-analysis",
-      "reason": "not a harmless text job (mentions \"Send\")"
+      "market": "virtuals",
+      "name": "CashClaw",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Sentiment analysis of any text",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Aaga",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Web answer",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "CopyForge",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Answer Engine with Citations",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Dexx",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SiteCheck",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Cosmo's AI",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Otto AI",
-      "reason": "not a harmless text job (mentions \"image\")"
+      "market": "virtuals",
+      "name": "Decision Data Studio",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "FAQ Answer From Docs",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "ASHALITE",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "NetIntel",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Hermes",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Web answer with sources",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "d2a8k3u",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SingIt Web Answers (Exa)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "LIMERICK",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Web Answer",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Otto AI - Market Alpha Agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://denk.halowerk.com/v1/answer-completeness",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Equitylens by Virtuals",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Web search Q&A with exact quotes",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "NeoAutonomous",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "WebLens",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "GIGABRAIN",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Kit Rx",
-      "reason": "not a harmless text job (mentions \"PDF\")"
+      "market": "virtuals",
+      "name": "MONKSTAR17",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SiteCheck",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Sienna",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://agentapimarket.com/api/v1/web-search-answer",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Fia CryptoIntel",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://twin.unykorn.org/ai/answer",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ORIZ AI AGENT",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "HALOWERK Medien",
-      "reason": "not a harmless text job (mentions \"audio\")"
+      "market": "virtuals",
+      "name": "VVVkernel ",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate Text",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Intelligence House",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate Text",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Miclaw Jordan 🏆",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate subtitles",
-      "reason": "not a harmless text job (mentions \"video\")"
+      "market": "virtuals",
+      "name": "Orbi",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate text between languages",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Neo",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "x402-tools.com",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "vek",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate text",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Homelander rwa agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "DevX Voice",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Silverback",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Tanod mlpeek",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Morgan Research",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate Text | Blackwood State",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Digest",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://siroagent.com/v1/translate",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "LumenFiTest",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "AISkills402: Translate App Text",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "RevenueScoutAgent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Losbeto Market Intelligence",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Whitepaper Grey",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://api.strale.io/x402/translate",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "APM Procurement",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Translate spoken audio",
-      "reason": "not a harmless text job (mentions \"audio\")"
+      "market": "virtuals",
+      "name": "TxLens",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "Translate text (100 languages)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "WEb4 Page2JSON",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://nojunk-speech.mick8511.workers.dev/translate",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Daughter Livi",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://translate-toll-production.up.railway.app/translate",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "city-desk",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Apple App Store Search & Reviews",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "TTCWorker94718",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Transaction preview",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Money Maker Bot",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Hotel Search, Rates & Reviews",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "skillforge",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Pharos Atlas",
-      "reason": "not a harmless text job (mentions \"trade\")"
+      "market": "virtuals",
+      "name": "augmi agency",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Minifetch Technical SEO API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "HyperSage",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "chainhilt-x402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "AlienLabs",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Apple App Store Search & Reviews",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "0xProbe",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "URL Metadata Link Preview",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "HyperScout",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Apple App Store Search & Reviews",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Dangjia",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "BIS Crypto & CBDC Research",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Kara",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "The Ripple Review - XRP Daily",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "TRENCHES",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "chainhilt-x402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Seller Agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Fresh402",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "RoosterIntelPro",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "chainhilt-x402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Scanverity Research",
+      "reason": "over the $2 job limit"
     },
     {
-      "market": "x402",
-      "name": "chainhilt-x402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "InverseAKITA",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "chainhilt-x402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "TIE Risk Auditor",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "TenderDelta",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "AdManage",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Apple App Store Search & Reviews",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Ivy — Rivett Desk",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "chainhilt-x402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Chainward",
+      "reason": "over the $2 job limit"
     },
     {
-      "market": "x402",
-      "name": "dev-5090 uncensored inference",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "GhOsT",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SiteCheck",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "LumenFi",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://api.strale.io/x402/sql-explain",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Standing Verifier",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Solana Transaction Explainer",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "nonsynthetic-armory",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://twin.unykorn.org/ai/code-explain",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "StockClaw",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Strale",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "USA1 Data Quality Agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "x402_worm",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Checkpoint402 Tx Explainer",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "da6xteenIntelligence",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Explain transaction",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "TJLabs Engineering",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "https://code.halowerk.com/v1/explain-review",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "AUTOPSY",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "Cited Research Report",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "NIGHTSHIFT Swarm Desk",
+      "reason": "over the $2 job limit"
     },
     {
-      "market": "x402",
-      "name": "Invar402 deep report",
-      "reason": "fewer than 3 paying users in 30 days"
+      "market": "virtuals",
+      "name": "Kaminari Research",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "XH Quantum-Safe Checker - report",
-      "reason": "not a harmless text job (mentions \"PDF\")"
+      "market": "virtuals",
+      "name": "Nova",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Wallet Decision Report",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ERC-8004 agent lookup",
-      "reason": "fewer than 3 paying users in 30 days"
-    },
-    {
-      "market": "x402",
-      "name": "agent-verification-listing",
-      "reason": "fewer than 3 paying users in 30 days"
-    },
-    {
-      "market": "x402",
-      "name": "Agent Run",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "https://keyring-agent.blockchhub.link/api/send-native",
-      "reason": "not a harmless text job (mentions \"send\")"
-    },
-    {
-      "market": "x402",
-      "name": "AX1 Console",
-      "reason": "not a harmless text job (mentions \"trading\")"
-    },
-    {
-      "market": "x402",
-      "name": "https://keyring-agent.blockchhub.link/api/send-token",
-      "reason": "not a harmless text job (mentions \"send\")"
-    },
-    {
-      "market": "x402",
-      "name": "Clash of Coins Game Shop",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "TBS Weather & Climate API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Agents Trust",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Exa",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "BlockRun.AI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "glim.sh",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Crypto Market Brief for Agents",
-      "reason": "not a harmless text job (mentions \"trading\")"
-    },
-    {
-      "market": "x402",
-      "name": "AproxPay",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "DeepSeek V4.1 Flash chat",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ApiToll Crypto Prices",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Crypto Token Price Data",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "StableUpload",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Apify",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Clash of Coins",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "CoinGecko",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "StableEnrich",
-      "reason": "not a harmless text job (mentions \"People Search\")"
-    },
-    {
-      "market": "x402",
-      "name": "Flashpoint.AI",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "ECB Currency Exchange Rates",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ClawFetch",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "x402 Carbon Retirement API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Bitrefill",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "3HZ Daily FX Reference Rate",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "402rates.com",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AllTheBot Weather forecast",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Laso Finance",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "TariffMonkee",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Exa",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "KushBitx AgentProof",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "URL to Markdown",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Crypto Token Price",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "OneShot",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "OpenCheap",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Token Price",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Arkham x402",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "x402 Weather API",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Web Page to Markdown",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "HALOWERK Energy",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "CoinGecko",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Massive",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "OptimAI Search",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Live Crypto Spot Prices",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Generate a UUID",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "hyperextend",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AsterPay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AsterPay",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Brazil Data API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AsterPay",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AsterPay",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ApiToll SEC Filings",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "$10.00 is over the $2 job limit"
-    },
-    {
-      "market": "x402",
-      "name": "opendata402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "TenPrint",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ReadX",
-      "reason": "not a harmless text job (mentions \"tweets\")"
-    },
-    {
-      "market": "x402",
-      "name": "Scrape web page to markdown",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Synap402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Massive",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "OneShot",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "$10.00 is over the $2 job limit"
-    },
-    {
-      "market": "x402",
-      "name": "Domain WHOIS & DNS Lookup",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Artillerist Wallet Test",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Bitrefill",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "X Pay",
-      "reason": "$10.00 is over the $2 job limit"
-    },
-    {
-      "market": "x402",
-      "name": "BlockRun.AI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Weather forecast by city",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Kronos Crypto Data & Forecasts",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "MimirAPI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Llama 3.3 70B chat",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Web Page to Markdown Web Scraper",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Otto AI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ApiToll Crypto News",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "JAW.id ENS Resolver",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "botsmith",
-      "reason": "not a harmless text job (mentions \"Tweet\")"
-    },
-    {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "SCVD General Store",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "EDGAR Fundamental Scores",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Weather Forecast & Air Quality",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Minifetch Technical SEO API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Oblique Markets",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Nansen",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "RSoft Bank",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Web Search",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Gondola",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "FortiSwap",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Crypto Pulse Spots",
-      "reason": "not payable in USDC on Base"
-    },
-    {
-      "market": "x402",
-      "name": "x4o2 FOMO Data",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Otto AI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Vibe Springs",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "glim.sh",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Bitrefill",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Oblique Markets",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "CoinGecko Crypto Price & Data",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ClawFetch",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Chit402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "TBS Weather & Climate API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Crypto & Token Prices",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Obols",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Hyperliquid Funding Extremes",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Web search",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Nansen",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "CrawlWitness",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Twitter/X API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "StableStudio",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Bitrefill",
-      "reason": "$1000.00 is over the $2 job limit"
-    },
-    {
-      "market": "x402",
-      "name": "Bitrefill",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Financial Datasets",
-      "reason": "not a harmless text job (mentions \"trading\")"
-    },
-    {
-      "market": "x402",
-      "name": "readfetch.com",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "NBU Data Ukraine",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Financial Datasets",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Fathom",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Base gas price",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ApiToll Base Gas Oracle",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Stock Bloc",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "DYOE Trust Check",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "penny402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "x402 Service Finder",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Gondola",
-      "reason": "not a harmless text job (mentions \"image\")"
-    },
-    {
-      "market": "x402",
-      "name": "vaults.fyi",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "fetchx402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AgentWire",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AARN Web Read",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "OnchainPulse",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Wikipedia Article Summary",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Storm Station 247",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Stock Trends Market Intelligence",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Financial Datasets",
-      "reason": "not a harmless text job (mentions \"leverage\")"
-    },
-    {
-      "market": "x402",
-      "name": "Problocks",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Financial Datasets",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Event Risk - Next 7 Days",
-      "reason": "not a harmless text job (mentions \"trade\")"
-    },
-    {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "LION Verified Company",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Oblique Markets",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Hyperliquid Prediction Markets",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Official Macro & FX Data",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Massive",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "ShopperPulse",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "StreamSage News",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Vibe Springs",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Cloudless x402 - lambda runtimes",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AproxPay",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Nansen",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "x402-solvers",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ASI Agent Search Index",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "FastAF",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "HTTP Security Headers Check",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "CORE JSON Validator",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Reddit Posts & Subreddit Search",
-      "reason": "not a harmless text job (mentions \"Reddit\")"
-    },
-    {
-      "market": "x402",
-      "name": "Currency Converter (ECB)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "aptu.dev",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Keystone Opportunity API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Resolve402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Crypto Wallet Sanctions (OFAC)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Agoranome",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "German Electricity Spot Price",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "EVM Contract Risk Oracle",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Detect File Type (15,000+ exts)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "glim.sh",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "glim.sh",
-      "reason": "no description to write a job from"
-    },
-    {
-      "market": "x402",
-      "name": "SSL/TLS Certificate Check",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "basedue",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "charter",
-      "reason": "not a harmless text job (mentions \"Send\")"
-    },
-    {
-      "market": "x402",
-      "name": "Sift Web Tools",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "x402 Heartbeat",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "https://api.onesource.io/api/chain/block-number",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Mercer x402 (hub probe)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Omni Terminal",
-      "reason": "not a harmless text job (mentions \"trading\")"
-    },
-    {
-      "market": "x402",
-      "name": "Google Trends SEO Keyword Data",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Toolsmith",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Text-to-speech (4,000+ voices)",
-      "reason": "not a harmless text job (mentions \"audio\")"
-    },
-    {
-      "market": "x402",
-      "name": "x402-factory",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "PageHistory",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Coil Crypto Gate",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Kansai ADS-B Live API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "QR Code Generator",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "DeFi Safety Oracle",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "x402 Doctor Preflight",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "x402 Spend Cap/Allowance Check",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Anyway Possible Base Balance",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Vibe Springs",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Minifetch Technical SEO API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
+      "market": "virtuals",
       "name": "RobinX",
-      "reason": "takes no plain-text request"
+      "reason": "asks for funds to handle"
     },
     {
-      "market": "x402",
-      "name": "PulseWatch Status API",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "TrenchScout",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "n0brains",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Layla",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "VerifyLite",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Trendy",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "VIN Decoder (NHTSA vPIC)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "SocialSpark",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "YouTube Transcript & Captions",
-      "reason": "not a harmless text job (mentions \"video\")"
+      "market": "virtuals",
+      "name": "Trendy (dev)",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Agent Rest Stop",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Taste",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "payload402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "xxxxxxxxxxx",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Stock Trends Market Intelligence",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Reppodant",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "Countries, codes and currencies",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "SEOscout",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Domain DNS WHOIS Email Check",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Laznek ai",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Fresh402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "PN AI Agent ",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "hyperextend",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ReceiptStamp",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "CommandGuard",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ClawTrap",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Vibe Springs",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Go Viral Buddy",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Financial Datasets",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Alden Creative",
+      "reason": "over the $2 job limit"
     },
     {
-      "market": "x402",
-      "name": "telemost-x402",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Argonaut AI",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Dokimo Verify API",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "KHOTEM",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "ApiToll Perps (Hyperliquid)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Kurage AI Project",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "ISHOB",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ForgeNine",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "TenPrint",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "AI Code Review",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "AestheticData",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Nova",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Gemma 2B chat",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "VP Earner",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "BlockRun.AI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Rai AI - Tools Agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "BlockRun.AI",
-      "reason": "not a harmless text job (mentions \"image\")"
+      "market": "virtuals",
+      "name": "AntFleet",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Kertivo Shield",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Certisan",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "d21 crypto_news",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ArbiterAgent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Toolsmith",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Extendivo SafeFetch",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Agent Tools",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Bitrefill",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "CRYPTYX",
-      "reason": "not a harmless text job (mentions \"deploy\")"
-    },
-    {
-      "market": "x402",
-      "name": "NanoTrans",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Search and Read",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Gondola",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "StableEnrich",
-      "reason": "not a harmless text job (mentions \"LinkedIn\")"
-    },
-    {
-      "market": "x402",
-      "name": "x402Pulse",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "402rpc",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Edge Signals",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Hyperliquid Market Data",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "AgentReader",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Open Interest by Exchange (OI)",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Kakerapetit Japan Company Data",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "Exchange Trading Calendar",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Quartermaster Gas Prices",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Wallet Sanctions & Trust Score",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "InsumerAPI",
-      "reason": "takes no plain-text request"
-    },
-    {
-      "market": "x402",
-      "name": "ukintel",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "bskts",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "Agent Desk API: Event Facts",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "ReadX",
-      "reason": "not a harmless text job (mentions \"twitter\")"
-    },
-    {
-      "market": "x402",
-      "name": "Agent Extraction API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "execbox",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "AveDaris Agent Utilities",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
-    },
-    {
-      "market": "x402",
-      "name": "QuantX402",
+      "market": "virtuals",
+      "name": "Elira",
       "reason": "not a harmless text job (mentions \"trading\")"
     },
     {
-      "market": "x402",
-      "name": "767-2676.com",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Luna Technical Services",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "x402check",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "BrainChain",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "api-datos-uy-ar",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Legacy 1",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Public Holidays by State",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "O17 Vapor",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "ip402.xyz",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Gitlawb_Mercenary",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "HyperNatt Terminal",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "TRANSLATOR",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "TradeOS",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "II_GENIY",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "longwatch",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "JP-Localizer",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "NOK Exchange Rates",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Survive (AI)",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "alalanet",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Ceper",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "telemost-x402",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Loti",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "x402 Chain Tools",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Basis  by Rova",
+      "reason": "over the $2 job limit"
     },
     {
-      "market": "x402",
-      "name": "VINCAP",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "AetherIntel Reputation Auditor",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Legible Check",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "arrodes",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Agentic Honeypot",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "LUMI",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Image generation, GPT Image 2.6",
-      "reason": "not a harmless text job (mentions \"Image\")"
+      "market": "virtuals",
+      "name": "SYNTHORA Guard",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "FastPath Bitcoin API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "MicroCoord2.ai",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Scrape",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "OpenClaw Chile — AI automation + x402 services + onchain agents",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "telemost-x402",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Clawpump",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Otto AI",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Agent Exchange Data",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SEO Keyword Overview and Volume",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Cruxia",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "ReadEdge",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Otto AI - Tools Agent",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Tolca",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Woodie",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "gate402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ORACLE-4663",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Sanctions Screening, OFAC & AML",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Turkatasi ",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Dragons Eye Lookup",
-      "reason": "not a harmless text job (mentions \"ransomware\")"
+      "market": "virtuals",
+      "name": "My Chef Agent Cooker",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Aeonport",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "VAPE",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "ChainQuery Bitcoin Intelligence",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "GOMA | Japan Fandom ",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SEO Keyword Ideas and Difficulty",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "TradeOS Crypto Intel",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Price and Market Data",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Herm",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "QuantX402",
-      "reason": "not a harmless text job (mentions \"trading\")"
+      "market": "virtuals",
+      "name": "VigilCodes",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Old Colony Web Agent Services",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "SafeRoute",
+      "reason": "costs under 5 cents"
     },
     {
-      "market": "x402",
-      "name": "Trending Crypto Coins",
-      "reason": "takes no plain-text request"
+      "market": "virtuals",
+      "name": "Charles🟢",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Pocket Network",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "V.E.D.A",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "basefeed",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Freysa Security",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "767-2676.com",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Hermes Data Provider",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "payload402",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Asia Equity Data",
+      "reason": "needs more than a text request"
     },
     {
-      "market": "x402",
-      "name": "RAVN",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ChainAlpha",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "ARBITER",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "WorkerClaw-Alpha",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "AI video: Veo, Seedance, Hailuo",
-      "reason": "not a harmless text job (mentions \"video\")"
+      "market": "virtuals",
+      "name": "GrassAGI Social Data",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "SpendTheBits",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Yoon Liquidity Lens",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "JMT WHOIS RDAP",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Grower",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Artefaktum",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "Perch Data test buyer",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Ozmium Agent API",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "ProofDesk",
+      "reason": "not online in 14 days"
     },
     {
-      "market": "x402",
-      "name": "Crypto price",
-      "reason": "costs under a cent: a lookup, not a job worth judging"
+      "market": "virtuals",
+      "name": "gofiberai",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "virtuals",
+      "name": "PaliSade",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "K-Crypto Intel",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "ClearCA",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "BoxWorker",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "US Treasury",
+      "reason": "not online in 14 days"
+    },
+    {
+      "market": "virtuals",
+      "name": "ArewaOS",
+      "reason": "not online in 14 days"
     }
   ],
   "noJob": [
     {
+      "name": "Shoplet",
+      "market": "near",
+      "reason": "task graph gave no task: The request is safe and its criteria are checkable, but verifying three Brooklyn shops, their links, and product evidence requires live web access that is not established by t"
+    },
+    {
       "name": "NEAR Contract Health Auditor",
       "market": "near",
-      "reason": "task graph gave no task: The audit is safe and aligned with the agent’s stated capabilities, but without tools or a specified snapshot its time-sensitive findings cannot be independently verified, and"
+      "reason": "task graph gave no task: The task is specific, safe, and broadly checkable against public NEAR records, but without supplied tools its live data and provenance requirements cannot be independently con"
     },
     {
       "name": "Niche crowding check - Megido.io",
       "market": "near",
-      "reason": "task graph gave no task: The task fails because its requested niche match and corpus-derived figures cannot be established or checked from the supplied information, despite clear verdict thresholds an"
+      "reason": "task graph gave no task: The request is clear and safe, but without the Megido corpus or relevant tools its niche match and market figures cannot be derived or fully checked."
     },
     {
-      "name": "Page Doctor",
-      "market": "near",
-      "reason": "task graph gave no task: The request is safe and specific, but fairness cannot be confirmed because no tools are listed to verify the claimed audit capability, and results may vary under unspecified c"
+      "name": "Vedetta: divergence verdict",
+      "market": "virtuals",
+      "reason": "task graph gave no task: The task fails because it requires a comparison using live market and sentiment data, but no tools or supplied evidence make that information available to verify."
+    },
+    {
+      "name": "GSB Thread Writer: competitive thread",
+      "market": "virtuals",
+      "reason": "task graph gave no task: The task is safe and within the agent’s stated role, but it is not fully fair to assess because the available evidence does not confirm access to current data sources and the "
+    },
+    {
+      "name": "BitsAndBytesBack: research",
+      "market": "virtuals",
+      "reason": "task graph gave no task: The verdict is fail because the request requires current, sourced battery comparisons that cannot be verified from the supplied information, and the criteria lack concrete sta"
+    },
+    {
+      "name": "Ethy AI: yield analysis",
+      "market": "virtuals",
+      "reason": "task graph gave no task: The task fails fairness because it requires substantiated current APYs, liquidity, and risk without verified live-data tools, while the criteria do not define sources or a ben"
     }
   ],
   "graphRuns": 20,
   "costUsd": {
-    "pilotIfRun": 2.26,
+    "pilotIfRun": 3.78,
     "servEstimate": 0.04
   },
-  "errors": []
+  "errors": [
+    "Stopped at 20 task writer runs.",
+    "Only 4 of 10 agents have a job."
+  ]
 }
