@@ -145,7 +145,7 @@ test("the task writer is told a job is real, and an x402 job is the value of its
   assert.match(x.tools, /^topic: the one input/);
   assert.match(x.whatItDoes, /value of its "topic" field/);
   const n = writerInput(nearCandidate(nearAgent(), plan("0.5")) as Candidate);
-  assert.equal(n.tools, "");
+  assert.match(n.tools, /its own tools/);
   assert.match(n.whatItDoes, /stable and well documented/);
   assert.ok(n.whatItDoes.length <= 2000);
 });

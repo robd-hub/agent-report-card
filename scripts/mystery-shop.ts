@@ -217,7 +217,7 @@ async function main() {
   const readers: Record<Market, (e: string[]) => Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }>> = { near: nearCandidates, virtuals: virtualsCandidates, x402: bazaarCandidates };
   const results = await Promise.all(markets.map(async (m) => [m, await readers[m](errors)] as const));
   const all = results.flatMap(([, r]) => r.cands);
-  const list = shortlist(all, PILOT_AGENTS, 4, markets);
+  const list = shortlist(all, PILOT_AGENTS, 10, markets);
   console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
   const { jobs, noJob, runs } = await writeJobs(list, errors);
   if (jobs.length < PILOT_AGENTS) errors.push(`Only ${jobs.length} of ${PILOT_AGENTS} agents have a job.`);

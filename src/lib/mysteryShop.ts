@@ -26,7 +26,7 @@ export const PILOT_AGENTS = 10;
 /** The task writer graph (docs/graphs/task-writer-graph.md). SERV_TASK_GRAPH_ID overrides it. */
 export const DEFAULT_TASK_GRAPH = "gr_7768a9598996af65";
 /** Most task writer runs one dry run may make (about $0.001 each, measured 3 Dec 2026). */
-export const MAX_GRAPH_RUNS = 30;
+export const MAX_GRAPH_RUNS = 36;
 
 /** Base mainnet and its USDC, the only way the pilot wallet pays on x402. */
 export const BASE_NETWORKS = ["eip155:8453", "base"];
@@ -49,7 +49,7 @@ const UNSAFE = [
   /\b(person|people)[- ](search|lookup|finder)|\b(phone number|home address|kyc|passport|ssn|selfie|headshot|medical|insurance|patient|credit report|background check)\b/i,
   /\b(casino|gambl\w*|betting|nsfw|adult|dating)\b/i,
   // Market calls the judges can't check after the fact.
-  /\b(yield|apy|trade signals?|trading signals?|price predictions?|alpha|memecoins?|divergence)\b/i,
+  /\b(yield|apy|trade signals?|trading signals?|price predictions?|alpha|memecoins?|divergence|congress(ional)? trades?|insider trad\w*)\b/i,
   // Posts and profiles of real people, and lists of breach victims.
   /\b(reddit|subreddit|twitter|tweets?|tiktok|instagram|linkedin|followers|ransomware|data breach|leaked)\b/i,
   /\b(image|images|photo|video|voice|voiceover|audio|3d|render|favicon|logo|watermark|pdf|svg|png|jpg)\b/i,
@@ -416,7 +416,7 @@ export function rank(a: Candidate, b: Candidate): number {
  * the others), kept inside the budget for every shop of every agent.
  * Returns more than `want` so a job the writer refuses can be replaced.
  */
-export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 4, markets: Market[] = PILOT_MARKETS): Candidate[] {
+export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, markets: Market[] = PILOT_MARKETS): Candidate[] {
   const seen = new Set<string>();
   const unique = [...cands].sort(rank).filter((c) => {
     if (!markets.includes(c.market)) return false;
@@ -490,7 +490,10 @@ export function writerInput(c: Candidate): { agentName: string; whatItDoes: stri
       : c.market === "virtuals"
       ? `Buyer's note: this is a real paid job for the "${c.virtuals?.offering}" offering of a live agent that uses its own tools and live public data${c.virtuals?.field ? `; the request is sent as its "${c.virtuals.field}" field` : ""}. Ask about real, public, non-personal things whose right answer is stable and well documented (so it can be checked later without live data), within what this offering does; don't supply made-up data it would not use, and don't ask it about itself or its offering.`
       : "Buyer's note: this is a real paid job for a live agent that uses its own tools and live public data. Ask about real, public, non-personal things whose right answer is stable and well documented (so it can be checked later without live data), within what it says it does; don't supply made-up data it would not use, and don't ask it about itself.";
-  const tools = c.market === "x402" && c.x402 ? `${c.x402.field}: the one input this paid API takes${c.suggestedRequest ? ` (example: ${c.suggestedRequest.slice(0, 200)})` : ""}` : "";
+  const tools =
+    c.market === "x402" && c.x402
+      ? `${c.x402.field}: the one input this paid API takes${c.suggestedRequest ? ` (example: ${c.suggestedRequest.slice(0, 200)})` : ""}`
+      : "its own tools, as its listing describes them (for example live web search); the answer is checked later against public sources";
   return { agentName: c.name, whatItDoes: `${c.whatItDoes}\n\n${note}`.slice(0, 2000), suggestedRequest: c.suggestedRequest, tools };
 }
 

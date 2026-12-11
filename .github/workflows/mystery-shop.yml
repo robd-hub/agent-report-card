@@ -12,7 +12,7 @@
 # The switch is the repository variable MYSTERY_SHOP. It stays unset until
 # Rob approves the pilot; even set to 1, this version refuses to buy anything.
 #
-# Cost: about $0.001 of SERV credit per job written (at most 30 runs).
+# Cost: about $0.001 of SERV credit per job written (at most 36 runs).
 name: Mystery shopper
 
 on:
