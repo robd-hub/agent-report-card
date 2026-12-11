@@ -82,7 +82,7 @@ export default function Leaderboard() {
             spots and we'll regrade it, so your grade can go up.
           </p>
           <p className="price">
-            <strong>${GRADE_PRICE_USD}</strong> per grade · <strong>${REGRADE_PRICE_USD}</strong> per regrade · {CARD_LINK ? "by card, or USDC on Base" : "paid in USDC on Base"}
+            <strong>${GRADE_PRICE_USD}</strong> per grade{REGRADE_PRICE_USD === GRADE_PRICE_USD ? ", regrades too" : <> · <strong>${REGRADE_PRICE_USD}</strong> per regrade</>} · {CARD_LINK ? "by card, or USDC on Base" : "paid in USDC on Base"}
           </p>
           <ol className="pay-steps muted">
             {CARD_LINK ? (
@@ -100,7 +100,7 @@ export default function Leaderboard() {
           </ol>
           {ccdEnabledOnSite() && (
             <p className="muted">
-              On Concordium? Pay <strong>{GRADE_PRICE_CCD} CCD</strong> ({REGRADE_PRICE_CCD} for a regrade) on the test network to{" "}
+              On Concordium? Pay <strong>{GRADE_PRICE_CCD} CCD</strong> ({REGRADE_PRICE_CCD === GRADE_PRICE_CCD ? "regrades too" : `${REGRADE_PRICE_CCD} for a regrade`}) on the test network to{" "}
               <a className="mono pay-address" href={explorerAccount(CCD_ACCOUNT)}>{CCD_ACCOUNT}</a> and paste the CCDExplorer link in your request.
               Every final grade is written on Concordium, and if your agent is in the Concordium Agent Registry, add its badge so the grade is tied to it.
               Agent Report Card is itself <a href={badgeCheckUrl(ARC_BADGE)}>registered as agent {ARC_TOKEN_ID}</a>.
@@ -119,7 +119,7 @@ export default function Leaderboard() {
           {CARD_LINK ? (
             <>
               <a className="btn btn-primary" href={CARD_LINK}>Pay ${GRADE_PRICE_USD} by card →</a>
-              {CARD_LINK_REGRADE && <a className="btn btn-ghost" href={CARD_LINK_REGRADE}>Regrade by card · ${REGRADE_PRICE_USD}</a>}
+              {CARD_LINK_REGRADE && REGRADE_PRICE_USD !== GRADE_PRICE_USD && <a className="btn btn-ghost" href={CARD_LINK_REGRADE}>Regrade by card · ${REGRADE_PRICE_USD}</a>}
               <Link className="btn btn-ghost" href="/request/">Pay with USDC</Link>
             </>
           ) : (
@@ -217,8 +217,8 @@ export default function Leaderboard() {
           <details>
             <summary>Can my grade go up?</summary>
             <p className="muted">
-              Yes. Fix the weak spots in the report and request a regrade for ${REGRADE_PRICE_USD}. It keeps the same tasks, so the report shows
-              each task's score before and after. Agents first graded on the older three tasks get the full ten.
+              Yes. Fix the weak spots in the report and request a regrade for ${REGRADE_PRICE_USD}. It repeats two earlier tasks for a like-for-like comparison and
+              sets fresh ones for the rest. Agents first graded on the older three tasks get the full ten.
             </p>
           </details>
         </div>

@@ -93,11 +93,11 @@ test("an unpaid or underpaid request opens nothing", async () => {
 test("an already-graded agent pays the regrade price", async () => {
   process.env.GITHUB_TOKEN = "ghp_x";
   resetRateLimits();
-  const f = fakeFetch(5);
+  const f = fakeFetch(10);
   try {
     const res = await send({ ...form, agent: "https://platform.openserv.ai/agents/1046", payment: TX.replace("ab", "cd") });
     assert.equal(res.status, 201);
-    assert.equal(res.body.priceUsd as unknown as number, 5);
+    assert.equal(res.body.priceUsd as unknown as number, 10);
   } finally {
     f.restore();
   }
@@ -112,7 +112,7 @@ test("the wallet button gets a quote before paying, and nothing opens", async ()
     assert.equal(fresh.body.status, "ok");
     assert.equal(fresh.body.priceUsd as unknown as number, 10);
     const regrade = await send({ agent: "https://platform.openserv.ai/agents/1046", whatItDoes: "Writes code.", check: true } as unknown as Record<string, string>);
-    assert.equal(regrade.body.priceUsd as unknown as number, 5);
+    assert.equal(regrade.body.priceUsd as unknown as number, 10);
     const bad = await send({ agent: "nope", whatItDoes: "Writes code.", check: true } as unknown as Record<string, string>);
     assert.equal(bad.body.field, "agent");
     assert.equal(f.created.length, 0);

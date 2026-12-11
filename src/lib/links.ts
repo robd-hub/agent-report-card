@@ -31,7 +31,8 @@ export const MCPRUSH_URL = "https://mcprush.com/to/agent-report-card-mcp?ref=bad
 export const PAY_ADDRESS = "0x57dE743368Ef3cf200ea6295Ab4981C8784a1054";
 export const PAY_URL = `https://basescan.org/address/${PAY_ADDRESS}`;
 export const GRADE_PRICE_USD = 10;
-export const REGRADE_PRICE_USD = 5;
+/** A retest costs the same as a first grade (Rob, 11 Dec 2026): it is the same work, and the price never depends on the grade. */
+export const REGRADE_PRICE_USD = 10;
 
 /** Stripe Payment Links (set at build time); empty until card payments are switched on. */
 export const CARD_LINK = process.env.NEXT_PUBLIC_CARD_LINK || "";

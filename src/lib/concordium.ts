@@ -39,7 +39,7 @@ export const ARC_CARD_URL = "https://robd-hub.github.io/agent-report-card/concor
 
 /** Prices in test CCD while we're on the test network. */
 export const GRADE_PRICE_CCD = 10;
-export const REGRADE_PRICE_CCD = 5;
+export const REGRADE_PRICE_CCD = 10;
 /** Free grades given automatically to agents with a valid Concordium badge (one per badge). */
 export const CCD_FREE_GRADES = 5;
 

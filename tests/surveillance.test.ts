@@ -62,7 +62,7 @@ test("with no budget, a due rating is never queued for free: it waits for a paid
   const plan = planSurveillance([agent("a1")], reports([["a1", [run("A", 95, daysAgo(120))]]]), NOW);
   const none = pickNext(plan, 0, 0);
   assert.equal(none.row, null);
-  assert.match(none.why, /paid \$5 retest/);
+  assert.match(none.why, /paid \$10 retest/);
 });
 
 test("an A, or a B the pair could score 85+, costs every task; other B ratings the audit plus escalations", () => {

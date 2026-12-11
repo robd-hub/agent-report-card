@@ -74,7 +74,7 @@ export async function POST(request: Request): Promise<Response> {
   const known = loadAgents().find((a) => (marketplaceId ? a.marketplaceId === marketplaceId : a.endpoint === endpoint!.endpoint));
   const price = known ? REGRADE_PRICE_USD : GRADE_PRICE_USD;
   // The wallet button asks first, so the buyer only pays once the form is
-  // right, and pays the right price ($5 for an agent we've already graded).
+  // right, and pays the right price (REGRADE_PRICE_USD for an agent we've already graded).
   // An MCP server is also checked: it must answer and list a read-only tool,
   // so nobody pays for a test that can't run.
   if (body.check === true) {

@@ -95,7 +95,7 @@ test("stdio MCP reads a published index and matches the lookup library", { timeo
 
     server.send({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "how_to_get_graded", arguments: {} } });
     const how = payload(await server.next());
-    assert.equal(how.paid.regradeUsd, 5);
+    assert.equal(how.paid.regradeUsd, 10);
     assert.equal(how.recommendationRule, RECOMMENDATION_RULE);
     assert.match(how.freeFirstGrade.offer, /free/i);
   } finally {

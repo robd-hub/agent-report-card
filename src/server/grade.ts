@@ -4,7 +4,7 @@
  * Built for AI agents and scripts: no GitHub account needed. The caller sends
  *   {"agent": "<OpenServ marketplace link or a public https address>",
  *    "whatItDoes": "...", "task": "...", "model": "...", "contact": "..."}
- * and gets a 402 with the price ($10, or $5 for an agent already graded).
+ * and gets a 402 with the price (GRADE_PRICE_USD, or REGRADE_PRICE_USD for an agent already graded; both $10 since 11 Dec 2026).
  * An x402 client pays and retries; we settle the payment, then open the
  * usual grade request issue with the payment transaction filled in, so the
  * grading bot (.github/workflows/auto-grade.yml) takes it from there.

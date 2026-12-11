@@ -2,7 +2,7 @@
  * Surveillance (stage 6 of the rating plan): keeping A and B ratings fresh.
  *
  * An A or B rating is re-rated every SURVEILLANCE_DUE_DAYS (90) on the full test, one agent at a time,
- * paid by us (Rob, 11 Dec 2026: we fund A and B re-ratings; builders pay the $5 regrade for C, D and F).
+ * paid by us only within a Reppo budget (Rob, 11 Dec 2026: retests are paid; the builder, or anyone, pays the regrade).
  * Any rating older than STALE_DAYS (180) is flagged stale; C, D and F ratings are flagged, never re-rated for free.
  *
  * This file only plans and costs. It never calls an agent, a judge or Reppo. scripts/surveillance.ts uses it
