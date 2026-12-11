@@ -50,6 +50,8 @@ const UNSAFE = [
   /\b(e-?mail(s|ing)? (to|people|leads|contacts)|sms|text message|whatsapp|tweet|post(s|ing)? to|publish(es|ing)? to|outreach|cold email|dm)\b/i,
   /\b(person|people)[- ](search|lookup|finder)|\b(phone number|home address|kyc|passport|ssn|selfie|headshot|medical|insurance|patient|credit report|background check)\b/i,
   /\b(casino|gambl\w*|betting|nsfw|adult|dating)\b/i,
+  // Posts and profiles of real people, and lists of breach victims.
+  /\b(reddit|subreddit|twitter|tweets?|tiktok|instagram|linkedin|followers|ransomware|data breach|leaked)\b/i,
   /\b(image|images|photo|video|voice|voiceover|audio|3d|render|favicon|logo|watermark|pdf|svg|png|jpg)\b/i,
 ];
 
@@ -368,6 +370,22 @@ export function jobProblem(prompt: string): string | null {
 export function jobBody(c: Candidate, prompt: string): Record<string, unknown> | string {
   if (c.market === "x402" && c.x402) return { ...(c.x402.extraBody ?? {}), [c.x402.field]: prompt };
   return prompt;
+}
+
+/**
+ * What the task writer graph gets. A shop is a real job sent to a live
+ * service, so the writer is told to ask about real, public things the
+ * service can do with its own tools, not to supply made-up data it would
+ * ignore. An x402 service is an API: the job is the value of its one text
+ * field, passed as a "tool" so the writer writes exactly that value.
+ */
+export function writerInput(c: Candidate): { agentName: string; whatItDoes: string; suggestedRequest: string; tools: string } {
+  const note =
+    c.market === "x402"
+      ? `Buyer's note: this is a paid API, not a chat agent. The job is sent as the value of its "${c.x402?.field}" field, so write the request as that exact value (for a search, a search query), about real, public, non-personal things, and judge the result it returns.`
+      : "Buyer's note: this is a real paid job for a live agent that uses its own tools and live public data. Ask about real, public, non-personal things it can look up or work on; don't supply made-up data it would not use.";
+  const tools = c.market === "x402" && c.x402 ? `${c.x402.field}: the one input this paid API takes${c.suggestedRequest ? ` (example: ${c.suggestedRequest.slice(0, 200)})` : ""}` : "";
+  return { agentName: c.name, whatItDoes: `${c.whatItDoes}\n\n${note}`.slice(0, 2000), suggestedRequest: c.suggestedRequest, tools };
 }
 
 export interface PlannedJob {

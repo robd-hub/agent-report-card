@@ -36,6 +36,7 @@ import {
   pilotCost,
   reviewMarkdown,
   shortlist,
+  writerInput,
   x402Candidate,
   type Candidate,
   type DryRun,
@@ -143,7 +144,7 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
     for (let attempt = 0; attempt < 2 && runs < MAX_GRAPH_RUNS; attempt++) {
       runs++;
       try {
-        const t = await servGraphTask({ agentName: c.name, whatItDoes: c.whatItDoes, suggestedRequest: c.suggestedRequest, tools: "" }, graphId);
+        const t = await servGraphTask(writerInput(c), graphId);
         const problem = jobProblem(t.prompt);
         if (problem) {
           reason = problem;
