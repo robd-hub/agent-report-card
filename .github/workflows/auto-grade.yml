@@ -13,6 +13,15 @@ name: Auto-grade paid requests
 on:
   issues:
     types: [opened, edited, reopened, labeled]
+  # Surveillance (surveillance.yml) opens its 90-day review requests with the workflow's own token, and
+  # those don't start workflows, so it starts this one by hand for the new issue. Only people (and
+  # workflows) with write access can do that.
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Grade request issue number"
+        required: true
+        type: number
 
 permissions:
   contents: write
@@ -26,7 +35,7 @@ concurrency:
 
 jobs:
   grade:
-    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'grade-request') && !contains(github.event.issue.labels.*.name, 'needs-attention')
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'grade-request') && !contains(github.event.issue.labels.*.name, 'needs-attention'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -39,11 +48,32 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # The request itself: from the event for an issue, from the API when started by hand (surveillance).
+      # Started by hand, it goes on only for an open grade request that isn't waiting on the maintainer.
+      - id: issue
+        name: Read the request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number || inputs.issue }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER" > "$RUNNER_TEMP/issue.json"
+          node -e '
+            const fs = require("fs");
+            const i = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/issue.json", "utf8"));
+            const labels = i.labels.map((l) => l.name);
+            const ok = i.state === "open" && labels.includes("grade-request") && !labels.includes("needs-attention");
+            const delim = "EOF_" + require("crypto").randomBytes(12).toString("hex");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+              `number=${i.number}`, `author=${i.user.login}`, `ok=${ok}`,
+              `free=${labels.includes("free-grade")}`, `surveillance=${labels.includes("surveillance")}`,
+              `body<<${delim}`, i.body ?? "", delim, ""].join("\n"));
+          '
+
       # Hidden tasks (src/lib/taskBank.ts): with the repository variable HIDDEN_TASKS=1, the private bank
       # of unseen tasks is checked out beside the code. TASK_BANK_TOKEN is a fine-grained token with
       # read and write access to robd-hub/polly-task-bank only.
       - name: Check out the hidden task bank
-        if: vars.HIDDEN_TASKS == '1'
+        if: vars.HIDDEN_TASKS == '1' && steps.issue.outputs.ok == 'true'
         uses: actions/checkout@v4
         with:
           repository: robd-hub/polly-task-bank
@@ -52,16 +82,19 @@ jobs:
 
       - id: grade
         name: Check payment and grade
+        if: steps.issue.outputs.ok == 'true'
         run: npx tsx scripts/auto-grade.ts
         env:
           # Passed as environment variables, never pasted into the script,
           # because the issue text is written by whoever opened the issue.
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
+          ISSUE_BODY: ${{ steps.issue.outputs.body }}
+          ISSUE_AUTHOR: ${{ steps.issue.outputs.author }}
           # Set when the maintainer adds the "free-grade" label (only people with
           # write access can add labels), so the payment check is skipped.
-          FREE_GRADE: ${{ contains(github.event.issue.labels.*.name, 'free-grade') }}
+          FREE_GRADE: ${{ steps.issue.outputs.free }}
+          # A 90-day review queued by surveillance (label "surveillance"): the run is stamped as one.
+          SURVEILLANCE_REVIEW: ${{ steps.issue.outputs.surveillance }}
           COMMENT_FILE: ${{ runner.temp }}/comment.md
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
@@ -85,10 +118,10 @@ jobs:
 
       # Bank tasks are retired the moment they are drawn, so this runs even when grading failed.
       - name: Retire the hidden tasks used
-        if: always() && vars.HIDDEN_TASKS == '1'
+        if: always() && vars.HIDDEN_TASKS == '1' && steps.issue.outputs.ok == 'true'
         working-directory: .task-bank
         env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
         run: |
           git config user.name "agent-report-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -105,7 +138,7 @@ jobs:
       # nothing until the repository variable CONCORDIUM_ENABLED is 1, and
       # never fails the run: a grade that couldn't be written is retried next time.
       - name: Write final grades on Concordium
-        if: always() && vars.CONCORDIUM_ENABLED == '1'
+        if: always() && vars.CONCORDIUM_ENABLED == '1' && steps.issue.outputs.ok == 'true'
         continue-on-error: true
         run: npx tsx scripts/concordium.ts anchor --all
         env:
@@ -113,6 +146,7 @@ jobs:
           CONCORDIUM_TESTNET_KEY: ${{ secrets.CONCORDIUM_TESTNET_KEY }}
 
       - name: Save results
+        if: steps.issue.outputs.ok == 'true'
         run: |
           git config user.name "agent-report-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -127,13 +161,13 @@ jobs:
           fi
         id: save
         env:
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
 
       - name: Reply on the request
         if: always() && steps.grade.outcome != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
           OUTCOME: ${{ steps.grade.outputs.outcome }}
           COMMENT_FILE: ${{ runner.temp }}/comment.md
         run: |

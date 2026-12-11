@@ -207,6 +207,8 @@ export interface GradingRun {
   judges?: RunJudges;
   /** Repeat runs: how steady the agent's answers were across the tasks answered more than once (src/lib/repeats.ts). */
   consistency?: Consistency;
+  /** Why the run happened, when not a builder's own request: "surveillance" is a 90-day re-rating we queued (src/lib/surveillance.ts). */
+  trigger?: "surveillance";
 }
 
 /** How steady an agent was when each task was answered several times. */

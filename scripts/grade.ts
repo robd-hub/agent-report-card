@@ -196,7 +196,10 @@ async function stepReppoQueue(agents: AgentConfig[]): Promise<number> {
 async function finish(item: { agent: AgentConfig; report: ReturnType<typeof loadReport>; run: GradingRun }) {
   // Find the run by date: an earlier finish() in the same step may already have replaced the object.
   const idx = item.report.runs.findIndex((r) => r.date === item.run.date);
-  item.report.runs[idx] = await buildRun(item.agent, item.run.tasks, item.run.date);
+  const rebuilt = await buildRun(item.agent, item.run.tasks, item.run.date);
+  // Keep why the run happened (a 90-day review by surveillance) when Reppo finishes it later.
+  const trigger = item.report.runs[idx]?.trigger ?? item.run.trigger;
+  item.report.runs[idx] = trigger ? { ...rebuilt, trigger } : rebuilt;
   saveReport(item.report);
 }
 

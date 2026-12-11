@@ -27,7 +27,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { loadAgents, loadReport } from "../src/lib/data";
+import { loadAgents, loadReport, saveReport } from "../src/lib/data";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
 import { ACP_WRITTEN_TASKS, closeAcp, fetchAcpAgent, findAcpWallet, MAX_TASK_USD, pickOffering } from "../src/lib/acp";
 export { findEndpoint, findMarketplaceId };
@@ -691,6 +691,12 @@ async function main() {
 
   const report = loadReport(agent.id);
   const run = report.runs.length > runsBefore ? report.runs.at(-1)! : null;
+  // A 90-day review queued by surveillance (scripts/surveillance.ts, issue labelled "surveillance") is stamped as one,
+  // so the rating action says so and its Reppo spend counts towards the quarter's cap.
+  if (run && free && process.env.SURVEILLANCE_REVIEW === "true") {
+    run.trigger = "surveillance";
+    saveReport(report);
+  }
   const page = `${SITE}/agents/${agent.id}/`;
   if (!run) {
     return finish(
