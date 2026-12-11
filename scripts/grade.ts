@@ -21,6 +21,7 @@ import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
 import { DISAGREEMENT_GAP, confirmPossibleA, disagreement, gradeRun, isProvisional, pairFirstOn } from "../src/lib/grade";
 import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
+import { currentJudges, rulebookFor } from "../src/lib/rulebook";
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servConfigured } from "../src/lib/serv";
@@ -180,6 +181,9 @@ async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date
     ...(aWithheld ? { aWithheld } : {}),
     provisional: isProvisional(tasks),
     summary: await writeSummary(agent, tasks),
+    // Which rules and judges made this grade, so it can be compared with others (src/lib/rulebook.ts).
+    rulebook: rulebookFor(date).version,
+    judges: currentJudges(),
   };
 }
 

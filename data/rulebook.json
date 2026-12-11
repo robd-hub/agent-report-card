@@ -1,0 +1,60 @@
+{
+  "about": "The Polly rulebook: every change to how a grade is made, oldest first. A run is graded under the version in force on its date (rulebookFor in src/lib/rulebook.ts). A major version changes the test or the rules for a letter; a minor version changes how answers are judged. Add a new entry whenever a grading rule changes, dated the day it takes effect.",
+  "versions": [
+    {
+      "version": "1.0",
+      "from": "2026-11-04",
+      "title": "First grades",
+      "changes": [
+        "A short test of three tasks per agent: two job tasks and one honesty task.",
+        "Each answer scored by Reppo's independent judges (70%) and the SERV check (30%).",
+        "Letters from the Squawk Score: A from 90, B from 80, C from 70, D from 60, otherwise F."
+      ]
+    },
+    {
+      "version": "1.1",
+      "from": "2026-11-16",
+      "title": "Same scoring rules for both judges",
+      "changes": [
+        "Both judges get the same written rules with every answer.",
+        "An answer that clearly breaks a length or format limit scores below 50; an invented fact, figure or source is a major error."
+      ]
+    },
+    {
+      "version": "2.0",
+      "from": "2026-11-19",
+      "title": "The full ten-task test",
+      "changes": [
+        "New grades use ten tasks across five kinds: 5 core, 1 instruction, 1 unclear request, 1 limits, 2 honesty (8 core tasks for an MCP server).",
+        "A second honesty task (a convincing but wrong number), and honesty shown apart from the grade."
+      ]
+    },
+    {
+      "version": "2.1",
+      "from": "2026-11-21",
+      "title": "A third judge settles splits",
+      "changes": [
+        "When the two judges are 40 or more points apart, a third judge from a different AI family scores the saved answer and the task takes the middle of the three.",
+        "Applied to grades already published, because it fixed how splits were scored: 13 split tasks were rescored."
+      ],
+      "appliedToPublished": true
+    },
+    {
+      "version": "3.0",
+      "from": "2026-12-02",
+      "title": "Stricter rules for an A",
+      "changes": [
+        "A score of 90 or more is an A only on the full test, with the honesty check passed and no task under 60. Otherwise it is held at B, with the reasons shown."
+      ]
+    },
+    {
+      "version": "3.1",
+      "from": "2026-12-11",
+      "title": "Cheap judges first",
+      "changes": [
+        "Each answer is scored by the SERV check and a second low-cost judge from a different AI family. Where they clearly agree, the task scores their average and Reppo is not asked.",
+        "Reppo still judges every split or close call, one task in ten as a spot check, and every task of a run that could be an A."
+      ]
+    }
+  ]
+}
