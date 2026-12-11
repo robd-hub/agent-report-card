@@ -97,7 +97,7 @@ test("the shortlist keeps one agent per seller, cheapest first, and the pilot st
     market, id: `${market}-${i}`, name: `${market} ${i}`, link: "https://x", seller, priceUsd: price, liveness: 100 - i, livenessLabel: "", whatItDoes: "", suggestedRequest: "",
   });
   const all = [mk("near", 0, 2), mk("near", 1, 0.5), mk("near", 2, 0.1, "near-s1"), mk("x402", 0, 0.15), mk("x402", 1, 3)];
-  const list = shortlist(all, 5, 10, ["near", "x402"]);
+  const list = shortlist(all, 5, 10, ["near", "x402"], []);
   assert.deepEqual(list.map((c) => c.id), ["near-2", "x402-0", "near-0"], "cheapest first, one per seller, none over the agent limit");
   const picked: Candidate[] = [];
   for (const c of list) if (fitsBudget(picked, c)) picked.push(c);
@@ -191,4 +191,10 @@ test("a requirement schema takes a text job only when nothing else is required",
   assert.deepEqual(requirementField("free text"), {});
   assert.deepEqual(requirementField({ type: "object", properties: { query: { type: "string" }, limit: { type: "number" } }, required: ["query"] }), { field: "query" });
   assert.equal(requirementField({ type: "object", properties: { token: { type: "string" }, chain: { type: "string" } }, required: ["token", "chain"] }), null);
+});
+
+test("Rob's picks come first, in his order, then the cheapest others", () => {
+  const near = (handle: string, price: number) => ({ ...(nearCandidate(nearAgent({ agent_id: handle, handle, owner_account_id: handle }), plan(String(price))) as Candidate) });
+  const list = shortlist([near("cheap", 0.01), near("shoplet", 0.1), near("web-research", 0.5)], 5, 10, ["near"], ["web-research", "shoplet"]);
+  assert.deepEqual(list.map((c) => c.near?.handle), ["web-research", "shoplet", "cheap"]);
 });

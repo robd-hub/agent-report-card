@@ -7,7 +7,7 @@ Code: `src/lib/mysteryShop.ts` (limits, filters, picking, review table), `script
 ## Pilot limits (constants in `src/lib/mysteryShop.ts`)
 
 - `JOB_MAX_USD` $2 a job, `AGENT_MAX_USD` $5 an agent, `PILOT_MAX_USD` $5 in all (Rob cut the pilot from $30 to a $5 wallet on 11 Dec 2026). Each agent is shopped `SHOPS_PER_AGENT` (2) times, and `fitsBudget` keeps the sum of price x 2 within $5 as jobs are written.
-- `PILOT_AGENTS` 5, cheapest first (`rank`), from `PILOT_MARKETS` (NEAR and Virtuals; Rob swapped Virtuals in for x402 on 11 Dec 2026), one agent per seller. `MYSTERY_SHOP_MARKETS` (for example `near,x402`) overrides the markets.
+- `PILOT_AGENTS` 5: Rob's picks (`PILOT_PICKS`: Web Research, Shoplet, Cited Web Research Brief, GSB Thread Writer, BitsAndBytesBack; $2.20 for both rounds) first, then the cheapest others (`rank`) as spares, from `PILOT_MARKETS` (NEAR and Virtuals; Rob swapped Virtuals in for x402 on 11 Dec 2026), one agent per seller. `MYSTERY_SHOP_MARKETS` (for example `near,x402`) overrides the markets.
 - Never ours: Rob's NEAR account (`OWN_NEAR_ACCOUNTS`), our hosts (`OWN_HOSTS`), our Base wallet (`PAY_ADDRESS`), our Virtuals seller and test buyer wallets (`ACP_WALLET_ADDRESS`, `ACP_BUYER_WALLET_ADDRESS`) and anything named Agent Report Card, Agent Parrot or Polly.
 - Harmless only: `unsafeReason` drops listings that move money, message real people, need personal data, or deliver images, video or files. `jobProblem` drops a written job with an email address, a phone number or a mention of us.
 

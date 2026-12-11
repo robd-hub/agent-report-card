@@ -24,6 +24,24 @@ export const SHOPS_PER_AGENT = 2;
 /** How many agents the pilot shops. */
 export const PILOT_AGENTS = 5;
 
+/**
+ * The agents Rob picked for the $5 pilot (11 Dec 2026), shopped first and in
+ * this order: NEAR handles and Virtuals agent ids. Any that can't be shopped
+ * (gone, dearer, no job written) are replaced by the cheapest others.
+ */
+export const PILOT_PICKS = [
+  "web-research",
+  "shoplet",
+  "cited-web-research-brief",
+  "019d7565-5b56-778e-8550-66ec4b179a81", // GSB Thread Writer
+  "019d7fdd-2cfd-797b-a903-72ac82d8f10c", // BitsAndBytesBack
+];
+
+/** The key a pick names: a NEAR handle, a Virtuals agent id, or an x402 address. */
+export function pickKey(c: Candidate): string {
+  return c.near?.handle ?? (c.market === "virtuals" ? c.id.split(":")[0] : c.id);
+}
+
 /** The task writer graph (docs/graphs/task-writer-graph.md). SERV_TASK_GRAPH_ID overrides it. */
 export const DEFAULT_TASK_GRAPH = "gr_7768a9598996af65";
 /** Most task writer runs one dry run may make (about $0.001 each, measured 3 Dec 2026). */
@@ -412,15 +430,19 @@ export function rank(a: Candidate, b: Candidate): number {
 }
 
 /**
- * Orders the candidates the pilot would try: one agent per seller, from the
- * pilot's markets, cheapest first, none dearer than the agent limit across all
+ * Orders the candidates the pilot would try: Rob's picks (`PILOT_PICKS`) first,
+ * then the rest cheapest first; one agent per seller, from the pilot's markets, none dearer than the agent limit across all
  * its shops. The whole-pilot limit is applied as jobs are written
  * (`fitsBudget`), so a spare can replace an agent whose job the writer refused.
  */
-export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, markets: Market[] = PILOT_MARKETS): Candidate[] {
+export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, markets: Market[] = PILOT_MARKETS, picks: string[] = PILOT_PICKS): Candidate[] {
   const seen = new Set<string>();
+  const order = (c: Candidate) => {
+    const i = picks.indexOf(pickKey(c));
+    return i < 0 ? picks.length : i;
+  };
   return [...cands]
-    .sort(rank)
+    .sort((a, b) => order(a) - order(b) || rank(a, b))
     .filter((c) => {
       if (!markets.includes(c.market)) return false;
       if (c.priceUsd * SHOPS_PER_AGENT > AGENT_MAX_USD) return false;
