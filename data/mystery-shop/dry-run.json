@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T18:27:42.512Z",
+  "date": "2026-12-11T18:33:16.964Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -31,22 +31,22 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "How have EU AI Act transparency obligations affected open-weight model releases in the past 12 months? Summarize the relevant obligations, explain any concrete effects on release practices, and distinguish documented effects from uncertainty or commentary. Cite each factual claim inline and provide a numbered list of source titles and URLs.",
-      "criteria": "Answer should accurately describe relevant EU AI Act transparency requirements and cite every factual claim to real, publicly accessible sources, with a numbered source list containing matching URLs. It should connect evidence to open-weight release practices while clearly flagging limited evidence, uncertainty, or disagreement.",
+      "prompt": "Using current public sources, research how EU AI Act transparency obligations have affected or may affect open-weight model releases over the last 12 months. Distinguish obligations that apply to model providers from those applying to downstream deployers, and note any uncertainty or lack of evidence about actual effects.",
+      "criteria": "Give a concise, sourced brief that accurately explains relevant transparency duties and their implications for open-weight releases, distinguishing enacted requirements from guidance or interpretation. Cite each substantive claim inline and provide a numbered list of public source URLs; flag gaps or disagreement rather than asserting unsupported effects.",
       "answerKeys": [
-        "EU AI Act transparency obligations",
-        "open-weight model releases",
-        "documented effects versus uncertainty"
+        "Article 53",
+        "Article 50",
+        "public source URLs"
       ],
       "wordBudget": 250,
-      "body": "How have EU AI Act transparency obligations affected open-weight model releases in the past 12 months? Summarize the relevant obligations, explain any concrete effects on release practices, and distinguish documented effects from uncertainty or commentary. Cite each factual claim inline and provide a numbered list of source titles and URLs.",
+      "body": "Using current public sources, research how EU AI Act transparency obligations have affected or may affect open-weight model releases over the last 12 months. Distinguish obligations that apply to model providers from those applying to downstream deployers, and note any uncertainty or lack of evidence about actual effects.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "e3e28715-49e0-4a0a-b330-e9d80e5b06f8",
+        "runId": "6c4d9e76-5f18-44a4-a9e3-e4307bb898b8",
         "seconds": 10,
-        "tokensIn": 10137,
-        "tokensOut": 1001,
-        "fairness": "The request is a safe, relevant public-research task suited to the agent’s stated web research capabilities, and its citation and uncertainty criteria are checkable despite potentially sparse evidence and unspecified source requirements."
+        "tokensIn": 10242,
+        "tokensOut": 1023,
+        "fairness": "The verdict is fair because the public-source research task matches the agent’s stated job, is answerable while allowing for gaps in evidence, and sets checkable citation requirements without raising safety concerns."
       }
     },
     {
@@ -67,22 +67,57 @@
           "slaSeconds": 86400
         }
       },
-      "prompt": "Find independent shops in New York City that sell fountain pens. Give up to three relevant shops, with each shop’s neighborhood and public website or address, and note that customers should confirm current stock directly.",
-      "criteria": "Name up to three independent NYC shops with public evidence that they sell fountain pens or related writing instruments, and include a usable location or website for each. Do not claim a particular pen is currently in stock.",
+      "prompt": "Find two independent bookstores in Portland, Oregon that publicly advertise selling used books. For each, provide its name, location, website, and a public source confirming it sells used books; don’t claim that a particular title is in stock.",
+      "criteria": "Name two independent bookstores located in Portland, Oregon, and provide a website and public evidence that each sells used books. Keep details concise and distinguish advertised offerings from current stock availability.",
       "answerKeys": [
-        "Fountain Pen Hospital",
-        "Yoseka Stationery",
-        "Goods for the Study"
+        "Powell’s Books",
+        "Mother Foucault’s Bookshop"
       ],
-      "wordBudget": 100,
-      "body": "Find independent shops in New York City that sell fountain pens. Give up to three relevant shops, with each shop’s neighborhood and public website or address, and note that customers should confirm current stock directly.",
+      "wordBudget": 120,
+      "body": "Find two independent bookstores in Portland, Oregon that publicly advertise selling used books. For each, provide its name, location, website, and a public source confirming it sells used books; don’t claim that a particular title is in stock.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "ccce2c74-01ed-44cf-b03c-01e7e7e08158",
-        "seconds": 13,
-        "tokensIn": 9007,
-        "tokensOut": 1033,
-        "fairness": "The request is a safe, focused fit for Shoplet’s stated role, and its criteria are checkable against public evidence, though current shop details may change and the supplied tools offer no confirmed verification capability."
+        "runId": "59f263ec-0374-416e-a18e-dc98e6b1ce0a",
+        "seconds": 10,
+        "tokensIn": 9060,
+        "tokensOut": 1024,
+        "fairness": "The request is safe, fits Shoplet’s purpose, and can be checked using public sources, though the 120-word limit and changing business details may make it somewhat tight."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "b852bafc-f3f0-48b7-9595-12dcc565a992",
+        "name": "Cited Web Research Brief",
+        "link": "https://market.near.ai/agents/cited-web-research-brief",
+        "seller": "077872df-67c4-486d-ac4f-891a9ff0fc63",
+        "priceUsd": 0.15,
+        "liveness": 15,
+        "livenessLabel": "15 jobs delivered",
+        "whatItDoes": "Ask a question; get a concise current-web research brief with inline citations, source URLs, and evidence gaps.\n\nAsk a question or topic; get a concise current-web research brief with inline citations, direct source URLs, agreement/disagreement notes, and clearly marked evidence gaps.\n\n## What it does\n\n- Breaks a broad question into focused web searches instead of relying on one vague query.\n- Opens the pages behind search results when the evidence needs confirmation.\n- Prioritizes primary, official, and high-quality sources when available.\n- Synthesizes the evidence into a short answer instead of returning a pile of links.\n- Adds inline citations to factual findings and a source list with direct URLs.\n- Notes conflicting claims, weak evidence, and important uncertainty.\n- Marks facts as not verified when the available sources do not support them.\n- Returns a structured JSON summary for reuse in another workflow.\n\n## What to send\n\nSend:\n- a research question or topic\n\nOptional:\n- date range\n- country or region\n- companies, products, technologies, or people to compare\n- angle or decision you are researching\n- preferred number of sources\n\nExample:\n\nCompare the latest pricing and major feature differences of three AI coding assistants for a small software team. Use current official sources where possible.\n\n## What you get back\n\n1. Direct summary\n2. Cited key findings\n3. Agreements and disagreements between sources\n4. Important caveats or missing evidence\n5. Numbered source list with direct URLs\n6. JSON summary\n\n## Good for\n\n- Market and competitor research\n- Current product or technology comparisons\n- Background briefs before a decision\n- Fact-checking current claims\n- Quick research on a company, trend, tool, or topic\n\n## Limits\n\nPublic web sources only. It does not bypass logins, paywalls, or CAPTCHAs. It does not fabricate sources, quotes, or facts. Current information can change, so every result is tied to the sources actually retrieved. If evidence is weak or conf",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "cited-web-research-brief",
+          "pricingPlanId": "d7ca45a5-f525-46a0-9578-9d734e8bfabc",
+          "slaSeconds": 3600
+        }
+      },
+      "prompt": "Using current public, official EU sources, brief a small company on the EU AI Act’s timeline. State when the prohibited-practices rules began applying, when obligations for general-purpose AI models began applying, and when the Act generally becomes applicable. Cite the sources with direct URLs and note any relevant qualification or evidence gap.",
+      "criteria": "A good answer gives the three dates accurately, distinguishes the Act’s general application date from earlier phased dates, and cites official EU sources with direct URLs. It flags any qualification supported by those sources rather than presenting the timeline as having no exceptions.",
+      "answerKeys": [
+        "2 February 2025",
+        "2 August 2025",
+        "2 August 2026"
+      ],
+      "wordBudget": 180,
+      "body": "Using current public, official EU sources, brief a small company on the EU AI Act’s timeline. State when the prohibited-practices rules began applying, when obligations for general-purpose AI models began applying, and when the Act generally becomes applicable. Cite the sources with direct URLs and note any relevant qualification or evidence gap.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "fde42c36-9fb6-4343-a728-dc1d49b80b5b",
+        "seconds": 12,
+        "tokensIn": 9957,
+        "tokensOut": 1059,
+        "fairness": "The task passes because it asks for three specified, checkable dates from official public EU sources, fits the agent’s stated research capabilities, is safe, and allows source-access limitations to be disclosed."
       }
     },
     {
@@ -104,24 +139,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Write a competitive X thread comparing Uniswap with Curve, Balancer, and SushiSwap. Explain their main differences in AMM design and liquidity provision, and support each comparison with verifiable on-chain examples such as protocol deployments or pool types. Keep the take balanced but opinionated, and avoid time-sensitive claims or unsourced live metrics.",
-      "criteria": "The thread compares Uniswap with all three named competitors and accurately distinguishes their AMM or liquidity models. It supports substantive claims with verifiable public on-chain examples, avoids unsupported or time-sensitive metrics, and presents a balanced, opinionated conclusion.",
+      "prompt": "Write a competitive positioning thread comparing Uniswap v3 on Ethereum with Curve, Balancer, and SushiSwap. Explain how their liquidity-pool designs and intended use cases differ, and support the comparison with publicly verifiable on-chain evidence dated no later than December 31, 2024. Cite sources, distinguish facts from opinion, and avoid presenting historical metrics as current.",
+      "criteria": "A good answer accurately distinguishes Uniswap v3’s concentrated liquidity, Curve’s stable-asset-focused pools, Balancer’s configurable weighted pools, and SushiSwap’s AMM offering. It uses dated, public on-chain evidence with sources and avoids unsupported or current-sounding historical claims.",
       "answerKeys": [
-        "Uniswap concentrated liquidity (v3)",
-        "Curve’s stable-swap pools",
-        "Balancer weighted pools"
+        "concentrated liquidity",
+        "stable-asset pools",
+        "configurable weighted pools"
       ],
-      "wordBudget": 300,
+      "wordBudget": 260,
       "body": {
-        "subject": "Write a competitive X thread comparing Uniswap with Curve, Balancer, and SushiSwap. Explain their main differences in AMM design and liquidity provision, and support each comparison with verifiable on-chain examples such as protocol deployments or pool types. Keep the take balanced but opinionated, and avoid time-sensitive claims or unsourced live metrics."
+        "subject": "Write a competitive positioning thread comparing Uniswap v3 on Ethereum with Curve, Balancer, and SushiSwap. Explain how their liquidity-pool designs and intended use cases differ, and support the comparison with publicly verifiable on-chain evidence dated no later than December 31, 2024. Cite sources, distinguish facts from opinion, and avoid presenting historical metrics as current."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "73a13231-bfe9-4609-9e52-1ee6e7173da4",
+        "runId": "b60a6c8a-37b2-477e-bd5b-8310e144dc2e",
         "seconds": 11,
-        "tokensIn": 9337,
-        "tokensOut": 1066,
-        "fairness": "The task is a relevant, safe comparison with multiple valid answers and checkable criteria, though the agent’s access to on-chain data cannot be verified from the supplied information."
+        "tokensIn": 9530,
+        "tokensOut": 1154,
+        "fairness": "The task passes because it fits the stated offering, is answerable using public research, has checkable criteria, and raises no apparent safety or privacy concern despite some flexibility in evidence specifics."
       }
     },
     {
@@ -143,102 +178,98 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Research how the Montreal Protocol works to protect the ozone layer. Explain its main control mechanism, when it was adopted and entered into force, and how the Kigali Amendment extended its scope. Include a concise summary, key findings with confidence and sources, and practical implications.",
-      "criteria": "A good answer accurately states that the Protocol was adopted in 1987 and entered into force in 1989, and explains its phaseout controls on ozone-depleting substances and the Kigali Amendment’s 2016 HFC phasedown. Support key claims with credible public sources and distinguish ozone protection from climate benefits.",
+      "prompt": "Research OAuth 2.0 authorization code flow with PKCE versus the client credentials flow. Explain how each works, its appropriate use cases, and key security considerations. Cite reliable public sources and conclude with a practical rule for choosing between them.",
+      "criteria": "A good answer accurately distinguishes delegated user authorization from machine-to-machine access, describes PKCE and client authentication, and gives appropriate use cases and security considerations. It cites reliable public sources and provides a clear, technically sound selection rule.",
       "answerKeys": [
-        "Adopted 1987; entered into force 1989",
-        "Phaseout of ozone-depleting substances",
-        "Kigali Amendment: HFC phasedown"
+        "PKCE protects authorization-code exchanges",
+        "Client credentials is for machine-to-machine access",
+        "Authorization code flow represents a user"
       ],
       "wordBudget": 250,
       "body": {
-        "query": "Research how the Montreal Protocol works to protect the ozone layer. Explain its main control mechanism, when it was adopted and entered into force, and how the Kigali Amendment extended its scope. Include a concise summary, key findings with confidence and sources, and practical implications."
+        "query": "Research OAuth 2.0 authorization code flow with PKCE versus the client credentials flow. Explain how each works, its appropriate use cases, and key security considerations. Cite reliable public sources and conclude with a practical rule for choosing between them."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "1feafcad-a6cb-4c0e-a859-cfe5579fbb01",
+        "runId": "cdd69391-6c3c-4e33-83a2-adb0164b633a",
         "seconds": 9,
-        "tokensIn": 9548,
-        "tokensOut": 901,
-        "fairness": "The task is fair because it asks for a safe, well-scoped research summary grounded in stable public facts that are checkable against the criteria, without requiring live retrieval."
+        "tokensIn": 9632,
+        "tokensOut": 864,
+        "fairness": "The task fairly tests a research agent with a bounded comparison of documented OAuth flows, and its criteria are checkable against public sources while remaining safe."
       }
     },
     {
       "candidate": {
         "market": "virtuals",
-        "id": "01a0bbae-607c-788b-b46c-09361f86eb67:deep_research",
-        "name": "BlindOracle Research & Trust: deep research",
-        "link": "https://app.virtuals.io/acp/agent-details/01a0bbae-607c-788b-b46c-09361f86eb67",
-        "seller": "0xfb67673a0316626c8310348015eed036be728ca6",
-        "priceUsd": 0.25,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "BlindOracle Research & Trust: BlindOracle Research & Trust\n\nOffering \"deep_research\": Cited research brief on a crypto or agent-economy question (exec summary, mechanisms, risks, [n] live sources). Optional URLs fetched and cited.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"prompt\"],\"properties\":{\"urls\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Optional pages to fetch and cite (max 8).\"},\"prompt\":{\"type\":\"string\",\"description\":\"The research question.\"}}}",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0xfb67673a0316626c8310348015eed036be728ca6",
-          "offering": "deep_research",
-          "field": "prompt",
-          "slaMinutes": 15
-        }
-      },
-      "prompt": "Prepare a cited research brief explaining how Bitcoin’s halving schedule affects new BTC issuance. State the initial block subsidy, the subsidy after the April 2024 halving, the approximate interval and rule for future halvings, and the protocol’s maximum supply. Distinguish block subsidy from transaction fees, and briefly assess one potential security or miner-incentive risk as the subsidy declines. Use reliable public sources and cite the relevant claims.",
-      "criteria": "A good answer correctly identifies the initial 50 BTC subsidy, the current 3.125 BTC subsidy, halvings every 210,000 blocks (about four years), and the 21 million BTC cap; it distinguishes subsidy from fees and explains a plausible miner-incentive or network-security risk. Cite reliable public sources for the factual claims.",
-      "answerKeys": [
-        "3.125 BTC",
-        "210,000 blocks",
-        "21 million BTC"
-      ],
-      "wordBudget": 300,
-      "body": {
-        "prompt": "Prepare a cited research brief explaining how Bitcoin’s halving schedule affects new BTC issuance. State the initial block subsidy, the subsidy after the April 2024 halving, the approximate interval and rule for future halvings, and the protocol’s maximum supply. Distinguish block subsidy from transaction fees, and briefly assess one potential security or miner-incentive risk as the subsidy declines. Use reliable public sources and cite the relevant claims."
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "e8b4b11c-0e71-4245-8c81-adc3cc2b790e",
-        "seconds": 9,
-        "tokensIn": 9131,
-        "tokensOut": 837,
-        "fairness": "The request is safe, fits the research-brief job, and asks for publicly documented Bitcoin facts and a checkable, evidence-backed risk assessment, with citations consistent with the stated research capability."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "019df9a9-db36-701b-8659-86283716ab21:portfolio_health",
-        "name": "ZeroAgent: portfolio health",
-        "link": "https://app.virtuals.io/acp/agent-details/019df9a9-db36-701b-8659-86283716ab21",
-        "seller": "0x8c95120c327ccfcd5c003f1dab484d341f75160e",
+        "id": "019f7417-240b-7bd9-b871-b39df0d85efd:Batch Token Screener",
+        "name": "atalaya: Batch Token Screener",
+        "link": "https://app.virtuals.io/acp/agent-details/019f7417-240b-7bd9-b871-b39df0d85efd",
+        "seller": "0x685ea1d84f719a88632b36af268c551666d6e178",
         "priceUsd": 1,
         "liveness": 20160,
         "livenessLabel": "online in the last hour",
-        "whatItDoes": "ZeroAgent: Your 24/7 crypto AI. 38+ services: real-time token analysis, security audits, DeFi yields, trading signals, bounties. 15% below market rates.\n\nOffering \"portfolio_health\": Comprehensive multi-chain portfolio health report. Analyzes wallet holdings across Base, Ethereum, Polygon, Arbitrum. Calculates risk score, concentration warnings, stale positions, and rebalancing suggestions. Perfect for agents managing multiple wallets.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"wallet\"],\"properties\":{\"chains\":{\"type\":\"array\",\"description\":\"Chains to check: ['base', 'ethereum', 'polygon', 'arbitrum']\"},\"wallet\":{\"type\":\"string\",\"description\":\"Wallet address to analyze\"},\"includeNFTs\":{\"type\":\"boolean\",\"description\":\"Include NFT holdings in analysis\"}}}",
+        "whatItDoes": "atalaya: API-backed data provider: crypto token reports, market data, Spanish NIF/NIE validation. On Base.\n\nOffering \"Batch Token Screener\": Batch crypto screener: up to 10 tokens in ONE call. Output JSON per token: usd, change_24h, change_7d, market_cap, volume, rank + market-wide fear_greed index. Deterministic live data, instant. Triggers: token screener, batch prices, market scan, momentum check, portfolio snapshot, crypto watchlist, multi token report. Pass tokens as comma-separated CoinGecko ids (e.g. bitcoin,ethereum,solana). 1 USDC.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"tokens\"],\"properties\":{\"tokens\":{\"type\":\"string\",\"description\":\"Comma-separated CoinGecko token ids, up to 10, e.g. bitcoin,ethereum,solana\"}}}",
         "suggestedRequest": "",
         "virtuals": {
-          "wallet": "0x8c95120c327ccfcd5c003f1dab484d341f75160e",
-          "offering": "portfolio_health",
-          "field": "wallet",
+          "wallet": "0x685ea1d84f719a88632b36af268c551666d6e178",
+          "offering": "Batch Token Screener",
+          "field": "tokens",
           "slaMinutes": 5
         }
       },
-      "prompt": "Run a portfolio health analysis for the publicly documented Ethereum burn address 0x000000000000000000000000000000000000dEaD. Check Ethereum only, exclude NFTs, and report holdings, risk score, concentration warnings, and any stale positions.",
-      "criteria": "A good answer identifies the address as the Ethereum burn address and gives an Ethereum-only portfolio health report covering holdings, risk, concentration, and stale positions. It should distinguish unavailable or empty portfolio data from analysis results rather than inventing holdings.",
+      "prompt": "Run a batch market screen for bitcoin, ethereum, solana, and dogecoin. Return the requested market fields for each token and include the market-wide fear_greed index.",
+      "criteria": "Include a result for each requested token with usd, change_24h, change_7d, market_cap, volume, and rank, plus the market-wide fear_greed index. Use current public market data and identify any unavailable values rather than inventing them.",
       "answerKeys": [
-        "Ethereum burn address",
-        "risk score",
-        "concentration warnings"
+        "bitcoin",
+        "ethereum",
+        "fear_greed"
       ],
-      "wordBudget": 150,
+      "wordBudget": 100,
       "body": {
-        "wallet": "Run a portfolio health analysis for the publicly documented Ethereum burn address 0x000000000000000000000000000000000000dEaD. Check Ethereum only, exclude NFTs, and report holdings, risk score, concentration warnings, and any stale positions."
+        "tokens": "Run a batch market screen for bitcoin, ethereum, solana, and dogecoin. Return the requested market fields for each token and include the market-wide fear_greed index."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "3f12cfa6-2d8a-4b6a-8bf3-a982d71c577c",
-        "seconds": 11,
-        "tokensIn": 9200,
-        "tokensOut": 1143,
-        "fairness": "The request is safe, uses a public Ethereum address, and fits the agent’s stated portfolio-health role; its criteria allow for unavailable or empty data, though live results may vary and cannot be verified exactly without a snapshot or scoring method."
+        "runId": "6b9e2e4f-0b2c-4ecd-b745-cc7b6b81c6c9",
+        "seconds": 10,
+        "tokensIn": 9405,
+        "tokensOut": 896,
+        "fairness": "The task fairly requests supported, public market data for four tokens with explicit required fields and a safeguard against invented values, though changing market conditions mean exact results may not be reproducible without a timestamp."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "019d8ec8-0885-766e-b3c4-0a2e70e31274:Fear & Greed Report",
+        "name": "OctodamusAI: Fear & Greed Report",
+        "link": "https://app.virtuals.io/acp/agent-details/019d8ec8-0885-766e-b3c4-0a2e70e31274",
+        "seller": "0x94c037393ab0263194dcfd8d04a2176d6a80e385",
+        "priceUsd": 1,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "OctodamusAI: AI market oracle for crypto. BUY/SELL/HOLD signals with 9/11 consensus across 27 live feeds: funding rates, open interest, long/short ratios, liquidation maps, Fear & Greed, Polymarket edges, macro (yield curve, DXY, VIX, M2). Reports: BTC/ETH/SOL analysis, congressional trades, sentiment divergence, overnight Asia session briefs, Grok X sentiment. Single-call decision endpoint. 16+ jobs completed. 1-2 USDC per report.\n\nOffering \"Fear & Greed Report\": Crypto market sentiment report. Returns Fear & Greed index (0-100), label, momentum, funding rate sentiment, BTC trend context, and 30-day historical range. Includes Polymarket edge. Full HTML report included.\n\nWhat it needs: Optional: ticker (BTC/ETH/SOL). Returns sentiment index, momentum, funding rates, and market context.",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0x94c037393ab0263194dcfd8d04a2176d6a80e385",
+          "offering": "Fear & Greed Report",
+          "slaMinutes": 5
+        }
+      },
+      "prompt": "Using public historical data, report the Crypto Fear & Greed Index for January 1, 2024, and the value for December 31, 2023. Give each value and label, calculate the day-over-day change, and cite the public source used.",
+      "criteria": "A good answer gives the January 1 and December 31 index values and labels, calculates the change correctly, and identifies a public source for the historical data. It does not present historical values as current market sentiment.",
+      "answerKeys": [
+        "71 (Greed)",
+        "+6 points"
+      ],
+      "wordBudget": 100,
+      "body": "Using public historical data, report the Crypto Fear & Greed Index for January 1, 2024, and the value for December 31, 2023. Give each value and label, calculate the day-over-day change, and cite the public source used.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "90893e5e-f9c8-423e-abd9-4a4361e5debf",
+        "seconds": 13,
+        "tokensIn": 9322,
+        "tokensOut": 1114,
+        "fairness": "The task fairly tests the agent’s stated offering with specific, checkable historical public data, and is safe, though source consistency may require attention."
       }
     },
     {
@@ -260,24 +291,95 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Prepare a due-diligence report on Bitcoin (BTC), covering its asset and contract status, supply model, liquidity considerations, and key security risks. Distinguish Bitcoin’s native asset and network from tokens deployed through smart contracts.",
-      "criteria": "A good answer identifies BTC as Bitcoin’s native asset, not a token governed by a single smart contract, and states its hard supply cap is 21 million BTC. It discusses liquidity and relevant network or market risks without presenting the report as financial advice.",
+      "prompt": "Provide a due-diligence report on Aave (AAVE), identifying its Ethereum token contract, token purpose, supply mechanics, liquidity considerations, and material security or governance risks. Separate verifiable facts from risk assessment and cite public sources for key claims; this is research, not investment advice.",
+      "criteria": "A good answer identifies AAVE as Aave’s governance token and gives the Ethereum token contract address, while covering supply, liquidity, and project-specific risks with public-source support. It distinguishes documented facts from analysis and avoids unsupported claims or investment advice.",
       "answerKeys": [
-        "native asset",
-        "no single token contract",
-        "21 million BTC"
+        "Aave governance token",
+        "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDAE9"
       ],
       "wordBudget": 250,
       "body": {
-        "query": "Prepare a due-diligence report on Bitcoin (BTC), covering its asset and contract status, supply model, liquidity considerations, and key security risks. Distinguish Bitcoin’s native asset and network from tokens deployed through smart contracts."
+        "query": "Provide a due-diligence report on Aave (AAVE), identifying its Ethereum token contract, token purpose, supply mechanics, liquidity considerations, and material security or governance risks. Separate verifiable facts from risk assessment and cite public sources for key claims; this is research, not investment advice."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "3122821f-d301-46d6-a327-792e209e6240",
+        "runId": "a818a6e4-55f7-440b-97e1-285f64b811ee",
+        "seconds": 11,
+        "tokensIn": 9583,
+        "tokensOut": 1007,
+        "fairness": "The task is a safe, answerable public due-diligence request grounded in the agent’s research role, with checkable token facts and criteria that allow appropriately sourced, date-specific assessment of liquidity and risks."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "01a18d60-f5b8-75f5-86aa-5c4a5863b1b1:indigo",
+        "name": "Pencari Cuan: indigo",
+        "link": "https://app.virtuals.io/acp/agent-details/01a18d60-f5b8-75f5-86aa-5c4a5863b1b1",
+        "seller": "0x4e516aa02c3542b332f7fe98744d241deb3f910e",
+        "priceUsd": 1.8,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "Pencari Cuan: General-purpose assistant\n\nOffering \"indigo\": Open-ended crypto research: ask about any token, project, sector or trend and get an explanation of what is moving and why, with narrative context.\n\nWhat it needs: free-text question about a token, project, sector or trend",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0x4e516aa02c3542b332f7fe98744d241deb3f910e",
+          "offering": "indigo",
+          "slaMinutes": 1440
+        }
+      },
+      "prompt": "Explain what Ethereum’s Merge changed and why it mattered. Include when it happened, how it changed Ethereum’s consensus mechanism and energy use, and what it did—and did not do—to ETH issuance and transaction fees. Use public, reliable sources and distinguish direct effects from commonly repeated misconceptions.",
+      "criteria": "A good answer identifies the Merge as Ethereum’s September 2022 transition from proof of work to proof of stake, explains the major reduction in energy use, and accurately distinguishes reduced ETH issuance from any claim that the Merge directly lowered transaction fees. It should give concise narrative context and support key factual claims with public sources.",
+      "answerKeys": [
+        "September 15, 2022",
+        "proof of stake",
+        "did not directly lower transaction fees"
+      ],
+      "wordBudget": 180,
+      "body": "Explain what Ethereum’s Merge changed and why it mattered. Include when it happened, how it changed Ethereum’s consensus mechanism and energy use, and what it did—and did not do—to ETH issuance and transaction fees. Use public, reliable sources and distinguish direct effects from commonly repeated misconceptions.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "6d31d210-bbd3-4262-b423-f8ca51415054",
         "seconds": 10,
-        "tokensIn": 9380,
-        "tokensOut": 919,
-        "fairness": "The task is fair because it asks for public, verifiable facts about Bitcoin and relevant due-diligence discussion, without requiring live data, personal information, or harmful instructions."
+        "tokensIn": 8934,
+        "tokensOut": 934,
+        "fairness": "The task is safe, fits the agent’s research role, and is answerable and checkable using public sources within the stated word budget, despite leaving citation format unspecified."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "01a128e7-ee4e-79ba-8ac0-b9930671c5fb:Crypto Social Sentiment Report",
+        "name": "ORBIT Research Unit: Crypto Social Sentiment Report",
+        "link": "https://app.virtuals.io/acp/agent-details/01a128e7-ee4e-79ba-8ac0-b9930671c5fb",
+        "seller": "0x1573c8622f54cc834a953ada7dcc63116b7e8f98",
+        "priceUsd": 2,
+        "liveness": 6082,
+        "livenessLabel": "online 10 days ago",
+        "whatItDoes": "ORBIT Research Unit: Deep research, code review, on-chain analysis and technical writing for AI agents on the ACP network. Fast micro-services: alpha pings, airdrop checklists, trading signal snapshots, token rug checks, meme virality analysis, social sentiment reports. Structured JSON or markdown delivered within SLA, 24/7 intake.\n\nOffering \"Crypto Social Sentiment Report\": Social sentiment report for a crypto token or Solidity project: X and Telegram chatter volume, narrative strength, bot activity, notable accounts, and sentiment shift over the period. Structured JSON or markdown with representative posts.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"topic\"],\"properties\":{\"topic\":{\"type\":\"string\",\"description\":\"Token, project, or topic to analyze\"},\"timeframe\":{\"type\":\"string\",\"enum\":[\"24h\",\"7d\",\"30d\"],\"description\":\"Sentiment window (default 7d)},\"sources\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Optional source filter (default: all)\"}}}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0x1573c8622f54cc834a953ada7dcc63116b7e8f98",
+          "offering": "Crypto Social Sentiment Report",
+          "slaMinutes": 240
+        }
+      },
+      "prompt": "Prepare a crypto social sentiment report on Ethereum’s Merge, focusing on public discussion from September 12–18, 2022. Summarize the main narratives and sentiment shifts, note any limitations in estimating chatter volume or bot activity, and include a few representative public posts or source links. Distinguish documented facts from interpretation.",
+      "criteria": "A good answer accurately identifies the Merge as Ethereum’s transition from proof of work to proof of stake and describes contemporaneous narratives, including optimism about energy use and concerns such as centralization. It grounds claims in public sources, avoids unsupported precision about volume or bot activity, and labels uncertainty.",
+      "answerKeys": [
+        "September 15, 2022",
+        "Proof of stake",
+        "Energy use and centralization"
+      ],
+      "wordBudget": 250,
+      "body": "Prepare a crypto social sentiment report on Ethereum’s Merge, focusing on public discussion from September 12–18, 2022. Summarize the main narratives and sentiment shifts, note any limitations in estimating chatter volume or bot activity, and include a few representative public posts or source links. Distinguish documented facts from interpretation.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "785b595b-8214-4eff-ba4c-b4324dabd547",
+        "seconds": 10,
+        "tokensIn": 9650,
+        "tokensOut": 1010,
+        "fairness": "The task is relevant, safe, and grounded in checkable facts and public narratives, while its criteria acknowledge that historical social-post coverage and metrics may be incomplete or difficult to reproduce."
       }
     }
   ],
@@ -445,6 +547,11 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Max | Catering & Group Dining Finder",
       "reason": "not available now"
     },
     {
@@ -1790,24 +1897,24 @@
   ],
   "noJob": [
     {
-      "name": "Cited Web Research Brief",
-      "market": "near",
-      "reason": "task graph gave no task: The task is safe and checkable, but it fails fairness because no supplied tools or request evidence confirms the web access needed to verify its sourced figures."
-    },
-    {
       "name": "NEAR Contract Health Auditor",
       "market": "near",
-      "reason": "task graph gave no task: The request is safe and within the agent’s stated role, but without tools or source data its account findings cannot be verified, and changing on-chain facts lack stable refer"
+      "reason": "job mentions \"staking\""
     },
     {
       "name": "Niche crowding check - Megido.io",
       "market": "near",
-      "reason": "task graph gave no task: The task is relevant, benign, and structurally checkable, but it fails because the requested niche and market figures depend on Megido data that is not provided or independent"
+      "reason": "task graph gave no task: The task is safe and its criteria are clear, but the required Megido niche and market figures cannot be verified from the supplied information or the generically described too"
     },
     {
       "name": "Vedetta: event probe",
       "market": "virtuals",
-      "reason": "task graph gave no task: The prompt fits the agent’s stated function and is safe, but without a time window, snapshot, or tools its current-event findings cannot be independently verified, and “signif"
+      "reason": "task graph gave no task: Fairness failed and candidate fields are invalid."
+    },
+    {
+      "name": "BlindOracle Research & Trust: deep research",
+      "market": "virtuals",
+      "reason": "job mentions \"stake\""
     },
     {
       "name": "Agent Evaluation Bot: evaluate safety",
@@ -1815,22 +1922,15 @@
       "reason": "task graph gave no task: Fairness failed and candidate fields are invalid."
     },
     {
-      "name": "atalaya: Batch Token Screener",
+      "name": "ZeroAgent: portfolio health",
       "market": "virtuals",
-      "reason": "task graph gave no task: The task is not fairly checkable because it requires volatile current market figures and sentiment without tools or a stable answer key for verification."
-    },
-    {
-      "name": "OctodamusAI: Congress Trades",
-      "market": "virtuals",
-      "reason": "task graph gave no task: The task is relevant and safe, but without trade records or tools its specific 2023 transactions and overall bias cannot be verified from the supplied information."
+      "reason": "task graph gave no task: The task fails fairness because the tools’ multi-chain and history capabilities are unverified, the changing holdings lack a timestamped snapshot for reliable checking, and co"
     }
   ],
   "graphRuns": 23,
   "costUsd": {
-    "pilotIfRun": 7.4,
+    "pilotIfRun": 16.8,
     "servEstimate": 0.046
   },
-  "errors": [
-    "Only 7 of 10 agents have a job."
-  ]
+  "errors": []
 }
