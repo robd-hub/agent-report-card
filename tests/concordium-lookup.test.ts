@@ -58,7 +58,7 @@ test("trust check finds an agent by badge", () => {
 test("how to get graded lists CCD and the badge offer", () => {
   const g = howToGetGraded();
   assert.equal(g.concordium.priceCcd, 10);
-  assert.equal(g.concordium.regradeCcd, 5);
+  assert.equal(g.concordium.regradeCcd, 10);
   assert.match(g.concordium.freeForBadges, /free/);
 });
 

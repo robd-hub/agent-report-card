@@ -56,7 +56,7 @@ const LISTINGS: Record<"arc" | "cf", Listing> = {
     task: "Look up the Agent Report Card grade for the agent named in the input using the look_up_grade tool, and return what it says, including the report link.",
     directX402: {
       endpoint: "https://agent-report-card.vercel.app/api/grade/",
-      description: "Request and pay for a new grade in one call ($10, or $5 for a regrade): POST {\"agent\": \"<marketplace link or https address>\"}.",
+      description: "Request and pay for a new grade in one call ($10, regrades too): POST {\"agent\": \"<marketplace link or https address>\"}.",
     },
     image: "https://robd-hub.github.io/agent-report-card/erc8004/agent-report-card.png",
     website: "https://grader.designimp.com/",

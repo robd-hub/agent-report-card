@@ -127,7 +127,7 @@ test("an unknown agent is not graded, and the answer tells you how to order one"
   assert.equal(pay.priceUsd, GRADE_PRICE_USD);
   assert.equal(pay.regradeUsd, REGRADE_PRICE_USD);
   assert.equal(pay.priceUsd, 10);
-  assert.equal(pay.regradeUsd, 5);
+  assert.equal(pay.regradeUsd, 10);
   assert.equal(pay.currency, "USDC");
   assert.equal(pay.network, "Base");
   assert.equal(pay.method, "POST");

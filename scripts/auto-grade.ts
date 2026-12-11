@@ -366,7 +366,7 @@ async function main() {
   if (!labelFree && !tx && !acp && ccdOn && badge && /\bfree\b/i.test(paymentText)) {
     const given = loadPayments().filter((p) => p.tx.startsWith("free-concordium-"));
     if (given.some((p) => p.badge === badge)) {
-      return finish("rejected", "This Concordium badge has already had its free grade. A regrade costs 5 CCD or 5 USDC; see the Get graded section on the site.");
+      return finish("rejected", `This Concordium badge has already had its free grade. A regrade costs ${REGRADE_PRICE_CCD} CCD or ${REGRADE_PRICE_USD} USDC; see the Get graded section on the site.`);
     }
     if (given.length >= CCD_FREE_GRADES) {
       return finish("rejected", `Thanks! All ${CCD_FREE_GRADES} free grades for Concordium agents have been given out. The maintainer may still approve this one by hand, or you can pay ${GRADE_PRICE_CCD} CCD on the test network.`);

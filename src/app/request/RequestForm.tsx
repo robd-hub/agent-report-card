@@ -193,7 +193,7 @@ export function RequestForm() {
             )
           ) : (
             <>
-              Your wallet opens on Base with the payment ($10, or $5 for a regrade) filled in. You need that much USDC on Base, plus a little ETH for the
+              Your wallet opens on Base with the payment ($10, regrades too) filled in. You need that much USDC on Base, plus a little ETH for the
               network fee (under a cent).{" "}
               <button className="linkish" type="button" onClick={() => setPaidAlready(true)} disabled={busy}>Already paid? Paste the transaction</button>
             </>

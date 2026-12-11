@@ -8,7 +8,7 @@ body:
       value: |
         Your reply appears on the agent's report page under "From the builder", with the date. We check that you built the agent before it goes up, usually within a day. Keep it to what you'd like readers to know, such as what you've fixed or how the agent is meant to be used. Plain text, up to 600 characters.
 
-        Fixed the weak spots? Tick the box below and we'll point you to a $5 regrade, so the report shows each task's score before and after.
+        Fixed the weak spots? Tick the box below and we'll point you to a $10 regrade, so the report shows each task's score before and after.
   - type: input
     id: agent-id
     attributes:
@@ -37,4 +37,4 @@ body:
     attributes:
       label: Regrade
       options:
-        - label: I've fixed something and would like a $5 regrade
+        - label: I've fixed something and would like a regrade

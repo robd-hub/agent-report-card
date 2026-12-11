@@ -43,7 +43,7 @@ test("MCP initialize, tool list, lookup, search, and how to get graded", () => {
   const how = text(handleMcp({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "how_to_get_graded", arguments: {} } }, grades)) as { paid: { priceUsd: number; regradeUsd: number; url: string }; freeFirstGrade: { offer: string }; freeToRead: boolean };
   assert.equal(how.freeToRead, true);
   assert.equal(how.paid.priceUsd, 10);
-  assert.equal(how.paid.regradeUsd, 5);
+  assert.equal(how.paid.regradeUsd, 10);
   assert.equal(how.paid.url, "https://grader.designimp.com/api/grade");
   assert.match(how.freeFirstGrade.offer, /free/i);
 
