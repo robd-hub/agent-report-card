@@ -77,6 +77,16 @@
         "Virtuals ACP agents still answer each task once, because every answer is a paid job.",
         "Grades made earlier on 11 December 2026 under 3.2 keep their version."
       ]
+    },
+    {
+      "version": "3.4",
+      "from": "2026-12-12",
+      "title": "Clear fails settled by the low-cost judges",
+      "changes": [
+        "When both low-cost judges score an answer under 60, and less than 30 points apart, it is a fail settled by them. Before, a gap of 20 points or more always sent it to Reppo.",
+        "Why: in the first quarterly judge check (100 planted errors, 50 clean answers), 20 of the 26 answers sent to Reppo had already been failed by both judges. Replayed on the same scores, the new rule sends 9 instead of 26, misses none and fails no clean answer. Replayed on 40 real graded answers, it changes no result.",
+        "Anything a judge passes, anything near the 70 pass line, and wider splits still go to Reppo, as do the 1 in 10 spot check and every task of a run that could be an A."
+      ]
     }
   ]
 }

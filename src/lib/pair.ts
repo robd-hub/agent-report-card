@@ -21,6 +21,19 @@ export const PAIR_GAP = 20;
 export const PAIR_FULL_CHECK_FROM_USD = 5;
 /** The pilot never checks a job worth more than this. */
 export const PAIR_MAX_JOB_USD = 25;
+/**
+ * Both judges under this, and under PAIR_CLEAR_FAIL_GAP apart, is a clear fail (rulebook 3.4). The quarterly judge check
+ * (2026 Q4) found 20 of the 26 answers the pair sent up were failed by both judges, only 20+ points apart (say 20 and
+ * 40): Reppo was being paid to confirm answers that were plainly wrong. The pass mark is 70, so 60 keeps a 10-point
+ * margin; anything near the line, or either judge passing, still goes up.
+ */
+export const PAIR_CLEAR_FAIL = 60;
+/**
+ * ...and closer than this. Replaying the 6 Dec pair replay (40 real graded answers, data/pair-replay.json) found one
+ * answer both judges failed (12 and 45, 33 apart) that Reppo passed (task score 70). A gap that wide is not a clear
+ * call, so it still goes up. On the judge check this settles 17 of the 20 both-fail answers.
+ */
+export const PAIR_CLEAR_FAIL_GAP = 30;
 /** One job in this many gets the full check anyway, to audit the pair. */
 export const PAIR_AUDIT_ONE_IN = 10;
 
@@ -65,14 +78,22 @@ export interface PairResult {
   score: number | null;
 }
 
+export interface VerdictOptions {
+  /** Apply the clear-fail rule (both judges under PAIR_CLEAR_FAIL). On by default; grades made before PAIR_CLEAR_FAIL_FROM had it off. */
+  clearFail?: boolean;
+}
+
 /** Turns two scores into the pair's answer. Either score may be null when that judge failed. */
-export function pairVerdict(a: PairJudge | null, b: PairJudge | null): PairResult {
+export function pairVerdict(a: PairJudge | null, b: PairJudge | null, opts: VerdictOptions = {}): PairResult {
   const judges = [a, b].filter((j): j is PairJudge => j !== null);
   if (!a || !b) {
     return { verdict: "cannot-judge", escalate: true, reasons: ["One of the two judges did not answer, so there is no pair to compare."], judges, gap: null, score: null };
   }
   const gap = Math.abs(a.score - b.score);
   const score = Math.round((a.score + b.score) / 2);
+  if ((opts.clearFail ?? true) && a.score < PAIR_CLEAR_FAIL && b.score < PAIR_CLEAR_FAIL && gap < PAIR_CLEAR_FAIL_GAP) {
+    return { verdict: "fail", escalate: false, reasons: [`Both judges failed the work clearly (${a.score} and ${b.score}, both under ${PAIR_CLEAR_FAIL} and ${gap} apart).`], judges, gap, score };
+  }
   const reasons: string[] = [];
   if (gap >= PAIR_GAP) reasons.push(`The two judges are ${gap} points apart (${a.score} and ${b.score}).`);
   if ((a.score >= PAIR_PASS_MARK) !== (b.score >= PAIR_PASS_MARK)) reasons.push(`One judge passed the work and the other failed it (pass mark ${PAIR_PASS_MARK}).`);
@@ -91,6 +112,8 @@ export interface PairOptions {
   check?: CheckFn;
   /** A score judge A already gave this exact answer (a saved SERV check), so it is not paid for twice. */
   knownA?: { score: number; summary: string };
+  /** Passed to pairVerdict. */
+  clearFail?: boolean;
 }
 
 /**
@@ -113,7 +136,7 @@ export async function pairCheck(prompt: string, criteria: string, output: string
     }
   };
   const [a, b] = await Promise.all([run(modelA, opts.knownA), run(modelB)]);
-  return pairVerdict(a, b);
+  return pairVerdict(a, b, { clearFail: opts.clearFail });
 }
 
 /** A steady 1-in-N pick from a job's reference, so the same job is always in or out of the audit. */

@@ -23,7 +23,7 @@
  */
 import fs from "node:fs";
 import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
-import { DISAGREEMENT_GAP, confirmPossibleA, disagreement, gradeRun, isProvisional, pairFirstOn } from "../src/lib/grade";
+import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, disagreement, gradeRun, isProvisional, pairFirstOn } from "../src/lib/grade";
 import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor } from "../src/lib/rulebook";
@@ -116,7 +116,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
  */
 async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string): Promise<PairCheck | undefined> {
   try {
-    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary } });
+    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary }, clearFail: date.slice(0, 10) >= PAIR_CLEAR_FAIL_FROM });
     const audit = !p.escalate && inAudit(ref);
     return {
       judges: p.judges,

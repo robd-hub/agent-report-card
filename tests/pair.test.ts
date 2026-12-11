@@ -82,3 +82,21 @@ test("the replay counts wrong passes and wrong fails apart from jobs sent up", (
   const s = summarise([row(90, 88, 92), row(40, 85, 90), row(85, 30, 35), row(80, 95, 50)]);
   assert.deepEqual(s, { answers: 4, calledByPair: 3, sentToFullCheck: 1, agreedWithFullCheck: 1, wrongPass: 1, wrongFail: 1 });
 });
+
+test("both judges under 60 and under 30 apart is a clear fail (rulebook 3.4)", () => {
+  const r = pairVerdict(j("a", 20), j("b", 40));
+  assert.equal(r.verdict, "fail");
+  assert.equal(r.escalate, false);
+  assert.equal(r.score, 30);
+  assert.match(r.reasons[0], /both under 60/);
+  assert.equal(pairVerdict(j("a", 31), j("b", 59)).verdict, "fail");
+  assert.equal(pairVerdict(j("a", 12), j("b", 45)).verdict, "cannot-judge", "33 apart: Reppo passed this real answer, so it goes up");
+  assert.equal(pairVerdict(j("a", 0), j("b", 30)).verdict, "cannot-judge", "30 apart is not a clear call");
+  assert.equal(pairVerdict(j("a", 20), j("b", 60)).verdict, "cannot-judge", "60 is not under 60, and 40 apart");
+  assert.equal(pairVerdict(j("a", 20), j("b", 85)).verdict, "cannot-judge", "one judge passing always goes up");
+  assert.equal(pairVerdict(j("a", 20), j("b", 40), { clearFail: false }).verdict, "cannot-judge", "older grades had it off");
+});
+
+test("the rule never sends a passed answer down: a close call still goes up", () => {
+  for (const [x, y] of [[66, 74], [55, 72], [59, 90]]) assert.equal(pairVerdict(j("a", x), j("b", y)).escalate, true, `${x}/${y}`);
+});
