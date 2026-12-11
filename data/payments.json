@@ -117,5 +117,14 @@
     "from": "",
     "date": "2026-12-11T15:23:51.245Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-111",
+    "issue": 111,
+    "agentId": "coder",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-11T15:36:57.870Z",
+    "requester": "robd-hub"
   }
 ]
