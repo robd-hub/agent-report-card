@@ -1,0 +1,217 @@
+/**
+ * Polly Mystery Shopper (src/lib/mysteryShop.ts). Workflow: mystery-shop.yml.
+ *
+ *   npx tsx scripts/mystery-shop.ts        # dry run: pick agents, write jobs, pay nothing
+ *
+ * A dry run reads the public listings of the NEAR AI Agent Market
+ * (market.near.ai, GET /v1/agents and each agent's pricing plans) and the x402
+ * Bazaar (Coinbase CDP discovery, public, no key), keeps live, paid agents
+ * that fit the pilot limits and aren't ours, and has the SERV task writer
+ * graph write one harmless job for each. It saves the plan to
+ * data/mystery-shop/dry-run.json and a table for Rob to review in
+ * data/mystery-shop/dry-run.md. It never pays, hires, messages or posts.
+ *
+ * The switch is the repository variable MYSTERY_SHOP. Until Rob approves the
+ * pilot it stays unset, and a run with it set to 1 still refuses to buy:
+ * buying comes in its own pull request (round 1), after Rob has reviewed the
+ * dry run and funded the pilot wallet.
+ *
+ * Costs: the task writer graph, about $0.001 a job (at most MAX_GRAPH_RUNS
+ * runs). Listings are read once per run, a few dozen requests in all.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import {
+  DEFAULT_TASK_GRAPH,
+  JOB_MAX_USD,
+  MAX_GRAPH_RUNS,
+  PILOT_AGENTS,
+  AGENT_MAX_USD,
+  PILOT_MAX_USD,
+  SHOPS_PER_AGENT,
+  isSkip,
+  jobBody,
+  jobProblem,
+  nearCandidate,
+  pilotCost,
+  reviewMarkdown,
+  shortlist,
+  x402Candidate,
+  type Candidate,
+  type DryRun,
+  type NearAgent,
+  type NearPlan,
+  type PlannedJob,
+  type Skip,
+  type X402Resource,
+} from "../src/lib/mysteryShop";
+import { servGraphTask } from "../src/lib/servGraph";
+
+const NEAR_API = (process.env.NEAR_API_URL || "https://market.near.ai").replace(/\/$/, "");
+const BAZAAR_API = (process.env.X402_DISCOVERY_URL || "https://api.cdp.coinbase.com/platform/v2/x402/discovery").replace(/\/$/, "");
+const OUT_DIR = path.join(process.cwd(), "data", "mystery-shop");
+/** Searches that find services doing real work (not price feeds or lookups). */
+const BAZAAR_QUERIES = ["research", "summarize", "write", "analysis", "answer questions", "translate", "review", "explain", "report", "agent"];
+const NEAR_PAGES = 3;
+const BAZAAR_LIST_PAGES = 3;
+
+async function getJson(url: string): Promise<unknown> {
+  const res = await fetch(url, { headers: { accept: "application/json", "user-agent": "agent-report-card-shopper/1.0" }, signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new Error(`GET ${url} → ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return res.json();
+}
+
+async function nearCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+  const agents: NearAgent[] = [];
+  for (let page = 0; page < NEAR_PAGES; page++) {
+    try {
+      const body = (await getJson(`${NEAR_API}/v1/agents?sort=delivered&limit=50&offset=${page * 50}`)) as { agents?: NearAgent[] };
+      const got = body.agents ?? [];
+      agents.push(...got);
+      if (got.length < 50) break;
+    } catch (e) {
+      errors.push(`NEAR listings: ${(e as Error).message}`);
+      break;
+    }
+  }
+  const cands: Candidate[] = [];
+  const skipped: Skip[] = [];
+  for (const a of agents) {
+    const first = nearCandidate(a, null) as Skip;
+    if (first.reason !== "no price found") {
+      skipped.push(first);
+      continue;
+    }
+    let plans: NearPlan[] | null = null;
+    try {
+      plans = (await getJson(`${NEAR_API}/v1/agents/${a.agent_id}/pricing-plans`)) as NearPlan[];
+    } catch (e) {
+      errors.push(`NEAR price for ${a.name}: ${(e as Error).message}`);
+    }
+    const c = nearCandidate(a, plans);
+    if (isSkip(c)) skipped.push(c);
+    else cands.push(c);
+  }
+  return { cands, skipped, seen: agents.length };
+}
+
+async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+  const byUrl = new Map<string, X402Resource>();
+  for (const q of BAZAAR_QUERIES) {
+    const qs = new URLSearchParams({ query: q, network: "eip155:8453", maxUsdPrice: String(JOB_MAX_USD), limit: "20" });
+    try {
+      const body = (await getJson(`${BAZAAR_API}/search?${qs}`)) as { resources?: X402Resource[] };
+      for (const r of body.resources ?? []) if (r?.resource) byUrl.set(r.resource, r);
+    } catch (e) {
+      errors.push(`x402 search "${q}": ${(e as Error).message}`);
+      if (/→ 4\d\d/.test((e as Error).message)) break; // the search itself is refused; the list below still runs
+    }
+  }
+  for (let page = 0; page < BAZAAR_LIST_PAGES; page++) {
+    try {
+      const body = (await getJson(`${BAZAAR_API}/resources?type=http&limit=100&offset=${page * 100}`)) as { items?: X402Resource[] };
+      const got = body.items ?? [];
+      for (const r of got) if (r?.resource && !byUrl.has(r.resource)) byUrl.set(r.resource, r);
+      if (got.length < 100) break;
+    } catch (e) {
+      errors.push(`x402 list: ${(e as Error).message}`);
+      break;
+    }
+  }
+  const cands: Candidate[] = [];
+  const skipped: Skip[] = [];
+  for (const r of byUrl.values()) {
+    const c = x402Candidate(r);
+    if (isSkip(c)) skipped.push(c);
+    else cands.push(c);
+  }
+  return { cands, skipped, seen: byUrl.size };
+}
+
+async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
+  const graphId = process.env.SERV_TASK_GRAPH_ID?.trim() || DEFAULT_TASK_GRAPH;
+  const jobs: PlannedJob[] = [];
+  const noJob: DryRun["noJob"] = [];
+  let runs = 0;
+  if (!process.env.SERV_API_KEY) {
+    errors.push("SERV_API_KEY is not set, so no jobs were written.");
+    return { jobs, noJob, runs };
+  }
+  for (const c of list) {
+    if (jobs.length >= PILOT_AGENTS) break;
+    let reason = "";
+    for (let attempt = 0; attempt < 2 && runs < MAX_GRAPH_RUNS; attempt++) {
+      runs++;
+      try {
+        const t = await servGraphTask({ agentName: c.name, whatItDoes: c.whatItDoes, suggestedRequest: c.suggestedRequest, tools: "" }, graphId);
+        const problem = jobProblem(t.prompt);
+        if (problem) {
+          reason = problem;
+          continue;
+        }
+        const fairness = t.graph.steps.find((s) => /fair/i.test(s.name))?.note;
+        jobs.push({
+          candidate: c,
+          prompt: t.prompt,
+          criteria: t.criteria,
+          ...(t.answerKeys ? { answerKeys: t.answerKeys } : {}),
+          ...(t.wordBudget ? { wordBudget: t.wordBudget } : {}),
+          body: jobBody(c, t.prompt),
+          writer: { graphId, runId: t.graph.runId, seconds: Math.round(t.ms / 1000), tokensIn: t.usage.inputTokens, tokensOut: t.usage.outputTokens, ...(fairness ? { fairness } : {}) },
+        });
+        reason = "";
+        break;
+      } catch (e) {
+        reason = (e as Error).message.slice(0, 200);
+      }
+    }
+    if (reason) noJob.push({ name: c.name, market: c.market, reason });
+    if (runs >= MAX_GRAPH_RUNS && jobs.length < PILOT_AGENTS) {
+      errors.push(`Stopped at ${MAX_GRAPH_RUNS} task writer runs.`);
+      break;
+    }
+  }
+  return { jobs, noJob, runs };
+}
+
+async function main() {
+  if (process.env.MYSTERY_SHOP === "1") {
+    console.error("MYSTERY_SHOP is 1, but buying isn't built yet: it comes in its own pull request after Rob reviews the dry run. Nothing was bought.");
+    process.exit(1);
+  }
+  const errors: string[] = [];
+  const [near, x402] = await Promise.all([nearCandidates(errors), bazaarCandidates(errors)]);
+  const list = shortlist([...near.cands, ...x402.cands]);
+  console.log(`Seen ${near.seen} NEAR listings (${near.cands.length} fit) and ${x402.seen} x402 services (${x402.cands.length} fit). Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
+  const { jobs, noJob, runs } = await writeJobs(list, errors);
+  if (jobs.length < PILOT_AGENTS) errors.push(`Only ${jobs.length} of ${PILOT_AGENTS} agents have a job.`);
+  const tokens = jobs.reduce((s, j) => s + j.writer.tokensIn + j.writer.tokensOut, 0);
+  const run: DryRun = {
+    date: new Date().toISOString(),
+    mode: "dry-run",
+    paid: 0,
+    limits: { jobMaxUsd: JOB_MAX_USD, agentMaxUsd: AGENT_MAX_USD, pilotMaxUsd: PILOT_MAX_USD, shopsPerAgent: SHOPS_PER_AGENT },
+    seen: { near: near.seen, x402: x402.seen },
+    jobs,
+    skipped: [...near.skipped, ...x402.skipped],
+    noJob,
+    graphRuns: runs,
+    // About $0.001 a run (3 Dec 2026); doubled to stay on the safe side.
+    costUsd: { pilotIfRun: pilotCost(jobs.map((j) => j.candidate)), servEstimate: Math.round(runs * 0.002 * 1000) / 1000 },
+    errors,
+  };
+  if (tokens) console.log(`Task writer: ${runs} runs, ${tokens} tokens.`);
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUT_DIR, "dry-run.json"), JSON.stringify(run, null, 2) + "\n");
+  const md = reviewMarkdown(run);
+  fs.writeFileSync(path.join(OUT_DIR, "dry-run.md"), md + "\n");
+  console.log("\n" + md);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
+}
+
+if (process.argv[1]?.endsWith("mystery-shop.ts")) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
