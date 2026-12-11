@@ -183,6 +183,18 @@ export interface GradingRun {
   /** True until every task has a finished Reppo evaluation. */
   provisional: boolean;
   summary: string;
+  /** The rulebook version the run was graded under (data/rulebook.json). Older runs have none: use rulebookFor(date). */
+  rulebook?: string;
+  /** The judge models the run used. Older runs have none. */
+  judges?: RunJudges;
+}
+
+/** The judge models behind a run: the SERV check, the cheap second judge (null when off), the third judge for splits, and Reppo. */
+export interface RunJudges {
+  serv: string;
+  pair: string | null;
+  tiebreak: string;
+  reppo: boolean;
 }
 
 /** The prompt and criteria an answer was judged on: its own saved copy, else the task's current wording. */

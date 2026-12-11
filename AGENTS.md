@@ -35,6 +35,8 @@ The catalogue is `data/agents.json`. `src/lib/adapters.ts` calls an agent by its
 - Answer shape (`src/lib/shape.ts`) reports whether the answer comes first (a closing `Answer:` line counts, for work-first answers to sums), a length score, and padding. It does not change the grade. Only tasks saved with `answerKeys` or `wordBudget` are checked.
 - A full new grade has `FULL_GRADE_TASKS` tasks in the mix `FULL_GRADE_MIX` (`src/lib/taskKinds.ts`). Older runs are shorter. A regrade reuses the agent's existing tasks and, except for MCP and Virtuals ACP agents, tops a shorter set up to the full mix (`topUpPlan` in `scripts/auto-grade.ts`); if writing the new tasks fails, it regrades on the old set.
 
+- Rulebook (`data/rulebook.json`, `src/lib/rulebook.ts`): every change to how a grade is made is a dated version (major: the test or the letter rules; minor: how answers are judged). `buildRun` saves `rulebook` (the version in force on the run's date, `rulebookFor`) and `judges` (`currentJudges`: SERV, pair and third-judge models, Reppo) on each new run; older runs have neither, so use `rulebookFor(run.date)`. When a grading rule changes, add a version dated the day it takes effect in the same change; `tests/rulebook.test.ts` checks the dated constants in `src/lib/grade.ts` have one. Agent Parrot copies the file through `npm run sync-grades` and shows it on its `/rulebook` page.
+
 Each report is `data/results/<agentId>.json`: `{ agentId, runs }`, oldest first (`src/lib/types.ts`, `src/lib/data.ts`). `ARC_DATA_DIR` points scripts at another folder. The grader test uses `data/calibration` through `npx tsx scripts/calibrate.ts`.
 
 ## Lite Check (free, for Agent Parrot)
