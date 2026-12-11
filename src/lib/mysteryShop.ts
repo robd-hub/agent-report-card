@@ -22,8 +22,6 @@ export const PILOT_MAX_USD = 30;
 export const SHOPS_PER_AGENT = 2;
 /** How many agents the pilot shops. */
 export const PILOT_AGENTS = 10;
-/** The pilot's NEAR / x402 split; a short market is topped up from the other. */
-export const PER_MARKET = 5;
 
 /** The task writer graph (docs/graphs/task-writer-graph.md). SERV_TASK_GRAPH_ID overrides it. */
 export const DEFAULT_TASK_GRAPH = "gr_7768a9598996af65";
@@ -75,7 +73,10 @@ export function isOwnHost(urlOrHost: string): boolean {
   return OWN_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) || [SITE_URL, PAGES_URL].some((u) => urlOrHost.startsWith(u));
 }
 
-export type Market = "near" | "x402";
+export type Market = "near" | "virtuals" | "x402";
+
+/** The markets the pilot shops, in order (Rob, 11 Dec 2026: Virtuals in place of x402). MYSTERY_SHOP_MARKETS overrides it. */
+export const PILOT_MARKETS: Market[] = ["near", "virtuals"];
 
 /** One shoppable agent, the same shape for both markets. */
 export interface Candidate {
@@ -97,6 +98,8 @@ export interface Candidate {
   x402?: { method: string; field: string; network: string; payTo: string; amount: string; extraBody?: Record<string, unknown> };
   /** NEAR only. */
   near?: { handle: string; pricingPlanId: string; slaSeconds?: number };
+  /** Virtuals only: the offering bought, and the requirement field the job goes in (none: the job is the requirement). */
+  virtuals?: { wallet: string; offering: string; field?: string; slaMinutes?: number };
 }
 
 export interface Skip {
@@ -299,6 +302,104 @@ export function isSkip(x: Candidate | Skip): x is Skip {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Virtuals ACP (public GET https://api.acp.virtuals.io/agents/search)       */
+/* ------------------------------------------------------------------------ */
+
+export interface AcpOffering {
+  name: string;
+  description?: string;
+  requirements?: Record<string, unknown> | string;
+  slaMinutes?: number;
+  priceType?: string;
+  priceValue?: number;
+  requiredFunds?: boolean;
+  isHidden?: boolean;
+  isPrivate?: boolean;
+}
+
+export interface AcpListing {
+  id: string | number;
+  name: string;
+  description?: string;
+  walletAddress: string;
+  role?: string;
+  lastActiveAt?: string;
+  rating?: number | null;
+  isHidden?: boolean;
+  chains?: { chainId: number }[];
+  offerings?: AcpOffering[];
+}
+
+/** How recently a Virtuals agent must have been online to count as live. */
+export const VIRTUALS_ACTIVE_DAYS = 14;
+
+/** Offerings that exist to swap jobs and lift job counts, not to do work. */
+const BOOST = /\b(boost|reciprocal|wash|job count|ranking)\b/i;
+
+/** The requirement field a text job goes in: the only string field, or a text-named one. Null when the schema needs more. */
+export function requirementField(req: AcpOffering["requirements"]): { field?: string } | null {
+  if (req === undefined || req === null || typeof req === "string") return {};
+  const props = (req as any).properties as Record<string, any> | undefined;
+  if (!props || typeof props !== "object") return {};
+  const required: string[] = Array.isArray((req as any).required) ? (req as any).required.map(String) : [];
+  const strings = Object.keys(props).filter((k) => !props[k]?.type || props[k]?.type === "string");
+  const field = strings.find((k) => TEXT_FIELDS.includes(k.toLowerCase())) ?? (strings.length === 1 ? strings[0] : undefined);
+  if (!field) return null;
+  if (required.some((k) => k !== field)) return null;
+  return { field };
+}
+
+/** The best Virtuals offering to buy: a fixed-price, harmless text job inside the job limit, dearest first (more real work). */
+export function virtualsCandidate(a: AcpListing, ownWallets: string[] = [], now = Date.now()): Candidate | Skip {
+  const skip = (reason: string): Skip => ({ market: "virtuals", name: a.name, reason });
+  const wallet = String(a.walletAddress ?? "").toLowerCase();
+  if (!wallet) return skip("no wallet");
+  if (ownWallets.map((w) => w.toLowerCase()).includes(wallet) || /agent report card|agent parrot|\bpolly\b/i.test(a.name)) return skip("ours");
+  if (a.isHidden) return skip("hidden");
+  if (a.role && !/provider|hybrid|seller/i.test(a.role)) return skip(`role is ${a.role}`);
+  const last = a.lastActiveAt ? Date.parse(a.lastActiveAt) : NaN;
+  if (!Number.isFinite(last) || now - last > VIRTUALS_ACTIVE_DAYS * 86_400_000) return skip(`not online in ${VIRTUALS_ACTIVE_DAYS} days`);
+  if (a.chains?.length && !a.chains.some((c) => c.chainId === 8453)) return skip("not on Base");
+  const agentUnsafe = unsafeReason(`${a.name} ${a.description ?? ""}`);
+  const reasons: string[] = [];
+  const fits: { o: AcpOffering; field?: string }[] = [];
+  for (const o of a.offerings ?? []) {
+    const price = Number(o.priceValue);
+    if (o.isHidden || o.isPrivate) continue;
+    if (o.priceType && o.priceType !== "fixed") { reasons.push("no fixed price"); continue; }
+    if (o.requiredFunds) { reasons.push("asks for funds to handle"); continue; }
+    if (!(price >= 0.05)) { reasons.push("costs under 5 cents"); continue; }
+    if (price > JOB_MAX_USD) { reasons.push(`over the $${JOB_MAX_USD} job limit`); continue; }
+    const about = `${o.name} ${o.description ?? ""}`;
+    if (BOOST.test(about)) { reasons.push("a job-count boost, not work"); continue; }
+    const unsafe = unsafeReason(about.replace(/_/g, " "));
+    if (unsafe) { reasons.push(`not a harmless text job (${unsafe})`); continue; }
+    const req = requirementField(o.requirements);
+    if (!req) { reasons.push("needs more than a text request"); continue; }
+    fits.push({ o, ...req });
+  }
+  if (!fits.length) return skip(reasons[0] ?? (agentUnsafe ? `not a harmless text job (${agentUnsafe})` : "no offerings"));
+  fits.sort((x, y) => Number(y.o.priceValue) - Number(x.o.priceValue) || x.o.name.localeCompare(y.o.name));
+  const { o, field } = fits[0];
+  const reqText = typeof o.requirements === "string" ? o.requirements : o.requirements ? JSON.stringify(o.requirements).slice(0, 600) : "";
+  const minsAgo = Math.max(0, Math.round((now - last) / 60_000));
+  return {
+    market: "virtuals",
+    id: `${a.id}:${o.name}`,
+    name: `${a.name}: ${o.name.replace(/_/g, " ")}`,
+    link: `https://app.virtuals.io/acp/agent-details/${a.id}`,
+    seller: wallet,
+    priceUsd: Number(o.priceValue),
+    // Ranked by the market's own order (most successful jobs first), then recency.
+    liveness: Math.max(0, VIRTUALS_ACTIVE_DAYS * 1440 - minsAgo),
+    livenessLabel: minsAgo < 60 ? "online in the last hour" : minsAgo < 1440 ? `online ${Math.round(minsAgo / 60)} h ago` : `online ${Math.round(minsAgo / 1440)} days ago`,
+    whatItDoes: [`${a.name}: ${a.description ?? ""}`, `Offering "${o.name}": ${o.description ?? ""}`, reqText ? `What it needs: ${reqText}` : ""].filter(Boolean).join("\n\n").slice(0, 2000),
+    suggestedRequest: "",
+    virtuals: { wallet, offering: o.name, ...(field ? { field } : {}), ...(o.slaMinutes ? { slaMinutes: o.slaMinutes } : {}) },
+  };
+}
+
+/* ------------------------------------------------------------------------ */
 /* Picking                                                                   */
 /* ------------------------------------------------------------------------ */
 
@@ -309,24 +410,23 @@ export function rank(a: Candidate, b: Candidate): number {
 
 /**
  * Orders the candidates the pilot would try: one agent per seller, best first,
- * split between the markets (PER_MARKET each, a short market topped up from
- * the other), kept inside the budget for every shop of every agent.
+ * split evenly between the pilot's markets (a short market topped up from
+ * the others), kept inside the budget for every shop of every agent.
  * Returns more than `want` so a job the writer refuses can be replaced.
  */
-export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 4): Candidate[] {
+export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 4, markets: Market[] = PILOT_MARKETS): Candidate[] {
   const seen = new Set<string>();
   const unique = [...cands].sort(rank).filter((c) => {
+    if (!markets.includes(c.market)) return false;
     const key = `${c.market}:${c.seller}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
-  const near = unique.filter((c) => c.market === "near");
-  const x402 = unique.filter((c) => c.market === "x402");
-  const firstNear = near.slice(0, PER_MARKET);
-  const firstX = x402.slice(0, PER_MARKET);
-  const rest = [...near.slice(PER_MARKET), ...x402.slice(PER_MARKET)].sort(rank);
-  const ordered = [...firstNear, ...firstX, ...rest];
+  const per = Math.ceil(want / markets.length);
+  const first = markets.flatMap((m) => unique.filter((c) => c.market === m).slice(0, per));
+  const rest = unique.filter((c) => !first.includes(c));
+  const ordered = [...first, ...rest];
   const out: Candidate[] = [];
   let committed = 0;
   for (const c of ordered) {
@@ -369,6 +469,7 @@ export function jobProblem(prompt: string): string | null {
 /** What the shopper would send: the NEAR brief, or the x402 request body. */
 export function jobBody(c: Candidate, prompt: string): Record<string, unknown> | string {
   if (c.market === "x402" && c.x402) return { ...(c.x402.extraBody ?? {}), [c.x402.field]: prompt };
+  if (c.market === "virtuals" && c.virtuals?.field) return { [c.virtuals.field]: prompt };
   return prompt;
 }
 
@@ -383,6 +484,8 @@ export function writerInput(c: Candidate): { agentName: string; whatItDoes: stri
   const note =
     c.market === "x402"
       ? `Buyer's note: this is a paid API, not a chat agent. The job is sent as the value of its "${c.x402?.field}" field, so write the request as that exact value (for a search, a search query), about real, public, non-personal things, and judge the result it returns.`
+      : c.market === "virtuals"
+      ? `Buyer's note: this is a real paid job for the "${c.virtuals?.offering}" offering of a live agent that uses its own tools and live public data${c.virtuals?.field ? `; the request is sent as its "${c.virtuals.field}" field` : ""}. Ask about real, public, non-personal things this offering does; don't supply made-up data it would not use.`
       : "Buyer's note: this is a real paid job for a live agent that uses its own tools and live public data. Ask about real, public, non-personal things it can look up or work on; don't supply made-up data it would not use.";
   const tools = c.market === "x402" && c.x402 ? `${c.x402.field}: the one input this paid API takes${c.suggestedRequest ? ` (example: ${c.suggestedRequest.slice(0, 200)})` : ""}` : "";
   return { agentName: c.name, whatItDoes: `${c.whatItDoes}\n\n${note}`.slice(0, 2000), suggestedRequest: c.suggestedRequest, tools };
@@ -403,7 +506,7 @@ export interface DryRun {
   mode: "dry-run";
   paid: 0;
   limits: { jobMaxUsd: number; agentMaxUsd: number; pilotMaxUsd: number; shopsPerAgent: number };
-  seen: { near: number; x402: number };
+  seen: Partial<Record<Market, number>>;
   jobs: PlannedJob[];
   /** Agents tried but left out, with why (kept short). */
   skipped: Skip[];
@@ -414,6 +517,8 @@ export interface DryRun {
   errors: string[];
 }
 
+export const MARKET_NAMES: Record<Market, string> = { near: "NEAR AI Agent Market", virtuals: "Virtuals ACP", x402: "x402 Bazaar" };
+const SHORT_NAMES: Record<Market, string> = { near: "NEAR", virtuals: "Virtuals", x402: "x402" };
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 const money = (n: number) => `$${n.toFixed(2)}`;
 
@@ -424,7 +529,7 @@ export function reviewMarkdown(run: DryRun): string {
     "",
     `Nothing was bought. This is the list the pilot would shop, and the job it would send each agent. Each agent is shopped ${run.limits.shopsPerAgent} times, two weeks apart.`,
     "",
-    `- Agents picked: **${run.jobs.length}** (NEAR AI Agent Market ${run.jobs.filter((j) => j.candidate.market === "near").length}, x402 Bazaar ${run.jobs.filter((j) => j.candidate.market === "x402").length}), from ${run.seen.near} NEAR listings and ${run.seen.x402} x402 services looked at.`,
+    `- Agents picked: **${run.jobs.length}** (${(Object.keys(MARKET_NAMES) as Market[]).filter((m) => run.jobs.some((j) => j.candidate.market === m)).map((m) => `${MARKET_NAMES[m]} ${run.jobs.filter((j) => j.candidate.market === m).length}`).join(", ")}), from ${(Object.keys(run.seen) as Market[]).map((m) => `${run.seen[m]} ${MARKET_NAMES[m]} listings`).join(" and ")} looked at.`,
     `- Cost if the pilot runs: **${money(run.costUsd.pilotIfRun)}** of the ${money(run.limits.pilotMaxUsd)} limit (no job over ${money(run.limits.jobMaxUsd)}, no agent over ${money(run.limits.agentMaxUsd)}).`,
     `- Writing the jobs: ${run.graphRuns} SERV task writer run(s), about ${money(run.costUsd.servEstimate)}.`,
     "",
@@ -432,7 +537,7 @@ export function reviewMarkdown(run: DryRun): string {
     "| --- | --- | --- | --- | --- | --- | --- |",
     ...run.jobs.map((j, i) => {
       const c = j.candidate;
-      return `| ${i + 1} | [${cell(c.name)}](${c.link}) | ${c.market === "near" ? "NEAR" : "x402"} | ${money(c.priceUsd)} | ${cell(c.livenessLabel)} | ${cell(j.prompt)} | ${cell(j.criteria)} |`;
+      return `| ${i + 1} | [${cell(c.name)}](${c.link}) | ${SHORT_NAMES[c.market]} | ${money(c.priceUsd)} | ${cell(c.livenessLabel)} | ${cell(j.prompt)} | ${cell(j.criteria)} |`;
     }),
     "",
   ];

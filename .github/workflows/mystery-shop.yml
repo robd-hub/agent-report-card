@@ -1,7 +1,7 @@
 # Polly Mystery Shopper (scripts/mystery-shop.ts, src/lib/mysteryShop.ts).
 #
-# A dry run: picks 10 live, paid agents on the NEAR AI Agent Market and the
-# x402 Bazaar (never ours or the grader), has the SERV task writer graph write
+# A dry run: picks 10 live, paid agents on the NEAR AI Agent Market and
+# Virtuals ACP (never ours or the grader), has the SERV task writer graph write
 # one harmless job for each, and pays nothing. The table for Rob goes in the
 # run's summary and in data/mystery-shop/dry-run.md.
 #
@@ -51,6 +51,9 @@ jobs:
           MYSTERY_SHOP: ${{ vars.MYSTERY_SHOP }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           SERV_TASK_GRAPH_ID: ${{ vars.SERV_TASK_GRAPH_ID }}
+          # Our own Virtuals seller and test buyer, so they are never picked.
+          ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
+          ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}
       - name: Save the result to the branch
         if: (github.head_ref || github.ref_name) != 'main'
         env:

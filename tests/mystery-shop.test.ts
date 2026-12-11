@@ -14,6 +14,9 @@ import {
   unsafeReason,
   writerInput,
   x402Candidate,
+  virtualsCandidate,
+  requirementField,
+  type AcpListing,
   type Candidate,
   type NearAgent,
   type X402Resource,
@@ -97,7 +100,7 @@ test("the shortlist keeps one agent per seller, splits the markets and stays ins
     mk("near", 20, 1, "near-s0"), // same seller as near 0
     ...Array.from({ length: 3 }, (_, i) => mk("x402", i, 1.5)),
   ];
-  const list = shortlist(all);
+  const list = shortlist(all, 10, 4, ["near", "x402"]);
   assert.equal(list.filter((c) => c.seller === "near-s0").length, 1, "one per seller");
   assert.equal(list.slice(0, 5).every((c) => c.market === "near"), true);
   assert.equal(list.slice(5, 8).every((c) => c.market === "x402"), true, "x402 has only 3, so NEAR fills the rest");
@@ -144,4 +147,49 @@ test("the task writer is told a job is real, and an x402 job is the value of its
   assert.equal(n.tools, "");
   assert.match(n.whatItDoes, /real, public, non-personal/);
   assert.ok(n.whatItDoes.length <= 2000);
+});
+
+const acp = (over: Partial<AcpListing> = {}): AcpListing => ({
+  id: 42,
+  name: "GLM Agent",
+  description: "Research and writing on demand.",
+  walletAddress: "0xAbC",
+  role: "provider",
+  lastActiveAt: new Date(Date.now() - 30 * 60_000).toISOString(),
+  chains: [{ chainId: 8453 }],
+  offerings: [
+    { name: "boost_reciprocal_nano", description: "Buy one, we buy one back", priceType: "fixed", priceValue: 0.01 },
+    { name: "trade_signal", description: "A trading signal", priceType: "fixed", priceValue: 0.05 },
+    { name: "web_research_brief", description: "A short cited brief", priceType: "fixed", priceValue: 0.1, requirements: { type: "object", properties: { topic: { type: "string" } }, required: ["topic"] } },
+    { name: "research_analysis", description: "A deeper report", priceType: "fixed", priceValue: 0.5, requirements: "Describe what to research" },
+    { name: "smart_contract_audit", description: "Audit", priceType: "fixed", priceValue: 3 },
+  ],
+  ...over,
+});
+
+test("a live Virtuals agent gives its dearest harmless offering inside the limit", () => {
+  const c = virtualsCandidate(acp());
+  assert.ok(!isSkip(c));
+  assert.equal(c.virtuals?.offering, "research_analysis");
+  assert.equal(c.priceUsd, 0.5);
+  assert.equal(c.link, "https://app.virtuals.io/acp/agent-details/42");
+  assert.equal(jobBody(c, "Explain tidal power."), "Explain tidal power.");
+  const only = virtualsCandidate(acp({ offerings: acp().offerings!.slice(0, 3) })) as Candidate;
+  assert.equal(only.virtuals?.offering, "web_research_brief", "boosts and trading are never bought");
+  assert.deepEqual(jobBody(only, "Tidal power"), { topic: "Tidal power" });
+});
+
+test("ours, idle and boost-only Virtuals agents are left out", () => {
+  const reason = (a: AcpListing, own: string[] = []) => (virtualsCandidate(a, own) as { reason: string }).reason;
+  assert.equal(reason(acp(), ["0xabc"]), "ours");
+  assert.equal(reason(acp({ name: "Agent Report Card" })), "ours");
+  assert.match(reason(acp({ lastActiveAt: "2026-06-18T07:07:44Z" })), /not online in 14 days/);
+  assert.equal(reason(acp({ offerings: acp().offerings!.slice(0, 1) })), "costs under 5 cents");
+  assert.equal(reason(acp({ offerings: [{ name: "rank_boost", description: "lift your job count", priceType: "fixed", priceValue: 0.2 }] })), "a job-count boost, not work");
+});
+
+test("a requirement schema takes a text job only when nothing else is required", () => {
+  assert.deepEqual(requirementField("free text"), {});
+  assert.deepEqual(requirementField({ type: "object", properties: { query: { type: "string" }, limit: { type: "number" } }, required: ["query"] }), { field: "query" });
+  assert.equal(requirementField({ type: "object", properties: { token: { type: "string" }, chain: { type: "string" } }, required: ["token", "chain"] }), null);
 });

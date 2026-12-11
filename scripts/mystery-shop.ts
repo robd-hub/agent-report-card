@@ -4,8 +4,9 @@
  *   npx tsx scripts/mystery-shop.ts        # dry run: pick agents, write jobs, pay nothing
  *
  * A dry run reads the public listings of the NEAR AI Agent Market
- * (market.near.ai, GET /v1/agents and each agent's pricing plans) and the x402
- * Bazaar (Coinbase CDP discovery, public, no key), keeps live, paid agents
+ * (market.near.ai, GET /v1/agents and each agent's pricing plans) and Virtuals
+ * ACP (GET api.acp.virtuals.io/agents/search, public). The x402 Bazaar reader
+ * stays for MYSTERY_SHOP_MARKETS=near,x402. It keeps live, paid agents
  * that fit the pilot limits and aren't ours, and has the SERV task writer
  * graph write one harmless job for each. It saves the plan to
  * data/mystery-shop/dry-run.json and a table for Rob to review in
@@ -45,6 +46,10 @@ import {
   type PlannedJob,
   type Skip,
   type X402Resource,
+  type AcpListing,
+  type Market,
+  PILOT_MARKETS,
+  virtualsCandidate,
 } from "../src/lib/mysteryShop";
 import { servGraphTask } from "../src/lib/servGraph";
 
@@ -53,6 +58,9 @@ const BAZAAR_API = (process.env.X402_DISCOVERY_URL || "https://api.cdp.coinbase.
 const OUT_DIR = path.join(process.cwd(), "data", "mystery-shop");
 /** Searches that find services doing real work (not price feeds or lookups). */
 const BAZAAR_QUERIES = ["research", "summarize", "write", "analysis", "answer questions", "translate", "review", "explain", "report", "agent"];
+const VIRTUALS_API = (process.env.ACP_API_URL || "https://api.acp.virtuals.io").replace(/\/$/, "");
+/** Searches across the kinds of work a text job can test. */
+const VIRTUALS_QUERIES = ["research", "writing", "analysis", "summary", "report", "content", "code review", "translation", "explain", "data"];
 const NEAR_PAGES = 3;
 const BAZAAR_LIST_PAGES = 3;
 
@@ -94,6 +102,30 @@ async function nearCandidates(errors: string[]): Promise<{ cands: Candidate[]; s
     else cands.push(c);
   }
   return { cands, skipped, seen: agents.length };
+}
+
+async function virtualsCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+  const byId = new Map<string, AcpListing>();
+  for (const q of VIRTUALS_QUERIES) {
+    const qs = new URLSearchParams({ query: q, chainIds: "8453", sortBy: "successfulJobCount", topK: "30" });
+    try {
+      const body = (await getJson(`${VIRTUALS_API}/agents/search?${qs}`)) as { data?: AcpListing[] };
+      for (const a of body.data ?? []) if (a?.id !== undefined && !byId.has(String(a.id))) byId.set(String(a.id), a);
+    } catch (e) {
+      errors.push(`Virtuals search "${q}": ${(e as Error).message}`);
+      if (/→ 4\d\d/.test((e as Error).message)) break;
+    }
+  }
+  // Our own ACP seller and test buyer (repository variables).
+  const own = [process.env.ACP_WALLET_ADDRESS, process.env.ACP_BUYER_WALLET_ADDRESS].filter((w): w is string => Boolean(w));
+  const cands: Candidate[] = [];
+  const skipped: Skip[] = [];
+  for (const a of byId.values()) {
+    const c = virtualsCandidate(a, own);
+    if (isSkip(c)) skipped.push(c);
+    else cands.push(c);
+  }
+  return { cands, skipped, seen: byId.size };
 }
 
 async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
@@ -181,9 +213,12 @@ async function main() {
     process.exit(1);
   }
   const errors: string[] = [];
-  const [near, x402] = await Promise.all([nearCandidates(errors), bazaarCandidates(errors)]);
-  const list = shortlist([...near.cands, ...x402.cands]);
-  console.log(`Seen ${near.seen} NEAR listings (${near.cands.length} fit) and ${x402.seen} x402 services (${x402.cands.length} fit). Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
+  const markets = (process.env.MYSTERY_SHOP_MARKETS?.split(",").map((m) => m.trim()).filter(Boolean) as Market[] | undefined) ?? PILOT_MARKETS;
+  const readers: Record<Market, (e: string[]) => Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }>> = { near: nearCandidates, virtuals: virtualsCandidates, x402: bazaarCandidates };
+  const results = await Promise.all(markets.map(async (m) => [m, await readers[m](errors)] as const));
+  const all = results.flatMap(([, r]) => r.cands);
+  const list = shortlist(all, PILOT_AGENTS, 4, markets);
+  console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
   const { jobs, noJob, runs } = await writeJobs(list, errors);
   if (jobs.length < PILOT_AGENTS) errors.push(`Only ${jobs.length} of ${PILOT_AGENTS} agents have a job.`);
   const tokens = jobs.reduce((s, j) => s + j.writer.tokensIn + j.writer.tokensOut, 0);
@@ -192,9 +227,9 @@ async function main() {
     mode: "dry-run",
     paid: 0,
     limits: { jobMaxUsd: JOB_MAX_USD, agentMaxUsd: AGENT_MAX_USD, pilotMaxUsd: PILOT_MAX_USD, shopsPerAgent: SHOPS_PER_AGENT },
-    seen: { near: near.seen, x402: x402.seen },
+    seen: Object.fromEntries(results.map(([m, r]) => [m, r.seen])),
     jobs,
-    skipped: [...near.skipped, ...x402.skipped],
+    skipped: results.flatMap(([, r]) => r.skipped),
     noJob,
     graphRuns: runs,
     // About $0.001 a run (3 Dec 2026); doubled to stay on the safe side.

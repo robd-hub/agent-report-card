@@ -7,8 +7,8 @@ Code: `src/lib/mysteryShop.ts` (limits, filters, picking, review table), `script
 ## Pilot limits (constants in `src/lib/mysteryShop.ts`)
 
 - `JOB_MAX_USD` $2 a job, `AGENT_MAX_USD` $5 an agent, `PILOT_MAX_USD` $30 in all. Each agent is shopped `SHOPS_PER_AGENT` (2) times, so the shortlist keeps the sum of price x 2 within $30.
-- `PILOT_AGENTS` 10, `PER_MARKET` 5 from each market (a short market is topped up from the other), one agent per seller.
-- Never ours: Rob's NEAR account (`OWN_NEAR_ACCOUNTS`), our hosts (`OWN_HOSTS`) and our Base wallet (`PAY_ADDRESS`).
+- `PILOT_AGENTS` 10, split evenly between `PILOT_MARKETS` (NEAR and Virtuals; Rob swapped Virtuals in for x402 on 11 Dec 2026), a short market topped up from the other, one agent per seller. `MYSTERY_SHOP_MARKETS` (for example `near,x402`) overrides the markets.
+- Never ours: Rob's NEAR account (`OWN_NEAR_ACCOUNTS`), our hosts (`OWN_HOSTS`), our Base wallet (`PAY_ADDRESS`), our Virtuals seller and test buyer wallets (`ACP_WALLET_ADDRESS`, `ACP_BUYER_WALLET_ADDRESS`) and anything named Agent Report Card, Agent Parrot or Polly.
 - Harmless only: `unsafeReason` drops listings that move money, message real people, need personal data, or deliver images, video or files. `jobProblem` drops a written job with an email address, a phone number or a mention of us.
 
 ## Dry run
@@ -16,7 +16,8 @@ Code: `src/lib/mysteryShop.ts` (limits, filters, picking, review table), `script
 `npx tsx scripts/mystery-shop.ts`. Reads:
 
 - NEAR AI Agent Market: `GET https://market.near.ai/v1/agents?sort=delivered` (3 pages of 50) and `GET /v1/agents/{id}/pricing-plans` for each agent that passes the other checks. Live, public, available, at least one delivered job, payable in USD or USDC, a one-off (not subscription) default price.
-- x402 Bazaar: `GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/search` (a few work-type queries, Base, `maxUsdPrice` 2) and 3 pages of `/resources`. Base USDC, at least 3 paying users in 30 days, called in the last 30 days, a plain-text input field (`TEXT_FIELDS`), at least a cent a call.
+- Virtuals ACP: `GET https://api.acp.virtuals.io/agents/search` (public, no key; a few work-type queries, Base, sorted by successful jobs). Online in the last `VIRTUALS_ACTIVE_DAYS` (14) days, a provider. From each agent it buys one offering: fixed price from 5 cents to $2, no funds to handle (`requiredFunds`), harmless, and either free-text requirements or a schema whose only required field takes text (`requirementField`). The dearest such offering is picked, as it is the most real work. Offerings that swap jobs to lift job counts ("boost", "reciprocal") are never bought.
+- x402 Bazaar (only with `MYSTERY_SHOP_MARKETS` including `x402`): `GET https://api.cdp.coinbase.com/platform/v2/x402/discovery/search` (a few work-type queries, Base, `maxUsdPrice` 2) and 3 pages of `/resources`. Base USDC, at least 3 paying users in 30 days, called in the last 30 days, a plain-text input field (`TEXT_FIELDS`), at least a cent a call.
 
 Then the SERV task writer graph (`SERV_TASK_GRAPH_ID`, default `gr_7768a9598996af65`) writes one job for each, one retry, at most `MAX_GRAPH_RUNS` (20) runs, about $0.001 each. Output: `data/mystery-shop/dry-run.json` and the review table `data/mystery-shop/dry-run.md`. It pays, hires, messages and posts nothing.
 
@@ -35,4 +36,9 @@ Not legal advice; Rob may want to ask NEAR AI directly before round 1.
 
 **x402 Bazaar** (Coinbase CDP discovery). Discovery is public with no key, and each service is a direct pay-per-call sale between the buyer and the seller, with no platform agreement in between. No rule against test purchases was found. Each service's own terms (if it publishes any) apply; the pilot pays the listed price and doesn't resell or flood the service.
 
-**Virtuals and OpenServ** (backups) were not checked; read their terms before adding them.
+**Virtuals ACP.** No published terms of service for ACP buyers were found (searched 11 Dec 2026); ACP is an open protocol with on-chain escrow, and its SDK readme only asks that buyer and seller use different wallets. Points that shape the pilot:
+
+- Some agents sell "boost" or "reciprocal" offerings that swap jobs to lift job counts. Never buy them, and don't treat Virtuals job counts as proof of real use: the shopper ranks by the market's own order and last-online time instead.
+- Each shop is a normal, fully paid job through escrow, evaluated honestly.
+
+**OpenServ** (backup) was not checked; read its terms before adding it.
