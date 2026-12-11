@@ -77,3 +77,13 @@ test("quarters and the cost estimate", () => {
   const usd = estimateUsd(150, ["gpt-5.4-mini", "gemini-3.1-pro-preview"], {});
   assert.ok(usd > 1 && usd < 10, `150 answers by the pair estimated at $${usd}`);
 });
+
+test("replaying the 2026 Q4 judge check under rulebook 3.4 settles more and still misses nothing", async () => {
+  const fs = await import("node:fs");
+  const { replay } = await import("../scripts/judge-check-replay");
+  const saved = JSON.parse(fs.readFileSync("data/judge-check/results/2026-Q4.json", "utf8"));
+  const before = summariseJudgeCheck(replay(saved.rows, false)).pair;
+  const after = summariseJudgeCheck(replay(saved.rows, true)).pair;
+  assert.deepEqual([before.caught.hits, before.sentUp.hits, before.missed.hits], [74, 26, 0]);
+  assert.deepEqual([after.caught.hits, after.sentUp.hits, after.missed.hits, after.falseAlarms.hits], [91, 9, 0, 0]);
+});

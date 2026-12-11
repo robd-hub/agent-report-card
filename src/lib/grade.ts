@@ -136,6 +136,13 @@ export function isProvisional(tasks: TaskResult[]): boolean {
  */
 export const PAIR_FIRST_FROM = "2026-12-11";
 
+/**
+ * Clear fails (rulebook 3.4): from this date, an answer both cheap judges score under PAIR_CLEAR_FAIL (60), less than
+ * PAIR_CLEAR_FAIL_GAP (30) apart, is a fail settled by the pair, so Reppo isn't paid to confirm it. Anything near the pass
+ * line, or passed by either judge, still goes to Reppo, and so does the 1 in 10 spot check and every task of a possible A.
+ */
+export const PAIR_CLEAR_FAIL_FROM = "2026-12-12";
+
 /** A run whose pair-scored average reaches this could be an A, so all its tasks go to Reppo to confirm it. */
 export const A_CONFIRM_FROM = 85;
 
