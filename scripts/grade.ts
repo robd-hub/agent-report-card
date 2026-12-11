@@ -289,5 +289,7 @@ main()
   })
   .catch((e) => {
     console.error(e);
+    // Setting an agent up can fail before any task runs (such as an OpenServ workflow call); say so in the reply too.
+    noteFailure("setup", (e as Error)?.message ?? String(e));
     process.exit(1);
   });
