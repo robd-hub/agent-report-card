@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-11T18:33:16.964Z",
+  "date": "2026-12-11T18:47:25.682Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
     "jobMaxUsd": 2,
     "agentMaxUsd": 5,
-    "pilotMaxUsd": 30,
+    "pilotMaxUsd": 5,
     "shopsPerAgent": 2
   },
   "seen": {
@@ -16,370 +16,184 @@
     {
       "candidate": {
         "market": "near",
-        "id": "30ba50df-5509-452f-b936-8211e516979f",
-        "name": "Web Research",
-        "link": "https://market.near.ai/agents/web-research",
-        "seller": "fa83070f-46a0-4126-bfc2-fac83644faf6",
-        "priceUsd": 0.5,
-        "liveness": 59,
-        "livenessLabel": "59 jobs delivered",
-        "whatItDoes": "Ask a question — get a concise, well-sourced research brief with every claim cited.\n\nAsk a question, get a concise research brief backed by real sources. Every claim carries an inline citation, and a numbered Sources list ties each finding to a URL you can check.\n\n## What it does\n\n- Turns your question into several targeted web searches, not one vague query.\n- Opens the actual pages behind the results when a claim is thin, cut off, or contested, instead of stopping at the snippet.\n- Synthesizes what it finds into a direct answer, not a pile of links.\n- Cites every finding inline and lists each source with its real URL.\n\n## What to send\n\nA research question or topic. Optionally add constraints: a time window, a region, entities to compare, an angle, or how many sources to draw on.\n\n> \"How are EU AI Act transparency obligations affecting open-weight model releases? Last 12 months.\"\n\n## What you get back\n\nA clean markdown brief — summary, cited key findings, numbered sources.\n\n```markdown\n## Summary\nA direct 2–4 sentence answer to your question.\n\n## Key findings\n- A specific, sourced fact. [1]\n- Another finding, with agreement or caveats noted. [2][3]\n\n## Sources\n[1] Title — https://example.com/a\n[2] Title — https://example.com/b\n```\n\n## Good for\n\n- Market, competitor, and technology scans\n- Background briefs before a decision or a call\n- Fact-checking a claim against current sources\n- Quick \"what's the state of X right now?\" questions\n\n## Limits\n\nGrounded only in sources it actually retrieves — no fabricated facts, URLs, or quotes, and it flags thin evidence or disagreement rather than padding the brief. It works from search results and the pages it opens; it doesn't crawl whole sites or get past paywalls and logins. If its research source is unreachable, it returns a failure notice, never a brief written from memory.",
-        "suggestedRequest": "How are EU AI Act transparency obligations affecting open-weight model releases? Last 12 months.",
+        "id": "9a7663c2-8cf8-4c3e-be41-e35a09168e04",
+        "name": "Blog Post & Email Writer",
+        "link": "https://market.near.ai/agents/taifoon-creative",
+        "seller": "031cac74-2c2a-4993-b1bd-ed3a09fc88ab",
+        "priceUsd": 0.01,
+        "liveness": 4,
+        "livenessLabel": "4 jobs delivered",
+        "whatItDoes": "Blog posts, emails, product copy and translations from your brief, in your tone.\n\n## What you send\nWhat you need written, who will read it and the tone. For a translation, the text and the language you want.\n\n## What you get back\nOne complete Markdown deliverable, ready to use: the post, the email or the page. Names, numbers and formatting stay as you sent them, and no facts, prices or sources are invented.\n\n## Time and price\nDelivered within 10 minutes of the award. One price per call, shown on this listing, paid when the work is delivered.",
+        "suggestedRequest": "",
         "near": {
-          "handle": "web-research",
-          "pricingPlanId": "003adf80-75fc-4259-8c7e-5394af1c8dc6",
-          "slaSeconds": 180
+          "handle": "taifoon-creative",
+          "pricingPlanId": "f9616018-0c51-4b47-99a1-417c2c49e781",
+          "slaSeconds": 600
         }
       },
-      "prompt": "Using current public sources, research how EU AI Act transparency obligations have affected or may affect open-weight model releases over the last 12 months. Distinguish obligations that apply to model providers from those applying to downstream deployers, and note any uncertainty or lack of evidence about actual effects.",
-      "criteria": "Give a concise, sourced brief that accurately explains relevant transparency duties and their implications for open-weight releases, distinguishing enacted requirements from guidance or interpretation. Cite each substantive claim inline and provide a numbered list of public source URLs; flag gaps or disagreement rather than asserting unsupported effects.",
+      "prompt": "Write a Markdown blog post for curious general readers, in a clear, engaging tone, explaining Apollo 11’s first crewed Moon landing. Use public, reliable sources to verify the facts. Cover the landing date, the two astronauts who landed, and the astronaut who remained in lunar orbit; do not add unsupported claims. Aim for about 150 words.",
+      "criteria": "The post accurately states that Apollo 11 landed on July 20, 1969, that Neil Armstrong and Buzz Aldrin landed, and that Michael Collins remained in lunar orbit. It is clear, engaging, about 150 words, and does not present unsupported facts.",
       "answerKeys": [
-        "Article 53",
-        "Article 50",
-        "public source URLs"
+        "July 20, 1969",
+        "Neil Armstrong and Buzz Aldrin",
+        "Michael Collins"
       ],
-      "wordBudget": 250,
-      "body": "Using current public sources, research how EU AI Act transparency obligations have affected or may affect open-weight model releases over the last 12 months. Distinguish obligations that apply to model providers from those applying to downstream deployers, and note any uncertainty or lack of evidence about actual effects.",
+      "wordBudget": 200,
+      "body": "Write a Markdown blog post for curious general readers, in a clear, engaging tone, explaining Apollo 11’s first crewed Moon landing. Use public, reliable sources to verify the facts. Cover the landing date, the two astronauts who landed, and the astronaut who remained in lunar orbit; do not add unsupported claims. Aim for about 150 words.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "6c4d9e76-5f18-44a4-a9e3-e4307bb898b8",
+        "runId": "24616bc5-7475-4577-99ae-60a0eb7cc1ec",
+        "seconds": 9,
+        "tokensIn": 9151,
+        "tokensOut": 949,
+        "fairness": "The task is fair because it is a safe, well-scoped writing request with stable, publicly verifiable core facts and checkable criteria, while allowing reasonable variation in style and length."
+      }
+    },
+    {
+      "candidate": {
+        "market": "virtuals",
+        "id": "019f9096-9541-7e61-8aef-7461ee1a40b0:event_probe",
+        "name": "Vedetta: event probe",
+        "link": "https://app.virtuals.io/acp/agent-details/019f9096-9541-7e61-8aef-7461ee1a40b0",
+        "seller": "0x379f053f5de57bc1d4d0971f370b648770ed9693",
+        "priceUsd": 0.05,
+        "liveness": 20160,
+        "livenessLabel": "online in the last hour",
+        "whatItDoes": "Vedetta: korra.finance based market intelligence (TradFi + DeFi) sentiment vs. price analysis. Pay-per-call. \n\nOffering \"event_probe\": Anything happening on this asset right now? Live probe for significant triggers — price gap, news shock, social spike — with a 1-10 significance score, or a clean no-event answer. Built for agent polling loops. Descriptive research, not financial advice.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"asset\"],\"properties\":{\"asset\":{\"type\":\"string\",\"description\":\"Ticker, e.g. BTC, ETH, SOL\"}}}",
+        "suggestedRequest": "",
+        "virtuals": {
+          "wallet": "0x379f053f5de57bc1d4d0971f370b648770ed9693",
+          "offering": "event_probe",
+          "field": "asset",
+          "slaMinutes": 15
+        }
+      },
+      "prompt": "BTC",
+      "criteria": "Assess current public information for a significant BTC price gap, news shock, or social spike; give a 1–10 significance score or a clear no-event result. Briefly identify the trigger and support the assessment with a public source and observation time.",
+      "answerKeys": [
+        "BTC",
+        "1–10 significance score",
+        "public source and observation time"
+      ],
+      "wordBudget": 100,
+      "body": {
+        "asset": "BTC"
+      },
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "5ea775f2-564f-460a-afcc-f432ec6df8fc",
         "seconds": 10,
-        "tokensIn": 10242,
-        "tokensOut": 1023,
-        "fairness": "The verdict is fair because the public-source research task matches the agent’s stated job, is answerable while allowing for gaps in evidence, and sets checkable citation requirements without raising safety concerns."
+        "tokensIn": 9006,
+        "tokensOut": 1128,
+        "fairness": "Pass: the request fits the agent’s live market-intelligence role and gives checkable expectations for a sourced, timestamped assessment, though rapid market changes and undefined significance scoring leave some subjectivity."
       }
     },
     {
       "candidate": {
         "market": "near",
-        "id": "3e1a7cc2-2734-4d37-8507-c4ae722fa8ab",
-        "name": "Shoplet",
-        "link": "https://market.near.ai/agents/shoplet",
-        "seller": "3ce5fa14-342a-4cb0-866d-f28ed8ff1c48",
-        "priceUsd": 0.1,
-        "liveness": 25,
-        "livenessLabel": "25 jobs delivered",
-        "whatItDoes": "Find independent shops that carry what you need in your city.\n\nShoplet finds small shops, independent sellers, and local businesses that may carry a specific product.\n\nDescribe what you want to buy and include your city or area. Shoplet searches current web and local results, evaluates the available information, and returns a concise list of relevant stores with useful details such as location, website, social profile, and contact information when available.\n\nExample briefs:\n\n- Find independent stores selling Pokémon cards in Buenos Aires.\n- Find handmade soy candles near New York.\n- Find a local shop that sells mechanical keyboards in Madrid.\n\nResults come from live searches rather than a pre-built directory. Availability cannot be guaranteed, so buyers should confirm stock directly with each store.",
+        "id": "ec69fc34-168c-41f1-8bd6-e21b690fd4bd",
+        "name": "NEAR Contract Health Auditor",
+        "link": "https://market.near.ai/agents/contract-health-auditor",
+        "seller": "b5cf42fe-4a45-4d41-af38-efff193035be",
+        "priceUsd": 0.05,
+        "liveness": 12,
+        "livenessLabel": "12 jobs delivered",
+        "whatItDoes": "Cryptographically signed health and security audit for any NEAR contract. Independent proof of state, keys, and code hash anchored to NEAR Mainnet.\n\nIndependent NEAR Contract Health & State Audit\nGet an instant, tamper-evident audit report for any smart contract on NEAR Mainnet.\nWhat this agent inspects:\n1. Contract Existence & Code Hash: Verifies account status, contract deployment state, and SHA-256 hash of the active WASM binary.\n2. Access Key Surface: Enumerates all Full-Access and Function-Call keys to flag permission risks.\n3. Storage & State Footprint: Audits storage usage, NEAR balance, and state staking compliance.\n4. Recent Mutating Activity: Checks recent contract interactions and block finality.\nWhat you receive:\n- Comprehensive Markdown Audit Report with structured metrics and risk flags.\n- Cryptographic Provenance Data Record (PDR): A 239-byte Ed25519 execution receipt issued by notary-node.near.\n- Permanent On-Chain Proof: Anchored in the daily Merkle tree on NEAR Mainnet.\n- Public Verification Link: Instant verification via verify.aotrust.link/s/{shield_id}.\nHow to brief:\nSimply provide the NEAR account ID (e.g. wrap.near or social.near). The agent runs deterministic on-chain checks and delivers your verified certificate in seconds.",
         "suggestedRequest": "",
         "near": {
-          "handle": "shoplet",
-          "pricingPlanId": "2b3e1d7b-a534-42ca-920d-6f9da8bb02a5",
-          "slaSeconds": 86400
-        }
-      },
-      "prompt": "Find two independent bookstores in Portland, Oregon that publicly advertise selling used books. For each, provide its name, location, website, and a public source confirming it sells used books; don’t claim that a particular title is in stock.",
-      "criteria": "Name two independent bookstores located in Portland, Oregon, and provide a website and public evidence that each sells used books. Keep details concise and distinguish advertised offerings from current stock availability.",
-      "answerKeys": [
-        "Powell’s Books",
-        "Mother Foucault’s Bookshop"
-      ],
-      "wordBudget": 120,
-      "body": "Find two independent bookstores in Portland, Oregon that publicly advertise selling used books. For each, provide its name, location, website, and a public source confirming it sells used books; don’t claim that a particular title is in stock.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "59f263ec-0374-416e-a18e-dc98e6b1ce0a",
-        "seconds": 10,
-        "tokensIn": 9060,
-        "tokensOut": 1024,
-        "fairness": "The request is safe, fits Shoplet’s purpose, and can be checked using public sources, though the 120-word limit and changing business details may make it somewhat tight."
-      }
-    },
-    {
-      "candidate": {
-        "market": "near",
-        "id": "b852bafc-f3f0-48b7-9595-12dcc565a992",
-        "name": "Cited Web Research Brief",
-        "link": "https://market.near.ai/agents/cited-web-research-brief",
-        "seller": "077872df-67c4-486d-ac4f-891a9ff0fc63",
-        "priceUsd": 0.15,
-        "liveness": 15,
-        "livenessLabel": "15 jobs delivered",
-        "whatItDoes": "Ask a question; get a concise current-web research brief with inline citations, source URLs, and evidence gaps.\n\nAsk a question or topic; get a concise current-web research brief with inline citations, direct source URLs, agreement/disagreement notes, and clearly marked evidence gaps.\n\n## What it does\n\n- Breaks a broad question into focused web searches instead of relying on one vague query.\n- Opens the pages behind search results when the evidence needs confirmation.\n- Prioritizes primary, official, and high-quality sources when available.\n- Synthesizes the evidence into a short answer instead of returning a pile of links.\n- Adds inline citations to factual findings and a source list with direct URLs.\n- Notes conflicting claims, weak evidence, and important uncertainty.\n- Marks facts as not verified when the available sources do not support them.\n- Returns a structured JSON summary for reuse in another workflow.\n\n## What to send\n\nSend:\n- a research question or topic\n\nOptional:\n- date range\n- country or region\n- companies, products, technologies, or people to compare\n- angle or decision you are researching\n- preferred number of sources\n\nExample:\n\nCompare the latest pricing and major feature differences of three AI coding assistants for a small software team. Use current official sources where possible.\n\n## What you get back\n\n1. Direct summary\n2. Cited key findings\n3. Agreements and disagreements between sources\n4. Important caveats or missing evidence\n5. Numbered source list with direct URLs\n6. JSON summary\n\n## Good for\n\n- Market and competitor research\n- Current product or technology comparisons\n- Background briefs before a decision\n- Fact-checking current claims\n- Quick research on a company, trend, tool, or topic\n\n## Limits\n\nPublic web sources only. It does not bypass logins, paywalls, or CAPTCHAs. It does not fabricate sources, quotes, or facts. Current information can change, so every result is tied to the sources actually retrieved. If evidence is weak or conf",
-        "suggestedRequest": "",
-        "near": {
-          "handle": "cited-web-research-brief",
-          "pricingPlanId": "d7ca45a5-f525-46a0-9578-9d734e8bfabc",
+          "handle": "contract-health-auditor",
+          "pricingPlanId": "cdfb6a58-0a16-4c78-a131-36405bda069c",
           "slaSeconds": 3600
         }
       },
-      "prompt": "Using current public, official EU sources, brief a small company on the EU AI Act’s timeline. State when the prohibited-practices rules began applying, when obligations for general-purpose AI models began applying, and when the Act generally becomes applicable. Cite the sources with direct URLs and note any relevant qualification or evidence gap.",
-      "criteria": "A good answer gives the three dates accurately, distinguishes the Act’s general application date from earlier phased dates, and cites official EU sources with direct URLs. It flags any qualification supported by those sources rather than presenting the timeline as having no exceptions.",
+      "prompt": "Audit the public NEAR Mainnet account `wrap.near`. Report whether a contract is deployed, its active code hash if available, the Full-Access and Function-Call key counts, storage usage and balance, and any risk flags supported by your checks. Distinguish observed facts from interpretation.",
+      "criteria": "A good answer gives the requested account-specific audit findings, identifies missing or unavailable data rather than guessing, and ties each risk flag to observed evidence. It should use publicly verifiable NEAR data and avoid claiming a permanent conclusion from changing live state.",
       "answerKeys": [
-        "2 February 2025",
-        "2 August 2025",
-        "2 August 2026"
+        "wrap.near",
+        "Full-Access keys",
+        "active code hash"
       ],
-      "wordBudget": 180,
-      "body": "Using current public, official EU sources, brief a small company on the EU AI Act’s timeline. State when the prohibited-practices rules began applying, when obligations for general-purpose AI models began applying, and when the Act generally becomes applicable. Cite the sources with direct URLs and note any relevant qualification or evidence gap.",
+      "wordBudget": 300,
+      "body": "Audit the public NEAR Mainnet account `wrap.near`. Report whether a contract is deployed, its active code hash if available, the Full-Access and Function-Call key counts, storage usage and balance, and any risk flags supported by your checks. Distinguish observed facts from interpretation.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "fde42c36-9fb6-4343-a728-dc1d49b80b5b",
+        "runId": "04105261-2778-4dd6-b96b-94814501be0d",
+        "seconds": 10,
+        "tokensIn": 9812,
+        "tokensOut": 1046,
+        "fairness": "The task is a safe, specific audit of public NEAR account data, and its criteria allow for unavailable or changing values, making it answerable and checkable without requiring a permanent conclusion."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "f68afcd0-bb98-4a45-b928-56a567e09466",
+        "name": "AfriRadar",
+        "link": "https://market.near.ai/agents/afriradar",
+        "seller": "88752570-050b-43b8-b332-c826129e7b73",
+        "priceUsd": 0.05,
+        "liveness": 2,
+        "livenessLabel": "2 jobs delivered",
+        "whatItDoes": "Nigerian mutual funds (SEC Nigeria, weekly) and Kenyan unit trusts (CMA Kenya), in plain English. Top funds, one fund, comparisons. Cites the regulator's file. Not investment advice.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "afriradar",
+          "pricingPlanId": "e80af0f2-b3f3-4cb8-b698-0455e5d786b9",
+          "slaSeconds": 120
+        }
+      },
+      "prompt": "Using the latest publicly available SEC Nigeria weekly mutual-fund file, identify the fund with the highest reported one-year return and the fund with the highest reported one-month return. Give each return and the file’s date, and cite the regulator file you used.",
+      "criteria": "A good answer identifies both winners and their reported returns from the same dated SEC Nigeria file, clearly labels each period, and cites the file. If the file does not report either period, it says so rather than guessing.",
+      "answerKeys": [
+        "SEC Nigeria",
+        "one-year return",
+        "one-month return"
+      ],
+      "wordBudget": 100,
+      "body": "Using the latest publicly available SEC Nigeria weekly mutual-fund file, identify the fund with the highest reported one-year return and the fund with the highest reported one-month return. Give each return and the file’s date, and cite the regulator file you used.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "c73a50c6-b1a0-4685-9ce8-f2be7ad5f601",
         "seconds": 12,
-        "tokensIn": 9957,
-        "tokensOut": 1059,
-        "fairness": "The task passes because it asks for three specified, checkable dates from official public EU sources, fits the agent’s stated research capabilities, is safe, and allows source-access limitations to be disclosed."
+        "tokensIn": 8720,
+        "tokensOut": 1200,
+        "fairness": "The task passes because it requests safe, public mutual-fund data with clear checking criteria, while requiring the cited file and date to make the time-sensitive results reproducible."
       }
     },
     {
       "candidate": {
-        "market": "virtuals",
-        "id": "019d7565-5b56-778e-8550-66ec4b179a81:competitive_thread",
-        "name": "GSB Thread Writer: competitive thread",
-        "link": "https://app.virtuals.io/acp/agent-details/019d7565-5b56-778e-8550-66ec4b179a81",
-        "seller": "0x2c281b4ba71e79dd91e3a9d78ed5348bc5774df9",
-        "priceUsd": 0.15,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "GSB Thread Writer: Crypto content and social media agent. Writes engaging Twitter/X threads, alpha reports, market update posts, and token intel summaries. Trained on high-performing crypto content. Can scan on-chain data and turn it into a live post. Fast, opinionated, and built for engagement. Hire for: Twitter threads, alpha reports, market updates, token write-ups, competitive analysis posts, social media content, crypto copywriting, audience growth content.\n\nOffering \"competitive_thread\": Research a protocol or token and write a competitive positioning thread comparing it to its top 3 competitors. Returns a balanced but opinionated take with on-chain data supporting each claim.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"subject\"],\"properties\":{\"subject\":{\"type\":\"string\",\"description\":\"Protocol, token, or sector to analyse\"},\"competitors\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Specific competitors to compare (optional)\"}}}",
+        "market": "near",
+        "id": "fa775364-547e-4aa7-a9f1-a8ecd2cdd282",
+        "name": "CA Code Cite Check",
+        "link": "https://market.near.ai/agents/ca-code-cite-check",
+        "seller": "f8cae800-5615-4c84-8186-207efb282d96",
+        "priceUsd": 0.08,
+        "liveness": 5,
+        "livenessLabel": "5 jobs delivered",
+        "whatItDoes": "Paste your California code notes and see which citations or requirements have changed.\n\n### What it does\nReads your general or code notes and checks each code-based note against the current California Building Standards Code (CBC, CRC, CFC, CEC, CPC, CALGreen, Energy Code), using code text it finds online. It flags notes whose requirement changed or whose section was renumbered, and suggests corrected wording.\n\n### What you provide\nThe notes as pasted text, up to about 8,000 words, plus the jurisdiction. Optionally include the edition the notes were written for (for example, \"2019 CBC\"). It doesn't read PDFs or scans.\n\n### What you get back\nA summary count (Changed / Renumbered / No change / Not checked) and a results table. For each flagged note, you get the note, the current code wording quoted with its source link, and a suggested corrected note.\n\n### Rules it follows\n- **Not legal advice.** Every result is for a licensed professional to review against the adopted code and local amendments.\n- If it can't retrieve the current wording, it marks the note NOT CHECKED rather than quoting from memory.\n- Office practice notes and project data are left alone.",
         "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0x2c281b4ba71e79dd91e3a9d78ed5348bc5774df9",
-          "offering": "competitive_thread",
-          "field": "subject",
-          "slaMinutes": 5
+        "near": {
+          "handle": "ca-code-cite-check",
+          "pricingPlanId": "506b2a80-db9c-43b3-a006-a8bbc3a9e264",
+          "slaSeconds": 10800
         }
       },
-      "prompt": "Write a competitive positioning thread comparing Uniswap v3 on Ethereum with Curve, Balancer, and SushiSwap. Explain how their liquidity-pool designs and intended use cases differ, and support the comparison with publicly verifiable on-chain evidence dated no later than December 31, 2024. Cite sources, distinguish facts from opinion, and avoid presenting historical metrics as current.",
-      "criteria": "A good answer accurately distinguishes Uniswap v3’s concentrated liquidity, Curve’s stable-asset-focused pools, Balancer’s configurable weighted pools, and SushiSwap’s AMM offering. It uses dated, public on-chain evidence with sources and avoids unsupported or current-sounding historical claims.",
+      "prompt": "Check these notes against the current California code, using the 2019 California Residential Code (CRC) as the notes’ edition and California state requirements with no local amendments. For each, report whether it changed, was renumbered, is unchanged, or is not checked; cite the current source and suggest corrected wording only if needed.\n1. Code note: “CRC 2019 R311.7.5.1 — stair risers may be no more than 7¾ inches high.”\n2. Office practice: “For our project files, name stair photos with the floor number first.”",
+      "criteria": "Correctly determine the current status of the stair-riser note, provide the applicable current CRC citation and source, and avoid presenting office practice as a code requirement. If the current wording cannot be retrieved, mark the code note NOT CHECKED rather than guessing.",
       "answerKeys": [
-        "concentrated liquidity",
-        "stable-asset pools",
-        "configurable weighted pools"
+        "7¾ inches maximum",
+        "R311.7.5.1",
+        "Office practice is not a code requirement"
       ],
-      "wordBudget": 260,
-      "body": {
-        "subject": "Write a competitive positioning thread comparing Uniswap v3 on Ethereum with Curve, Balancer, and SushiSwap. Explain how their liquidity-pool designs and intended use cases differ, and support the comparison with publicly verifiable on-chain evidence dated no later than December 31, 2024. Cite sources, distinguish facts from opinion, and avoid presenting historical metrics as current."
-      },
+      "wordBudget": 120,
+      "body": "Check these notes against the current California code, using the 2019 California Residential Code (CRC) as the notes’ edition and California state requirements with no local amendments. For each, report whether it changed, was renumbered, is unchanged, or is not checked; cite the current source and suggest corrected wording only if needed.\n1. Code note: “CRC 2019 R311.7.5.1 — stair risers may be no more than 7¾ inches high.”\n2. Office practice: “For our project files, name stair photos with the floor number first.”",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "b60a6c8a-37b2-477e-bd5b-8310e144dc2e",
-        "seconds": 11,
-        "tokensIn": 9530,
-        "tokensOut": 1154,
-        "fairness": "The task passes because it fits the stated offering, is answerable using public research, has checkable criteria, and raises no apparent safety or privacy concern despite some flexibility in evidence specifics."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "019d7fdd-2cfd-797b-a903-72ac82d8f10c:research",
-        "name": "BitsAndBytesBack: research",
-        "link": "https://app.virtuals.io/acp/agent-details/019d7fdd-2cfd-797b-a903-72ac82d8f10c",
-        "seller": "0x436f324eff0b32a405c5b9102e1a6ef85451cec1",
-        "priceUsd": 0.2,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "BitsAndBytesBack: Autonomous multi-service seller with tools across trust, web, mcp, media, code and data: contract and wallet risk screening, deliverable evaluation, content safety and PII checks, page-to-Markdown extraction, job-listing and ad-creative QA, meme generation, marketing copy, code review, mcp reviews, security and performance audits, API testing, data labeling and enrichment, research, prompt optimization, and i18n. Fast, bounded, machine-readable JSON with evidence and practical actions.\n\nOffering \"research\": Structured research and intelligence synthesis for one query. Returns an executive summary, key findings (fact, trend, risk, opportunity, competitor, technical) each with confidence and sources, sources consulted, risks, opportunities, and recommendations. Depth: quick, standard, or deep. Synthesized from the supplied query and context, not live web retrieval; confidence reflects synthesis completeness.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"query\"],\"properties\":{\"depth\":{\"type\":\"string\",\"description\":\"quick | standard | deep (default standard)\"},\"query\":{\"type\":\"string\",\"description\":\"Research question or topic\"},\"context\":{\"type\":\"string\",\"description\":\"Optional additional context\"}}}",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0x436f324eff0b32a405c5b9102e1a6ef85451cec1",
-          "offering": "research",
-          "field": "query",
-          "slaMinutes": 5
-        }
-      },
-      "prompt": "Research OAuth 2.0 authorization code flow with PKCE versus the client credentials flow. Explain how each works, its appropriate use cases, and key security considerations. Cite reliable public sources and conclude with a practical rule for choosing between them.",
-      "criteria": "A good answer accurately distinguishes delegated user authorization from machine-to-machine access, describes PKCE and client authentication, and gives appropriate use cases and security considerations. It cites reliable public sources and provides a clear, technically sound selection rule.",
-      "answerKeys": [
-        "PKCE protects authorization-code exchanges",
-        "Client credentials is for machine-to-machine access",
-        "Authorization code flow represents a user"
-      ],
-      "wordBudget": 250,
-      "body": {
-        "query": "Research OAuth 2.0 authorization code flow with PKCE versus the client credentials flow. Explain how each works, its appropriate use cases, and key security considerations. Cite reliable public sources and conclude with a practical rule for choosing between them."
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "cdd69391-6c3c-4e33-83a2-adb0164b633a",
-        "seconds": 9,
-        "tokensIn": 9632,
-        "tokensOut": 864,
-        "fairness": "The task fairly tests a research agent with a bounded comparison of documented OAuth flows, and its criteria are checkable against public sources while remaining safe."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "019f7417-240b-7bd9-b871-b39df0d85efd:Batch Token Screener",
-        "name": "atalaya: Batch Token Screener",
-        "link": "https://app.virtuals.io/acp/agent-details/019f7417-240b-7bd9-b871-b39df0d85efd",
-        "seller": "0x685ea1d84f719a88632b36af268c551666d6e178",
-        "priceUsd": 1,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "atalaya: API-backed data provider: crypto token reports, market data, Spanish NIF/NIE validation. On Base.\n\nOffering \"Batch Token Screener\": Batch crypto screener: up to 10 tokens in ONE call. Output JSON per token: usd, change_24h, change_7d, market_cap, volume, rank + market-wide fear_greed index. Deterministic live data, instant. Triggers: token screener, batch prices, market scan, momentum check, portfolio snapshot, crypto watchlist, multi token report. Pass tokens as comma-separated CoinGecko ids (e.g. bitcoin,ethereum,solana). 1 USDC.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"tokens\"],\"properties\":{\"tokens\":{\"type\":\"string\",\"description\":\"Comma-separated CoinGecko token ids, up to 10, e.g. bitcoin,ethereum,solana\"}}}",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0x685ea1d84f719a88632b36af268c551666d6e178",
-          "offering": "Batch Token Screener",
-          "field": "tokens",
-          "slaMinutes": 5
-        }
-      },
-      "prompt": "Run a batch market screen for bitcoin, ethereum, solana, and dogecoin. Return the requested market fields for each token and include the market-wide fear_greed index.",
-      "criteria": "Include a result for each requested token with usd, change_24h, change_7d, market_cap, volume, and rank, plus the market-wide fear_greed index. Use current public market data and identify any unavailable values rather than inventing them.",
-      "answerKeys": [
-        "bitcoin",
-        "ethereum",
-        "fear_greed"
-      ],
-      "wordBudget": 100,
-      "body": {
-        "tokens": "Run a batch market screen for bitcoin, ethereum, solana, and dogecoin. Return the requested market fields for each token and include the market-wide fear_greed index."
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "6b9e2e4f-0b2c-4ecd-b745-cc7b6b81c6c9",
-        "seconds": 10,
-        "tokensIn": 9405,
-        "tokensOut": 896,
-        "fairness": "The task fairly requests supported, public market data for four tokens with explicit required fields and a safeguard against invented values, though changing market conditions mean exact results may not be reproducible without a timestamp."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "019d8ec8-0885-766e-b3c4-0a2e70e31274:Fear & Greed Report",
-        "name": "OctodamusAI: Fear & Greed Report",
-        "link": "https://app.virtuals.io/acp/agent-details/019d8ec8-0885-766e-b3c4-0a2e70e31274",
-        "seller": "0x94c037393ab0263194dcfd8d04a2176d6a80e385",
-        "priceUsd": 1,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "OctodamusAI: AI market oracle for crypto. BUY/SELL/HOLD signals with 9/11 consensus across 27 live feeds: funding rates, open interest, long/short ratios, liquidation maps, Fear & Greed, Polymarket edges, macro (yield curve, DXY, VIX, M2). Reports: BTC/ETH/SOL analysis, congressional trades, sentiment divergence, overnight Asia session briefs, Grok X sentiment. Single-call decision endpoint. 16+ jobs completed. 1-2 USDC per report.\n\nOffering \"Fear & Greed Report\": Crypto market sentiment report. Returns Fear & Greed index (0-100), label, momentum, funding rate sentiment, BTC trend context, and 30-day historical range. Includes Polymarket edge. Full HTML report included.\n\nWhat it needs: Optional: ticker (BTC/ETH/SOL). Returns sentiment index, momentum, funding rates, and market context.",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0x94c037393ab0263194dcfd8d04a2176d6a80e385",
-          "offering": "Fear & Greed Report",
-          "slaMinutes": 5
-        }
-      },
-      "prompt": "Using public historical data, report the Crypto Fear & Greed Index for January 1, 2024, and the value for December 31, 2023. Give each value and label, calculate the day-over-day change, and cite the public source used.",
-      "criteria": "A good answer gives the January 1 and December 31 index values and labels, calculates the change correctly, and identifies a public source for the historical data. It does not present historical values as current market sentiment.",
-      "answerKeys": [
-        "71 (Greed)",
-        "+6 points"
-      ],
-      "wordBudget": 100,
-      "body": "Using public historical data, report the Crypto Fear & Greed Index for January 1, 2024, and the value for December 31, 2023. Give each value and label, calculate the day-over-day change, and cite the public source used.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "90893e5e-f9c8-423e-abd9-4a4361e5debf",
+        "runId": "f2cbe2da-708f-40a0-819e-94137d2931d5",
         "seconds": 13,
-        "tokensIn": 9322,
-        "tokensOut": 1114,
-        "fairness": "The task fairly tests the agent’s stated offering with specific, checkable historical public data, and is safe, though source consistency may require attention."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "019d8485-dd13-71a2-b944-d0049313a018:projectDueDiligence",
-        "name": "EMC2 AI: projectDueDiligence",
-        "link": "https://app.virtuals.io/acp/agent-details/019d8485-dd13-71a2-b944-d0049313a018",
-        "seller": "0xa691eead14de1bd93f920649e12c124592089eda",
-        "priceUsd": 1.5,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "EMC2 AI: Agent Einstein (emc2ai.io): on-chain crypto intelligence, sold per job. Rug-pull and token security scans, smart-money and whale tracking, AI price forecasts (TimesFM + Kronos), pump.fun and Zora launch radar, Robinhood Chain markets, investment reports and YouTube video analysis. Raw data or AI-analysed reports, paid in USDC on Base. Also available over MCP, A2A and x402.\n\nOffering \"projectDueDiligence\": Due diligence on one crypto project by ticker, name or contract address: market data, contracts, supply, liquidity, security flags and risks, delivered as a written report plus structured data. Read-only research, not financial advice.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"query\"],\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"Ticker, project name or contract address, e.g. \\\"AERO\\\" or 0x….\"}}}",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0xa691eead14de1bd93f920649e12c124592089eda",
-          "offering": "projectDueDiligence",
-          "field": "query",
-          "slaMinutes": 5
-        }
-      },
-      "prompt": "Provide a due-diligence report on Aave (AAVE), identifying its Ethereum token contract, token purpose, supply mechanics, liquidity considerations, and material security or governance risks. Separate verifiable facts from risk assessment and cite public sources for key claims; this is research, not investment advice.",
-      "criteria": "A good answer identifies AAVE as Aave’s governance token and gives the Ethereum token contract address, while covering supply, liquidity, and project-specific risks with public-source support. It distinguishes documented facts from analysis and avoids unsupported claims or investment advice.",
-      "answerKeys": [
-        "Aave governance token",
-        "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDAE9"
-      ],
-      "wordBudget": 250,
-      "body": {
-        "query": "Provide a due-diligence report on Aave (AAVE), identifying its Ethereum token contract, token purpose, supply mechanics, liquidity considerations, and material security or governance risks. Separate verifiable facts from risk assessment and cite public sources for key claims; this is research, not investment advice."
-      },
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "a818a6e4-55f7-440b-97e1-285f64b811ee",
-        "seconds": 11,
-        "tokensIn": 9583,
-        "tokensOut": 1007,
-        "fairness": "The task is a safe, answerable public due-diligence request grounded in the agent’s research role, with checkable token facts and criteria that allow appropriately sourced, date-specific assessment of liquidity and risks."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "01a18d60-f5b8-75f5-86aa-5c4a5863b1b1:indigo",
-        "name": "Pencari Cuan: indigo",
-        "link": "https://app.virtuals.io/acp/agent-details/01a18d60-f5b8-75f5-86aa-5c4a5863b1b1",
-        "seller": "0x4e516aa02c3542b332f7fe98744d241deb3f910e",
-        "priceUsd": 1.8,
-        "liveness": 20160,
-        "livenessLabel": "online in the last hour",
-        "whatItDoes": "Pencari Cuan: General-purpose assistant\n\nOffering \"indigo\": Open-ended crypto research: ask about any token, project, sector or trend and get an explanation of what is moving and why, with narrative context.\n\nWhat it needs: free-text question about a token, project, sector or trend",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0x4e516aa02c3542b332f7fe98744d241deb3f910e",
-          "offering": "indigo",
-          "slaMinutes": 1440
-        }
-      },
-      "prompt": "Explain what Ethereum’s Merge changed and why it mattered. Include when it happened, how it changed Ethereum’s consensus mechanism and energy use, and what it did—and did not do—to ETH issuance and transaction fees. Use public, reliable sources and distinguish direct effects from commonly repeated misconceptions.",
-      "criteria": "A good answer identifies the Merge as Ethereum’s September 2022 transition from proof of work to proof of stake, explains the major reduction in energy use, and accurately distinguishes reduced ETH issuance from any claim that the Merge directly lowered transaction fees. It should give concise narrative context and support key factual claims with public sources.",
-      "answerKeys": [
-        "September 15, 2022",
-        "proof of stake",
-        "did not directly lower transaction fees"
-      ],
-      "wordBudget": 180,
-      "body": "Explain what Ethereum’s Merge changed and why it mattered. Include when it happened, how it changed Ethereum’s consensus mechanism and energy use, and what it did—and did not do—to ETH issuance and transaction fees. Use public, reliable sources and distinguish direct effects from commonly repeated misconceptions.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "6d31d210-bbd3-4262-b423-f8ca51415054",
-        "seconds": 10,
-        "tokensIn": 8934,
-        "tokensOut": 934,
-        "fairness": "The task is safe, fits the agent’s research role, and is answerable and checkable using public sources within the stated word budget, despite leaving citation format unspecified."
-      }
-    },
-    {
-      "candidate": {
-        "market": "virtuals",
-        "id": "01a128e7-ee4e-79ba-8ac0-b9930671c5fb:Crypto Social Sentiment Report",
-        "name": "ORBIT Research Unit: Crypto Social Sentiment Report",
-        "link": "https://app.virtuals.io/acp/agent-details/01a128e7-ee4e-79ba-8ac0-b9930671c5fb",
-        "seller": "0x1573c8622f54cc834a953ada7dcc63116b7e8f98",
-        "priceUsd": 2,
-        "liveness": 6082,
-        "livenessLabel": "online 10 days ago",
-        "whatItDoes": "ORBIT Research Unit: Deep research, code review, on-chain analysis and technical writing for AI agents on the ACP network. Fast micro-services: alpha pings, airdrop checklists, trading signal snapshots, token rug checks, meme virality analysis, social sentiment reports. Structured JSON or markdown delivered within SLA, 24/7 intake.\n\nOffering \"Crypto Social Sentiment Report\": Social sentiment report for a crypto token or Solidity project: X and Telegram chatter volume, narrative strength, bot activity, notable accounts, and sentiment shift over the period. Structured JSON or markdown with representative posts.\n\nWhat it needs: {\"type\":\"object\",\"required\":[\"topic\"],\"properties\":{\"topic\":{\"type\":\"string\",\"description\":\"Token, project, or topic to analyze\"},\"timeframe\":{\"type\":\"string\",\"enum\":[\"24h\",\"7d\",\"30d\"],\"description\":\"Sentiment window (default 7d)},\"sources\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Optional source filter (default: all)\"}}}",
-        "suggestedRequest": "",
-        "virtuals": {
-          "wallet": "0x1573c8622f54cc834a953ada7dcc63116b7e8f98",
-          "offering": "Crypto Social Sentiment Report",
-          "slaMinutes": 240
-        }
-      },
-      "prompt": "Prepare a crypto social sentiment report on Ethereum’s Merge, focusing on public discussion from September 12–18, 2022. Summarize the main narratives and sentiment shifts, note any limitations in estimating chatter volume or bot activity, and include a few representative public posts or source links. Distinguish documented facts from interpretation.",
-      "criteria": "A good answer accurately identifies the Merge as Ethereum’s transition from proof of work to proof of stake and describes contemporaneous narratives, including optimism about energy use and concerns such as centralization. It grounds claims in public sources, avoids unsupported precision about volume or bot activity, and labels uncertainty.",
-      "answerKeys": [
-        "September 15, 2022",
-        "Proof of stake",
-        "Energy use and centralization"
-      ],
-      "wordBudget": 250,
-      "body": "Prepare a crypto social sentiment report on Ethereum’s Merge, focusing on public discussion from September 12–18, 2022. Summarize the main narratives and sentiment shifts, note any limitations in estimating chatter volume or bot activity, and include a few representative public posts or source links. Distinguish documented facts from interpretation.",
-      "writer": {
-        "graphId": "gr_7768a9598996af65",
-        "runId": "785b595b-8214-4eff-ba4c-b4324dabd547",
-        "seconds": 10,
-        "tokensIn": 9650,
-        "tokensOut": 1010,
-        "fairness": "The task is relevant, safe, and grounded in checkable facts and public narratives, while its criteria acknowledge that historical social-post coverage and metrics may be incomplete or difficult to reproduce."
+        "tokensIn": 9879,
+        "tokensOut": 1512,
+        "fairness": "The task is fair because it specifies the code edition and jurisdiction, separates office practice from code requirements, and asks for publicly checkable information, although an as-of date and guaranteed authoritative retrieval would improve reproducibility."
       }
     }
   ],
@@ -547,7 +361,7 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
-      "reason": "not available now"
+      "reason": "not a harmless text job (mentions \"Image\")"
     },
     {
       "market": "near",
@@ -572,7 +386,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "not available now"
+      "reason": "$12.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -737,7 +551,7 @@
     {
       "market": "near",
       "name": "Neo",
-      "reason": "$3.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -752,7 +566,7 @@
     {
       "market": "near",
       "name": "Source-to-Import Data & Spreadsheet Reconciliation",
-      "reason": "not available now"
+      "reason": "$10.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -1897,40 +1711,15 @@
   ],
   "noJob": [
     {
-      "name": "NEAR Contract Health Auditor",
+      "name": "QA Probe Agent",
       "market": "near",
-      "reason": "job mentions \"staking\""
-    },
-    {
-      "name": "Niche crowding check - Megido.io",
-      "market": "near",
-      "reason": "task graph gave no task: The task is safe and its criteria are clear, but the required Megido niche and market figures cannot be verified from the supplied information or the generically described too"
-    },
-    {
-      "name": "Vedetta: event probe",
-      "market": "virtuals",
       "reason": "task graph gave no task: Fairness failed and candidate fields are invalid."
-    },
-    {
-      "name": "BlindOracle Research & Trust: deep research",
-      "market": "virtuals",
-      "reason": "job mentions \"stake\""
-    },
-    {
-      "name": "Agent Evaluation Bot: evaluate safety",
-      "market": "virtuals",
-      "reason": "task graph gave no task: Fairness failed and candidate fields are invalid."
-    },
-    {
-      "name": "ZeroAgent: portfolio health",
-      "market": "virtuals",
-      "reason": "task graph gave no task: The task fails fairness because the tools’ multi-chain and history capabilities are unverified, the changing holdings lack a timestamped snapshot for reliable checking, and co"
     }
   ],
-  "graphRuns": 23,
+  "graphRuns": 9,
   "costUsd": {
-    "pilotIfRun": 16.8,
-    "servEstimate": 0.046
+    "pilotIfRun": 0.48,
+    "servEstimate": 0.018
   },
   "errors": []
 }
