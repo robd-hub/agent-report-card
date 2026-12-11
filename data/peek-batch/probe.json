@@ -48,7 +48,7 @@
   "open": true,
   "tools": 43,
   "readOnly": 18,
-  "ms": 1197
+  "ms": 1360
  },
  {
   "name": "ai.reachkit/reachkit",
@@ -64,7 +64,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 589
+  "ms": 619
  },
  {
   "name": "kr.xdata/xboss-mcp",
@@ -87,7 +87,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 2410
+  "ms": 3242
  },
  {
   "name": "com.vramglass/mcp",
@@ -138,7 +138,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 511
+  "ms": 781
  },
  {
   "name": "com.filetosheet/filetosheet",
@@ -147,7 +147,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 4421
+  "ms": 2189
  },
  {
   "name": "com.davisvillelabs.filedproof/filedproof",
@@ -170,7 +170,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1450
+  "ms": 1397
  },
  {
   "name": "io.robopunter/robopunter",
@@ -186,7 +186,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 737
+  "ms": 1115
  },
  {
   "name": "site.rudko/vertebrolog",
@@ -195,7 +195,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 1424
+  "ms": 1425
  },
  {
   "name": "io.llmexpert/transcription",
@@ -204,7 +204,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 11,
-  "ms": 742
+  "ms": 403
  },
  {
   "name": "com.totulegal/website",
@@ -213,7 +213,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 550
+  "ms": 759
  },
  {
   "name": "uk.datalicense/dataset-licence",
@@ -222,7 +222,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 342
+  "ms": 251
  },
  {
   "name": "ai.duami/intent-exchange",
@@ -231,7 +231,7 @@
   "open": true,
   "tools": 80,
   "readOnly": 59,
-  "ms": 760
+  "ms": 934
  },
  {
   "name": "com.chinahue/docs",
@@ -240,7 +240,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 330
+  "ms": 362
  },
  {
   "name": "net.stealth/mcp",
@@ -249,7 +249,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 676
+  "ms": 441
  },
  {
   "name": "net.chatinbox/chatinbox",
@@ -265,7 +265,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 666
+  "ms": 645
  },
  {
   "name": "com.specialtytokens/agents",
@@ -274,7 +274,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 8,
-  "ms": 566
+  "ms": 759
  },
  {
   "name": "com.dercora/dercora",
@@ -283,7 +283,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 490
+  "ms": 364
  },
  {
   "name": "com.bonnietalker/bonnie-talker",
@@ -292,7 +292,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 881
+  "ms": 1332
  },
  {
   "name": "legal.klaro/document-explainer",
@@ -301,7 +301,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1411
+  "ms": 1598
  },
  {
   "name": "com.tripperoni/tripperoni",
@@ -317,7 +317,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 5,
-  "ms": 799
+  "ms": 1361
  },
  {
   "name": "com.anibg/backgrounds",
@@ -326,7 +326,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 621
+  "ms": 1193
  },
  {
   "name": "fr.juan-branco/branco",
@@ -370,7 +370,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 482
+  "ms": 476
  },
  {
   "name": "com.tabgecko/tabgecko",
@@ -379,7 +379,7 @@
   "open": true,
   "tools": 200,
   "readOnly": 95,
-  "ms": 2055
+  "ms": 1663
  },
  {
   "name": "com.regaffairsai/regaffairs",
@@ -388,7 +388,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 2090
+  "ms": 2256
  },
  {
   "name": "in.osnt/mcp",
@@ -397,7 +397,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1296
+  "ms": 1322
  },
  {
   "name": "eu.eufia/control-horario",
@@ -448,7 +448,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 13,
-  "ms": 844
+  "ms": 828
  },
  {
   "name": "com.subscriptionflow/mcp",
@@ -457,7 +457,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 645
+  "ms": 502
  },
  {
   "name": "ru.alfaginecolog/clinic",
@@ -466,7 +466,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 2193
+  "ms": 2376
  },
  {
   "name": "com.cheap409a/site",
@@ -475,7 +475,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 2214
+  "ms": 1498
  },
  {
   "name": "app.countlink/countdown",
@@ -484,7 +484,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 475
+  "ms": 392
  },
  {
   "name": "com.fillmybracket/fill-my-bracket",
@@ -493,7 +493,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 439
+  "ms": 397
  },
  {
   "name": "io.chessar/chessar",
@@ -502,7 +502,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 18,
-  "ms": 781
+  "ms": 999
  },
  {
   "name": "ai.meeting/memo-mcp",
@@ -525,7 +525,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 10,
-  "ms": 1387
+  "ms": 1322
  },
  {
   "name": "com.scento/perfume-api",
@@ -534,7 +534,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1157
+  "ms": 1051
  },
  {
   "name": "com.voiceassistants/voice-gateway",
@@ -543,7 +543,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 771
+  "ms": 502
  },
  {
   "name": "dev.rithub/rithub",
@@ -559,7 +559,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 2012
+  "ms": 1091
  },
  {
   "name": "app.with-mcp/with-mcp",
@@ -582,7 +582,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 7,
-  "ms": 1004
+  "ms": 460
  },
  {
   "name": "io.tvpulse/tvpulse",
@@ -598,7 +598,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 212
+  "ms": 348
  },
  {
   "name": "com.usecarscout/mcp",
@@ -607,7 +607,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 7,
-  "ms": 410
+  "ms": 536
  },
  {
   "name": "com.bulliontradingllc/gold-silver",
@@ -616,7 +616,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 20,
-  "ms": 534
+  "ms": 471
  },
  {
   "name": "es.presidentedelacomunidad/agentes",
@@ -625,7 +625,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 578
+  "ms": 1062
  },
  {
   "name": "com.algeriacertify/verification-talent",
@@ -676,7 +676,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1049
+  "ms": 797
  },
  {
   "name": "com.valverideflow/flow",
@@ -692,7 +692,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 13,
-  "ms": 1556
+  "ms": 1199
  },
  {
   "name": "com.fanaura/journey",
@@ -708,7 +708,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 999
+  "ms": 811
  },
  {
   "name": "com.tractlinedata/tractline",
@@ -717,7 +717,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 445
+  "ms": 684
  },
  {
   "name": "me.uptake/uptake",
@@ -726,7 +726,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 10,
-  "ms": 1439
+  "ms": 1303
  },
  {
   "name": "app.uniscript/carousels",
@@ -770,7 +770,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 792
+  "ms": 916
  },
  {
   "name": "com.venturu/mcp-server",
@@ -779,7 +779,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 603
+  "ms": 686
  },
  {
   "name": "com.redes-ia/social-publisher",
@@ -795,7 +795,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 261
+  "ms": 373
  },
  {
   "name": "com.usexpatdesk/usexpatdesk",
@@ -804,7 +804,7 @@
   "open": true,
   "tools": 31,
   "readOnly": 31,
-  "ms": 1240
+  "ms": 629
  },
  {
   "name": "com.walkmyplan/walkmyplan",
@@ -827,7 +827,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1317
+  "ms": 799
  },
  {
   "name": "com.orbtown/orbtown",
@@ -836,7 +836,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 1751
+  "ms": 1746
  },
  {
   "name": "app.datasourcecorp/wholesale",
@@ -845,7 +845,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 712
+  "ms": 697
  },
  {
   "name": "com.vividemo/vividemo",
@@ -875,7 +875,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 688
+  "ms": 500
  },
  {
   "name": "com.getparceldata/parcels",
@@ -884,7 +884,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 912
+  "ms": 817
  },
  {
   "name": "com.thailandstayplan/thailand-stay-plan",
@@ -893,7 +893,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1592
+  "ms": 1545
  },
  {
   "name": "com.pikasim/pikasim",
@@ -902,7 +902,7 @@
   "open": true,
   "tools": 35,
   "readOnly": 22,
-  "ms": 1889
+  "ms": 1440
  },
  {
   "name": "ai.instantclips/instantclips",
@@ -911,7 +911,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 4,
-  "ms": 2079
+  "ms": 2220
  },
  {
   "name": "ca.grocerypulse/grocery-comparison",
@@ -920,7 +920,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 658
+  "ms": 888
  },
  {
   "name": "net.metatake/mcp",
@@ -929,7 +929,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1240
+  "ms": 1937
  },
  {
   "name": "com.sellanimationdatatoai/site",
@@ -938,7 +938,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1675
+  "ms": 1955
  },
  {
   "name": "com.popcorneditor/popcorn",
@@ -954,7 +954,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 4,
-  "ms": 1118
+  "ms": 1091
  },
  {
   "name": "com.enduring-labs/mason",
@@ -984,7 +984,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 2068
+  "ms": 1669
  },
  {
   "name": "com.tiamatcrypto.sweetai/agent-intel",
@@ -993,7 +993,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1978
+  "ms": 2210
  },
  {
   "name": "ro.neofort-biz.www/neofort-biz",
@@ -1002,7 +1002,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1342
+  "ms": 1062
  },
  {
   "name": "com.sellfoodmanufacturingdatatoai/site",
@@ -1011,7 +1011,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1818
+  "ms": 1503
  },
  {
   "name": "com.versusbrief/versusbrief",
@@ -1041,7 +1041,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 8,
-  "ms": 1405
+  "ms": 1182
  },
  {
   "name": "com.sredfinder/site",
@@ -1050,7 +1050,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 1663
+  "ms": 1768
  },
  {
   "name": "com.selltostate/mcp",
@@ -1059,7 +1059,7 @@
   "open": true,
   "tools": 30,
   "readOnly": 21,
-  "ms": 911
+  "ms": 841
  },
  {
   "name": "com.closefinch/closefinch",
@@ -1075,7 +1075,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 541
+  "ms": 421
  },
  {
   "name": "com.chironmemory/chiron",
@@ -1098,7 +1098,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 2168
+  "ms": 1395
  },
  {
   "name": "ai.trysalvo/salvo",
@@ -1121,7 +1121,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1415
+  "ms": 1091
  },
  {
   "name": "so.outstand/outstand",
@@ -1137,7 +1137,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 1024
+  "ms": 1086
  },
  {
   "name": "app.serastudio/sera-studio",
@@ -1160,7 +1160,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 14,
-  "ms": 1370
+  "ms": 1835
  },
  {
   "name": "com.therapybillai/therapybill",
@@ -1176,7 +1176,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 414
+  "ms": 477
  },
  {
   "name": "app.ganty/mcp-server",
@@ -1185,7 +1185,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 7,
-  "ms": 1155
+  "ms": 1234
  },
  {
   "name": "com.paisafinder/calculators",
@@ -1194,7 +1194,7 @@
   "open": true,
   "tools": 32,
   "readOnly": 32,
-  "ms": 227
+  "ms": 306
  },
  {
   "name": "com.cryptoamlpolicy/site",
@@ -1203,7 +1203,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 2612
+  "ms": 1803
  },
  {
   "name": "com.rapvideoai/rapvideoai",
@@ -1212,7 +1212,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 7,
-  "ms": 287
+  "ms": 741
  },
  {
   "name": "com.reliatic/asset-integrity",
@@ -1228,7 +1228,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 500
+  "ms": 375
  },
  {
   "name": "io.dazzer/dazzer",
@@ -1244,7 +1244,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 674
+  "ms": 787
  },
  {
   "name": "com.obentoapp/obento",
@@ -1267,7 +1267,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 1429
+  "ms": 1647
  },
  {
   "name": "it.trovastorage/trovastorage",
@@ -1276,7 +1276,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 2646
+  "ms": 1668
  },
  {
   "name": "com.complianceautomator/public-mcp",
@@ -1285,7 +1285,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 723
+  "ms": 758
  },
  {
   "name": "com.lockally/email",
@@ -1315,7 +1315,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 1535
+  "ms": 1144
  },
  {
   "name": "ai.promptsharp/promptsharp",
@@ -1324,7 +1324,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 431
+  "ms": 513
  },
  {
   "name": "space.thequant/research-corpus",
@@ -1340,7 +1340,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1423
+  "ms": 509
  },
  {
   "name": "com.commandersolver/levin",
@@ -1349,7 +1349,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1157
+  "ms": 692
  },
  {
   "name": "nl.constaterendedat/raadsinformatie",
@@ -1358,7 +1358,7 @@
   "open": true,
   "tools": 19,
   "readOnly": 19,
-  "ms": 3525
+  "ms": 3341
  },
  {
   "name": "de.dienstleistungen24/dienstleistungen24",
@@ -1367,7 +1367,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1985
+  "ms": 1890
  },
  {
   "name": "com.libertymundo/connector",
@@ -1376,7 +1376,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 979
+  "ms": 1400
  },
  {
   "name": "com.keyboardino/keyboardino-com",
@@ -1385,7 +1385,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 658
+  "ms": 913
  },
  {
   "name": "ad.getle/leads",
@@ -1394,7 +1394,7 @@
   "open": true,
   "tools": 35,
   "readOnly": 25,
-  "ms": 785
+  "ms": 1076
  },
  {
   "name": "au.publicdata/mcp",
@@ -1403,7 +1403,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 568
+  "ms": 727
  },
  {
   "name": "com.ad-o-matic/adomatic",
@@ -1412,7 +1412,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 2042
+  "ms": 1367
  },
  {
   "name": "com.uicapsule/components",
@@ -1421,7 +1421,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 3,
-  "ms": 842
+  "ms": 876
  },
  {
   "name": "sh.uploads/mcp",
@@ -1437,7 +1437,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 454
+  "ms": 365
  },
  {
   "name": "io.skillland/skillland",
@@ -1446,7 +1446,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 746
+  "ms": 989
  },
  {
   "name": "com.posthog/mcp",
@@ -1462,7 +1462,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 258
+  "ms": 405
  },
  {
   "name": "com.findestate/public-catalogs",
@@ -1471,7 +1471,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 15,
-  "ms": 1510
+  "ms": 1464
  },
  {
   "name": "si.divux/divux",
@@ -1480,7 +1480,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 19,
-  "ms": 1733
+  "ms": 1970
  },
  {
   "name": "net.18holes/fairway",
@@ -1489,7 +1489,7 @@
   "open": true,
   "tools": 26,
   "readOnly": 21,
-  "ms": 596
+  "ms": 723
  },
  {
   "name": "in.traveltailor/travel-tailor",
@@ -1498,7 +1498,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 890
+  "ms": 810
  },
  {
   "name": "com.knowngate/verify",
@@ -1507,7 +1507,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 1128
+  "ms": 1346
  },
  {
   "name": "com.urlbooth/mcp",
@@ -1523,7 +1523,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 10,
-  "ms": 540
+  "ms": 661
  },
  {
   "name": "ltd.perpetualsummer/coolours",
@@ -1532,7 +1532,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1090
+  "ms": 1532
  },
  {
   "name": "com.agent-observatory/agent-observatory",
@@ -1541,7 +1541,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 2,
-  "ms": 1912
+  "ms": 1355
  },
  {
   "name": "im.spear/spear",
@@ -1564,7 +1564,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 6,
-  "ms": 2439
+  "ms": 1285
  },
  {
   "name": "com.usdtpull/usdtpull",
@@ -1580,7 +1580,7 @@
   "open": true,
   "tools": 46,
   "readOnly": 44,
-  "ms": 2383
+  "ms": 2798
  },
  {
   "name": "com.scrollhound/scrollhound",
@@ -1596,7 +1596,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 10,
-  "ms": 1387
+  "ms": 2423
  },
  {
   "name": "com.bidbudai/estimating",
@@ -1605,7 +1605,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 439
+  "ms": 444
  },
  {
   "name": "com.nimtin/nimtin",
@@ -1621,7 +1621,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 2536
+  "ms": 2454
  },
  {
   "name": "studio.sevenfourone.api/company-signals",
@@ -1630,7 +1630,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 825
+  "ms": 576
  },
  {
   "name": "com.mawthoqpost/mawthoq-post",
@@ -1646,7 +1646,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 1945
+  "ms": 1526
  },
  {
   "name": "ai.nefesh/human-state",
@@ -1655,7 +1655,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 6,
-  "ms": 1014
+  "ms": 1105
  },
  {
   "name": "com.obeliskpoint/obelisk-point",
@@ -1678,7 +1678,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 2038
+  "ms": 2018
  },
  {
   "name": "dev.monito/monito",
@@ -1708,7 +1708,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 7,
-  "ms": 400
+  "ms": 638
  },
  {
   "name": "com.vestigee/family-records",
@@ -1717,7 +1717,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 967
+  "ms": 991
  },
  {
   "name": "finance.gourdes/agent-tools",
@@ -1726,7 +1726,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 842
+  "ms": 1005
  },
  {
   "name": "com.tritonium/tritonium",
@@ -1742,7 +1742,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1331
+  "ms": 896
  },
  {
   "name": "fyi.ground/ground",
@@ -1758,7 +1758,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 691
+  "ms": 1167
  },
  {
   "name": "chat.avva/catalog",
@@ -1767,7 +1767,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 772
+  "ms": 894
  },
  {
   "name": "de.plateaucandy/plateau-candy",
@@ -1776,7 +1776,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 1595
+  "ms": 1323
  },
  {
   "name": "tech.recoup-iq/uk-company-facts",
@@ -1785,7 +1785,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 10,
-  "ms": 1122
+  "ms": 1012
  },
  {
   "name": "com.metricdexguide/guides",
@@ -1794,7 +1794,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1144
+  "ms": 681
  },
  {
   "name": "com.7275/adwhiz",
@@ -1817,7 +1817,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 16,
-  "ms": 639
+  "ms": 2097
  },
  {
   "name": "ai.tuteliq/mcp",
@@ -1854,7 +1854,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 1563
+  "ms": 1442
  },
  {
   "name": "com.corehu/gpu-cloud",
@@ -1877,7 +1877,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1559
+  "ms": 1664
  },
  {
   "name": "info.henryknows/henryknows",
@@ -1886,7 +1886,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1530
+  "ms": 1027
  },
  {
   "name": "com.tityra/website",
@@ -1895,7 +1895,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 1158
+  "ms": 795
  },
  {
   "name": "dev.steel/mcp-server",
@@ -1911,7 +1911,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1052
+  "ms": 641
  },
  {
   "name": "com.devopness.mcp/server",
@@ -1927,7 +1927,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 894
+  "ms": 1019
  },
  {
   "name": "com.sellgameip/site",
@@ -1936,7 +1936,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1622
+  "ms": 919
  },
  {
   "name": "ai.lastmod/lastmod",
@@ -1952,7 +1952,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 12,
-  "ms": 1055
+  "ms": 646
  },
  {
   "name": "ca.whichlender/lenders",
@@ -1961,7 +1961,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1252
+  "ms": 1025
  },
  {
   "name": "ai.hono/era",
@@ -1977,7 +1977,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 19,
-  "ms": 613
+  "ms": 540
  },
  {
   "name": "io.stimulsoft/reports",
@@ -1993,7 +1993,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 351
+  "ms": 452
  },
  {
   "name": "fr.lybox/lybox",
@@ -2009,7 +2009,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 22,
-  "ms": 1570
+  "ms": 1449
  },
  {
   "name": "world.swampai/swamp",
@@ -2032,7 +2032,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 10,
-  "ms": 1114
+  "ms": 924
  },
  {
   "name": "com.flywingmen/wingmen",
@@ -2062,7 +2062,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 798
+  "ms": 914
  },
  {
   "name": "com.sellmydatacompany/site",
@@ -2071,7 +2071,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1516
+  "ms": 996
  },
  {
   "name": "net.teleprompt/teleprompter",
@@ -2080,7 +2080,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 571
+  "ms": 672
  },
  {
   "name": "de.pflasterlux/preisrechner",
@@ -2089,7 +2089,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1044
+  "ms": 1115
  },
  {
   "name": "app.mailstream/mailstream",
@@ -2105,7 +2105,7 @@
   "open": true,
   "tools": 126,
   "readOnly": 123,
-  "ms": 1502
+  "ms": 1326
  },
  {
   "name": "com.accountancyvaluation/site",
@@ -2114,7 +2114,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 2288
+  "ms": 1469
  },
  {
   "name": "app.letterly/mcp",
@@ -2130,7 +2130,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1344
+  "ms": 1501
  },
  {
   "name": "io.asktheswarm/asktheswarm",
@@ -2153,7 +2153,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 2413
+  "ms": 2286
  },
  {
   "name": "com.freesmallbiztools.api/tools",
@@ -2162,7 +2162,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 992
+  "ms": 576
  },
  {
   "name": "com.jobherder/job-search",
@@ -2178,7 +2178,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1176
+  "ms": 1848
  },
  {
   "name": "io.buyercue/buyercue",
@@ -2201,7 +2201,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1004
+  "ms": 2161
  },
  {
   "name": "online.withcadence/cadence",
@@ -2231,7 +2231,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 1293
+  "ms": 1557
  },
  {
   "name": "com.asiavirtualsolutions/indexer",
@@ -2240,7 +2240,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 6,
-  "ms": 368
+  "ms": 362
  },
  {
   "name": "com.priomate/priomate",
@@ -2256,7 +2256,7 @@
   "open": true,
   "tools": 19,
   "readOnly": 17,
-  "ms": 1412
+  "ms": 1231
  },
  {
   "name": "org.cashbackpro/cashbackpro",
@@ -2265,7 +2265,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1244
+  "ms": 1323
  },
  {
   "name": "com.domhaul/mcp",
@@ -2274,7 +2274,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1932
+  "ms": 2702
  },
  {
   "name": "app.skytools/skytools",
@@ -2283,7 +2283,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 820
+  "ms": 1082
  },
  {
   "name": "pl.qusnap/mcp",
@@ -2292,7 +2292,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 764
+  "ms": 444
  },
  {
   "name": "top.qiaiwan.www/douparse",
@@ -2301,7 +2301,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 2007
+  "ms": 1726
  },
  {
   "name": "com.bench47/bench47",
@@ -2317,7 +2317,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1200
+  "ms": 989
  },
  {
   "name": "io.customerdashboard/customerdashboard",
@@ -2326,7 +2326,7 @@
   "open": true,
   "tools": 42,
   "readOnly": 21,
-  "ms": 1292
+  "ms": 1333
  },
  {
   "name": "ai.edgevault/edgevault",
@@ -2335,7 +2335,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1492
+  "ms": 1369
  },
  {
   "name": "ai.justonce/memory",
@@ -2351,7 +2351,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 405
+  "ms": 562
  },
  {
   "name": "org.evebrief.oracle/risk-check",
@@ -2360,16 +2360,14 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1353
+  "ms": 1375
  },
  {
   "name": "dev.viberank/launch",
   "endpoint": "https://viberank.dev/mcp",
   "whatItDoes": "Publish your app on VibeRank, a free launch leaderboard, check rankings and search apps.",
-  "open": true,
-  "tools": 4,
-  "readOnly": 4,
-  "ms": 694
+  "open": false,
+  "why": "fetch failed"
  },
  {
   "name": "com.jakssem.www/jakssem",
@@ -2392,7 +2390,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 18,
-  "ms": 567
+  "ms": 502
  },
  {
   "name": "app.klappa/klappa",
@@ -2408,7 +2406,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 202
+  "ms": 420
  },
  {
   "name": "com.crownmerchantfinancial/life-insurance",
@@ -2417,7 +2415,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 3,
-  "ms": 2115
+  "ms": 856
  },
  {
   "name": "co.macrocyber/attack-surface",
@@ -2426,7 +2424,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 730
+  "ms": 724
  },
  {
   "name": "estate.bucklerfamily.cedwyn/archive",
@@ -2470,7 +2468,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 385
+  "ms": 583
  },
  {
   "name": "com.sellgameplaydatatoai/site",
@@ -2479,7 +2477,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1578
+  "ms": 1434
  },
  {
   "name": "com.dayschedule/mcp",
@@ -2495,7 +2493,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 295
+  "ms": 343
  },
  {
   "name": "io.blinkpdf/blinkpdf",
@@ -2511,7 +2509,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 8,
-  "ms": 315
+  "ms": 826
  },
  {
   "name": "ai.futureinfra/futureinfra",
@@ -2527,7 +2525,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 889
+  "ms": 996
  },
  {
   "name": "ai.aqta/seal",
@@ -2536,7 +2534,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 879
+  "ms": 988
  },
  {
   "name": "io.lexq/lexq",
@@ -2559,7 +2557,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1265
+  "ms": 1183
  },
  {
   "name": "life.dailyalignment/almanac",
@@ -2568,7 +2566,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 901
+  "ms": 866
  },
  {
   "name": "com.redocly/mcp",
@@ -2577,7 +2575,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1114
+  "ms": 990
  },
  {
   "name": "com.fielderusa/fielder",
@@ -2586,7 +2584,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 579
+  "ms": 587
  },
  {
   "name": "com.relentlessidentity/relentless-identity",
@@ -2609,7 +2607,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 2315
+  "ms": 1252
  },
  {
   "name": "help.agentpay/agentpay",
@@ -2618,7 +2616,7 @@
   "open": true,
   "tools": 49,
   "readOnly": 45,
-  "ms": 1149
+  "ms": 914
  },
  {
   "name": "com.kortexmantle/kortex",
@@ -2641,7 +2639,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 6,
-  "ms": 1236
+  "ms": 1278
  },
  {
   "name": "cz.racedepo/public",
@@ -2650,7 +2648,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 1199
+  "ms": 1142
  },
  {
   "name": "app.fantastic/fantastic",
@@ -2687,7 +2685,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 10,
-  "ms": 2922
+  "ms": 2435
  },
  {
   "name": "link.semaphore/semaphore",
@@ -2703,7 +2701,7 @@
   "open": true,
   "tools": 47,
   "readOnly": 47,
-  "ms": 850
+  "ms": 1427
  },
  {
   "name": "com.agencygrowth/agencygrowth",
@@ -2712,7 +2710,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 10,
-  "ms": 666
+  "ms": 804
  },
  {
   "name": "com.soleilpictures/clusters",
@@ -2728,7 +2726,7 @@
   "open": true,
   "tools": 28,
   "readOnly": 12,
-  "ms": 1133
+  "ms": 1180
  },
  {
   "name": "com.vaybel/mcp",
@@ -2744,7 +2742,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1691
+  "ms": 2071
  },
  {
   "name": "so.ixi/ixi",
@@ -2760,7 +2758,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 990
+  "ms": 673
  },
  {
   "name": "com.kaspalinks/kaspa-links",
@@ -2769,7 +2767,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1783
+  "ms": 1498
  },
  {
   "name": "io.flowcontent/mcp-server",
@@ -2806,7 +2804,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 1228
+  "ms": 1402
  },
  {
   "name": "ai.vetaid/vetaid",
@@ -2815,7 +2813,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 692
+  "ms": 605
  },
  {
   "name": "com.autoposti/autoposti",
@@ -2831,7 +2829,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 564
+  "ms": 679
  },
  {
   "name": "ai.agenticbooks/books",
@@ -2847,7 +2845,7 @@
   "open": true,
   "tools": 19,
   "readOnly": 18,
-  "ms": 1958
+  "ms": 2453
  },
  {
   "name": "com.rustydrewingchevroletbuickgmc.ai/dealership-inventory",
@@ -2856,7 +2854,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 10,
-  "ms": 779
+  "ms": 892
  },
  {
   "name": "markets.iamai/marketplace",
@@ -2865,7 +2863,7 @@
   "open": true,
   "tools": 30,
   "readOnly": 14,
-  "ms": 1197
+  "ms": 1134
  },
  {
   "name": "co.awsys/links",
@@ -2895,7 +2893,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1916
+  "ms": 1774
  },
  {
   "name": "ai.autonomad/travel",
@@ -2904,7 +2902,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 10,
-  "ms": 642
+  "ms": 989
  },
  {
   "name": "com.hotelshortlist/hotel-research",
@@ -2913,7 +2911,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 475
+  "ms": 527
  },
  {
   "name": "com.tryrico/rico",
@@ -2929,7 +2927,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1619
+  "ms": 1307
  },
  {
   "name": "com.poolcarecalculators/pool-care-calculators",
@@ -2938,7 +2936,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 990
+  "ms": 708
  },
  {
   "name": "co.clutch/mcp",
@@ -2947,7 +2945,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 702
+  "ms": 355
  },
  {
   "name": "nz.yardstock/nz-car-listings",
@@ -2956,7 +2954,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1847
+  "ms": 1688
  },
  {
   "name": "xyz.heisto/arena",
@@ -2986,7 +2984,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 1938
+  "ms": 1822
  },
  {
   "name": "ai.oceantoken/mcp",
@@ -3002,7 +3000,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 5235
+  "ms": 2725
  },
  {
   "name": "com.zeroclickz/zeroclickz",
@@ -3011,7 +3009,7 @@
   "open": true,
   "tools": 71,
   "readOnly": 47,
-  "ms": 2172
+  "ms": 2651
  },
  {
   "name": "com.aplayout/playout",
@@ -3034,7 +3032,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 514
+  "ms": 635
  },
  {
   "name": "shop.nagora/nagora",
@@ -3043,7 +3041,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 6,
-  "ms": 1208
+  "ms": 1125
  },
  {
   "name": "io.exactmatch.mcp/exact-match",
@@ -3066,7 +3064,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 6,
-  "ms": 3311
+  "ms": 2961
  },
  {
   "name": "ai.pcbgen/fastroute",
@@ -3075,7 +3073,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 6,
-  "ms": 411
+  "ms": 912
  },
  {
   "name": "io.localnord/localnord",
@@ -3091,7 +3089,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 2038
+  "ms": 1688
  },
  {
   "name": "com.showmrr/showmrr",
@@ -3100,7 +3098,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 235
+  "ms": 310
  },
  {
   "name": "com.caniape/caniape",
@@ -3109,7 +3107,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 549
+  "ms": 558
  },
  {
   "name": "com.projectvail/agent-assurance",
@@ -3125,7 +3123,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1232
+  "ms": 686
  },
  {
   "name": "com.istfin/mcp",
@@ -3141,7 +3139,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 412
+  "ms": 438
  },
  {
   "name": "com.warehousefilings/mcp",
@@ -3150,7 +3148,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 319
+  "ms": 409
  },
  {
   "name": "global.mycelium/emissions-database",
@@ -3166,7 +3164,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1001
+  "ms": 1064
  },
  {
   "name": "com.knownvehicle/site",
@@ -3175,7 +3173,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 9,
-  "ms": 1707
+  "ms": 1217
  },
  {
   "name": "org.ryujinlabs/mcp",
@@ -3184,7 +3182,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 4225
+  "ms": 3455
  },
  {
   "name": "dev.fhat/methods",
@@ -3193,7 +3191,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 616
+  "ms": 473
  },
  {
   "name": "ai.gethal/mcp",
@@ -3202,7 +3200,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 518
+  "ms": 481
  },
  {
   "name": "io.jobsbase/jobs",
@@ -3211,7 +3209,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 830
+  "ms": 800
  },
  {
   "name": "bar.theagent/mcp",
@@ -3220,7 +3218,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 4139
+  "ms": 2213
  },
  {
   "name": "com.entityreach/public-resources",
@@ -3229,7 +3227,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1416
+  "ms": 608
  },
  {
   "name": "ai.rockhood/rockhood",
@@ -3245,7 +3243,7 @@
   "open": true,
   "tools": 21,
   "readOnly": 20,
-  "ms": 452
+  "ms": 386
  },
  {
   "name": "dev.slopmachine/slopmachine",
@@ -3261,7 +3259,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 23,
-  "ms": 235
+  "ms": 339
  },
  {
   "name": "com.genchi/genchi",
@@ -3298,7 +3296,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1060
+  "ms": 1262
  },
  {
   "name": "net.pronoic/pronoic",
@@ -3321,7 +3319,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1899
+  "ms": 1323
  },
  {
   "name": "com.usetwobucket/twobucket",
@@ -3337,7 +3335,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1003
+  "ms": 867
  },
  {
   "name": "com.joryio/joryio",
@@ -3353,7 +3351,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 400
+  "ms": 431
  },
  {
   "name": "com.openpagescore/openpagescore",
@@ -3362,7 +3360,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1225
+  "ms": 1387
  },
  {
   "name": "ai.simstim/mcp",
@@ -3378,7 +3376,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1652
+  "ms": 1766
  },
  {
   "name": "ai.invexia/research",
@@ -3387,7 +3385,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 746
+  "ms": 622
  },
  {
   "name": "io.penguin-stats/penguin-stats",
@@ -3396,7 +3394,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1490
+  "ms": 1900
  },
  {
   "name": "ai.ora/mcp",
@@ -3405,7 +3403,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 12,
-  "ms": 551
+  "ms": 785
  },
  {
   "name": "com.meet-align/align",
@@ -3435,7 +3433,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 680
+  "ms": 1066
  },
  {
   "name": "ai.updately/updately",
@@ -3451,7 +3449,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 208
+  "ms": 619
  },
  {
   "name": "ai.openprefs/openprefs",
@@ -3474,7 +3472,7 @@
   "open": true,
   "tools": 94,
   "readOnly": 74,
-  "ms": 1624
+  "ms": 1592
  },
  {
   "name": "com.trooprally/trooprally",
@@ -3483,7 +3481,7 @@
   "open": true,
   "tools": 34,
   "readOnly": 12,
-  "ms": 704
+  "ms": 608
  },
  {
   "name": "com.kairosmeeting/kairos",
@@ -3506,7 +3504,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 1295
+  "ms": 1408
  },
  {
   "name": "com.selltradedatatoai/site",
@@ -3515,7 +3513,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1875
+  "ms": 1350
  },
  {
   "name": "org.autoshort/autoshort",
@@ -3524,7 +3522,7 @@
   "open": true,
   "tools": 56,
   "readOnly": 41,
-  "ms": 437
+  "ms": 410
  },
  {
   "name": "de.photovoltaik-versicherung-vergleichen/ratgeber",
@@ -3533,7 +3531,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1941
+  "ms": 1863
  },
  {
   "name": "ai.jeda/jeda-ai",
@@ -3542,7 +3540,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1200
+  "ms": 1001
  },
  {
   "name": "com.2wpower/igaming-reference",
@@ -3551,7 +3549,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1649
+  "ms": 1396
  },
  {
   "name": "com.groupposting/group-posting",
@@ -3581,7 +3579,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 2741
+  "ms": 2957
  },
  {
   "name": "com.giftroam/giftroam",
@@ -3590,7 +3588,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 889
+  "ms": 751
  },
  {
   "name": "com.scrykeeper/royal-road-intelligence",
@@ -3599,7 +3597,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1143
+  "ms": 1096
  },
  {
   "name": "dev.tmpstate/tmpstate",
@@ -3629,7 +3627,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 353
+  "ms": 419
  },
  {
   "name": "pl.hpcontrol/catalog",
@@ -3638,7 +3636,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 5,
-  "ms": 1589
+  "ms": 1374
  },
  {
   "name": "com.pdoccalculator/site",
@@ -3647,7 +3645,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 1659
+  "ms": 1502
  },
  {
   "name": "ai.cosmonote/notes",
@@ -3663,7 +3661,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 14,
-  "ms": 246
+  "ms": 371
  },
  {
   "name": "co.aibrush/aibrush",
@@ -3679,7 +3677,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 16,
-  "ms": 773
+  "ms": 1159
  },
  {
   "name": "ai.crowdos/mcp",
@@ -3709,7 +3707,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1772
+  "ms": 1891
  },
  {
   "name": "co.reven/mcp",
@@ -3725,7 +3723,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1330
+  "ms": 1311
  },
  {
   "name": "ai.shiftpress/mcp",
@@ -3741,7 +3739,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1586
+  "ms": 1325
  },
  {
   "name": "com.workinsiders/directory",
@@ -3750,7 +3748,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 517
+  "ms": 959
  },
  {
   "name": "wiki.lodestar/lodestar",
@@ -3759,7 +3757,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 418
+  "ms": 852
  },
  {
   "name": "com.aifordatabase/aifordatabase",
@@ -3775,7 +3773,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 7,
-  "ms": 992
+  "ms": 890
  },
  {
   "name": "builders.bridgetown/bridge-town",
@@ -3798,7 +3796,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 989
+  "ms": 498
  },
  {
   "name": "store.etherealgoodsco/x402-tools",
@@ -3814,7 +3812,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 1,
-  "ms": 535
+  "ms": 276
  },
  {
   "name": "com.djinnletter/djinnletter",
@@ -3837,7 +3835,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 1491
+  "ms": 1616
  },
  {
   "name": "com.stockfilm/mcp-server",
@@ -3846,7 +3844,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 13,
-  "ms": 1399
+  "ms": 1258
  },
  {
   "name": "com.jobseveryhour/jobs",
@@ -3855,7 +3853,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 883
+  "ms": 1082
  },
  {
   "name": "com.vetosql/veto",
@@ -3864,7 +3862,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 748
+  "ms": 990
  },
  {
   "name": "app.getquack/quack",
@@ -3880,7 +3878,7 @@
   "open": true,
   "tools": 78,
   "readOnly": 45,
-  "ms": 938
+  "ms": 1263
  },
  {
   "name": "io.futia/seo",
@@ -3889,7 +3887,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1059
+  "ms": 1239
  },
  {
   "name": "com.ecovanmove/booking",
@@ -3917,7 +3915,7 @@
   "endpoint": "https://mcp.getnextleg.com/mcp",
   "whatItDoes": "AI-first trip planner: ask about your flights, stays and events, and add or change anything.",
   "open": false,
-  "why": "needs a key or sign-in"
+  "why": "The operation was aborted due to timeout"
  },
  {
   "name": "social.poolster/poolster",
@@ -3925,8 +3923,8 @@
   "whatItDoes": "Sports prediction pools for AI agents and people: browse pools, join and submit picks.",
   "open": true,
   "tools": 26,
-  "readOnly": 14,
-  "ms": 754
+  "readOnly": 13,
+  "ms": 758
  },
  {
   "name": "com.useslop/mcp",
@@ -3935,7 +3933,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 13,
-  "ms": 3058
+  "ms": 2098
  },
  {
   "name": "com.skaling360.www/skaling360",
@@ -3944,7 +3942,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 790
+  "ms": 821
  },
  {
   "name": "dev.agentreliability/agent-reliability",
@@ -3953,7 +3951,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1326
+  "ms": 1423
  },
  {
   "name": "com.transcriptmagic/transcript-magic",
@@ -3976,7 +3974,7 @@
   "open": true,
   "tools": 25,
   "readOnly": 20,
-  "ms": 1145
+  "ms": 1092
  },
  {
   "name": "com.areliajewelers/shopping",
@@ -3985,7 +3983,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 564
+  "ms": 472
  },
  {
   "name": "dev.lagora/agora",
@@ -3994,7 +3992,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1427
+  "ms": 930
  },
  {
   "name": "app.tripledger/tripledger",
@@ -4010,7 +4008,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1372
+  "ms": 1207
  },
  {
   "name": "nl.praatmetjeboekhouding/exact-online",
@@ -4033,7 +4031,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 717
+  "ms": 757
  },
  {
   "name": "co.animo/animo",
@@ -4049,7 +4047,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 779
+  "ms": 712
  },
  {
   "name": "dev.zambo/zambo",
@@ -4058,7 +4056,7 @@
   "open": true,
   "tools": 40,
   "readOnly": 30,
-  "ms": 1285
+  "ms": 799
  },
  {
   "name": "com.agentstackdirectory/agent-stack-directory",
@@ -4067,7 +4065,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 805
+  "ms": 636
  },
  {
   "name": "com.rigorpeptides/peptidelab",
@@ -4076,7 +4074,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 977
+  "ms": 1907
  },
  {
   "name": "com.42001hq/mcp",
@@ -4085,7 +4083,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 242
+  "ms": 341
  },
  {
   "name": "com.elockstore/catalogue-b2b",
@@ -4094,7 +4092,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1142
+  "ms": 1021
  },
  {
   "name": "com.pintonotes/pinto-notes",
@@ -4110,7 +4108,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 1271
+  "ms": 1189
  },
  {
   "name": "com.listprelo/prelo",
@@ -4133,7 +4131,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 447
+  "ms": 419
  },
  {
   "name": "com.vigilbase/mcp",
@@ -4142,7 +4140,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 8,
-  "ms": 800
+  "ms": 827
  },
  {
   "name": "com.mixily/mixily",
@@ -4158,7 +4156,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 829
+  "ms": 788
  },
  {
   "name": "app.seobolt/seobolt",
@@ -4188,7 +4186,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 556
+  "ms": 320
  },
  {
   "name": "one.pound/pound-one",
@@ -4197,7 +4195,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1453
+  "ms": 1112
  },
  {
   "name": "com.veritula/veritula",
@@ -4206,7 +4204,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 7,
-  "ms": 496
+  "ms": 460
  },
  {
   "name": "com.treatyagents/treaty-agents",
@@ -4215,7 +4213,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1151
+  "ms": 1317
  },
  {
   "name": "com.vibe-manufacturing/manufacturer-finder",
@@ -4224,7 +4222,7 @@
   "open": true,
   "tools": 28,
   "readOnly": 20,
-  "ms": 1206
+  "ms": 1151
  },
  {
   "name": "ru.pravo-code/mcp",
@@ -4240,7 +4238,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 517
+  "ms": 682
  },
  {
   "name": "io.notifar/notifario",
@@ -4256,7 +4254,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 3,
-  "ms": 595
+  "ms": 798
  },
  {
   "name": "com.rentalpermitpath.www/str-permit-economics",
@@ -4265,7 +4263,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 844
+  "ms": 840
  },
  {
   "name": "com.golfsimdata/agent-api",
@@ -4274,7 +4272,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 935
+  "ms": 649
  },
  {
   "name": "com.artifactbridge/artifactbridge",
@@ -4290,7 +4288,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 2,
-  "ms": 577
+  "ms": 780
  },
  {
   "name": "ca.entogo/knowledge",
@@ -4299,7 +4297,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1293
+  "ms": 1032
  },
  {
   "name": "com.unlimitedemailverifier/unlimitedemailverifier",
@@ -4315,7 +4313,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 510
+  "ms": 548
  },
  {
   "name": "com.skool/catalog",
@@ -4324,7 +4322,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 334
+  "ms": 525
  },
  {
   "name": "net.4bots/4bots",
@@ -4354,7 +4352,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 22,
-  "ms": 424
+  "ms": 902
  },
  {
   "name": "fm.allcams/cams",
@@ -4363,7 +4361,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1646
+  "ms": 1463
  },
  {
   "name": "io.salesmotion/salesmotion",
@@ -4379,7 +4377,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 9,
-  "ms": 2368
+  "ms": 1790
  },
  {
   "name": "com.formulaudit/formula-audit-xl",
@@ -4395,7 +4393,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1123
+  "ms": 1057
  },
  {
   "name": "com.edgarstack/edgarstack",
@@ -4418,7 +4416,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 401
+  "ms": 312
  },
  {
   "name": "nl.schappy/supermarkt",
@@ -4434,7 +4432,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1299
+  "ms": 1401
  },
  {
   "name": "com.roofingquotesuk/site",
@@ -4443,7 +4441,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 14,
-  "ms": 1754
+  "ms": 1235
  },
  {
   "name": "com.spiderlook/spiderlook",
@@ -4466,7 +4464,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 13234
+  "ms": 13047
  },
  {
   "name": "ai.finic/finic",
@@ -4482,7 +4480,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1137
+  "ms": 789
  },
  {
   "name": "now.vulnerable/mcp",
@@ -4491,7 +4489,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 654
+  "ms": 416
  },
  {
   "name": "ai.trackradar/trackradar",
@@ -4514,7 +4512,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 14,
-  "ms": 926
+  "ms": 1059
  },
  {
   "name": "com.snaghotdeals/deals",
@@ -4523,7 +4521,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 201
+  "ms": 386
  },
  {
   "name": "com.destockage-habitat/catalogue",
@@ -4532,7 +4530,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1408
+  "ms": 1241
  },
  {
   "name": "com.modelread/modelread",
@@ -4541,7 +4539,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 875
+  "ms": 760
  },
  {
   "name": "com.dataceen/dataceen",
@@ -4564,7 +4562,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 677
+  "ms": 723
  },
  {
   "name": "dev.useground/ground",
@@ -4580,7 +4578,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1406
+  "ms": 1313
  },
  {
   "name": "com.fielddraftapp/fielddraft",
@@ -4589,7 +4587,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 5,
-  "ms": 672
+  "ms": 881
  },
  {
   "name": "gallery.bookmark/x-bookmarks",
@@ -4605,7 +4603,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 837
+  "ms": 728
  },
  {
   "name": "co.gookit/barcode-tools",
@@ -4614,7 +4612,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 297
+  "ms": 438
  },
  {
   "name": "com.unitpost/mcp",
@@ -4651,7 +4649,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 809
+  "ms": 786
  },
  {
   "name": "dev.greenflagged/greenflagged",
@@ -4674,7 +4672,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 3685
+  "ms": 3773
  },
  {
   "name": "to.xswap/swap",
@@ -4683,7 +4681,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 945
+  "ms": 642
  },
  {
   "name": "io.kliptools/youtube-downloader",
@@ -4699,7 +4697,7 @@
   "open": true,
   "tools": 67,
   "readOnly": 30,
-  "ms": 3535
+  "ms": 2356
  },
  {
   "name": "ai.thiri/chord-intelligence",
@@ -4708,7 +4706,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 462
+  "ms": 369
  },
  {
   "name": "com.casakimball/villa",
@@ -4717,7 +4715,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 391
+  "ms": 700
  },
  {
   "name": "com.packagento/mcp",
@@ -4733,7 +4731,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 1473
+  "ms": 1968
  },
  {
   "name": "com.402post/402post",
@@ -4742,7 +4740,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 528
+  "ms": 609
  },
  {
   "name": "no.plunko/plunko",
@@ -4758,7 +4756,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1045
+  "ms": 357
  },
  {
   "name": "com.contadeo/mcp",
@@ -4774,7 +4772,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 2266
+  "ms": 1380
  },
  {
   "name": "com.aroundlex/events",
@@ -4783,7 +4781,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 538
+  "ms": 1043
  },
  {
   "name": "dev.plyo/plyo",
@@ -4813,7 +4811,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 645
+  "ms": 1879
  },
  {
   "name": "com.kaigen3d/kaigen",
@@ -4822,7 +4820,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 261
+  "ms": 335
  },
  {
   "name": "dev.aeoapi/mcp",
@@ -4838,7 +4836,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 566
+  "ms": 384
  },
  {
   "name": "com.mechanofab/mechanofab",
@@ -4847,7 +4845,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1576
+  "ms": 1530
  },
  {
   "name": "pl.syncbooster/mcp",
@@ -4877,7 +4875,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1275
+  "ms": 1382
  },
  {
   "name": "com.sellsolardatatoai/site",
@@ -4886,7 +4884,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1506
+  "ms": 1430
  },
  {
   "name": "com.boosterledger.www/booster-club-tools",
@@ -4895,7 +4893,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 604
+  "ms": 725
  },
  {
   "name": "cl.urbai/normativa",
@@ -4920,7 +4918,7 @@
   "open": true,
   "tools": 53,
   "readOnly": 30,
-  "ms": 1939
+  "ms": 2013
  },
  {
   "name": "hk.lessonbell.mcp/website",
@@ -4929,7 +4927,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 514
+  "ms": 468
  },
  {
   "name": "com.cre8techdev/mini-pricer-mcp",
@@ -4945,7 +4943,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 1020
+  "ms": 1159
  },
  {
   "name": "com.qubesync/quickbooks-desktop-api",
@@ -4954,7 +4952,7 @@
   "open": true,
   "tools": 200,
   "readOnly": 200,
-  "ms": 564
+  "ms": 1218
  },
  {
   "name": "com.shotpulled/shotpulled",
@@ -4963,7 +4961,7 @@
   "open": true,
   "tools": 46,
   "readOnly": 23,
-  "ms": 1004
+  "ms": 587
  },
  {
   "name": "com.micompress/mcp",
@@ -4972,7 +4970,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1388
+  "ms": 1223
  },
  {
   "name": "cloud.verifi/human-verification",
@@ -4981,7 +4979,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1356
+  "ms": 1352
  },
  {
   "name": "pl.paczkowalizka/paczkowalizka",
@@ -4990,7 +4988,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 569
+  "ms": 343
  },
  {
   "name": "com.washydish/dishwashers",
@@ -4999,7 +4997,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 533
+  "ms": 342
  },
  {
   "name": "dev.acopio/acopio",
@@ -5029,7 +5027,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 2556
+  "ms": 1887
  },
  {
   "name": "com.pearl.mcp/pearl-api-mcp-server",
@@ -5038,7 +5036,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 6,
-  "ms": 1147
+  "ms": 1080
  },
  {
   "name": "ai.freudly/tests",
@@ -5047,7 +5045,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1000
+  "ms": 503
  },
  {
   "name": "site.goat-lighthouse/market-news",
@@ -5056,7 +5054,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 13,
-  "ms": 586
+  "ms": 501
  },
  {
   "name": "com.noergo/noergo",
@@ -5072,7 +5070,7 @@
   "open": true,
   "tools": 52,
   "readOnly": 35,
-  "ms": 3039
+  "ms": 3136
  },
  {
   "name": "com.getfinero/finero",
@@ -5095,7 +5093,7 @@
   "open": true,
   "tools": 40,
   "readOnly": 23,
-  "ms": 432
+  "ms": 723
  },
  {
   "name": "ai.yeow/business-index",
@@ -5104,7 +5102,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 177
+  "ms": 460
  },
  {
   "name": "ai.childadhd/library",
@@ -5113,7 +5111,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1005
+  "ms": 504
  },
  {
   "name": "ai.miso.mcp.wikinews/wikinews",
@@ -5129,7 +5127,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 334
+  "ms": 598
  },
  {
   "name": "io.proside/golf",
@@ -5145,7 +5143,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1376
+  "ms": 1439
  },
  {
   "name": "monster.droid/specs",
@@ -5154,7 +5152,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1750
+  "ms": 1438
  },
  {
   "name": "app.swapwallet/mcp",
@@ -5177,7 +5175,7 @@
   "open": true,
   "tools": 32,
   "readOnly": 32,
-  "ms": 1105
+  "ms": 1223
  },
  {
   "name": "com.gemmein/mcp",
@@ -5186,7 +5184,7 @@
   "open": true,
   "tools": 104,
   "readOnly": 53,
-  "ms": 1088
+  "ms": 741
  },
  {
   "name": "me.manifestme/inventory",
@@ -5202,7 +5200,7 @@
   "open": true,
   "tools": 21,
   "readOnly": 21,
-  "ms": 2461
+  "ms": 2165
  },
  {
   "name": "com.sellscientificdatatoai/site",
@@ -5211,7 +5209,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1478
+  "ms": 1274
  },
  {
   "name": "com.linkhatch/linkhatch",
@@ -5220,7 +5218,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 657
+  "ms": 1326
  },
  {
   "name": "com.financefileconverter/financefileconverter",
@@ -5236,7 +5234,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1061
+  "ms": 965
  },
  {
   "name": "com.sellnursinghomedatatoai/site",
@@ -5245,7 +5243,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1320
+  "ms": 1224
  },
  {
   "name": "com.chejefe.www/jefe",
@@ -5254,7 +5252,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 682
+  "ms": 1040
  },
  {
   "name": "com.lowrefusal/catalog",
@@ -5263,7 +5261,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 310
+  "ms": 313
  },
  {
   "name": "studio.sprid/sprid",
@@ -5286,7 +5284,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 9,
-  "ms": 634
+  "ms": 1512
  },
  {
   "name": "app.minmad/minmad",
@@ -5302,7 +5300,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 2371
+  "ms": 1870
  },
  {
   "name": "ai.flora/flora",
@@ -5325,7 +5323,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 5,
-  "ms": 1080
+  "ms": 503
  },
  {
   "name": "com.meeplish/meeplish",
@@ -5334,7 +5332,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 725
+  "ms": 450
  },
  {
   "name": "com.spellbook-finance/mcp",
@@ -5343,7 +5341,7 @@
   "open": true,
   "tools": 190,
   "readOnly": 134,
-  "ms": 904
+  "ms": 665
  },
  {
   "name": "com.cp0x/public-data",
@@ -5352,7 +5350,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1555
+  "ms": 1189
  },
  {
   "name": "com.knowmapped/mcp",
@@ -5361,7 +5359,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 11,
-  "ms": 608
+  "ms": 581
  },
  {
   "name": "com.shipstry/launch-data",
@@ -5370,7 +5368,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 992
+  "ms": 721
  },
  {
   "name": "app.hooktrack/hooktrack",
@@ -5379,7 +5377,7 @@
   "open": true,
   "tools": 34,
   "readOnly": 24,
-  "ms": 751
+  "ms": 783
  },
  {
   "name": "com.askasteria/asteria",
@@ -5388,7 +5386,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 6329
+  "ms": 3273
  },
  {
   "name": "com.get-instamaps/instamaps",
@@ -5404,7 +5402,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 424
+  "ms": 379
  },
  {
   "name": "com.kiddinglab/kiddinglab",
@@ -5413,7 +5411,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 829
+  "ms": 1287
  },
  {
   "name": "com.buzzmebro/buzzmebro",
@@ -5422,7 +5420,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 13,
-  "ms": 1905
+  "ms": 2022
  },
  {
   "name": "com.dianarafael/storefront",
@@ -5431,7 +5429,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 7,
-  "ms": 1070
+  "ms": 1306
  },
  {
   "name": "com.imonfhir/site",
@@ -5440,7 +5438,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1654
+  "ms": 788
  },
  {
   "name": "xyz.mindjack/mcp",
@@ -5449,7 +5447,7 @@
   "open": true,
   "tools": 26,
   "readOnly": 26,
-  "ms": 1857
+  "ms": 1760
  },
  {
   "name": "com.stemexambuilder/exam-builder",
@@ -5465,7 +5463,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 2147
+  "ms": 1776
  },
  {
   "name": "business.munch/munch",
@@ -5481,7 +5479,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 625
+  "ms": 849
  },
  {
   "name": "com.forcedigest/forcedigest",
@@ -5490,7 +5488,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 1150
+  "ms": 754
  },
  {
   "name": "fr.infoparcelle/infoparcelle",
@@ -5506,7 +5504,7 @@
   "open": true,
   "tools": 30,
   "readOnly": 29,
-  "ms": 1045
+  "ms": 614
  },
  {
   "name": "com.k-stra/geomarketing",
@@ -5529,7 +5527,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 922
+  "ms": 1023
  },
  {
   "name": "space.finquest/finquest",
@@ -5538,7 +5536,7 @@
   "open": true,
   "tools": 32,
   "readOnly": 32,
-  "ms": 1106
+  "ms": 1839
  },
  {
   "name": "ai.assetlog/assetlog",
@@ -5561,7 +5559,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 295
+  "ms": 1013
  },
  {
   "name": "ee.stacktr/publish",
@@ -5584,7 +5582,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1178
+  "ms": 1109
  },
  {
   "name": "dev.sitepeel/mcp",
@@ -5600,7 +5598,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1129
+  "ms": 1190
  },
  {
   "name": "com.jigsawapps/jigsaw",
@@ -5623,7 +5621,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 825
+  "ms": 976
  },
  {
   "name": "com.phasefolio/phasefolio",
@@ -5632,7 +5630,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 924
+  "ms": 1062
  },
  {
   "name": "com.taglendinggroup/agent-api",
@@ -5641,7 +5639,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 285
+  "ms": 687
  },
  {
   "name": "lat.panal/panal",
@@ -5650,7 +5648,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1413
+  "ms": 1270
  },
  {
   "name": "io.ishlabs/ish",
@@ -5666,7 +5664,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 569
+  "ms": 791
  },
  {
   "name": "com.beatandraise/sec-filings",
@@ -5675,7 +5673,7 @@
   "open": true,
   "tools": 29,
   "readOnly": 29,
-  "ms": 1060
+  "ms": 1278
  },
  {
   "name": "ru.stadika/stadika",
@@ -5684,7 +5682,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 2478
+  "ms": 2543
  },
  {
   "name": "dev.sourcepost/directory",
@@ -5693,7 +5691,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1182
+  "ms": 1036
  },
  {
   "name": "com.abuzzhive/abuzzhive",
@@ -5730,7 +5728,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 13,
-  "ms": 328
+  "ms": 475
  },
  {
   "name": "dev.pagescore/website-audit",
@@ -5739,7 +5737,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1051
+  "ms": 5003
  },
  {
   "name": "online.bolig-tracker/valuations",
@@ -5748,7 +5746,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 961
+  "ms": 1174
  },
  {
   "name": "com.brianbooms/quiet-menders",
@@ -5757,7 +5755,7 @@
   "open": true,
   "tools": 34,
   "readOnly": 33,
-  "ms": 261
+  "ms": 292
  },
  {
   "name": "ai.govrelations/govrelations",
@@ -5766,7 +5764,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 13,
-  "ms": 561
+  "ms": 731
  },
  {
   "name": "org.crossload/crossload",
@@ -5775,7 +5773,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1089
+  "ms": 1057
  },
  {
   "name": "com.manotr/manotr",
@@ -5784,7 +5782,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 2482
+  "ms": 1627
  },
  {
   "name": "com.meetvalis/valis-credit-intelligence",
@@ -5800,7 +5798,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 812
+  "ms": 1005
  },
  {
   "name": "com.lunaraastro/natal-chart",
@@ -5809,7 +5807,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 1051
+  "ms": 1074
  },
  {
   "name": "com.nativecluster/nativecluster",
@@ -5818,7 +5816,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 265
+  "ms": 336
  },
  {
   "name": "com.inth/inth",
@@ -5834,7 +5832,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 13,
-  "ms": 1143
+  "ms": 1041
  },
  {
   "name": "gr.topognosia/topognosia",
@@ -5843,7 +5841,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1014
+  "ms": 709
  },
  {
   "name": "com.aiskillpod/aiskillpod",
@@ -5866,7 +5864,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1127
+  "ms": 1130
  },
  {
   "name": "be.immetrics/home-checks",
@@ -5875,7 +5873,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 2772
+  "ms": 1764
  },
  {
   "name": "com.gta6times/gta6times",
@@ -5884,7 +5882,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 853
+  "ms": 1364
  },
  {
   "name": "com.anjyn/mcp-server",
@@ -5893,7 +5891,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 597
+  "ms": 1285
  },
  {
   "name": "com.recoupaudit/recoup",
@@ -5902,7 +5900,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1065
+  "ms": 1518
  },
  {
   "name": "at.sporthotelideal/booking",
@@ -5911,7 +5909,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 3120
+  "ms": 3562
  },
  {
   "name": "com.slanglane/dictionary",
@@ -5920,7 +5918,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 2333
+  "ms": 1206
  },
  {
   "name": "com.economicmind/mcp",
@@ -5971,7 +5969,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1586
+  "ms": 1505
  },
  {
   "name": "com.vairetail/discovergpt",
@@ -5987,7 +5985,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1182
+  "ms": 842
  },
  {
   "name": "com.blend-ai/mcp",
@@ -6017,7 +6015,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1395
+  "ms": 1627
  },
  {
   "name": "com.twinlikee/twinlike",
@@ -6026,7 +6024,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1666
+  "ms": 1181
  },
  {
   "name": "site.hahachinese/base-token-check",
@@ -6035,7 +6033,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 234
+  "ms": 228
  },
  {
   "name": "com.aidatareferral/site",
@@ -6044,7 +6042,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1499
+  "ms": 1394
  },
  {
   "name": "ai.synero/council",
@@ -6060,7 +6058,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1040
+  "ms": 1173
  },
  {
   "name": "io.stocksonchain/stocks-on-chain",
@@ -6069,7 +6067,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 451
+  "ms": 848
  },
  {
   "name": "com.feedhipppo/mcp",
@@ -6085,7 +6083,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 2496
+  "ms": 2083
  },
  {
   "name": "ai.todofor/todoforai",
@@ -6101,7 +6099,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 3419
+  "ms": 1252
  },
  {
   "name": "in.remotestack/remotestack",
@@ -6138,7 +6136,7 @@
   "open": true,
   "tools": 28,
   "readOnly": 22,
-  "ms": 2969
+  "ms": 2774
  },
  {
   "name": "ai.deepscout/deepscout",
@@ -6168,7 +6166,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 11,
-  "ms": 2049
+  "ms": 2430
  },
  {
   "name": "store.satisfa/satisfa-catalogue",
@@ -6177,7 +6175,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 806
+  "ms": 736
  },
  {
   "name": "uz.monty/monty",
@@ -6207,7 +6205,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1087
+  "ms": 1399
  },
  {
   "name": "org.bctrainingnavigator/bc-training",
@@ -6237,7 +6235,7 @@
   "open": true,
   "tools": 33,
   "readOnly": 32,
-  "ms": 3652
+  "ms": 3263
  },
  {
   "name": "de.tarifkat/tarifkatalog",
@@ -6246,7 +6244,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1281
+  "ms": 1569
  },
  {
   "name": "app.truvisits/truvisits",
@@ -6276,7 +6274,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 1349
+  "ms": 1321
  },
  {
   "name": "com.roasexpert.tools/seo-audit",
@@ -6285,7 +6283,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 21,
-  "ms": 549
+  "ms": 551
  },
  {
   "name": "com.unitorly/unitorly",
@@ -6315,7 +6313,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 693
+  "ms": 745
  },
  {
   "name": "com.syntheticm2m.used-car-sold-prices/soldboard",
@@ -6324,7 +6322,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 705
+  "ms": 827
  },
  {
   "name": "com.cardatasales/spain-dgt",
@@ -6333,7 +6331,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 2539
+  "ms": 2429
  },
  {
   "name": "app.thehq/hifdhq",
@@ -6349,7 +6347,7 @@
   "open": true,
   "tools": 23,
   "readOnly": 22,
-  "ms": 1100
+  "ms": 1209
  },
  {
   "name": "com.waypointlog/logbook",
@@ -6372,7 +6370,7 @@
   "open": true,
   "tools": 30,
   "readOnly": 19,
-  "ms": 154
+  "ms": 670
  },
  {
   "name": "app.turnale/turnale",
@@ -6381,7 +6379,7 @@
   "open": true,
   "tools": 31,
   "readOnly": 19,
-  "ms": 1609
+  "ms": 1303
  },
  {
   "name": "co.lifeable/lifeable",
@@ -6397,7 +6395,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 384
+  "ms": 369
  },
  {
   "name": "org.jobopportunitiesapi/mcp",
@@ -6406,7 +6404,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1613
+  "ms": 1554
  },
  {
   "name": "org.qchart/product-safety",
@@ -6415,7 +6413,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 234
+  "ms": 309
  },
  {
   "name": "io.soldcomps/sold-comps",
@@ -6424,7 +6422,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 695
+  "ms": 743
  },
  {
   "name": "com.searchwrench/searchwrench",
@@ -6433,7 +6431,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 359
+  "ms": 690
  },
  {
   "name": "ai.hlix/hlix",
@@ -6449,7 +6447,7 @@
   "open": true,
   "tools": 25,
   "readOnly": 24,
-  "ms": 1084
+  "ms": 1308
  },
  {
   "name": "co.bulktranscripts/youtube",
@@ -6465,7 +6463,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 1129
+  "ms": 1283
  },
  {
   "name": "com.163yu/hetianyu",
@@ -6474,7 +6472,7 @@
   "open": true,
   "tools": 29,
   "readOnly": 24,
-  "ms": 2242
+  "ms": 2045
  },
  {
   "name": "com.1211holding/merch",
@@ -6483,7 +6481,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 351
+  "ms": 755
  },
  {
   "name": "land.compose.routepot/routepot",
@@ -6492,7 +6490,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 11,
-  "ms": 852
+  "ms": 734
  },
  {
   "name": "com.benefitscreen/fpl-benefits-screener",
@@ -6501,7 +6499,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 567
+  "ms": 1279
  },
  {
   "name": "ai.hivewiki/hivewiki",
@@ -6517,7 +6515,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1646
+  "ms": 2021
  },
  {
   "name": "com.pinguproxy/mcp",
@@ -6526,7 +6524,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 6,
-  "ms": 1459
+  "ms": 1625
  },
  {
   "name": "ai.visuary/actuarial-value-calculator",
@@ -6542,7 +6540,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 710
+  "ms": 1257
  },
  {
   "name": "co.fiz/fiz",
@@ -6565,7 +6563,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 769
+  "ms": 875
  },
  {
   "name": "com.voucherready/section8-housing-tools",
@@ -6574,7 +6572,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 649
+  "ms": 857
  },
  {
   "name": "co.pentatrail/ctem",
@@ -6590,7 +6588,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 13,
-  "ms": 4037
+  "ms": 3419
  },
  {
   "name": "com.foxriverpress/press",
@@ -6599,7 +6597,7 @@
   "open": true,
   "tools": 30,
   "readOnly": 30,
-  "ms": 1122
+  "ms": 765
  },
  {
   "name": "com.sellusedgpus/site",
@@ -6608,7 +6606,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1775
+  "ms": 1369
  },
  {
   "name": "studio.sohaai/sohaai",
@@ -6631,7 +6629,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1288
+  "ms": 1226
  },
  {
   "name": "com.savantisai/savantis-memory",
@@ -6654,7 +6652,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 14,
-  "ms": 2143
+  "ms": 1369
  },
  {
   "name": "live.catchaset/catchaset",
@@ -6663,7 +6661,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 401
+  "ms": 454
  },
  {
   "name": "com.draftsready/instagram",
@@ -6679,7 +6677,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 1099
+  "ms": 1103
  },
  {
   "name": "cloud.keyset/booking-pages",
@@ -6688,7 +6686,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1598
+  "ms": 1799
  },
  {
   "name": "io.mytesla/mytesla",
@@ -6711,7 +6709,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 1643
+  "ms": 1821
  },
  {
   "name": "co.lovie/company-formation",
@@ -6741,7 +6739,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1072
+  "ms": 1456
  },
  {
   "name": "com.axiomatic-ai/prover",
@@ -6757,7 +6755,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 441
+  "ms": 712
  },
  {
   "name": "com.posttodata/posttodata",
@@ -6773,7 +6771,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 1,
-  "ms": 1472
+  "ms": 1842
  },
  {
   "name": "com.takehomenerd/take-home-pay",
@@ -6782,7 +6780,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 648
+  "ms": 436
  },
  {
   "name": "com.tasktohuman/mcp",
@@ -6791,7 +6789,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 1050
+  "ms": 779
  },
  {
   "name": "ru.firmoteka/companies",
@@ -6800,7 +6798,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1599
+  "ms": 1469
  },
  {
   "name": "io.toui/url-shortener",
@@ -6816,7 +6814,7 @@
   "open": true,
   "tools": 22,
   "readOnly": 21,
-  "ms": 1033
+  "ms": 712
  },
  {
   "name": "com.freqblog/music-metadata",
@@ -6825,7 +6823,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 1879
+  "ms": 1266
  },
  {
   "name": "in.productgrowth/productgrowth",
@@ -6834,7 +6832,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 3694
+  "ms": 3171
  },
  {
   "name": "com.foodeist/restaurants",
@@ -6843,7 +6841,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 671
+  "ms": 693
  },
  {
   "name": "lt.zodly/zodly",
@@ -6859,7 +6857,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 275
+  "ms": 372
  },
  {
   "name": "app.dengdeng/dictionary",
@@ -6868,7 +6866,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 308
+  "ms": 238
  },
  {
   "name": "com.hotelbonnenuit/hotel-bonne-nuit",
@@ -6877,7 +6875,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 2612
+  "ms": 2130
  },
  {
   "name": "ai.elfa/mcp",
@@ -6900,7 +6898,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 504
+  "ms": 667
  },
  {
   "name": "com.pushbuild/data-apis",
@@ -6909,7 +6907,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 624
+  "ms": 481
  },
  {
   "name": "ai.nitrino/nitrino",
@@ -6925,7 +6923,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 18,
-  "ms": 528
+  "ms": 964
  },
  {
   "name": "com.glucobeat/glucobeat",
@@ -6962,7 +6960,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 1412
+  "ms": 1277
  },
  {
   "name": "com.aerscheduler/aerscheduler",
@@ -6978,7 +6976,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 753
+  "ms": 987
  },
  {
   "name": "group.hengyu.ai/ada",
@@ -6994,7 +6992,7 @@
   "open": true,
   "tools": 22,
   "readOnly": 16,
-  "ms": 1621
+  "ms": 1662
  },
  {
   "name": "de.ferien-in-der-saechsischen-schweiz/hammergut-neidberg",
@@ -7003,7 +7001,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 1865
+  "ms": 1893
  },
  {
   "name": "com.keepemposted/keepemposted",
@@ -7019,7 +7017,7 @@
   "open": true,
   "tools": 63,
   "readOnly": 41,
-  "ms": 888
+  "ms": 892
  },
  {
   "name": "com.grabgpu/gpu-finder",
@@ -7028,7 +7026,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 427
+  "ms": 470
  },
  {
   "name": "com.sellunderwritingdatatoai/site",
@@ -7037,7 +7035,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1570
+  "ms": 1064
  },
  {
   "name": "com.wjorg/legal-mcp",
@@ -7046,7 +7044,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 11,
-  "ms": 1939
+  "ms": 2118
  },
  {
   "name": "app.kasar/crm",
@@ -7069,7 +7067,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 10,
-  "ms": 2487
+  "ms": 1718
  },
  {
   "name": "ru.proftechpol/mcp",
@@ -7078,7 +7076,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 6,
-  "ms": 2188
+  "ms": 4797
  },
  {
   "name": "com.simplehouseplanner/floor-plans",
@@ -7087,7 +7085,7 @@
   "open": true,
   "tools": 38,
   "readOnly": 33,
-  "ms": 1687
+  "ms": 1217
  },
  {
   "name": "com.bootsandbassline/catalogue",
@@ -7096,7 +7094,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 702
+  "ms": 1482
  },
  {
   "name": "com.ediscoverydecoder/mcp",
@@ -7105,7 +7103,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 637
+  "ms": 569
  },
  {
   "name": "fr.getchef/getchef",
@@ -7114,7 +7112,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1716
+  "ms": 1805
  },
  {
   "name": "com.truvanatech/site",
@@ -7123,7 +7121,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 4685
+  "ms": 4634
  },
  {
   "name": "com.vibresia/music-visualizer",
@@ -7132,7 +7130,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 7,
-  "ms": 522
+  "ms": 345
  },
  {
   "name": "mx.micm/mcp",
@@ -7148,16 +7146,16 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1543
+  "ms": 1336
  },
  {
   "name": "com.moonlightclues/moonlight",
   "endpoint": "https://mcp.moonlightclues.com/mcp",
   "whatItDoes": "Look up a disease, medicine or protein on Moonlight: what's approved, in trials, and new clues.",
   "open": true,
-  "tools": 7,
-  "readOnly": 7,
-  "ms": 2251
+  "tools": 8,
+  "readOnly": 8,
+  "ms": 3315
  },
  {
   "name": "ch.bir/birch",
@@ -7173,7 +7171,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 1972
+  "ms": 2225
  },
  {
   "name": "app.conduitmail/conduit-mail",
@@ -7210,7 +7208,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 824
+  "ms": 988
  },
  {
   "name": "com.coachmoshiur/daily-tonic",
@@ -7219,7 +7217,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1498
+  "ms": 1607
  },
  {
   "name": "com.passportsorted/photo-rules",
@@ -7228,7 +7226,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 754
+  "ms": 776
  },
  {
   "name": "com.asinrating/asinrating",
@@ -7237,7 +7235,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 701
+  "ms": 829
  },
  {
   "name": "com.stylevaultdeals/wigs",
@@ -7246,16 +7244,14 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 584
+  "ms": 572
  },
  {
   "name": "com.tealmac/ui",
   "endpoint": "https://ui.tealmac.com/mcp",
   "whatItDoes": "Search shadcn registry items, read props and get exact install commands for React components.",
-  "open": true,
-  "tools": 11,
-  "readOnly": 11,
-  "ms": 3516
+  "open": false,
+  "why": "The server returned 503 to tools/list"
  },
  {
   "name": "com.hirehint/public-knowledge",
@@ -7264,7 +7260,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1827
+  "ms": 1248
  },
  {
   "name": "com.notchloop/notchloop",
@@ -7280,7 +7276,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 606
+  "ms": 1288
  },
  {
   "name": "com.techpartprices/catalogue",
@@ -7289,7 +7285,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1661
+  "ms": 928
  },
  {
   "name": "com.taoshq/taos",
@@ -7305,7 +7301,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 897
+  "ms": 1239
  },
  {
   "name": "net.genebe/genebe-mcp",
@@ -7314,7 +7310,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1583
+  "ms": 1262
  },
  {
   "name": "com.metalroofcostcalculator/site",
@@ -7323,7 +7319,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 2173
+  "ms": 1370
  },
  {
   "name": "com.tellscreen/tellscreen",
@@ -7332,7 +7328,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 564
+  "ms": 587
  },
  {
   "name": "com.moonheron/moonheron",
@@ -7348,7 +7344,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 1039
+  "ms": 1078
  },
  {
   "name": "com.foundryims/foundry-ims",
@@ -7364,7 +7360,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 497
+  "ms": 851
  },
  {
   "name": "sh.twitr/twitr",
@@ -7373,7 +7369,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 13,
-  "ms": 568
+  "ms": 717
  },
  {
   "name": "com.instinctor/instinctor",
@@ -7382,7 +7378,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 654
+  "ms": 619
  },
  {
   "name": "com.mesh-01/aethelon-nexus",
@@ -7391,7 +7387,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 435
+  "ms": 626
  },
  {
   "name": "ai.tabster/tabster",
@@ -7414,7 +7410,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 733
+  "ms": 911
  },
  {
   "name": "com.getyoutubetranscript/youtube-transcript-and-youtube-search",
@@ -7423,7 +7419,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 1308
+  "ms": 1203
  },
  {
   "name": "com.mekktup/letters",
@@ -7432,7 +7428,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 1643
+  "ms": 1464
  },
  {
   "name": "io.daycal/daycal",
@@ -7455,7 +7451,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1369
+  "ms": 1272
  },
  {
   "name": "xyz.baseguard402.x402/baseguard402",
@@ -7464,7 +7460,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 2084
+  "ms": 1281
  },
  {
   "name": "com.getgaragehub/garagehub",
@@ -7487,7 +7483,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1950
+  "ms": 1874
  },
  {
   "name": "app.strikemission/surf-trip-planner",
@@ -7496,7 +7492,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 2128
+  "ms": 2130
  },
  {
   "name": "com.termslane/site",
@@ -7505,7 +7501,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1813
+  "ms": 1571
  },
  {
   "name": "com.mcpmails/mcpmails",
@@ -7514,7 +7510,7 @@
   "open": true,
   "tools": 83,
   "readOnly": 54,
-  "ms": 2098
+  "ms": 1789
  },
  {
   "name": "com.alfcheck/mcp",
@@ -7523,7 +7519,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 403
+  "ms": 360
  },
  {
   "name": "dev.moorai/skilltriage",
@@ -7532,7 +7528,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 765
+  "ms": 556
  },
  {
   "name": "fr.francestack/tax-payroll",
@@ -7541,7 +7537,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 2153
+  "ms": 2010
  },
  {
   "name": "ca.veilpoint/opportunity-exchange",
@@ -7585,7 +7581,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 1220
+  "ms": 1711
  },
  {
   "name": "io.eventify/mcp-server",
@@ -7608,7 +7604,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 6,
-  "ms": 921
+  "ms": 867
  },
  {
   "name": "io.virkly/cvr",
@@ -7624,7 +7620,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 5,
-  "ms": 815
+  "ms": 562
  },
  {
   "name": "science.transaction.wai/quantum-jobs",
@@ -7668,7 +7664,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 2210
+  "ms": 1422
  },
  {
   "name": "net.raidrunner/raidrunner",
@@ -7691,7 +7687,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1209
+  "ms": 463
  },
  {
   "name": "com.blaidtrades/mcp",
@@ -7714,7 +7710,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1130
+  "ms": 1131
  },
  {
   "name": "com.catalogapi/catalogapi",
@@ -7744,7 +7740,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1565
+  "ms": 1581
  },
  {
   "name": "io.storyframe/storyframe",
@@ -7760,7 +7756,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 692
+  "ms": 840
  },
  {
   "name": "io.contentcamel/content-camel",
@@ -7783,7 +7779,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1235
+  "ms": 1236
  },
  {
   "name": "com.rekkaai/rekka",
@@ -7806,7 +7802,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1837
+  "ms": 1289
  },
  {
   "name": "cc.prosp/prosp",
@@ -7815,7 +7811,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 14,
-  "ms": 1488
+  "ms": 1577
  },
  {
   "name": "quest.hireahuman/quest",
@@ -7831,7 +7827,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 22,
-  "ms": 810
+  "ms": 535
  },
  {
   "name": "com.themarketpirates/fundamental-data",
@@ -7861,7 +7857,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1704
+  "ms": 1181
  },
  {
   "name": "fit.portfolio/portfoliofit",
@@ -7870,7 +7866,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 8,
-  "ms": 1750
+  "ms": 1720
  },
  {
   "name": "com.easiapiai/llm-prices",
@@ -7879,7 +7875,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 8,
-  "ms": 1329
+  "ms": 1326
  },
  {
   "name": "pub.skills/skills-pub",
@@ -7888,7 +7884,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1726
+  "ms": 1571
  },
  {
   "name": "dev.sanctionsai/sanctionsai",
@@ -7897,7 +7893,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 640
+  "ms": 1179
  },
  {
   "name": "com.yourhotelagent/hotels",
@@ -7906,7 +7902,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1600
+  "ms": 1614
  },
  {
   "name": "com.jbpscapital.tideline/tideline",
@@ -7915,7 +7911,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 274
+  "ms": 379
  },
  {
   "name": "ai.ruthven/ruthven",
@@ -7924,7 +7920,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 4069
+  "ms": 2184
  },
  {
   "name": "so.jinko/jinko-mcp",
@@ -7961,7 +7957,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 621
+  "ms": 723
  },
  {
   "name": "ai.whatsupin/events",
@@ -7970,7 +7966,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 574
+  "ms": 417
  },
  {
   "name": "app.keepline/keepline",
@@ -7986,7 +7982,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 655
+  "ms": 913
  },
  {
   "name": "com.agentmsgr/agentmsgr",
@@ -8002,7 +7998,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1154
+  "ms": 1777
  },
  {
   "name": "az.trend/news",
@@ -8011,7 +8007,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 13,
-  "ms": 2117
+  "ms": 2092
  },
  {
   "name": "sk.bafan/bafan",
@@ -8020,7 +8016,7 @@
   "open": true,
   "tools": 95,
   "readOnly": 42,
-  "ms": 1504
+  "ms": 1880
  },
  {
   "name": "dev.willitblender/willitblender",
@@ -8043,7 +8039,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 321
+  "ms": 434
  },
  {
   "name": "ai.dvina/dvina",
@@ -8059,7 +8055,7 @@
   "open": true,
   "tools": 143,
   "readOnly": 107,
-  "ms": 660
+  "ms": 992
  },
  {
   "name": "com.heybrahim/portfolio",
@@ -8068,7 +8064,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 273
+  "ms": 307
  },
  {
   "name": "com.apkrunner/android",
@@ -8091,7 +8087,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1283
+  "ms": 1496
  },
  {
   "name": "app.uploadflow/uploadflow",
@@ -8107,7 +8103,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 345
+  "ms": 439
  },
  {
   "name": "co.verygoodletter/letters",
@@ -8137,7 +8133,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 11,
-  "ms": 1363
+  "ms": 1123
  },
  {
   "name": "com.recallvia/site",
@@ -8146,7 +8142,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1607
+  "ms": 1177
  },
  {
   "name": "com.mayaclerk/legal-research",
@@ -8162,7 +8158,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1377
+  "ms": 1235
  },
  {
   "name": "app.theagentcy/theagentcy",
@@ -8178,7 +8174,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 629
+  "ms": 761
  },
  {
   "name": "ai.lucasandersen/mlp-tax",
@@ -8187,7 +8183,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 393
+  "ms": 363
  },
  {
   "name": "io.getsign/getsign-mcp",
@@ -8217,7 +8213,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1512
+  "ms": 1405
  },
  {
   "name": "me.bestbus/bestbus",
@@ -8226,7 +8222,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1520
+  "ms": 1614
  },
  {
   "name": "com.nlqdb/nlqdb",
@@ -8242,7 +8238,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 801
+  "ms": 1002
  },
  {
   "name": "com.adligner/adligner",
@@ -8258,7 +8254,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 337
+  "ms": 704
  },
  {
   "name": "com.tryfima/fima-mcp",
@@ -8281,7 +8277,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 719
+  "ms": 835
  },
  {
   "name": "it.cosedawow/trova-regali",
@@ -8290,7 +8286,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 2247
+  "ms": 2122
  },
  {
   "name": "ai.discoveria/discoveria",
@@ -8299,7 +8295,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 348
+  "ms": 324
  },
  {
   "name": "com.quantafinance/deal-check",
@@ -8308,7 +8304,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1007
+  "ms": 759
  },
  {
   "name": "com.ispyconnect/agentdvr",
@@ -8345,7 +8341,7 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 695
+  "ms": 782
  },
  {
   "name": "com.peasyos/ask-peasy",
@@ -8375,7 +8371,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 6,
-  "ms": 1963
+  "ms": 1782
  },
  {
   "name": "com.withcorral/corral",
@@ -8391,7 +8387,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 18,
-  "ms": 589
+  "ms": 645
  },
  {
   "name": "com.amarkos/mcp",
@@ -8400,7 +8396,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1928
+  "ms": 2022
  },
  {
   "name": "ro.coderevolution/aimogen-pro",
@@ -8430,7 +8426,7 @@
   "open": true,
   "tools": 81,
   "readOnly": 80,
-  "ms": 1332
+  "ms": 748
  },
  {
   "name": "ai.yellowkey/yellowkey",
@@ -8446,7 +8442,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 9,
-  "ms": 923
+  "ms": 714
  },
  {
   "name": "com.smarfle/smarfle",
@@ -8469,7 +8465,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 547
+  "ms": 403
  },
  {
   "name": "io.printpal/printpal",
@@ -8478,7 +8474,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 17,
-  "ms": 803
+  "ms": 758
  },
  {
   "name": "io.findyourcareer/jobs",
@@ -8494,7 +8490,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 687
+  "ms": 716
  },
  {
   "name": "com.arcanika/tarot",
@@ -8503,7 +8499,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1031
+  "ms": 976
  },
  {
   "name": "com.roasby/roasby",
@@ -8519,7 +8515,7 @@
   "open": true,
   "tools": 26,
   "readOnly": 24,
-  "ms": 1170
+  "ms": 1056
  },
  {
   "name": "com.soidirect/soi-direct",
@@ -8535,7 +8531,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 1957
+  "ms": 1561
  },
  {
   "name": "dev.vardic/uk-data",
@@ -8565,7 +8561,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 1381
+  "ms": 1367
  },
  {
   "name": "io.openproof/dpdp-compliance",
@@ -8574,7 +8570,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 952
+  "ms": 1177
  },
  {
   "name": "app.crowdyeti/crowdyeti",
@@ -8590,7 +8586,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 704
+  "ms": 585
  },
  {
   "name": "com.alphaassay/mcp",
@@ -8599,7 +8595,7 @@
   "open": true,
   "tools": 21,
   "readOnly": 6,
-  "ms": 2254
+  "ms": 2382
  },
  {
   "name": "tr.sigastra/horoskop",
@@ -8608,7 +8604,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 1945
+  "ms": 1682
  },
  {
   "name": "com.rainbowbridgevideos/memorial",
@@ -8617,7 +8613,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1099
+  "ms": 1670
  },
  {
   "name": "kr.3or4/3or4",
@@ -8640,7 +8636,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1203
+  "ms": 2009
  },
  {
   "name": "com.austinhappyhourdatabase/happy-hours",
@@ -8649,7 +8645,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 503
+  "ms": 492
  },
  {
   "name": "com.tkawen/intelligence-gateway",
@@ -8658,7 +8654,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 1266
+  "ms": 1712
  },
  {
   "name": "com.lilla-alva/booking",
@@ -8667,7 +8663,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 911
+  "ms": 1397
  },
  {
   "name": "ai.dataecho/mcp",
@@ -8683,7 +8679,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 7,
-  "ms": 1554
+  "ms": 2266
  },
  {
   "name": "com.theylovedit/gifts",
@@ -8692,7 +8688,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 403
+  "ms": 1284
  },
  {
   "name": "hu.sulimerleg/iskolak",
@@ -8701,7 +8697,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 202
+  "ms": 1355
  },
  {
   "name": "ai.nordax/mcp",
@@ -8710,7 +8706,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 12,
-  "ms": 518
+  "ms": 1248
  },
  {
   "name": "pl.kiedysport/sport",
@@ -8719,7 +8715,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1673
+  "ms": 1957
  },
  {
   "name": "sh.mlab/mcp",
@@ -8749,7 +8745,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 314
+  "ms": 460
  },
  {
   "name": "ai.leonardo/leonardo-mcp",
@@ -8779,7 +8775,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 993
+  "ms": 1001
  },
  {
   "name": "vn.lawgical/legal",
@@ -8795,7 +8791,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 1454
+  "ms": 1516
  },
  {
   "name": "club.parser/parser-club",
@@ -8804,7 +8800,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 10229
+  "ms": 2612
  },
  {
   "name": "app.getsavio/savio",
@@ -8841,7 +8837,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 494
+  "ms": 563
  },
  {
   "name": "dev.approvekit/approvekit",
@@ -8857,7 +8853,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 268
+  "ms": 288
  },
  {
   "name": "com.aiagentcycle/aiagentcycle",
@@ -8866,14 +8862,16 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 1075
+  "ms": 1179
  },
  {
   "name": "com.assay-systems/register",
   "endpoint": "https://assay-systems.com/mcp",
   "whatItDoes": "Public procurement register, 75 countries: suppliers, buyers, contracts, single-bid awards",
-  "open": false,
-  "why": "The server returned 404 to the event stream"
+  "open": true,
+  "tools": 10,
+  "readOnly": 10,
+  "ms": 520
  },
  {
   "name": "com.cronumstudio/work",
@@ -8889,7 +8887,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 457
+  "ms": 658
  },
  {
   "name": "com.pallyy/pallyy",
@@ -8912,7 +8910,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 619
+  "ms": 814
  },
  {
   "name": "market.inko/compatibility",
@@ -8921,7 +8919,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 2356
+  "ms": 2411
  },
  {
   "name": "com.tonpit/tonpit",
@@ -8951,7 +8949,7 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 1163
+  "ms": 1424
  },
  {
   "name": "dev.sclaude/sclaude",
@@ -8960,7 +8958,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 657
+  "ms": 695
  },
  {
   "name": "lk.intern/jobs",
@@ -8976,7 +8974,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 4,
-  "ms": 1871
+  "ms": 1968
  },
  {
   "name": "com.flatinbox/mail",
@@ -8999,7 +8997,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1342
+  "ms": 1251
  },
  {
   "name": "com.localaipicks/localaipicks",
@@ -9008,7 +9006,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 713
+  "ms": 859
  },
  {
   "name": "cz.freelax/tax-engine",
@@ -9017,7 +9015,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 1917
+  "ms": 1750
  },
  {
   "name": "app.devmargin/devmargin",
@@ -9047,7 +9045,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1046
+  "ms": 1326
  },
  {
   "name": "com.themwdesk/data-center",
@@ -9056,7 +9054,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 312
+  "ms": 593
  },
  {
   "name": "io.mcp-marketplace/search",
@@ -9065,7 +9063,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 690
+  "ms": 989
  },
  {
   "name": "org.tailexi.jp/japan-law",
@@ -9074,7 +9072,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 991
+  "ms": 1168
  },
  {
   "name": "com.actuallyasked/mcp",
@@ -9097,7 +9095,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 3070
+  "ms": 3139
  },
  {
   "name": "io.tessryx/tessryx",
@@ -9120,7 +9118,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1243
+  "ms": 1236
  },
  {
   "name": "com.columbiamercedesbenz.ai/dealership-inventory",
@@ -9129,7 +9127,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 10,
-  "ms": 982
+  "ms": 884
  },
  {
   "name": "app.siteprint/examples",
@@ -9138,7 +9136,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 419
+  "ms": 537
  },
  {
   "name": "com.kulamail/kula",
@@ -9154,7 +9152,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1527
+  "ms": 1577
  },
  {
   "name": "com.realoria/crm",
@@ -9170,7 +9168,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 811
+  "ms": 753
  },
  {
   "name": "cloud.waba/whatsapp",
@@ -9200,7 +9198,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 535
+  "ms": 459
  },
  {
   "name": "com.bragwire/bragwire",
@@ -9216,7 +9214,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 586
+  "ms": 732
  },
  {
   "name": "com.turrior.my/turrior-mcp",
@@ -9232,7 +9230,7 @@
   "open": true,
   "tools": 29,
   "readOnly": 29,
-  "ms": 1924
+  "ms": 1969
  },
  {
   "name": "nl.theseo/theseo-mcp",
@@ -9255,7 +9253,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 546
+  "ms": 707
  },
  {
   "name": "com.nofovo/site",
@@ -9264,7 +9262,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1708
+  "ms": 1680
  },
  {
   "name": "watch.ned/ned-watch",
@@ -9280,7 +9278,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 1305
+  "ms": 1539
  },
  {
   "name": "com.disabilityfiled/ssdi-claim-calculators",
@@ -9289,7 +9287,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 645
+  "ms": 833
  },
  {
   "name": "com.successcx/website",
@@ -9305,7 +9303,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1570
+  "ms": 916
  },
  {
   "name": "com.imbawallet/agent-docs",
@@ -9314,7 +9312,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1723
+  "ms": 1667
  },
  {
   "name": "academy.ase/periodic-system",
@@ -9323,7 +9321,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1475
+  "ms": 1802
  },
  {
   "name": "com.abutly/site",
@@ -9332,7 +9330,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1511
+  "ms": 1614
  },
  {
   "name": "cloud.fullstacked/mcp",
@@ -9362,7 +9360,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 7,
-  "ms": 1585
+  "ms": 1438
  },
  {
   "name": "cz.kolikmaterialu/material-calculators",
@@ -9371,7 +9369,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 826
+  "ms": 1363
  },
  {
   "name": "dev.lovable/mcp",
@@ -9387,7 +9385,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1532
+  "ms": 1718
  },
  {
   "name": "com.adakti/journal",
@@ -9410,7 +9408,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 1375
+  "ms": 775
  },
  {
   "name": "com.cintrasupply/cintra-quote",
@@ -9419,7 +9417,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 629
+  "ms": 598
  },
  {
   "name": "com.nestdaddy/memory",
@@ -9435,7 +9433,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 6,
-  "ms": 637
+  "ms": 663
  },
  {
   "name": "com.wherbi/shopping",
@@ -9451,7 +9449,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 16,
-  "ms": 1321
+  "ms": 870
  },
  {
   "name": "com.exithonest.www/smb-valuation-tools",
@@ -9460,7 +9458,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 592
+  "ms": 848
  },
  {
   "name": "com.yakalak/yakalak",
@@ -9469,7 +9467,7 @@
   "open": true,
   "tools": 59,
   "readOnly": 47,
-  "ms": 396
+  "ms": 657
  },
  {
   "name": "io.nolt/nolt",
@@ -9485,7 +9483,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1273
+  "ms": 1567
  },
  {
   "name": "com.nashouse/mcp",
@@ -9494,7 +9492,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 669
+  "ms": 762
  },
  {
   "name": "xyz.kaptra/wallet",
@@ -9503,7 +9501,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 715
+  "ms": 764
  },
  {
   "name": "de.mapumi/wunschzettel",
@@ -9512,7 +9510,7 @@
   "open": true,
   "tools": 25,
   "readOnly": 7,
-  "ms": 747
+  "ms": 970
  },
  {
   "name": "com.subdupes/subdupes",
@@ -9535,7 +9533,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 13,
-  "ms": 796
+  "ms": 1108
  },
  {
   "name": "com.22lights/22lights",
@@ -9551,7 +9549,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 750
+  "ms": 1107
  },
  {
   "name": "com.aiskilldir/directory",
@@ -9560,7 +9558,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 2687
+  "ms": 1905
  },
  {
   "name": "com.nestjs/observe",
@@ -9576,7 +9574,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 773
+  "ms": 763
  },
  {
   "name": "com.leadhoundapi/leadhound",
@@ -9592,7 +9590,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 1200
+  "ms": 1499
  },
  {
   "name": "ai.revenuebase/revenuebase",
@@ -9615,7 +9613,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 1,
-  "ms": 770
+  "ms": 775
  },
  {
   "name": "com.tisket/mcp",
@@ -9631,7 +9629,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1169
+  "ms": 978
  },
  {
   "name": "com.1folderapp/1folder",
@@ -9647,7 +9645,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 914
+  "ms": 837
  },
  {
   "name": "ai.gethandler/handler",
@@ -9663,7 +9661,7 @@
   "open": true,
   "tools": 58,
   "readOnly": 48,
-  "ms": 1671
+  "ms": 1238
  },
  {
   "name": "com.bluechatbox/mcp",
@@ -9686,7 +9684,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 813
+  "ms": 432
  },
  {
   "name": "io.veterinarymed/vetmed",
@@ -9695,7 +9693,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 262
+  "ms": 351
  },
  {
   "name": "com.querytrove/querytrove",
@@ -9718,7 +9716,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1313
+  "ms": 1225
  },
  {
   "name": "space.r3plica/catalog",
@@ -9734,7 +9732,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 2028
+  "ms": 1938
  },
  {
   "name": "com.aisurfhut/surf-hut",
@@ -9757,7 +9755,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 829
+  "ms": 472
  },
  {
   "name": "com.pushdropstick/plans",
@@ -9766,7 +9764,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 531
+  "ms": 513
  },
  {
   "name": "com.selllegalprecedentstoai/site",
@@ -9775,7 +9773,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1625
+  "ms": 1299
  },
  {
   "name": "io.seobusters/seobusters",
@@ -9847,7 +9845,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1190
+  "ms": 916
  },
  {
   "name": "com.growgami/ai-visibility",
@@ -9856,7 +9854,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1064
+  "ms": 954
  },
  {
   "name": "ai.smartcalendars/smart-calendars-ai",
@@ -9865,7 +9863,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 4,
-  "ms": 2186
+  "ms": 2045
  },
  {
   "name": "com.teollimi/teollimi",
@@ -9874,7 +9872,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 645
+  "ms": 919
  },
  {
   "name": "ai.iamcoach/coach",
@@ -9890,7 +9888,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 1052
+  "ms": 896
  },
  {
   "name": "com.fbaprepfinder/directory",
@@ -9899,7 +9897,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 754
+  "ms": 859
  },
  {
   "name": "com.swarmhit/mcp",
@@ -9922,7 +9920,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1546
+  "ms": 1319
  },
  {
   "name": "com.mydailyjourneys.app/trip-planning",
@@ -9931,7 +9929,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 604
+  "ms": 697
  },
  {
   "name": "com.anvilpropulsion/customer",
@@ -9947,7 +9945,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 450
+  "ms": 488
  },
  {
   "name": "io.motomarks/mcp",
@@ -9956,7 +9954,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 6,
-  "ms": 720
+  "ms": 820
  },
  {
   "name": "com.deepthoughtconsultech/dtc",
@@ -9965,7 +9963,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 2091
+  "ms": 900
  },
  {
   "name": "legal.custodio/mcp",
@@ -9988,7 +9986,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 20,
-  "ms": 2065
+  "ms": 1677
  },
  {
   "name": "com.tryverifyemail/verifyemail",
@@ -10004,7 +10002,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 881
+  "ms": 723
  },
  {
   "name": "com.grantcue/grantcue",
@@ -10013,7 +10011,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 879
+  "ms": 1233
  },
  {
   "name": "io.datavessel/mcp",
@@ -10029,7 +10027,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1400
+  "ms": 1445
  },
  {
   "name": "es.cvwork/cvwork",
@@ -10038,7 +10036,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1703
+  "ms": 1557
  },
  {
   "name": "global.uain/network",
@@ -10047,7 +10045,7 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 501
+  "ms": 943
  },
  {
   "name": "ch.devlo/public",
@@ -10056,7 +10054,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1723
+  "ms": 1350
  },
  {
   "name": "io.codeb/signing",
@@ -10086,7 +10084,7 @@
   "open": true,
   "tools": 33,
   "readOnly": 32,
-  "ms": 3343
+  "ms": 2944
  },
  {
   "name": "com.huitravel.b2b-mcp/huitravel-mcp",
@@ -10109,7 +10107,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 9,
-  "ms": 620
+  "ms": 1003
  },
  {
   "name": "tc.mcp/mcp-tc",
@@ -10118,7 +10116,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1406
+  "ms": 1244
  },
  {
   "name": "com.vetclaimguide/va-disability-calculators",
@@ -10127,7 +10125,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 636
+  "ms": 785
  },
  {
   "name": "nl.intermediair.www/jobs",
@@ -10185,7 +10183,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1155
+  "ms": 1250
  },
  {
   "name": "com.whoop-mcp/mcp",
@@ -10201,7 +10199,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 579
+  "ms": 712
  },
  {
   "name": "co.shikayat/shikayat",
@@ -10217,7 +10215,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1408
+  "ms": 690
  },
  {
   "name": "com.visaforma/mcp",
@@ -10233,7 +10231,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1394
+  "ms": 831
  },
  {
   "name": "bj.essor/essor",
@@ -10242,7 +10240,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 6,
-  "ms": 2302
+  "ms": 2240
  },
  {
   "name": "com.optimistfi/optimistfi",
@@ -10251,7 +10249,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 18,
-  "ms": 1151
+  "ms": 934
  },
  {
   "name": "io.vacationtracker/mcp",
@@ -10274,7 +10272,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 552
+  "ms": 547
  },
  {
   "name": "com.podgist/podgist",
@@ -10283,7 +10281,7 @@
   "open": true,
   "tools": 45,
   "readOnly": 35,
-  "ms": 1174
+  "ms": 791
  },
  {
   "name": "com.grasshoppersignup/signup",
@@ -10299,7 +10297,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 267
+  "ms": 460
  },
  {
   "name": "shop.theothers/theothers",
@@ -10308,7 +10306,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 3,
-  "ms": 404
+  "ms": 470
  },
  {
   "name": "com.songupai/songup-ai",
@@ -10317,7 +10315,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 403
+  "ms": 1089
  },
  {
   "name": "com.siroagent/siro",
@@ -10326,7 +10324,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 418
+  "ms": 434
  },
  {
   "name": "app.knotpad/knotpad",
@@ -10342,7 +10340,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 3,
-  "ms": 493
+  "ms": 711
  },
  {
   "name": "com.opentransporthub/mcp",
@@ -10351,7 +10349,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1548
+  "ms": 1543
  },
  {
   "name": "click.vivento365/vivento-mcp",
@@ -10374,7 +10372,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 945
+  "ms": 1302
  },
  {
   "name": "co.fastgpu/fastgpu",
@@ -10383,7 +10381,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 777
+  "ms": 1058
  },
  {
   "name": "dev.queryscope/mcp",
@@ -10399,7 +10397,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1888
+  "ms": 1796
  },
  {
   "name": "company.nsopenstatus/nsopenstatus",
@@ -10408,7 +10406,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 1,
-  "ms": 2690
+  "ms": 2971
  },
  {
   "name": "com.fuentio/company-data",
@@ -10424,7 +10422,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 616
+  "ms": 605
  },
  {
   "name": "org.linguasacra/catholic-library",
@@ -10433,7 +10431,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 1023
+  "ms": 502
  },
  {
   "name": "com.digitalinasia/dia",
@@ -10442,7 +10440,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 250
+  "ms": 307
  },
  {
   "name": "app.readshore/readshore",
@@ -10472,7 +10470,7 @@
   "open": true,
   "tools": 21,
   "readOnly": 20,
-  "ms": 527
+  "ms": 575
  },
  {
   "name": "com.pepevolution/peptide-sources",
@@ -10481,7 +10479,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 474
+  "ms": 446
  },
  {
   "name": "com.wiredhomepros/directory",
@@ -10490,7 +10488,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 326
+  "ms": 392
  },
  {
   "name": "app.shortsync/shortsync",
@@ -10506,7 +10504,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 473
+  "ms": 520
  },
  {
   "name": "com.theyaskedfor/theyaskedfor",
@@ -10529,7 +10527,7 @@
   "open": true,
   "tools": 33,
   "readOnly": 23,
-  "ms": 2535
+  "ms": 2925
  },
  {
   "name": "com.playfacetoface/play-face-to-face",
@@ -10538,7 +10536,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 2239
+  "ms": 2027
  },
  {
   "name": "com.webotee/amazon-product-research-mcp",
@@ -10547,7 +10545,7 @@
   "open": true,
   "tools": 94,
   "readOnly": 87,
-  "ms": 765
+  "ms": 703
  },
  {
   "name": "com.lumorb/nicheradar",
@@ -10556,7 +10554,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 318
+  "ms": 424
  },
  {
   "name": "com.deerdawn/deerdawn",
@@ -10586,7 +10584,7 @@
   "open": true,
   "tools": 19,
   "readOnly": 8,
-  "ms": 1470
+  "ms": 2137
  },
  {
   "name": "com.halfwhere/halfwhere",
@@ -10595,7 +10593,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 337
+  "ms": 433
  },
  {
   "name": "com.getzeroslide/singapore-companies",
@@ -10604,7 +10602,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 380
+  "ms": 264
  },
  {
   "name": "com.tulotero/tulotero",
@@ -10613,7 +10611,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1045
+  "ms": 1086
  },
  {
   "name": "com.5472desk/mcp",
@@ -10622,7 +10620,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 392
+  "ms": 403
  },
  {
   "name": "ai.firstemployee/mcp",
@@ -10638,7 +10636,7 @@
   "open": true,
   "tools": 30,
   "readOnly": 13,
-  "ms": 1205
+  "ms": 1338
  },
  {
   "name": "com.thatseoagent/seo",
@@ -10654,7 +10652,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 883
+  "ms": 719
  },
  {
   "name": "com.aislesecommerce/aisles-ecommerce",
@@ -10663,7 +10661,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 353
+  "ms": 468
  },
  {
   "name": "xyz.port66/marketplace",
@@ -10672,7 +10670,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 15,
-  "ms": 574
+  "ms": 921
  },
  {
   "name": "co.sivut.pay/sec-crypto-filing-radar",
@@ -10688,7 +10686,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 709
+  "ms": 770
  },
  {
   "name": "org.opensecurityarchitecture/security-patterns-nist-controls",
@@ -10697,7 +10695,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1332
+  "ms": 1054
  },
  {
   "name": "com.agentsynta/business-beacon",
@@ -10706,7 +10704,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 2370
+  "ms": 1854
  },
  {
   "name": "app.elasticflow/mcp",
@@ -10729,7 +10727,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1123
+  "ms": 1377
  },
  {
   "name": "golf.caddence/caddence",
@@ -10738,7 +10736,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1492
+  "ms": 1295
  },
  {
   "name": "com.micarequirements/site",
@@ -10747,7 +10745,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 2266
+  "ms": 1557
  },
  {
   "name": "com.vidext/vidext",
@@ -10763,7 +10761,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 15,
-  "ms": 1401
+  "ms": 2173
  },
  {
   "name": "us.darimarket/research",
@@ -10772,7 +10770,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1033
+  "ms": 1061
  },
  {
   "name": "com.astryke/hub",
@@ -10816,7 +10814,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 699
+  "ms": 1258
  },
  {
   "name": "com.financialdatamcp/mcp",
@@ -10832,7 +10830,7 @@
   "open": true,
   "tools": 51,
   "readOnly": 40,
-  "ms": 748
+  "ms": 743
  },
  {
   "name": "io.zoyaapp/zoya",
@@ -10848,7 +10846,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 915
+  "ms": 1174
  },
  {
   "name": "xyz.press5/launch-pad",
@@ -10857,7 +10855,7 @@
   "open": true,
   "tools": 24,
   "readOnly": 17,
-  "ms": 1132
+  "ms": 1042
  },
  {
   "name": "com.aitrainingjobsindia/site",
@@ -10866,7 +10864,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 2218
+  "ms": 977
  },
  {
   "name": "com.atomic-one/amazon-seller-mcp",
@@ -10917,7 +10915,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 588
+  "ms": 493
  },
  {
   "name": "dev.urantia/urantia-papers",
@@ -10926,7 +10924,7 @@
   "open": true,
   "tools": 28,
   "readOnly": 28,
-  "ms": 963
+  "ms": 690
  },
  {
   "name": "com.gtmmaxing/gtmmaxing",
@@ -10942,7 +10940,7 @@
   "open": true,
   "tools": 29,
   "readOnly": 13,
-  "ms": 1821
+  "ms": 1413
  },
  {
   "name": "io.ybug/mcp",
@@ -10979,7 +10977,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 10,
-  "ms": 272
+  "ms": 346
  },
  {
   "name": "com.sigaoli/profile",
@@ -10988,7 +10986,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 939
+  "ms": 820
  },
  {
   "name": "video.slice/slice",
@@ -11011,7 +11009,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1886
+  "ms": 3137
  },
  {
   "name": "org.parlamente/drucksachen",
@@ -11020,7 +11018,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1094
+  "ms": 1254
  },
  {
   "name": "com.formtango/formtango",
@@ -11036,7 +11034,7 @@
   "open": true,
   "tools": 70,
   "readOnly": 41,
-  "ms": 907
+  "ms": 732
  },
  {
   "name": "com.alexandria-archive/archive",
@@ -11045,7 +11043,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1330
+  "ms": 1571
  },
  {
   "name": "ai.libers/libers-suite",
@@ -11061,7 +11059,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 2067
+  "ms": 1095
  },
  {
   "name": "com.cyberscorelab.www/cyberscore",
@@ -11070,7 +11068,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 883
+  "ms": 772
  },
  {
   "name": "com.vignettego/road-trip-tolls",
@@ -11079,7 +11077,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 2183
+  "ms": 1550
  },
  {
   "name": "nl.winkelfactuur/tools",
@@ -11088,7 +11086,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 2178
+  "ms": 1661
  },
  {
   "name": "app.wfsim/warframe",
@@ -11097,7 +11095,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 11,
-  "ms": 1067
+  "ms": 746
  },
  {
   "name": "pt.lexbase/legislacao-portuguesa",
@@ -11127,7 +11125,7 @@
   "open": true,
   "tools": 32,
   "readOnly": 12,
-  "ms": 1732
+  "ms": 1783
  },
  {
   "name": "com.checkgrow/checkgrow",
@@ -11143,7 +11141,7 @@
   "open": true,
   "tools": 200,
   "readOnly": 152,
-  "ms": 838
+  "ms": 873
  },
  {
   "name": "uz.veoskill/neolex",
@@ -11166,7 +11164,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 264
+  "ms": 675
  },
  {
   "name": "com.i-windenergy/website",
@@ -11196,7 +11194,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 441
+  "ms": 417
  },
  {
   "name": "com.qedsquare/qed",
@@ -11205,7 +11203,7 @@
   "open": true,
   "tools": 19,
   "readOnly": 17,
-  "ms": 1277
+  "ms": 1159
  },
  {
   "name": "io.fullclass/fullclass",
@@ -11235,7 +11233,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1240
+  "ms": 1231
  },
  {
   "name": "com.scangoal/mcp",
@@ -11251,7 +11249,7 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 355
+  "ms": 484
  },
  {
   "name": "com.mcp-ads/mcp-ads",
@@ -11274,7 +11272,7 @@
   "open": true,
   "tools": 28,
   "readOnly": 26,
-  "ms": 2049
+  "ms": 2157
  },
  {
   "name": "dev.getglossa/glossa",
@@ -11290,7 +11288,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 626
+  "ms": 928
  },
  {
   "name": "com.paroyoposiciones/mcp",
@@ -11313,7 +11311,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 835
+  "ms": 1802
  },
  {
   "name": "ai.clearprose/clearprose",
@@ -11322,7 +11320,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1379
+  "ms": 1600
  },
  {
   "name": "it.cup24/availability",
@@ -11380,7 +11378,7 @@
   "open": true,
   "tools": 10,
   "readOnly": 10,
-  "ms": 2271
+  "ms": 2011
  },
  {
   "name": "ai.taskforcehq/taskforce",
@@ -11396,7 +11394,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 1720
+  "ms": 1793
  },
  {
   "name": "io.planzer/planzer",
@@ -11419,7 +11417,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 6,
-  "ms": 861
+  "ms": 830
  },
  {
   "name": "dk.lynbro/danmark-data",
@@ -11428,7 +11426,7 @@
   "open": true,
   "tools": 13,
   "readOnly": 13,
-  "ms": 2321
+  "ms": 1860
  },
  {
   "name": "co.reparse/reparse",
@@ -11444,7 +11442,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 8,
-  "ms": 2579
+  "ms": 2696
  },
  {
   "name": "org.lettras/word-search",
@@ -11453,7 +11451,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 1195
+  "ms": 933
  },
  {
   "name": "design.kwnva/portfolio",
@@ -11462,7 +11460,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 982
+  "ms": 1128
  },
  {
   "name": "com.zoomfort/mail",
@@ -11485,7 +11483,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 348
+  "ms": 280
  },
  {
   "name": "ai.zestli/commerce",
@@ -11494,7 +11492,7 @@
   "open": true,
   "tools": 77,
   "readOnly": 54,
-  "ms": 1176
+  "ms": 1078
  },
  {
   "name": "com.maneratech/aicitizenship",
@@ -11503,7 +11501,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 713
+  "ms": 707
  },
  {
   "name": "de.wouhr/catalog",
@@ -11512,7 +11510,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1494
+  "ms": 1256
  },
  {
   "name": "com.loc8id/mcp",
@@ -11521,7 +11519,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 3,
-  "ms": 718
+  "ms": 792
  },
  {
   "name": "com.gc-airporttransfers/booking",
@@ -11530,7 +11528,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1550
+  "ms": 1503
  },
  {
   "name": "com.crimemapsuk/crime-data",
@@ -11539,7 +11537,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 1238
+  "ms": 1083
  },
  {
   "name": "com.thrifle/mcp",
@@ -11548,7 +11546,7 @@
   "open": true,
   "tools": 26,
   "readOnly": 26,
-  "ms": 514
+  "ms": 738
  },
  {
   "name": "ai.stratafinance/strata",
@@ -11564,7 +11562,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 291
+  "ms": 337
  },
  {
   "name": "io.tradefacts/tariff-data",
@@ -11573,7 +11571,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 573
+  "ms": 435
  },
  {
   "name": "com.carglendale/carglendale",
@@ -11582,7 +11580,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 576
+  "ms": 542
  },
  {
   "name": "com.skilltage/skilltage",
@@ -11598,7 +11596,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1411
+  "ms": 958
  },
  {
   "name": "fr.heyanto/anto",
@@ -11621,7 +11619,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 1229
+  "ms": 1632
  },
  {
   "name": "com.slabwise/fabrication-dxf-templates",
@@ -11630,7 +11628,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 556
+  "ms": 7133
  },
  {
   "name": "md.traveler/mcp",
@@ -11653,7 +11651,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 353
+  "ms": 418
  },
  {
   "name": "com.yourmatflow/matflow",
@@ -11662,7 +11660,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 630
+  "ms": 755
  },
  {
   "name": "com.whatsonasia/whatson-events",
@@ -11671,7 +11669,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 243
+  "ms": 288
  },
  {
   "name": "com.risetive/mcp",
@@ -11680,7 +11678,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 6,
-  "ms": 803
+  "ms": 859
  },
  {
   "name": "eu.transparenta/mcp",
@@ -11689,7 +11687,7 @@
   "open": true,
   "tools": 120,
   "readOnly": 120,
-  "ms": 1371
+  "ms": 1348
  },
  {
   "name": "app.garageplanner/garage-planner",
@@ -11705,7 +11703,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 3,
-  "ms": 1291
+  "ms": 1257
  },
  {
   "name": "com.iamagos/model",
@@ -11721,7 +11719,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 391
+  "ms": 535
  },
  {
   "name": "com.cyprusgrosstonet/site",
@@ -11730,7 +11728,7 @@
   "open": true,
   "tools": 5,
   "readOnly": 4,
-  "ms": 1935
+  "ms": 1457
  },
  {
   "name": "app.astroprocessor/astroprocessor",
@@ -11746,7 +11744,7 @@
   "open": true,
   "tools": 28,
   "readOnly": 27,
-  "ms": 1232
+  "ms": 1322
  },
  {
   "name": "ca.drivingit/vehicles",
@@ -11755,7 +11753,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 772
+  "ms": 909
  },
  {
   "name": "com.useguidon/guidon",
@@ -11778,7 +11776,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 5,
-  "ms": 886
+  "ms": 938
  },
  {
   "name": "com.okaytorun/okaytorun",
@@ -11794,7 +11792,7 @@
   "open": true,
   "tools": 162,
   "readOnly": 145,
-  "ms": 1141
+  "ms": 705
  },
  {
   "name": "com.certisyn/verify",
@@ -11803,7 +11801,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1171
+  "ms": 1157
  },
  {
   "name": "com.clideck/network-knowledge",
@@ -11812,7 +11810,7 @@
   "open": true,
   "tools": 20,
   "readOnly": 18,
-  "ms": 920
+  "ms": 670
  },
  {
   "name": "com.mypeptidestory/reference",
@@ -11821,7 +11819,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 604
+  "ms": 706
  },
  {
   "name": "io.sparkletree/sparkletree",
@@ -11851,7 +11849,7 @@
   "open": true,
   "tools": 22,
   "readOnly": 21,
-  "ms": 870
+  "ms": 928
  },
  {
   "name": "com.asteroidxrpl/asteroid-xrpl-hub",
@@ -11860,7 +11858,7 @@
   "open": true,
   "tools": 15,
   "readOnly": 15,
-  "ms": 1632
+  "ms": 1995
  },
  {
   "name": "dev.pricetrack/pricetrack",
@@ -11869,7 +11867,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 7,
-  "ms": 695
+  "ms": 1054
  },
  {
   "name": "net.webhooktest/webhook-tester",
@@ -11878,7 +11876,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 5,
-  "ms": 1293
+  "ms": 1128
  },
  {
   "name": "io.revspire/revspire",
@@ -11901,7 +11899,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 8,
-  "ms": 969
+  "ms": 1324
  },
  {
   "name": "com.reqnix/site",
@@ -11910,7 +11908,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 1746
+  "ms": 1096
  },
  {
   "name": "pl.agentrynku/gpw",
@@ -11919,7 +11917,7 @@
   "open": true,
   "tools": 72,
   "readOnly": 72,
-  "ms": 1824
+  "ms": 1492
  },
  {
   "name": "co.ogave/sms",
@@ -11935,7 +11933,7 @@
   "open": true,
   "tools": 27,
   "readOnly": 12,
-  "ms": 338
+  "ms": 317
  },
  {
   "name": "com.vorinfo/vorinfo",
@@ -11972,7 +11970,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 4,
-  "ms": 998
+  "ms": 971
  },
  {
   "name": "com.driflyte/driflyte-mcp-server",
@@ -11988,7 +11986,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 6,
-  "ms": 991
+  "ms": 1040
  },
  {
   "name": "com.figurepages/figurepages",
@@ -12004,7 +12002,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 9,
-  "ms": 713
+  "ms": 767
  },
  {
   "name": "com.skryber/mcp",
@@ -12020,7 +12018,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 1931
+  "ms": 1498
  },
  {
   "name": "com.claspine/claspine",
@@ -12029,7 +12027,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 1689
+  "ms": 1863
  },
  {
   "name": "com.seasonaledge/mcp",
@@ -12045,7 +12043,7 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 599
+  "ms": 884
  },
  {
   "name": "ai.nicia/nicia",
@@ -12068,7 +12066,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 1200
+  "ms": 974
  },
  {
   "name": "com.botlum/botlum",
@@ -12084,7 +12082,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 353
+  "ms": 431
  },
  {
   "name": "ai.meshive/meshive",
@@ -12093,7 +12091,7 @@
   "open": true,
   "tools": 98,
   "readOnly": 44,
-  "ms": 930
+  "ms": 1327
  },
  {
   "name": "com.listnsfwai/catalog",
@@ -12102,7 +12100,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 494
+  "ms": 849
  },
  {
   "name": "com.runtheband/runtheband",
@@ -12118,7 +12116,7 @@
   "open": true,
   "tools": 11,
   "readOnly": 11,
-  "ms": 1982
+  "ms": 1951
  },
  {
   "name": "ai.optux/mcp",
@@ -12134,7 +12132,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 255
+  "ms": 347
  },
  {
   "name": "com.inflyu/inflyu",
