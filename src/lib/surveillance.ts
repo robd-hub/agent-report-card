@@ -13,6 +13,7 @@ import { A_CONFIRM_FROM } from "./grade";
 import { PAIR_AUDIT_ONE_IN } from "./pair";
 import { FULL_GRADE_TASKS } from "./taskKinds";
 import { looksLikeMcpUrl } from "./requests";
+import { REGRADE_PRICE_USD } from "./links";
 import type { AgentConfig, AgentReport, Grade, GradingRun } from "./types";
 
 /** Days after its test that an A or B rating is due a re-rating. */
@@ -220,12 +221,13 @@ export function spentThisQuarter(reports: Iterable<AgentReport>, now: Date): num
   return evals * REPPO_CREDITS_PER_EVAL;
 }
 
-/** Default quarterly Reppo cap when the repository variable SURVEILLANCE_QUARTER_REPPO is not set. */
-export const DEFAULT_QUARTER_REPPO = 60_000;
+/** Quarterly Reppo budget for free re-ratings when SURVEILLANCE_QUARTER_REPPO is not set: none, because retests are paid. */
+export const DEFAULT_QUARTER_REPPO = 0;
 
 export function quarterCap(env: Record<string, string | undefined> = process.env): number {
-  const n = Number(env.SURVEILLANCE_QUARTER_REPPO);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : DEFAULT_QUARTER_REPPO;
+  const raw = env.SURVEILLANCE_QUARTER_REPPO;
+  const n = Number(raw);
+  return raw !== undefined && raw.trim() !== "" && Number.isFinite(n) && n >= 0 ? Math.floor(n) : DEFAULT_QUARTER_REPPO;
 }
 
 /** Surveillance only queues re-ratings once the repository variable SURVEILLANCE is 1. Everything else is a dry run. */
@@ -236,6 +238,9 @@ export function surveillanceOn(env: Record<string, string | undefined> = process
 /** The first due agent the quarter's Reppo cap can still pay for at its maximum, or why none can go. */
 export function pickNext(plan: Plan, spent: number, cap: number): { row: PlanRow | null; why: string } {
   if (!plan.due.length) return { row: null, why: "No A or B rating is due a re-rating today." };
+  if (cap <= 0) {
+    return { row: null, why: `Free re-ratings are off (no Reppo budget set in SURVEILLANCE_QUARTER_REPPO), so ${plan.due.length} due ${plan.due.length === 1 ? "rating waits" : "ratings wait"} for a paid $${REGRADE_PRICE_USD} retest.` };
+  }
   for (const row of plan.due) {
     if (spent + (row.cost?.maxReppo ?? 0) <= cap) return { row, why: `${row.name} is the most overdue (${row.reason})` };
   }

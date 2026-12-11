@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadAgents, loadReport } from "../src/lib/data";
+import { REGRADE_PRICE_USD } from "../src/lib/links";
 import { issueBody } from "../src/lib/issueBody";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
 import {
@@ -104,11 +105,11 @@ export function renderReport(plan: Plan, o: { live: boolean; on: boolean; spent:
       : "Surveillance is **off**: this is a dry run. Nothing was queued, nothing was spent, no file was changed. It starts queuing re-ratings only once the repository variable `SURVEILLANCE` is set to `1`.",
   );
   L.push("");
-  L.push(`Rules: A and B ratings are re-rated on the full test every ${SURVEILLANCE_DUE_DAYS} days, one at a time, cheap judges first, paid by us. Any rating over ${STALE_DAYS} days old is flagged stale. C, D and F ratings are flagged only (the builder pays the regrade).`);
+  L.push(`Rules: retests are paid. An A or B rating is due a re-rating ${SURVEILLANCE_DUE_DAYS} days after its test and any rating is stale after ${STALE_DAYS}; the builder, or anyone, pays the $${REGRADE_PRICE_USD} retest. Surveillance only queues a free re-rating (paid by Agent Parrot, one at a time, cheap judges first) within the quarterly Reppo budget, which is ${o.cap ? n(o.cap) : "none"} (variable \`SURVEILLANCE_QUARTER_REPPO\`).`);
   L.push("");
   L.push(`**Outcome:** ${o.outcome}`);
   L.push("");
-  L.push("## Cost per quarter");
+  L.push("## What re-rating them would cost us");
   L.push("");
   L.push("| | Agents | Reppo expected | Reppo max | SERV (estimate) |");
   L.push("| --- | --- | --- | --- | --- |");
@@ -120,7 +121,9 @@ export function renderReport(plan: Plan, o: { live: boolean; on: boolean; spent:
       `SERV: measured $0.00112 per cheap-judge call (judge check, 11 Dec 2026), 3 answers per task, both judges, plus $0.05 a test for task writing and the summary.`,
   );
   L.push("");
-  L.push(`This quarter (${quarterOf(plan.date)}): ${n(o.spent)} Reppo credits spent on surveillance so far, cap ${n(o.cap)} (variable \`SURVEILLANCE_QUARTER_REPPO\`).`);
+  L.push(`If every owner due in the next 91 days paid for a retest: ${plan.nextQuarter.agents} × $${REGRADE_PRICE_USD} = $${plan.nextQuarter.agents * REGRADE_PRICE_USD}, against the Reppo and SERV above.`);
+  L.push("");
+  L.push(`This quarter (${quarterOf(plan.date)}): ${n(o.spent)} Reppo credits spent on free re-ratings so far, budget ${o.cap ? n(o.cap) : "none"} (variable \`SURVEILLANCE_QUARTER_REPPO\`).`);
   L.push("");
   const table = (rows: PlanRow[], dueCol: boolean) => {
     L.push(`| Agent | Rating | Tested | ${dueCol ? "Due | " : ""}Reppo expected (max) | SERV |`);
