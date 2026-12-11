@@ -148,6 +148,24 @@ export interface TaskResult {
    * scores their average and skips Reppo; otherwise it goes to Reppo.
    */
   pair?: PairCheck;
+  /**
+   * Repeat runs (src/lib/repeats.ts): when the task was answered more than once, the
+   * cheap judges' score for each answer, which answer was kept (the middle one) and how
+   * far apart the answers scored. Only the kept answer is saved above and sent to Reppo.
+   */
+  repeats?: RepeatRuns;
+}
+
+/** Several answers to one task: their cheap scores, the one kept, and the spread. */
+export interface RepeatRuns {
+  /** The cheap judges' score for each answer, in the order they were given (null if it couldn't be judged). */
+  scores: (number | null)[];
+  /** Which answer was kept (index into scores): the middle score. */
+  kept: number;
+  /** Highest minus lowest score: 0 means the agent was perfectly steady. */
+  spread: number;
+  /** The answers that were not kept, cut to REPEAT_KEEP_CHARS each, for anyone checking the spread. */
+  others?: { output: string; score: number | null }[];
 }
 
 /** The cheap judge pair's verdict on one answer, saved with the task. */
@@ -187,6 +205,22 @@ export interface GradingRun {
   rulebook?: string;
   /** The judge models the run used. Older runs have none. */
   judges?: RunJudges;
+  /** Repeat runs: how steady the agent's answers were across the tasks answered more than once (src/lib/repeats.ts). */
+  consistency?: Consistency;
+}
+
+/** How steady an agent was when each task was answered several times. */
+export interface Consistency {
+  /** Answers per task. */
+  runs: number;
+  /** Tasks answered more than once. */
+  tasks: number;
+  /** Tasks whose answers all scored within STEADY_SPREAD points. */
+  steady: number;
+  /** Mean spread (highest minus lowest score) across those tasks, rounded. */
+  avgSpread: number;
+  /** "steady", "mostly steady" or "uneven" (consistencyLabel). */
+  label: string;
 }
 
 /** The judge models behind a run: the SERV check, the cheap second judge (null when off), the third judge for splits, and Reppo. */
