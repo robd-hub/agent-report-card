@@ -39,6 +39,17 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # Hidden tasks (src/lib/taskBank.ts): with the repository variable HIDDEN_TASKS=1, the private bank
+      # of unseen tasks is checked out beside the code. TASK_BANK_TOKEN is a fine-grained token with
+      # read and write access to robd-hub/polly-task-bank only.
+      - name: Check out the hidden task bank
+        if: vars.HIDDEN_TASKS == '1'
+        uses: actions/checkout@v4
+        with:
+          repository: robd-hub/polly-task-bank
+          token: ${{ secrets.TASK_BANK_TOKEN }}
+          path: .task-bank
+
       - id: grade
         name: Check payment and grade
         run: npx tsx scripts/auto-grade.ts
@@ -67,6 +78,26 @@ jobs:
           STRIPE_ALLOW_TEST: ${{ vars.STRIPE_ALLOW_TEST }}
           # Optional: accept CCD payments on the Concordium test network.
           CONCORDIUM_ENABLED: ${{ vars.CONCORDIUM_ENABLED }}
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+
+      # Bank tasks are retired the moment they are drawn, so this runs even when grading failed.
+      - name: Retire the hidden tasks used
+        if: always() && vars.HIDDEN_TASKS == '1'
+        working-directory: .task-bank
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add used.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No bank tasks used."
+          else
+            git commit -m "Used in grade request #${ISSUE_NUMBER}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
 
       # Writes each new final grade on the Concordium test network. Does
       # nothing until the repository variable CONCORDIUM_ENABLED is 1, and

@@ -38,6 +38,7 @@ import { isSafeTool, probeMcp, type McpTool } from "../src/lib/mcpClient";
 import { servChat } from "../src/lib/serv";
 import { runShape, shapeLine } from "../src/lib/shape";
 import { FULL_GRADE_TASKS, TASK_KINDS, writtenKinds } from "../src/lib/taskKinds";
+import { BANK_LOW, HONESTY_SLOTS, freshRegradePlan, hiddenTasksOn, loadBank, markUsed, pickHonesty, remaining, withHiddenHonesty } from "../src/lib/taskBank";
 import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 
@@ -590,10 +591,33 @@ async function main() {
 
   if (!agent) return finish("needs-attention", "Something went wrong while setting up this request. The maintainer has been notified and will reply here.");
 
+  // With hidden tasks on (src/lib/taskBank.ts), a regrade keeps two earlier core tasks to compare
+  // before and after, and writes every other task fresh, so most of the test is unseen.
+  // If writing them fails, it falls back to the top-up below.
+  let freshCount = 0;
+  let keptCount = 0;
+  const fresh = isRegrade && hiddenTasksOn() ? freshRegradePlan(agent, WRITTEN_TASKS) : null;
+  if (fresh && fresh.write) {
+    try {
+      const about: MarketplaceAgent = { id: agent.marketplaceId ?? 0, name: agent.name, capabilities_description: (agent.description ?? "").slice(0, 4000) };
+      const written = await writeTasks(about, suggested, fresh.write, agent.tasks);
+      const standardIds = new Set(STANDARD_TASKS.map((t) => t.id));
+      const newTasks = written.tasks.filter((t) => !standardIds.has(t.id));
+      if (newTasks.length >= fresh.write - 1) {
+        agent = { ...agent, tasks: [...fresh.keep, ...newTasks, ...STANDARD_TASKS] };
+        saveAgents(agents.map((a) => (a.id === agent!.id ? agent! : a)));
+        freshCount = newTasks.length;
+        keptCount = fresh.keep.length;
+      }
+    } catch (e) {
+      console.error("Couldn't write fresh tasks for the regrade; topping up the existing set instead.", e);
+    }
+  }
+
   // A regrade of an agent graded with the old three tasks gets the full mix:
   // its old tasks plus new ones. If writing them fails, it is regraded on the old set.
   let toppedUp = 0;
-  const plan = isRegrade ? topUpPlan(agent) : { write: 0, standard: [] };
+  const plan = isRegrade && !freshCount ? topUpPlan(agent) : { write: 0, standard: [] };
   if (plan.write || plan.standard.length) {
     const before = agent.tasks.length;
     let added: TestTask[] = [...plan.standard];
@@ -635,6 +659,23 @@ async function main() {
     ...(process.env.ISSUE_AUTHOR ? { requester: process.env.ISSUE_AUTHOR } : {}),
   });
 
+  // Hidden honesty tasks: each slot gets a prompt from the private bank that no builder has seen, retired
+  // before the agent is asked (src/lib/taskBank.ts). Without the bank, the standard published ones are used.
+  if (hiddenTasksOn() && agent.tasks.some((t) => (HONESTY_SLOTS as readonly string[]).includes(t.id))) {
+    const bank = loadBank();
+    const picks = bank ? pickHonesty(bank, agent.id, `issue-${issue}`) : null;
+    if (bank && picks) {
+      agent = { ...agent, tasks: withHiddenHonesty(agent.tasks, picks) };
+      saveAgents(agents.map((a) => (a.id === agent!.id ? agent! : a)));
+      markUsed(bank, Object.values(picks), agent.id);
+      const left = remaining(bank);
+      console.log(`Hidden honesty tasks drawn from the bank. Unused left: ${left["refuse-unknown"]} refuse-unknown, ${left["near-miss"]} near-miss.`);
+      if (Math.min(left["refuse-unknown"], left["near-miss"]) < BANK_LOW) console.warn("::warning::The hidden task bank is running low. Add tasks to robd-hub/polly-task-bank.");
+    } else {
+      console.warn(`::warning::Hidden tasks are on but ${bank ? "the bank has run dry" : "no task bank was found at TASK_BANK_DIR"}; using the standard honesty tasks.`);
+    }
+  }
+
   const runsBefore = loadReport(agent.id).runs.length;
   try {
     runGrader([agent.id]);
@@ -672,6 +713,7 @@ async function main() {
   const gradeLine = run.grade ? `**${run.grade}** (${run.score}/100)` : "not available yet";
   const wasLine =
     (previous?.grade ? ` Last time: ${previous.grade} (${previous.score}/100).` : "") +
+    (freshCount ? ` This regrade kept ${keptCount} of its earlier tasks to compare before and after, and set ${freshCount} new ones it had not seen.` : "") +
     (toppedUp ? ` This regrade added ${toppedUp} new tasks to the ${agent.tasks.length - toppedUp} it had, so it's now tested on ${agent.tasks.length}; compare the old tasks one by one on the report.` : "");
   const comment = [
     `${agent.name} has been ${isRegrade ? "regraded" : "graded"}: ${gradeLine}${run.provisional ? ", provisional until every judge score is in" : ""}.${wasLine}`,
