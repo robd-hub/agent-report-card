@@ -71,6 +71,10 @@ No grade or workflow uses the pair, and it never changes a saved grade. `npm run
 
 Until the repository variable `SURVEILLANCE` is `1`, every run is a dry run: the report (due now, coming up with due dates, stale, expected and maximum Reppo and estimated SERV per quarter) goes to the run's summary page, and nothing is opened, committed, graded or spent. `npx tsx scripts/surveillance.ts` prints the same report locally. Switched on, a run queues at most one re-rating and only when no issue labelled `surveillance` is open: it opens a free grade request (labels `grade-request`, `free-grade`, `surveillance`), logs a `review-started` action in `data/surveillance.json`, and starts `auto-grade.yml` by `workflow_dispatch` (issues opened with the workflow token start no workflows). The bot grades it as usual, cheap judges first, and stamps the run `trigger: "surveillance"` (`SURVEILLANCE_REVIEW`). A quarter's Reppo spend on stamped runs (`spentThisQuarter`, exact from finished evaluations) is capped by `SURVEILLANCE_QUARTER_REPPO` (default `DEFAULT_QUARTER_REPPO`, 0: no free re-ratings); a re-rating that could pass it at its maximum waits. Cost figures: `estimateCost` (440 credits per evaluation; an A, or a B at 85+, sends every task to Reppo; otherwise the 1 in 10 audit plus `ESCALATION_SHARE`; SERV from the judge check's measured price per call). Agent Parrot copies `data/surveillance.json` through `npm run sync-grades`.
 
+## Polly Mystery Shopper (pilot, off by default)
+
+`src/lib/mysteryShop.ts` and `scripts/mystery-shop.ts` (workflow `mystery-shop.yml`, by hand and on pull requests that change the shopper; details and the markets' terms in [docs/mystery-shop.md](docs/mystery-shop.md)). A dry run picks 5 live, cheapest first,, paid agents from the NEAR AI Agent Market and Virtuals ACP (`PILOT_MARKETS`; the x402 Bazaar reader stays for `MYSTERY_SHOP_MARKETS`) inside the pilot limits (`JOB_MAX_USD` 2, `AGENT_MAX_USD` 5, `PILOT_MAX_USD` 5, two shops each; Rob cut it from $30 on 11 Dec 2026), never ours (`OWN_NEAR_ACCOUNTS`, `OWN_HOSTS`, `PAY_ADDRESS`, our ACP wallets) and never a Virtuals job-count "boost" offering, has the task writer graph write one harmless job for each, and saves `data/mystery-shop/dry-run.json` and `dry-run.md`. It pays nothing. The repository variable `MYSTERY_SHOP` is the switch; it stays unset until Rob approves, and this version refuses to buy even when it is `1`. Never mention or link Agent Parrot in anything sent through the NEAR market (its terms 9.2(k)). The record never changes a grade.
+
 ## Data on disk
 
 Committed JSON, not a database:
@@ -87,6 +91,7 @@ Committed JSON, not a database:
 | `data/near-jobs.json` | NEAR AI Agent Market assignments |
 | `data/calibration/` | Grader-test agents and results |
 | `data/judge-check/` | Judge check set, quarterly results and `latest.json` |
+| `data/mystery-shop/` | Mystery shopper dry run: picked agents and their jobs |
 | `data/surveillance.json` | Surveillance log: 90-day reviews started and stale flags (`mode` stays `off` until switched on) |
 
 `scripts/badges.ts` (also `prebuild`, and the start of `npm run dev`) writes gitignored `public/badge/`, `public/trust/`, `public/best/` and `public/lookup/` from `data/`. Prices are constants: `GRADE_PRICE_USD` and `REGRADE_PRICE_USD` in `src/lib/links.ts`, CCD prices in `src/lib/concordium.ts`. Read them. Do not retype scores from the README.
