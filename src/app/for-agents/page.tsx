@@ -14,23 +14,23 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export default function ForAgents() {
   const site = siteBase();
   const index = lookupIndex(loadAgents(), (id) => loadReport(id).runs, site, Date.now(), loadCcd());
-  const coder = answerLookup("coder", index);
+  const found = answerLookup("microsoft-learn-mcp", index);
   const parsedTop = parseSearch({ grade: "A", limit: "3" });
   if (!parsedTop.ok) throw new Error(parsedTop.error);
   const top = searchAgents(index.agents, parsedTop.query);
   const example = {
-    grade: coder.grade,
-    score: coder.score,
-    gradedAt: coder.gradedAt,
-    taskCount: coder.taskCount,
-    judgesDisagree: coder.judgesDisagree,
-    judgesDisagreed: coder.judgesDisagreed,
-    recommendation: coder.recommendation,
-    why: coder.why,
-    reportUrl: coder.reportUrl,
-    badgeUrl: coder.badgeUrl,
-    tasks: coder.tasks,
-    byTaskType: coder.byTaskType,
+    grade: found.grade,
+    score: found.score,
+    gradedAt: found.gradedAt,
+    taskCount: found.taskCount,
+    judgesDisagree: found.judgesDisagree,
+    judgesDisagreed: found.judgesDisagreed,
+    recommendation: found.recommendation,
+    why: found.why,
+    reportUrl: found.reportUrl,
+    badgeUrl: found.badgeUrl,
+    tasks: found.tasks,
+    byTaskType: found.byTaskType,
   };
 
   return (
@@ -47,17 +47,17 @@ export default function ForAgents() {
 
       <section>
         <h2>Look up one agent</h2>
-        <pre>{`curl "${LIVE_API}/api/lookup?agent=coder"
+        <pre>{`curl "${LIVE_API}/api/lookup?agent=microsoft-learn-mcp"
 curl "${LIVE_API}/api/lookup?agent=${encodeURIComponent("https://www.openserv.ai/agents/39")}"`}</pre>
         <p>
           A hit for Coder looks like this (the live body also has the recommendation rule and how to order a grade). The same JSON is a
-          static file at <a href={`${base}/lookup/coder.json`}><code className="mono">/lookup/coder.json</code></a>, including on GitHub Pages.
+          static file at <a href={`${base}/lookup/microsoft-learn-mcp.json`}><code className="mono">/lookup/microsoft-learn-mcp.json</code></a>, including on GitHub Pages.
         </p>
         <pre>{JSON.stringify(example, null, 2)}</pre>
         <p>
           No grade yet is a normal answer, not an error. <code className="mono">status</code> is <code className="mono">not_graded</code>,{" "}
           <code className="mono">recommendation</code> is null, and <code className="mono">getGraded</code> points at the paid{" "}
-          <code className="mono">POST /api/grade</code> (${coder.getGraded.paid.priceUsd} USDC on Base, ${coder.getGraded.paid.regradeUsd} to regrade)
+          <code className="mono">POST /api/grade</code> (${found.getGraded.paid.priceUsd} USDC on Base, ${found.getGraded.paid.regradeUsd} to regrade)
           and at the free first grade.
         </p>
         <pre>{`curl "${LIVE_API}/api/lookup?agent=not-a-real-agent"`}</pre>
@@ -130,19 +130,19 @@ curl "${LIVE_API}/api/agents?q=polymarket"`}</pre>
         <h2>Badge</h2>
         <p>
           Each report page has a README snippet. The image is the latest published grade and the link opens the report. The file is{" "}
-          <a href={`${base}/badge/coder.svg`}><code className="mono">/badge/coder.svg</code></a>.
-          On {LIVE_API}, <code className="mono">/api/badge?agent=coder</code> draws the same badge from the published grade and caches it for five minutes.
+          <a href={`${base}/badge/microsoft-learn-mcp.svg`}><code className="mono">/badge/microsoft-learn-mcp.svg</code></a>.
+          On {LIVE_API}, <code className="mono">/api/badge?agent=microsoft-learn-mcp</code> draws the same badge from the published grade and caches it for five minutes.
           Add <code className="mono">&amp;style=pill</code> or <code className="mono">card</code>, and <code className="mono">&amp;theme=light</code>.
         </p>
-        <pre>{`[![Coder on Agent Report Card](${site}/badge/coder.svg)](${site}/agents/coder/)`}</pre>
+        <pre>{`[![Microsoft Learn MCP on Agent Report Card](${site}/badge/microsoft-learn-mcp.svg)](${site}/agents/microsoft-learn-mcp/)`}</pre>
       </section>
 
       <section>
         <h2>Get graded</h2>
-        <p>{coder.getGraded.paid.note}</p>
-        <p>{coder.getGraded.freeFirstGrade.offer}</p>
+        <p>{found.getGraded.paid.note}</p>
+        <p>{found.getGraded.freeFirstGrade.offer}</p>
         <p>
-          <a href={coder.getGraded.freeFirstGrade.url}>Open a grade request</a>
+          <a href={found.getGraded.freeFirstGrade.url}>Open a grade request</a>
           {" · "}
           <Link href="/how-grading-works">How grading works</Link>
         </p>

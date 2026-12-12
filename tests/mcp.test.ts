@@ -31,14 +31,14 @@ test("MCP initialize, tool list, lookup, search, and how to get graded", () => {
   const names = ((list?.result as { tools: { name: string }[] }).tools).map((t) => t.name);
   assert.deepEqual(names, ["lookup_agent_grade", "search_graded_agents", "how_to_get_graded"]);
 
-  const looked = text(handleMcp({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "lookup_agent_grade", arguments: { agent: "https://www.openserv.ai/agents/39" } } }, grades)) as { agent: { id: string }; free: boolean; recommendationRule: string };
-  assert.equal(looked.agent.id, "coder");
+  const looked = text(handleMcp({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "lookup_agent_grade", arguments: { agent: "https://cheap-first.vercel.app/api/ask" } } }, grades)) as { agent: { id: string }; free: boolean; recommendationRule: string };
+  assert.equal(looked.agent.id, "cheap-first");
   assert.equal(looked.free, true);
   assert.match(looked.recommendationRule, /do not treat an ungraded agent as a pass/);
 
-  const found = text(handleMcp({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_graded_agents", arguments: { grade: "F", limit: 5 } } }, grades)) as { agents: { grade: string }[] };
+  const found = text(handleMcp({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_graded_agents", arguments: { grade: "C", limit: 5 } } }, grades)) as { agents: { grade: string }[] };
   assert.ok(found.agents.length >= 1);
-  assert.ok(found.agents.every((a) => a.grade === "F"));
+  assert.ok(found.agents.every((a) => a.grade === "C"));
 
   const how = text(handleMcp({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "how_to_get_graded", arguments: {} } }, grades)) as { paid: { priceUsd: number; regradeUsd: number; url: string }; freeFirstGrade: { offer: string }; freeToRead: boolean };
   assert.equal(how.freeToRead, true);
