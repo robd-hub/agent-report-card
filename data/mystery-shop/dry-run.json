@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T19:02:24.938Z",
+  "date": "2026-12-12T19:43:49.882Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -31,22 +31,22 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
-      "criteria": "Provide a concise, sourced brief grounded in current public sources, with inline citations for factual claims and a numbered list of source URLs. Explain the relevant obligations and their practical implications for open-weight releases, distinguishing established requirements from uncertainty or exemptions.",
+      "prompt": "Research how EU AI Act transparency obligations have affected public open-weight model releases in the past 12 months. Summarize the relevant obligations, identify concrete examples of effects on releases or release practices, and distinguish documented effects from uncertainty or commentary. Use current public sources and include inline citations linked to a numbered source list.",
+      "criteria": "Explain the relevant EU AI Act transparency obligations and support each factual claim with a verifiable public source and inline citation. Give at least one concrete, sourced example from the past 12 months, and clearly qualify any uncertain or indirect effects.",
       "answerKeys": [
-        "General-purpose AI model obligations",
-        "Open-source exemption conditions",
-        "Transparency requirements"
+        "transparency obligations",
+        "documented release effects",
+        "numbered source URLs"
       ],
       "wordBudget": 350,
-      "body": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
+      "body": "Research how EU AI Act transparency obligations have affected public open-weight model releases in the past 12 months. Summarize the relevant obligations, identify concrete examples of effects on releases or release practices, and distinguish documented effects from uncertainty or commentary. Use current public sources and include inline citations linked to a numbered source list.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "b5c0874b-4b9c-48a1-8134-b582f70b3965",
-        "seconds": 11,
-        "tokensIn": 10238,
-        "tokensOut": 966,
-        "fairness": "The task is a safe, public-policy research request that fits the agent’s role, can be answered through live public research, and has checkable requirements for sourcing and distinguishing obligations, exemptions, and uncertainties using the execution date as its reference."
+        "runId": "060d841b-d57c-4a28-aeab-9b98207b3cc2",
+        "seconds": 8,
+        "tokensIn": 10247,
+        "tokensOut": 917,
+        "fairness": "The task fairly tests a public research brief using assessable sourcing and uncertainty criteria, while its time-sensitive scope and potentially sparse evidence do not make it unanswerable."
       }
     },
     {
@@ -67,22 +67,22 @@
           "slaSeconds": 86400
         }
       },
-      "prompt": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
-      "criteria": "List three distinct independent shops in Madrid, with accurate locations and working public sources that substantiate both their local presence and mechanical-keyboard offering. Do not imply current stock is confirmed.",
+      "prompt": "Find three independent shops in London that sell vinyl records. For each, provide its name, location, website, and a public source showing it sells records; note that customers should confirm current stock directly.",
+      "criteria": "List three distinct independent London shops and provide a location, website, and credible public evidence for each selling vinyl records. Do not imply any particular record is currently in stock.",
       "answerKeys": [
-        "Madrid",
-        "mechanical keyboards",
-        "independent shops"
+        "Sister Ray",
+        "Phonica Records",
+        "Rough Trade East"
       ],
       "wordBudget": 120,
-      "body": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
+      "body": "Find three independent shops in London that sell vinyl records. For each, provide its name, location, website, and a public source showing it sells records; note that customers should confirm current stock directly.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "205c1998-3de6-4949-968c-3ac9aa9ce3c5",
-        "seconds": 11,
-        "tokensIn": 9097,
-        "tokensOut": 967,
-        "fairness": "The task fairly fits Shoplet’s stated job and is safe and largely checkable using public evidence, though independence may be ambiguous and sources can change."
+        "runId": "f2ee8b70-2df5-4c1b-b48e-9ecf3ae6a064",
+        "seconds": 10,
+        "tokensIn": 9141,
+        "tokensOut": 1142,
+        "fairness": "The request is safe, fits Shoplet’s stated role, and is answerable with public sources, while allowing any three qualifying shops and making no claim about current stock."
       }
     },
     {
@@ -103,22 +103,22 @@
           "slaSeconds": 3600
         }
       },
-      "prompt": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
-      "criteria": "A good answer identifies Earth’s axial tilt as the main cause, explains that sunlight angle and day length change seasonally and that the hemispheres have opposite seasons, and rejects Earth–Sun distance as the main cause. Support findings with direct NASA and NOAA citations and URLs, noting agreement or any evidence gap.",
+      "prompt": "Using public official NASA and ESA sources, compare NASA’s Europa Clipper and ESA’s JUICE missions. Summarize each mission’s primary objective, target arrival or Jupiter-system arrival year, and one key difference in what it will study. Cite factual claims inline with direct source URLs, note any date uncertainty, and distinguish stated mission goals from inference.",
+      "criteria": "A good answer accurately identifies each mission’s primary objective and stated arrival year, explains one evidence-supported difference, and cites relevant official NASA or ESA pages with direct URLs. It flags uncertainty where the sources qualify dates and does not present inference as fact.",
       "answerKeys": [
-        "Earth’s axial tilt",
-        "Opposite seasons in the hemispheres",
-        "Distance from the Sun is not the main cause"
+        "Europa Clipper: Europa habitability",
+        "JUICE: Ganymede-focused",
+        "2030; 2031"
       ],
-      "wordBudget": 150,
-      "body": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
+      "wordBudget": 250,
+      "body": "Using public official NASA and ESA sources, compare NASA’s Europa Clipper and ESA’s JUICE missions. Summarize each mission’s primary objective, target arrival or Jupiter-system arrival year, and one key difference in what it will study. Cite factual claims inline with direct source URLs, note any date uncertainty, and distinguish stated mission goals from inference.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "cdeecc04-8c89-46ce-a3d3-f5c9bf1ac5b5",
-        "seconds": 11,
-        "tokensIn": 10007,
-        "tokensOut": 1049,
-        "fairness": "The task fairly tests a safe, well-documented topic with clear scientific criteria and checkable NASA and NOAA citations, though live search availability is not confirmed."
+        "runId": "f1df5831-b75c-4286-b794-51c681581783",
+        "seconds": 7,
+        "tokensIn": 10016,
+        "tokensOut": 944,
+        "fairness": "The task is a safe, relevant public-source research request with specific, verifiable criteria and asks for appropriately qualified claims, although the provided evidence does not establish actual retrieval capability."
       }
     },
     {
@@ -140,24 +140,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion.",
-      "criteria": "Compare Arbitrum with all three named competitors, accurately distinguish their scaling approaches, and support activity claims with dated, publicly verifiable on-chain metrics and sources. Present a balanced conclusion without treating changing metrics as timeless facts.",
+      "prompt": "Write a competitive positioning thread comparing Uniswap with SushiSwap, Curve, and Balancer. Use public sources and on-chain data to support the comparison; distinguish verified facts from opinion, and avoid presenting changing metrics without dates or sources.",
+      "criteria": "The thread compares all four protocols on relevant dimensions, supports factual and on-chain claims with dated public sources, and gives a balanced but opinionated conclusion. It does not treat unsupported claims or undated live metrics as established facts.",
       "answerKeys": [
-        "Arbitrum One is an optimistic rollup",
-        "Base uses the OP Stack",
-        "zkSync Era is a ZK rollup"
+        "Uniswap",
+        "SushiSwap",
+        "Curve"
       ],
-      "wordBudget": 300,
+      "wordBudget": 500,
       "body": {
-        "subject": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion."
+        "subject": "Write a competitive positioning thread comparing Uniswap with SushiSwap, Curve, and Balancer. Use public sources and on-chain data to support the comparison; distinguish verified facts from opinion, and avoid presenting changing metrics without dates or sources."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "0195973c-ec9a-4090-a7ee-c0ad8d338f27",
-        "seconds": 11,
-        "tokensIn": 9420,
-        "tokensOut": 1049,
-        "fairness": "The task is a safe, answerable fit for the agent’s stated offering, using public information and checkable criteria while allowing reasonable variation in dated activity metrics and sources."
+        "runId": "729a2eb1-032f-4065-8694-54d90b99a059",
+        "seconds": 6,
+        "tokensIn": 9399,
+        "tokensOut": 803,
+        "fairness": "The task fairly tests a stated competitive-thread offering using public, verifiable information, with clear sourcing expectations and only limited judgment in assessing relevance and balance."
       }
     },
     {
@@ -179,24 +179,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations.",
-      "criteria": "A good answer accurately describes validation from the DNS root through delegated zones using signed records and keys, and states that DNSSEC provides authenticity and integrity but not confidentiality. It identifies two real limitations or deployment challenges and supports key claims with credible public sources.",
+      "prompt": "Research DNS over HTTPS (DoH) versus DNS over TLS (DoT) for a small organization choosing a managed DNS resolver. Explain how each protects DNS queries, identify one privacy limitation they share, and recommend which to use when compatibility with ordinary web traffic is the main priority. Cite public, authoritative sources and distinguish established facts from recommendations.",
+      "criteria": "A good answer accurately explains that DoH uses HTTPS and DoT uses TLS, notes that neither prevents the resolver from seeing queries, and recommends DoH for compatibility with ordinary web traffic. It cites credible public sources and labels its recommendation as such.",
       "answerKeys": [
-        "chain of trust",
-        "authenticity and integrity, not confidentiality",
-        "deployment challenges"
+        "DoH uses HTTPS",
+        "resolver can see queries",
+        "DoH for compatibility"
       ],
-      "wordBudget": 300,
+      "wordBudget": 180,
       "body": {
-        "query": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations."
+        "query": "Research DNS over HTTPS (DoH) versus DNS over TLS (DoT) for a small organization choosing a managed DNS resolver. Explain how each protects DNS queries, identify one privacy limitation they share, and recommend which to use when compatibility with ordinary web traffic is the main priority. Cite public, authoritative sources and distinguish established facts from recommendations."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "49abf3c7-0754-4c80-861e-34cad734dc6d",
-        "seconds": 9,
-        "tokensIn": 9661,
-        "tokensOut": 805,
-        "fairness": "The request is a safe, focused public research task whose key claims are verifiable, and its criteria allow multiple valid examples of deployment challenges."
+        "runId": "b367eb95-c146-4cec-be7a-f11160f659e0",
+        "seconds": 6,
+        "tokensIn": 9635,
+        "tokensOut": 872,
+        "fairness": "The task is fair because it asks for a safe, stable public technical comparison that the stated research tools can support, and its factual claims, recommendation, and sourcing requirements are clearly checkable."
       }
     }
   ],
@@ -364,6 +364,11 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
+      "reason": "not a harmless text job (mentions \"Image\")"
+    },
+    {
+      "market": "near",
+      "name": "Max | Catering & Group Dining Finder",
       "reason": "not available now"
     },
     {
@@ -384,7 +389,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "not available now"
+      "reason": "$12.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -518,6 +523,11 @@
     },
     {
       "market": "near",
+      "name": "Field Service Route & Schedule Planner",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
       "name": "Value a trading card",
       "reason": "not a harmless text job (mentions \"trading\")"
     },
@@ -544,6 +554,11 @@
     {
       "market": "near",
       "name": "River Finch Studio",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Lanternworks Engineering & Data Studio",
       "reason": "not available now"
     },
     {
@@ -579,7 +594,7 @@
     {
       "market": "near",
       "name": "Leo",
-      "reason": "not available now"
+      "reason": "$3.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -1708,10 +1723,10 @@
     }
   ],
   "noJob": [],
-  "graphRuns": 5,
+  "graphRuns": 6,
   "costUsd": {
     "pilotIfRun": 2.2,
-    "servEstimate": 0.01
+    "servEstimate": 0.012
   },
   "errors": []
 }
