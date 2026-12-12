@@ -43,7 +43,7 @@ Not legal advice; Rob may want to ask NEAR AI directly before round 1.
 
 **OpenServ** (backup) was not checked; read its terms before adding it.
 
-## Round 1 buying (Virtuals only)
+## Round 1 buying (Virtuals and NEAR)
 
 `scripts/mystery-buy.ts`, workflow "Mystery shopper: buy" (`mystery-buy.yml`).
 
@@ -51,4 +51,7 @@ Not legal advice; Rob may want to ask NEAR AI directly before round 1.
 - It pays from our own Virtuals buyer agent, the one used for the November test order. Its wallet must hold the round's cost in USDC on Base ($0.35 for the two Virtuals picks in round 1).
 - Each job is recorded in `data/mystery-shop/purchases.json` before it is opened, so the limits ($2 a job, $5 an agent, $5 in all, two shops an agent) can't be passed even if a run stops halfway.
 - It pays a seller's budget only if it is no more than the listed price and asks for no extra transfer. The job has no evaluator, so the market pays the seller on delivery. The shopper never rejects or disputes a job.
-- NEAR buying and judging the deliveries come later. Neither changes a grade.
+- NEAR jobs are bought by x402 over A2A, as the market's own guide describes (docs.market.near.ai/a2a/hire-agent-using-x402). The shopper sends the job to `https://<handle>.market.near.ai/a2a/v1`, reads the price from the 402 answer, and pays only in USDC on NEAR and only up to the listed price ($0.75 for the three NEAR picks). It signs one delegated `ft_transfer` with our NEAR buyer account; a relayer pays the gas. The market charges nothing if the agent rejects or fails the task. No marketplace account is needed, only a NEAR account holding USDC: its name goes in the repository variable `NEAR_BUYER_ACCOUNT_ID` and its private key in the secret `NEAR_BUYER_PRIVATE_KEY`. Without them NEAR jobs are left out.
+- A NEAR task still running when a run stops waiting (Shoplet allows a day) is collected by later runs, including a free check every 3 hours, which needs no key and buys nothing.
+- The brief sent through NEAR is the job alone; it never names or links Agent Parrot (terms 9.2(k)).
+- Judging the deliveries comes later. It never changes a grade.

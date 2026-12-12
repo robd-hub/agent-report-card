@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { budgetProblem, buyMarkdown, committedUsd, newPurchase, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
+import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, findAccepts, nearPayment, newPurchase, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
 import type { PlannedJob } from "../src/lib/mysteryShop";
 
 function job(id: string, seller: string, price: number, market: "virtuals" | "near" = "virtuals", prompt = "Explain how a Merkle tree proves a transaction is in a block."): PlannedJob {
@@ -16,7 +16,7 @@ function job(id: string, seller: string, price: number, market: "virtuals" | "ne
       livenessLabel: "online",
       whatItDoes: "research",
       suggestedRequest: "",
-      ...(market === "virtuals" ? { virtuals: { wallet: seller, offering: "research", field: "topic", slaMinutes: 5 } } : {}),
+      ...(market === "virtuals" ? { virtuals: { wallet: seller, offering: "research", field: "topic", slaMinutes: 5 } } : { near: { handle: id, pricingPlanId: "plan", slaSeconds: 180 } }),
     },
     prompt,
     criteria: "Correct and sourced.",
@@ -27,24 +27,30 @@ function job(id: string, seller: string, price: number, market: "virtuals" | "ne
 
 const empty = (): PurchaseLog => ({ purchases: [] });
 
-test("planBuys keeps Virtuals jobs and refuses NEAR for now", () => {
-  const plan = planBuys([job("a:x", "0xA", 0.15), job("web-research", "near-acc", 0.5, "near")], empty(), 1, 10);
-  assert.deepEqual(plan.buy.map((j) => j.candidate.id), ["a:x"]);
-  assert.equal(plan.costUsd, 0.15);
-  assert.match(plan.refused[0].reason, /near isn't built/);
+const both = (n: number) => ({ virtuals: n, near: n });
+
+test("planBuys buys on Virtuals and NEAR, each from its own wallet", () => {
+  const plan = planBuys([job("a:x", "0xA", 0.15), job("web-research", "near-acc", 0.5, "near")], empty(), 1, both(10));
+  assert.deepEqual(plan.buy.map((j) => j.candidate.id), ["a:x", "web-research"]);
+  assert.equal(plan.costUsd, 0.65);
+  const nearShort = planBuys([job("a:x", "0xA", 0.15), job("web-research", "near-acc", 0.5, "near")], empty(), 1, { virtuals: 10, near: 0.2 });
+  assert.deepEqual(nearShort.buy.map((j) => j.candidate.id), ["a:x"]);
+  assert.match(nearShort.refused[0].reason, /NEAR buyer wallet has \$0.2/);
+  const noRead = planBuys([job("web-research", "near-acc", 0.5, "near")], empty(), 1, { virtuals: 10 });
+  assert.equal(noRead.buy.length, 0);
 });
 
 test("planBuys stops at the wallet balance", () => {
-  const plan = planBuys([job("a:x", "0xA", 0.15), job("b:y", "0xB", 0.2)], empty(), 1, 0.3);
+  const plan = planBuys([job("a:x", "0xA", 0.15), job("b:y", "0xB", 0.2)], empty(), 1, both(0.3));
   assert.deepEqual(plan.buy.map((j) => j.candidate.id), ["a:x"]);
-  assert.match(plan.refused[0].reason, /buyer wallet has \$0.3/);
+  assert.match(plan.refused[0].reason, /Virtuals buyer wallet has \$0.3/);
 });
 
 test("planBuys never buys the same job twice in a round, and counts opened jobs at their price", () => {
   const log = empty();
   log.purchases.push({ ...newPurchase(job("a:x", "0xA", 0.15), 1, new Date()) });
   assert.equal(spentTotal(log), 0.15);
-  const plan = planBuys([job("a:x", "0xA", 0.15)], log, 1, 10);
+  const plan = planBuys([job("a:x", "0xA", 0.15)], log, 1, both(10));
   assert.equal(plan.buy.length, 0);
   assert.match(plan.refused[0].reason, /already bought in round 1/);
 });
@@ -53,7 +59,7 @@ test("planBuys holds the pilot, agent and job limits", () => {
   const log = empty();
   const p = newPurchase(job("old:z", "0xC", 2), 1, new Date());
   log.purchases.push({ ...p, status: "completed", paidUsd: 2 }, { ...p, round: 2, status: "completed", paidUsd: 2 });
-  const plan = planBuys([job("c:q", "0xC", 0.5), job("d:q", "0xD", 1.5), job("e:q", "0xE", 2.5)], log, 1, 100);
+  const plan = planBuys([job("c:q", "0xC", 0.5), job("d:q", "0xD", 1.5), job("e:q", "0xE", 2.5)], log, 1, both(100));
   const why = Object.fromEntries(plan.refused.map((r) => [r.name, r.reason]));
   assert.match(why["Agent c:q"], /already shopped 2 times/);
   assert.match(why["Agent d:q"], /\$5 pilot limit/);
@@ -62,13 +68,13 @@ test("planBuys holds the pilot, agent and job limits", () => {
 });
 
 test("planBuys rechecks the job's wording", () => {
-  const plan = planBuys([job("a:x", "0xA", 0.15, "virtuals", "Email the summary to someone@example.com")], empty(), 1, 10);
+  const plan = planBuys([job("a:x", "0xA", 0.15, "virtuals", "Email the summary to someone@example.com")], empty(), 1, both(10));
   assert.equal(plan.buy.length, 0);
   assert.match(plan.refused[0].reason, /job wording/);
 });
 
 test("planBuys can be limited to some jobs", () => {
-  const plan = planBuys([job("a:x", "0xA", 0.15), job("b:y", "0xB", 0.2)], empty(), 1, 10, ["b:y"]);
+  const plan = planBuys([job("a:x", "0xA", 0.15), job("b:y", "0xB", 0.2)], empty(), 1, both(10), ["b:y"]);
   assert.deepEqual(plan.buy.map((j) => j.candidate.id), ["b:y"]);
 });
 
@@ -95,9 +101,41 @@ test("buyMarkdown shows the balance, totals and table", () => {
   const log = empty();
   const p = { ...newPurchase(job("a:x", "0xA", 0.15), 1, new Date()), status: "completed" as const, paidUsd: 0.15, deliverable: "A Merkle | tree…", minutesToDeliver: 3 };
   log.purchases.push(p);
-  const md = buyMarkdown(1, [p], [{ name: "Web Research", reason: "buying on near isn't built yet" }], 9.5, log, false);
-  assert.match(md, /\$9.5 of USDC/);
+  const md = buyMarkdown(1, [p], [{ name: "Web Research", reason: "buying on near isn't built yet" }], { virtuals: 9.5 }, log, false);
+  assert.match(md, /Virtuals \(Base\) buyer wallet: \$9.5 of USDC/);
+  assert.match(md, /NEAR buyer wallet: couldn't read it/);
   assert.match(md, /This run paid \$0.15\. Pilot total so far: \$0.15 of \$5/);
   assert.match(md, /delivered and paid out \| 3 \| A Merkle \/ tree/);
   assert.match(md, /Web Research: buying on near/);
+});
+
+test("nearPayment pays only NEAR USDC up to the listed price", () => {
+  const row = { scheme: "exact", network: "near:mainnet", asset: NEAR_USDC, amount: "150000", payTo: "treasury.near", maxTimeoutSeconds: 4200 };
+  const ok = nearPayment([{ ...row, network: "eip155:8453" }, row], 0.15);
+  assert.ok("row" in ok && ok.usd === 0.15 && ok.row.network === "near:mainnet");
+  assert.match((nearPayment([{ ...row, amount: "200000" }], 0.15) as { problem: string }).problem, /more than the listed/);
+  assert.match((nearPayment([{ ...row, asset: "usdt.tether-token.near" }], 0.15) as { problem: string }).problem, /not USDC/);
+  assert.match((nearPayment([], 0.15) as { problem: string }).problem, /no NEAR payment option/);
+  assert.match((nearPayment(undefined, 0.15) as { problem: string }).problem, /no NEAR payment option/);
+});
+
+test("findAccepts finds the price list in a body or a JSON-RPC error", () => {
+  const accepts = [{ scheme: "exact" }];
+  assert.equal(findAccepts({ x402Version: 2, accepts }), accepts);
+  assert.equal(findAccepts({ jsonrpc: "2.0", error: { code: 402, data: { accepts } } }), accepts);
+  assert.equal(findAccepts("Payment required"), undefined);
+});
+
+test("a2aStatus and a2aText read an A2A task", () => {
+  assert.equal(a2aStatus("TASK_STATE_COMPLETED"), "completed");
+  assert.equal(a2aStatus("TASK_STATE_WORKING"), "funded");
+  assert.equal(a2aStatus("TASK_STATE_FAILED"), "rejected");
+  assert.equal(a2aStatus("TASK_STATE_UNKNOWN"), undefined);
+  assert.equal(a2aText({ artifacts: [{ parts: [{ text: "One" }, {}] }, { parts: [{ text: "Two" }] }] }), "One\n\nTwo");
+  assert.equal(a2aText(undefined), "");
+});
+
+test("newPurchase keeps a NEAR agent's handle for collecting late deliveries", () => {
+  assert.equal(newPurchase(job("shoplet", "acc", 0.1, "near"), 1, new Date()).handle, "shoplet");
+  assert.equal(newPurchase(job("a:x", "0xA", 0.1), 1, new Date()).handle, undefined);
 });
