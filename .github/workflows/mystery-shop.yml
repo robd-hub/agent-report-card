@@ -1,0 +1,65 @@
+# Polly Mystery Shopper (scripts/mystery-shop.ts, src/lib/mysteryShop.ts).
+#
+# A dry run: picks 5 live, paid agents on the NEAR AI Agent Market and
+# Virtuals ACP (never ours or the grader), has the SERV task writer graph write
+# one harmless job for each, and pays nothing. The table for Rob goes in the
+# run's summary and in data/mystery-shop/dry-run.md.
+#
+# Runs by hand (Actions > "Mystery shopper" > Run workflow) and on a pull
+# request that changes the shopper; on a branch other than main the result is
+# saved to that branch.
+#
+# The switch is the repository variable MYSTERY_SHOP. It stays unset until
+# Rob approves the pilot; even set to 1, this version refuses to buy anything.
+#
+# Cost: about $0.001 of SERV credit per job written (at most 36 runs).
+name: Mystery shopper
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/mystery-shop.ts
+      - src/lib/mysteryShop.ts
+      - .github/workflows/mystery-shop.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mystery-shop-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    # Pull requests from forks get no secrets and must not push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Dry run (pays nothing)
+        run: npx tsx scripts/mystery-shop.ts
+        env:
+          MYSTERY_SHOP: ${{ vars.MYSTERY_SHOP }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          SERV_TASK_GRAPH_ID: ${{ vars.SERV_TASK_GRAPH_ID }}
+          # Our own Virtuals seller and test buyer, so they are never picked.
+          ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
+          ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}
+      - name: Save the result to the branch
+        if: (github.head_ref || github.ref_name) != 'main'
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mystery-shop
+          git diff --cached --quiet || { git commit -m "Mystery shopper dry run $(date -u +%Y-%m-%d)"; git push origin "HEAD:$BRANCH"; }
