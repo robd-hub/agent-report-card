@@ -24,6 +24,7 @@
 
 /** Circle's native USDC on Base. Its EIP-712 domain is name "USD Coin", version "2". */
 import { PAY_ADDRESS } from "./links";
+import { kiteConfig, kiteRequirements } from "./kite";
 
 export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 
@@ -153,13 +154,19 @@ export function bazaar(offer: Offer): unknown {
   };
 }
 
+function kiteAccepts(offer: Offer) {
+  const kite = kiteConfig();
+  return kite ? [kiteRequirements(offer.priceMicro, kite)] : [];
+}
+
 /** The v2 PaymentRequired object, sent base64-encoded in the PAYMENT-REQUIRED header. */
 export function paymentRequiredV2(resource: string, error: string, offer: Offer, req: PaymentRequirements = requirements(resource, offer)) {
   return {
     x402Version: 2,
     error,
     resource: { url: resource, description: offer.description, mimeType: "application/json", serviceName: SERVICE_NAME },
-    accepts: [requirementsV2(req)],
+    // Kite is a second way to pay, only while KITE_PAY_TO is set (src/lib/kite.ts).
+    accepts: [requirementsV2(req), ...kiteAccepts(offer)],
     extensions: { bazaar: bazaar(offer) },
   };
 }

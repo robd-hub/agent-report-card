@@ -33,12 +33,13 @@ import { ACP_WRITTEN_TASKS, closeAcp, fetchAcpAgent, findAcpWallet, MAX_TASK_USD
 export { findEndpoint, findMarketplaceId };
 import { GRADE_PRICE_USD, PAY_ADDRESS, REGRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
 import { disagreement, disagreementNote, taskScore } from "../src/lib/grade";
-import { checkPayment, findTxHash, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
+import { checkKitePayment, checkPayment, findTxHash, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
 import { badgeCheckUrl, CCD_ACCOUNT, CCD_FREE_GRADES, ccdEnabledForBot, findBadge, findCcdTxHash, GRADE_PRICE_CCD, REGRADE_PRICE_CCD } from "../src/lib/concordium";
 import { isSafeTool, probeMcp, type McpTool } from "../src/lib/mcpClient";
 import { servChat } from "../src/lib/serv";
 import { runShape, shapeLine } from "../src/lib/shape";
 import { FULL_GRADE_TASKS, TASK_KINDS, writtenKinds } from "../src/lib/taskKinds";
+import { findKiteRef } from "../src/lib/kite";
 import { BANK_LOW, HONESTY_SLOTS, freshRegradePlan, hiddenTasksOn, loadBank, markUsed, pickHonesty, remaining, withHiddenHonesty } from "../src/lib/taskBank";
 import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
@@ -354,7 +355,9 @@ async function main() {
   // Set only by scripts/acp-seller.ts for a job already paid into Virtuals
   // ACP escrow, so there's no Base transaction to check here.
   const acp = acpPaidJob();
-  const baseTx = labelFree ? null : acp ? acp.ref : findTxHash(paymentText);
+  // A Kite payment (kite:<tx> or kite-testnet:<tx>) is checked on the Kite chain, not Base.
+  const kitePaid = labelFree || acp ? null : findKiteRef(paymentText);
+  const baseTx = labelFree ? null : acp ? acp.ref : kitePaid ? kitePaid.ref : findTxHash(paymentText);
   const ccdTx = labelFree || baseTx || acp || !ccdOn ? null : findCcdTxHash(paymentText);
   const tx = baseTx ?? ccdTx;
   const badge = ccdOn ? findBadge(form["Concordium Agent Registry badge (optional)"] ?? "") : null;
@@ -442,7 +445,7 @@ async function main() {
     paidCcd = check.amountCcd;
     payment = { amountUsd: 0, from: check.from };
   } else if (!free) {
-    const check = await checkPayment(tx!, price);
+    const check = kitePaid ? await checkKitePayment(kitePaid.ref, price) : await checkPayment(tx!, price);
     if (!check.ok && check.needsMaintainer) return finish("needs-attention", check.reason);
     if (!check.ok && check.alreadyUsed) {
       // Transactions are public, so someone could paste another buyer's payment.
@@ -454,6 +457,13 @@ async function main() {
     }
     if (!check.ok) {
       return finish("rejected", `We couldn't confirm the payment for this request: ${check.reason}\n\nOnce that's fixed, edit this request and the grader will check again.`);
+    }
+    if (check.test && kitePaid) {
+      return finish(
+        "test-payment",
+        `Test payment of ${check.amountUsd} ${kitePaid.chain.symbol} checked on the Kite test network: it reached our Kite address and covers the $${price} price${isRegrade ? " for a regrade" : ""}. ` +
+          "Test payments are never graded, so this request stops here. A real Kite payment would now be graded.",
+      );
     }
     if (check.test) {
       // Stripe test mode proves the card path end to end without spending
@@ -477,6 +487,8 @@ async function main() {
       ? `Your payment of ${paidCcd} CCD arrived on Concordium, thank you.`
       : card
       ? `Your card payment of $${payment.amountUsd} went through, thank you.`
+      : kitePaid
+      ? `Your payment of ${payment.amountUsd} ${kitePaid.chain.symbol} arrived on Kite, thank you.`
       : `Your payment of ${payment.amountUsd} USDC arrived, thank you.`;
 
   if (!agent && endpoint) {

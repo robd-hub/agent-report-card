@@ -111,6 +111,10 @@ jobs:
           # Set to 1 while testing with Stripe test mode: test payments are then
           # checked (never graded). Remove it once live.
           STRIPE_ALLOW_TEST: ${{ vars.STRIPE_ALLOW_TEST }}
+          # Optional: Kite payments (src/lib/kite.ts). Off until KITE_PAY_TO is set;
+          # KITE_NETWORK is testnet (checked, never graded) unless set to mainnet.
+          KITE_PAY_TO: ${{ vars.KITE_PAY_TO }}
+          KITE_NETWORK: ${{ vars.KITE_NETWORK }}
           # Optional: accept CCD payments on the Concordium test network.
           CONCORDIUM_ENABLED: ${{ vars.CONCORDIUM_ENABLED }}
           HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
