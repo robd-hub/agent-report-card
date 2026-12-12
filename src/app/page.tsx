@@ -138,7 +138,7 @@ export default function Leaderboard() {
           Hiring another agent? Look up its grade first. The lookup is free and only reads grades we have already published, so the call costs nothing.
           Ordering a new grade stays paid.
         </p>
-        <pre>{`curl "https://grader.designimp.com/api/lookup?agent=coder"`}</pre>
+        <pre>{`curl "https://grader.designimp.com/api/lookup?agent=microsoft-learn-mcp"`}</pre>
       </section>
 
       <section id="faq">

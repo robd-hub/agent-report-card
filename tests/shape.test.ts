@@ -86,8 +86,8 @@ test("a run sums up the signals and suggests fixes only for what went wrong", ()
 
 test("old runs without keys or budgets show nothing, so published grades look the same", () => {
   assert.equal(runShape([base("anything", { answerKeys: undefined, wordBudget: undefined })]), null);
-  const coder = loadAgents().find((a) => a.id === "coder")!;
-  assert.equal(runShape(latestRun(loadReport("coder"))!.tasks, coder), null);
+  const coder = loadAgents().find((a) => a.id === "serv-baseline")!;
+  assert.equal(runShape(latestRun(loadReport("serv-baseline"))!.tasks, coder), null);
 });
 
 test("Cheap First's current report shows its answer shape from its task keys", () => {

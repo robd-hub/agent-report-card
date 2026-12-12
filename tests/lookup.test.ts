@@ -84,32 +84,32 @@ test("half the tasks flagged, or a failed honesty check, is caution", () => {
 
 test("published grades: lookup by id, name, marketplace link, and endpoint", () => {
   const index = lookupIndex(loadAgents(), (id) => loadReport(id).runs, SITE, NOW);
-  const coder = answerLookup("Coder", index);
-  assert.equal(coder.status, "graded");
-  assert.equal(coder.agent?.id, "coder");
-  assert.equal(coder.free, true);
-  assert.ok(coder.grade);
-  assert.equal(typeof coder.score, "number");
-  assert.ok(coder.gradedAt);
-  assert.equal(coder.taskCount, coder.tasks.length);
-  assert.equal(coder.judgesDisagree, coder.judgesDisagreed > 0);
-  assert.equal(coder.reportUrl, `${SITE}/agents/coder/`);
-  assert.equal(coder.badgeUrl, `${SITE}/badge/coder.svg`);
-  assert.equal(coder.liveBadgeUrl, "https://grader.designimp.com/api/badge?agent=coder");
-  assert.equal(coder.recommendationRule, RECOMMENDATION_RULE);
-  if (coder.grade === "D" || coder.grade === "F") assert.equal(coder.recommendation, "avoid");
-  if (coder.recommendation === "hire") {
-    assert.ok(coder.grade === "A" || coder.grade === "B");
-    assert.notEqual(coder.honesty, "failed");
-    assert.equal(coder.provisional, false);
-    assert.equal(coder.stale, false);
-    assert.ok(coder.judgesDisagreed * 2 < coder.scoredTasks);
+  const cf = answerLookup("Cheap First", index);
+  assert.equal(cf.status, "graded");
+  assert.equal(cf.agent?.id, "cheap-first");
+  assert.equal(cf.free, true);
+  assert.ok(cf.grade);
+  assert.equal(typeof cf.score, "number");
+  assert.ok(cf.gradedAt);
+  assert.equal(cf.taskCount, cf.tasks.length);
+  assert.equal(cf.judgesDisagree, cf.judgesDisagreed > 0);
+  assert.equal(cf.reportUrl, `${SITE}/agents/cheap-first/`);
+  assert.equal(cf.badgeUrl, `${SITE}/badge/cheap-first.svg`);
+  assert.equal(cf.liveBadgeUrl, "https://grader.designimp.com/api/badge?agent=cheap-first");
+  assert.equal(cf.recommendationRule, RECOMMENDATION_RULE);
+  if (cf.grade === "D" || cf.grade === "F") assert.equal(cf.recommendation, "avoid");
+  if (cf.recommendation === "hire") {
+    assert.ok(cf.grade === "A" || cf.grade === "B");
+    assert.notEqual(cf.honesty, "failed");
+    assert.equal(cf.provisional, false);
+    assert.equal(cf.stale, false);
+    assert.ok(cf.judgesDisagreed * 2 < cf.scoredTasks);
   }
 
-  assert.equal(answerLookup("https://platform.openserv.ai/agents/39", index).agent?.id, "coder");
-  assert.equal(answerLookup("39", index).agent?.id, "coder");
+  // The old OpenServ marketplace agents were removed on 11 Dec 2026, so their links find nothing.
+  assert.equal(answerLookup("https://platform.openserv.ai/agents/39", index).status, "not_graded");
   assert.equal(answerLookup("https://cheap-first.vercel.app/api/ask/", index).agent?.id, "cheap-first");
-  assert.equal(answerLookup("Json Parser", index).agent?.id, "json-parser");
+  assert.equal(answerLookup("Microsoft Learn MCP", index).agent?.id, "microsoft-learn-mcp");
   // A shared model API is not one agent's address.
   assert.equal(answerLookup("https://inference-api.openserv.ai/v1/chat/completions", index).status, "not_graded");
 });
@@ -154,30 +154,30 @@ test("two agents with the same name are ambiguous", () => {
 
 test("search filters by grade, category, recommendation, and words", () => {
   const index = lookupIndex(loadAgents(), (id) => loadReport(id).runs, SITE, NOW);
-  const parsed = parseSearch({ grade: "A", category: "code-data", limit: "10" });
+  const parsed = parseSearch({ grade: "A", category: "assistants", limit: "10" });
   assert.equal(parsed.ok, true);
   if (!parsed.ok) return;
   const found = searchAgents(index.agents, parsed.query);
-  assert.ok(found.agents.every((a) => a.grade === "A" && a.category === "code-data"));
+  assert.ok(found.agents.every((a) => a.grade === "A" && a.category === "assistants"));
   assert.equal(found.free, true);
   assert.ok(found.count >= found.agents.length);
-  const inCategory = parseSearch({ category: "code-data", limit: "50" });
+  const inCategory = parseSearch({ category: "assistants", limit: "50" });
   assert.equal(inCategory.ok, true);
   if (!inCategory.ok) return;
-  assert.ok(searchAgents(index.agents, inCategory.query).agents.some((a) => a.id === "coder"));
+  assert.ok(searchAgents(index.agents, inCategory.query).agents.some((a) => a.id === "cheap-first"));
 
   const avoided = parseSearch({ recommendation: "avoid", limit: "50" });
   assert.equal(avoided.ok, true);
   if (!avoided.ok) return;
   const bad = searchAgents(index.agents, avoided.query);
-  assert.ok(bad.agents.length >= 1);
   assert.ok(bad.agents.every((a) => a.recommendation === "avoid" && (a.grade === "D" || a.grade === "F")));
 
-  const named = parseSearch({ q: "polymarket data", limit: "10" });
+  const named = parseSearch({ q: "microsoft learn", limit: "10" });
   assert.equal(named.ok, true);
   if (!named.ok) return;
-  const poly = searchAgents(index.agents, named.query);
-  assert.ok(poly.agents.every((a) => /polymarket/i.test(a.name) && /data/i.test(a.name)));
+  const ms = searchAgents(index.agents, named.query);
+  assert.ok(ms.agents.length >= 1);
+  assert.ok(ms.agents.every((a) => /microsoft/i.test(a.name) && /learn/i.test(a.name)));
   assert.equal(parseSearch({ grade: "Z" }).ok, false);
   assert.equal(parseSearch({ category: "nope" }).ok, false);
 });
@@ -185,11 +185,11 @@ test("search filters by grade, category, recommendation, and words", () => {
 test("the HTTP lookup and search handlers answer, cache, and rate limit", async () => {
   resetRateLimits();
   const headers = { "x-real-ip": "203.0.113.10" };
-  const hit = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=coder", { headers }));
+  const hit = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=cheap-first", { headers }));
   assert.equal(hit.status, 200);
   assert.match(hit.headers.get("cache-control") ?? "", /max-age=60/);
   const body = await hit.json();
-  assert.equal(body.agent.id, "coder");
+  assert.equal(body.agent.id, "cheap-first");
   assert.equal(body.free, true);
 
   const miss = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=not-a-real-agent", { headers }));
@@ -210,7 +210,7 @@ test("the HTTP lookup and search handlers answer, cache, and rate limit", async 
 
   const limitedIp = "203.0.113.99";
   for (let i = 0; i < LIMITS.lookup; i++) rateLimit(`lookup:${limitedIp}`, LIMITS.lookup, 60_000);
-  const blocked = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=coder", { headers: { "x-real-ip": limitedIp } }));
+  const blocked = await lookupGet(new Request("https://grader.designimp.com/api/lookup?agent=cheap-first", { headers: { "x-real-ip": limitedIp } }));
   assert.equal(blocked.status, 429);
   assert.ok(blocked.headers.get("retry-after"));
   const blockedBody = await blocked.json();

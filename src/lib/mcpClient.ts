@@ -151,13 +151,14 @@ async function readText(res: Response): Promise<string> {
 }
 
 /** Streamable HTTP: POST each message, read the reply as JSON or as an event stream. */
-function streamableSession(url: string, signal: AbortSignal): Session {
+function streamableSession(url: string, signal: AbortSignal, client: McpClientId): Session {
   let sessionId: string | undefined;
   let protocol: string | undefined;
   let nextId = 1;
   const headers = () => ({
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
+    ...(client.userAgent ? { "User-Agent": client.userAgent } : {}),
     ...(sessionId ? { "Mcp-Session-Id": sessionId } : {}),
     ...(protocol ? { "MCP-Protocol-Version": protocol } : {}),
   });
@@ -202,10 +203,11 @@ function streamableSession(url: string, signal: AbortSignal): Session {
 }
 
 /** The older HTTP+SSE transport: a GET event stream names the address to POST messages to. */
-async function legacySseSession(url: string, signal: AbortSignal): Promise<Session> {
+async function legacySseSession(url: string, signal: AbortSignal, client: McpClientId): Promise<Session> {
+  const ua: Record<string, string> = client.userAgent ? { "User-Agent": client.userAgent } : {};
   // Its own switch, so closing the session ends the stream straight away.
   const stop = new AbortController();
-  const res = await fetch(url, { headers: { Accept: "text/event-stream" }, signal: AbortSignal.any([signal, stop.signal]), redirect: "error" });
+  const res = await fetch(url, { headers: { Accept: "text/event-stream", ...ua }, signal: AbortSignal.any([signal, stop.signal]), redirect: "error" });
   if (!res.ok || !res.body) {
     res.body?.cancel().catch(() => {});
     throw new TransportError(`The server returned ${res.status} to the event stream`, res.status);
@@ -253,7 +255,7 @@ async function legacySseSession(url: string, signal: AbortSignal): Promise<Sessi
 
   let nextId = 1;
   const send = async (msg: Record<string, unknown>) => {
-    const r = await fetch(postUrl!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg), signal, redirect: "error" });
+    const r = await fetch(postUrl!, { method: "POST", headers: { "Content-Type": "application/json", ...ua }, body: JSON.stringify(msg), signal, redirect: "error" });
     r.body?.cancel().catch(() => {});
     if (!r.ok) throw new TransportError(`The server returned ${r.status} to a message`, r.status);
   };
@@ -287,11 +289,11 @@ export interface McpConnection {
   close(): Promise<void>;
 }
 
-async function handshake(session: Session): Promise<McpConnection> {
+async function handshake(session: Session, client: McpClientId): Promise<McpConnection> {
   const init = (await session.request("initialize", {
     protocolVersion: MCP_CLIENT_PROTOCOL,
     capabilities: {},
-    clientInfo: { name: `${MCP_SERVER.name}-grader`, version: MCP_SERVER.version },
+    clientInfo: { name: client.name, version: client.version },
   })) as { protocolVersion?: unknown; serverInfo?: { name?: unknown; version?: unknown }; instructions?: unknown } | null;
   if (typeof init?.protocolVersion === "string") session.setProtocol(init.protocolVersion.slice(0, 40));
   await session.notify("notifications/initialized");
@@ -303,8 +305,17 @@ async function handshake(session: Session): Promise<McpConnection> {
   };
 }
 
+/** Who we say we are when we connect. The paid grade keeps the grader's own name. */
+export interface McpClientId {
+  name: string;
+  version: string;
+  /** Sent as the User-Agent header on every request, so a server's owner can see who called and why. */
+  userAgent?: string;
+}
+export const GRADER_CLIENT: McpClientId = { name: `${MCP_SERVER.name}-grader`, version: MCP_SERVER.version };
+
 /** Connects to an MCP server and completes the opening handshake. */
-export async function connectMcp(url: string, signal: AbortSignal): Promise<McpConnection> {
+export async function connectMcp(url: string, signal: AbortSignal, client: McpClientId = GRADER_CLIENT): Promise<McpConnection> {
   if (!isPublicHttpsUrl(url)) throw new Error("An MCP server needs a public https address");
   const legacyFirst = /\/sse\/?$/i.test(new URL(url).pathname);
   const order = legacyFirst ? ["sse", "http"] : ["http", "sse"];
@@ -312,8 +323,8 @@ export async function connectMcp(url: string, signal: AbortSignal): Promise<McpC
   for (const kind of order) {
     let session: Session | null = null;
     try {
-      session = kind === "http" ? streamableSession(url, signal) : await legacySseSession(url, signal);
-      return await handshake(session);
+      session = kind === "http" ? streamableSession(url, signal, client) : await legacySseSession(url, signal, client);
+      return await handshake(session, client);
     } catch (e) {
       lastError = e;
       await session?.close().catch(() => {});
