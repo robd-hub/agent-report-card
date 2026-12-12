@@ -199,6 +199,25 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
   return bought;
 }
 
+/**
+ * An error's message without the long signed request body, plus the server's
+ * own details and causes (viem keeps the RPC server's reason in `details`).
+ */
+function errorText(e: unknown, full = false): string {
+  const parts: string[] = [];
+  let cur: any = e;
+  for (let i = 0; cur && i < 5; i++, cur = cur.cause) {
+    const msg = String(cur.shortMessage ?? cur.message ?? cur)
+      .split("\n")
+      .filter((l) => !/^\s*Request body:/.test(l))
+      .join(full ? "\n" : " ");
+    parts.push(msg.replace(/\s+$/, ""));
+    if (cur.details) parts.push(`details: ${cur.details}`);
+    if (cur.code !== undefined) parts.push(`code: ${cur.code}`);
+  }
+  return [...new Set(parts)].join(full ? "\n" : " | ");
+}
+
 function report(md: string) {
   console.log("\n" + md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
@@ -314,9 +333,9 @@ async function buyVirtuals(jobs: DryRun["jobs"], round: number, log: PurchaseLog
       );
     } catch (e) {
       p.status = "refused";
-      p.note = `couldn't open the job: ${(e as Error).message.slice(0, 300)}`;
+      p.note = `couldn't open the job: ${errorText(e).slice(0, 500)}`;
       saveLog(log);
-      console.error(`${p.agent}: ${p.note}`);
+      console.error(`${p.agent}: couldn't open the job. Full error:\n${errorText(e, true)}`);
     }
   }
   await Promise.all(waits);

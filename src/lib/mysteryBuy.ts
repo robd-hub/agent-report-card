@@ -270,7 +270,7 @@ export function newPurchase(j: PlannedJob, round: number, now: Date): Purchase {
 
 const STATUS_WORDS: Record<PurchaseStatus, string> = {
   created: "opened, not paid",
-  refused: "not paid: price changed",
+  refused: "not bought",
   funded: "paid, waiting",
   delivered: "delivered",
   completed: "delivered and paid out",
