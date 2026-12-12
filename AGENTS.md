@@ -111,6 +111,8 @@ The same grades are also `GET /api/lookup`, `GET /api/agents`, static `/lookup/<
 
 OpenServ marketplace tools are separate (`src/server/openserv.ts`, Vercel only): `look_up_grade`, `list_top_agents`, `how_to_get_graded`. Setup is [OPENSERV.md](OPENSERV.md). Paid ordering is `POST /api/grade` (`src/server/grade.ts`, x402), the site form `POST /api/request` (`src/server/request.ts`), and Stripe (`src/server/card.ts`). Agent Parrot's own card checkouts reach `/api/request` with a `cs_` id and `PARROT_GRADER_SECRET`; the grader's webhook ignores sessions with `metadata.source` `agent-parrot`. GitHub Pages does not serve those.
 
+Kite (`src/lib/kite.ts`, off by default): with the Vercel and repository variable `KITE_PAY_TO` set to a wallet address, the x402 v2 offer on `POST /api/grade` also lists Kite (`KITE_NETWORK` `testnet` by default: `eip155:2368`, pieUSD; `mainnet`: `eip155:2366`, USDC.e). A Kite payment is verified and settled by Kite's facilitator partner Pieverse (`KITE_FACILITATOR_URL`, default `https://facilitator.pieverse.io/v2`), and the request records it as `kite:<tx>` or `kite-testnet:<tx>`. The bot checks it on the Kite chain (`checkKitePayment` in `src/lib/payment.ts`); a testnet payment is checked and never graded, like a Stripe test payment. The chain constants come from community kite-x402 templates; check them against Kite's Service Provider Guide before switching on mainnet. Built for the Kite x SERV Builder Rewards program (Dec 2026 to Feb 2027).
+
 ## Run, test, deploy
 
 CI uses Node 22 (`.github/workflows/ci.yml`).

@@ -25,6 +25,7 @@ import { issueBody } from "@/lib/issueBody";
 export { issueBody };
 import { loadAgents } from "@/lib/data";
 import { GRADE_PRICE_USD, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
+import { kiteConfig, kiteNetworkOf, kiteRef, kiteRequirements, settleKite, verifyKite } from "@/lib/kite";
 import { decodePayment, encodeHeader, paymentFrom, paymentRequired, paymentRequiredV2, requirements, settlePayment, settlePaymentV2, verifyPayment, verifyPaymentV2, type Offer, type PaymentRequirements } from "@/lib/x402";
 
 const REPO = process.env.GITHUB_REPOSITORY || "robd-hub/agent-report-card";
@@ -80,7 +81,9 @@ export function OPTIONS(): Response {
 
 /** Describes the endpoint, for anyone who opens it in a browser. */
 export function GET(): Response {
-  return json({ about: "POST here to request and pay for a grade with x402.", price: { grade: GRADE_PRICE_USD, regrade: REGRADE_PRICE_USD, currency: "USDC on Base" }, ...offer(GRADE_PRICE_USD).outputSchema as object }, 200);
+  const kite = kiteConfig();
+  const alsoAccepted = kite ? { alsoAccepted: `${kite.chain.symbol} on Kite ${kite.chain.name} (${kite.chain.network}), x402 v2 only` } : {};
+  return json({ about: "POST here to request and pay for a grade with x402.", price: { grade: GRADE_PRICE_USD, regrade: REGRADE_PRICE_USD, currency: "USDC on Base", ...alsoAccepted }, ...offer(GRADE_PRICE_USD).outputSchema as object }, 200);
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -128,8 +131,16 @@ export async function POST(request: Request): Promise<Response> {
   const receiptHeader = v2 ? "PAYMENT-RESPONSE" : "X-PAYMENT-RESPONSE";
   const payload = decodePayment(payment.header);
   if (!payload) return challenge(resource, `The ${v2 ? "PAYMENT-SIGNATURE" : "X-PAYMENT"} header couldn't be read.`, o, req);
+
+  // A payment on the Kite chain goes to Kite's facilitator instead (only while KITE_PAY_TO is set).
+  const kiteNetwork = v2 ? kiteNetworkOf(payload) : null;
+  const kite = kiteNetwork ? kiteConfig() : null;
+  if (kiteNetwork && (!kite || kite.chain.network !== kiteNetwork)) return challenge(resource, "Payment on that Kite network isn't accepted here. Pay with one of the offers listed.", o, req);
+  const kiteReq = kite ? kiteRequirements(o.priceMicro, kite) : null;
+  const verify = () => (kite && kiteReq ? verifyKite(kite, payload, kiteReq) : (v2 ? verifyPaymentV2 : verifyPayment)(payload, req));
+  const settle = () => (kite && kiteReq ? settleKite(kite, payload, kiteReq) : (v2 ? settlePaymentV2 : settlePayment)(payload, req));
   try {
-    const check = await (v2 ? verifyPaymentV2 : verifyPayment)(payload, req);
+    const check = await verify();
     if (!check.isValid) return challenge(resource, `Payment not accepted: ${check.invalidReason ?? "invalid payment"}.`, o, req);
   } catch (e) {
     console.error(e);
@@ -138,7 +149,7 @@ export async function POST(request: Request): Promise<Response> {
 
   let settled: Awaited<ReturnType<typeof settlePayment>>;
   try {
-    settled = await (v2 ? settlePaymentV2 : settlePayment)(payload, req);
+    settled = await settle();
   } catch (e) {
     console.error(e);
     return challenge(resource, "The payment couldn't be settled. You haven't been charged.", o, req);
@@ -147,6 +158,8 @@ export async function POST(request: Request): Promise<Response> {
     return challenge(resource, `Payment couldn't be settled: ${settled.errorReason ?? "unknown reason"}. You haven't been charged.`, o, req, { [receiptHeader]: encodeHeader(settled) });
   }
   const tx = settled.transaction;
+  // What the grading bot checks: a Basescan link, or kite:<tx> / kite-testnet:<tx> on the Kite chain.
+  const paymentRef = kite ? kiteRef(kite.chain, tx) : `https://basescan.org/tx/${tx}`;
   const paidHeader = { [receiptHeader]: encodeHeader(settled) };
 
   const name = clean(body.name, 80) || known?.name || (marketplaceId ? `Marketplace agent ${marketplaceId}` : new URL(endpoint!.endpoint).hostname);
@@ -157,7 +170,7 @@ export async function POST(request: Request): Promise<Response> {
       "Agent name": name,
       "Where can we find it?": agentLink,
       "Model name (OpenAI-style endpoints only)": model,
-      "Payment transaction": `https://basescan.org/tx/${tx}`,
+      "Payment transaction": paymentRef,
       "What does it do?": whatItDoes || "(sent through the pay-by-API endpoint)",
       "Tasks you'd like it tested on (optional)": clean(body.task, 1000),
       "How should we reach you? (optional)": clean(body.contact, 200),
@@ -190,7 +203,7 @@ export async function POST(request: Request): Promise<Response> {
     return json(
       {
         status: "paid_but_not_opened",
-        message: `Your payment went through, but we couldn't open the grade request automatically. Open one at https://github.com/${REPO}/issues/new?template=grade-request.yml and paste this transaction: https://basescan.org/tx/${tx}`,
+        message: `Your payment went through, but we couldn't open the grade request automatically. Open one at https://github.com/${REPO}/issues/new?template=grade-request.yml and paste this payment: ${paymentRef}`,
         transaction: tx,
         priceUsd: price,
       },
