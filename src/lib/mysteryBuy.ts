@@ -1,5 +1,5 @@
 /**
- * Polly Mystery Shopper, round 1 buying (Virtuals ACP only). Pure logic:
+ * Polly Mystery Shopper, round 1 buying (Virtuals ACP and NEAR AI Agent Market). Pure logic:
  * which planned jobs may be bought, the purchase record, and the summary.
  * The network side is scripts/mystery-buy.ts (workflow mystery-buy.yml).
  *
@@ -9,8 +9,14 @@
  */
 import { AGENT_MAX_USD, JOB_MAX_USD, PILOT_MAX_USD, SHOPS_PER_AGENT, jobProblem, type Market, type PlannedJob } from "./mysteryShop";
 
-/** Markets this version can buy on. NEAR comes later. */
-export const BUY_MARKETS: Market[] = ["virtuals"];
+/** Markets this version can buy on. */
+export const BUY_MARKETS: Market[] = ["virtuals", "near"];
+
+/** Native USDC on NEAR (6 decimals); a NEAR x402 payment must be in it. */
+export const NEAR_USDC = "17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1";
+
+/** USDC each market's buyer wallet holds, as far as the run could read it. */
+export type Balances = Partial<Record<Market, number>>;
 
 /** Most of a delivery kept in the record. */
 export const DELIVERY_KEEP_CHARS = 20_000;
@@ -30,8 +36,10 @@ export type PurchaseStatus =
   | "no-reply"; //  nothing happened before the run stopped waiting
 
 export interface Purchase {
-  /** "virtuals-8453-<jobId>" once the job exists. */
+  /** "virtuals-8453-<jobId>" or "near-a2a-<taskId>" once the job exists. */
   ref: string;
+  /** NEAR only: the agent's handle, to collect a late delivery with GetTask. */
+  handle?: string;
   round: number;
   date: string;
   market: Market;
@@ -94,13 +102,14 @@ export interface BuyPlan {
  * Which planned jobs to buy in this round. Refuses (with the reason) any job
  * that is on a market this version can't buy on, that breaks a limit, that was
  * already bought in this round, or whose wording now fails jobProblem.
- * `balanceUsd` is the buyer wallet's USDC; the round stops where it runs out.
+ * `balances` is each market's buyer wallet USDC; a market stops where its wallet runs out.
  */
-export function planBuys(jobs: PlannedJob[], log: PurchaseLog, round: number, balanceUsd: number, only?: string[]): BuyPlan {
+export function planBuys(jobs: PlannedJob[], log: PurchaseLog, round: number, balances: Balances, only?: string[]): BuyPlan {
   const buy: PlannedJob[] = [];
   const refused: BuyPlan["refused"] = [];
   let total = spentTotal(log);
   let cost = 0;
+  const costBy: Balances = {};
   const perAgent = new Map<string, { usd: number; shops: number }>();
   for (const p of log.purchases) {
     const k = sellerKey(p.market, p.seller);
@@ -120,6 +129,10 @@ export function planBuys(jobs: PlannedJob[], log: PurchaseLog, round: number, ba
     }
     if (c.market === "virtuals" && !c.virtuals) {
       say("no Virtuals offering on the plan");
+      continue;
+    }
+    if (c.market === "near" && !c.near?.handle) {
+      say("no NEAR handle on the plan");
       continue;
     }
     if (log.purchases.some((p) => p.round === round && p.candidateId === c.id && p.status !== "refused")) {
@@ -149,12 +162,14 @@ export function planBuys(jobs: PlannedJob[], log: PurchaseLog, round: number, ba
       say(`would pass the $${PILOT_MAX_USD} pilot limit ($${total} already spent or committed)`);
       continue;
     }
-    if (round2(cost + c.priceUsd) > balanceUsd) {
-      say(`the buyer wallet has $${balanceUsd} of USDC, not enough for this one too`);
+    const wallet = balances[c.market] ?? 0;
+    if (round2((costBy[c.market] ?? 0) + c.priceUsd) > wallet) {
+      say(`the ${c.market === "near" ? "NEAR" : "Virtuals"} buyer wallet has $${wallet} of USDC, not enough for this one too`);
       continue;
     }
     buy.push(j);
     cost = round2(cost + c.priceUsd);
+    costBy[c.market] = round2((costBy[c.market] ?? 0) + c.priceUsd);
     total = round2(total + c.priceUsd);
     perAgent.set(k, { usd: a.usd + c.priceUsd, shops: a.shops + 1 });
   }
@@ -168,6 +183,62 @@ export function budgetProblem(plannedUsd: number, amount: number, hasFundRequest
   if (amount > plannedUsd + 1e-9) return `the seller asked $${amount}, more than the listed $${plannedUsd}`;
   if (amount > JOB_MAX_USD) return `the seller asked $${amount}, more than the $${JOB_MAX_USD} job limit`;
   return undefined;
+}
+
+/** One payment option from a NEAR x402 "402 Payment Required" answer. */
+export interface X402Row {
+  scheme: string;
+  network: string;
+  asset: string;
+  amount: string;
+  payTo: string;
+  maxTimeoutSeconds?: number;
+  [k: string]: unknown;
+}
+
+/** Finds the `accepts` list in a 402 answer, wherever the server put it (body, or a JSON-RPC error's data). */
+export function findAccepts(body: unknown, depth = 0): X402Row[] | undefined {
+  if (!body || typeof body !== "object" || depth > 4) return undefined;
+  const o = body as Record<string, unknown>;
+  if (Array.isArray(o.accepts)) return o.accepts as X402Row[];
+  for (const v of Object.values(o)) {
+    const found = findAccepts(v, depth + 1);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** Picks the NEAR USDC row and says what it costs, or why it won't be paid. */
+export function nearPayment(rows: X402Row[] | undefined, plannedUsd: number): { row: X402Row; usd: number } | { problem: string } {
+  const row = rows?.find((r) => r.scheme === "exact" && String(r.network).startsWith("near:"));
+  if (!row) return { problem: "no NEAR payment option in the agent's price answer" };
+  if (row.asset !== NEAR_USDC) return { problem: `asks for payment in ${row.asset}, not USDC` };
+  if (!/^\d+$/.test(String(row.amount))) return { problem: `odd amount ${row.amount}` };
+  const usd = Number(row.amount) / 1e6;
+  const problem = budgetProblem(plannedUsd, usd, false);
+  return problem ? { problem } : { row, usd };
+}
+
+/** What a NEAR A2A task state means for the purchase. */
+export function a2aStatus(state: string | undefined): PurchaseStatus | undefined {
+  switch (state) {
+    case "TASK_STATE_COMPLETED":
+      return "completed";
+    case "TASK_STATE_REJECTED":
+    case "TASK_STATE_FAILED":
+    case "TASK_STATE_CANCELED":
+      return "rejected";
+    case "TASK_STATE_SUBMITTED":
+    case "TASK_STATE_WORKING":
+      return "funded";
+    default:
+      return undefined;
+  }
+}
+
+/** The text of a finished A2A task's artifacts. */
+export function a2aText(task: { artifacts?: { parts?: { text?: string }[] }[] } | undefined): string {
+  return (task?.artifacts ?? []).flatMap((a) => a.parts ?? []).map((p) => p.text ?? "").filter(Boolean).join("\n\n");
 }
 
 /** How long to wait for one job: its time limit plus a margin, capped. */
@@ -192,13 +263,14 @@ export function newPurchase(j: PlannedJob, round: number, now: Date): Purchase {
     criteria: j.criteria,
     ...(j.answerKeys?.length ? { answerKeys: j.answerKeys } : {}),
     ...(j.wordBudget ? { wordBudget: j.wordBudget } : {}),
+    ...(c.near?.handle ? { handle: c.near.handle } : {}),
     status: "created",
   };
 }
 
 const STATUS_WORDS: Record<PurchaseStatus, string> = {
   created: "opened, not paid",
-  refused: "not paid: price changed",
+  refused: "not bought",
   funded: "paid, waiting",
   delivered: "delivered",
   completed: "delivered and paid out",
@@ -208,11 +280,14 @@ const STATUS_WORDS: Record<PurchaseStatus, string> = {
 };
 
 /** The table for Rob, in the run's summary. */
-export function buyMarkdown(round: number, bought: Purchase[], refused: BuyPlan["refused"], balanceUsd: number | null, log: PurchaseLog, dry: boolean): string {
+export function buyMarkdown(round: number, bought: Purchase[], refused: BuyPlan["refused"], balances: Balances, log: PurchaseLog, dry: boolean): string {
+  const wallet = (m: Market, where: string) =>
+    balances[m] === undefined ? `- ${where} buyer wallet: couldn't read it.` : `- ${where} buyer wallet: $${balances[m]} of USDC before this run.`;
   const lines = [
     `# Mystery shopper, round ${round}${dry ? " (check only, nothing bought)" : ""}`,
     "",
-    balanceUsd === null ? "- Buyer wallet balance: couldn't read it." : `- Buyer wallet: $${balanceUsd} of USDC on Base before this run.`,
+    wallet("virtuals", "Virtuals (Base)"),
+    wallet("near", "NEAR"),
     `- This run paid $${round2(bought.reduce((s, p) => s + p.paidUsd, 0))}. Pilot total so far: $${spentTotal(log)} of $${PILOT_MAX_USD}.`,
     "",
   ];

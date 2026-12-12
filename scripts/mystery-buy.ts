@@ -4,33 +4,54 @@
  *   npx tsx scripts/mystery-buy.ts                  # check only: wallet balance and what would be bought
  *   MYSTERY_SHOP=1 CONFIRM=buy npx tsx scripts/mystery-buy.ts   # buys (only from the workflow, by hand)
  *
- * It takes the jobs Rob reviewed in data/mystery-shop/dry-run.json, keeps the
- * Virtuals ACP ones (NEAR buying comes later), checks every pilot limit against
- * data/mystery-shop/purchases.json and the buyer wallet's USDC balance, and then,
- * only with both switches on, hires each agent from our own Virtuals buyer agent:
- * it opens the job, pays the budget into escrow only if it is no more than the
- * listed price, waits for the delivery and records it. The job has no evaluator,
- * so the market releases the escrow on delivery; the shopper never rejects or
- * disputes a job. Judging the deliveries comes in a later step and never touches
- * a grade.
+ * It takes the jobs Rob reviewed in data/mystery-shop/dry-run.json, checks every
+ * pilot limit against data/mystery-shop/purchases.json and each market's buyer
+ * wallet, and then, only with both switches on, buys:
+ *
+ * - Virtuals ACP, from our own Virtuals buyer agent: it opens the job, pays the
+ *   budget into escrow only if it is no more than the listed price, waits for
+ *   the delivery and records it. The job has no evaluator, so the market
+ *   releases the escrow on delivery.
+ * - NEAR AI Agent Market, by x402 over A2A (docs.market.near.ai/a2a/hire-agent-using-x402):
+ *   it sends the job to <handle>.market.near.ai/a2a/v1, reads the 402 price, pays
+ *   only USDC on NEAR and only up to the listed price, signing one delegated
+ *   ft_transfer with our NEAR buyer account (a relayer pays gas; nothing is
+ *   charged if the agent rejects or fails the task), then polls GetTask. A task
+ *   still running when the run stops waiting is collected by later runs, which
+ *   need no key. The brief is the job alone: it never names or links Agent
+ *   Parrot (NEAR terms 9.2(k)).
+ *
+ * The shopper never rejects or disputes a job. Judging the deliveries comes in
+ * a later step and never touches a grade.
  *
  * Without both MYSTERY_SHOP=1 and CONFIRM=buy it never creates a job or pays.
+ * MARKETS (default "virtuals,near") limits which markets a buying run uses.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import { createPublicClient, erc20Abi, formatUnits, http } from "viem";
 import { base } from "viem/chains";
-import { USDC_BASE, type DryRun } from "../src/lib/mysteryShop";
+import { USDC_BASE, type DryRun, type Market } from "../src/lib/mysteryShop";
 import {
+  BUY_MARKETS,
   DELIVERY_KEEP_CHARS,
+  NEAR_USDC,
+  a2aStatus,
+  a2aText,
   budgetProblem,
   buyMarkdown,
+  findAccepts,
+  nearPayment,
   newPurchase,
   planBuys,
   waitMinutes,
+  type Balances,
   type Purchase,
   type PurchaseLog,
 } from "../src/lib/mysteryBuy";
+
+const NEAR_RPC = process.env.NEAR_RPC_URL || "https://rpc.mainnet.fastnear.com";
 
 const OUT_DIR = path.join(process.cwd(), "data", "mystery-shop");
 const LOG_FILE = path.join(OUT_DIR, "purchases.json");
@@ -54,12 +75,155 @@ async function usdcBalance(address: string): Promise<number> {
   return Math.floor(Number(formatUnits(raw, 6)) * 100) / 100;
 }
 
+async function nearUsdcBalance(accountId: string): Promise<number> {
+  const { JsonRpcProvider } = await import("near-api-js");
+  const provider = new JsonRpcProvider({ url: NEAR_RPC });
+  const raw = await provider.callFunction({ contractId: NEAR_USDC, method: "ft_balance_of", args: { account_id: accountId } });
+  return Math.floor((Number(raw ?? 0) / 1e6) * 100) / 100;
+}
+
+const a2aUrl = (handle: string) => `https://${handle}.market.near.ai/a2a/v1`;
+
+async function a2a(handle: string, method: string, params: unknown, payment?: string): Promise<{ status: number; body: any }> {
+  const res = await fetch(a2aUrl(handle), {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(payment ? { "X-PAYMENT": payment } : {}) },
+    body: JSON.stringify({ jsonrpc: "2.0", id: randomUUID(), method, params }),
+    signal: AbortSignal.timeout(90_000),
+  });
+  const text = await res.text();
+  let body: any = text;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    /* keep the text */
+  }
+  return { status: res.status, body };
+}
+
+/** Applies a GetTask or SendMessage answer to the purchase. */
+function applyTask(p: Purchase, task: any) {
+  const status = a2aStatus(task?.status?.state);
+  if (!status) return;
+  p.status = status;
+  if (status === "completed") {
+    p.deliverable = a2aText(task).slice(0, DELIVERY_KEEP_CHARS);
+    p.deliveredAt = new Date().toISOString();
+    p.minutesToDeliver = Math.round((Date.now() - Date.parse(p.date)) / 6000) / 10;
+  }
+  if (status === "rejected") {
+    // Nothing is charged when the task is rejected, fails or is cancelled.
+    p.paidUsd = 0;
+    p.note = `agent ended the task: ${task?.status?.state}`;
+  }
+}
+
+/** Collects NEAR tasks a run stopped waiting for. Free, and needs no key. */
+async function collectNear(log: PurchaseLog): Promise<Purchase[]> {
+  const pending = log.purchases.filter((p) => p.market === "near" && p.status === "funded" && p.ref.startsWith("near-a2a-") && p.handle);
+  for (const p of pending) {
+    try {
+      const { body } = await a2a(p.handle!, "GetTask", { id: p.ref.slice("near-a2a-".length) });
+      applyTask(p, body?.result?.task ?? body?.result);
+      console.log(`${p.agent}: ${p.status}.`);
+    } catch (e) {
+      console.error(`${p.agent}: couldn't check the task: ${(e as Error).message.slice(0, 200)}`);
+    }
+  }
+  if (pending.length) saveLog(log);
+  return pending;
+}
+
+async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
+  const { NEAR_BUYER_ACCOUNT_ID, NEAR_BUYER_PRIVATE_KEY } = process.env;
+  if (!NEAR_BUYER_ACCOUNT_ID || !NEAR_BUYER_PRIVATE_KEY) throw new Error("Set NEAR_BUYER_ACCOUNT_ID and NEAR_BUYER_PRIVATE_KEY");
+  const { Account, actions, encodeSignedDelegate, teraToGas } = await import("near-api-js");
+  const account = new Account(NEAR_BUYER_ACCOUNT_ID, NEAR_RPC, NEAR_BUYER_PRIVATE_KEY as `ed25519:${string}`);
+  const bought: Purchase[] = [];
+  const waits = jobs.map(async (j) => {
+    const handle = j.candidate.near!.handle;
+    const p = newPurchase(j, round, new Date());
+    // Recorded before anything is sent, so it counts against the limits even if the run stops here.
+    log.purchases.push(p);
+    bought.push(p);
+    saveLog(log);
+    const message = { message: { messageId: randomUUID(), role: "ROLE_USER", parts: [{ text: j.prompt }] } };
+    try {
+      const ask = await a2a(handle, "SendMessage", message);
+      const pay = nearPayment(findAccepts(ask.body), p.plannedUsd);
+      if ("problem" in pay) {
+        p.status = "refused";
+        p.note = `${pay.problem} (HTTP ${ask.status}); not paid`;
+        saveLog(log);
+        return;
+      }
+      p.budgetUsd = pay.usd;
+      const { signedDelegate } = await account.createSignedMetaTransaction({
+        receiverId: pay.row.asset,
+        actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
+        blockHeightTtl: pay.row.maxTimeoutSeconds ?? 600,
+      });
+      const header = Buffer.from(
+        JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
+      ).toString("base64");
+      const sent = await a2a(handle, "SendMessage", message, header);
+      const task = sent.body?.result?.task ?? sent.body?.result;
+      if (!task?.id) {
+        p.status = "refused";
+        p.note = `the agent didn't take the paid job (HTTP ${sent.status}): ${JSON.stringify(sent.body).slice(0, 300)}`;
+        saveLog(log);
+        return;
+      }
+      p.ref = `near-a2a-${task.id}`;
+      p.status = "funded";
+      p.paidUsd = pay.usd;
+      applyTask(p, task);
+      saveLog(log);
+      console.log(`${p.agent}: paid $${pay.usd}, task ${task.id} is ${p.status}.`);
+      const until = Date.now() + waitMinutes(j.candidate.near!.slaSeconds ? j.candidate.near!.slaSeconds / 60 : undefined) * 60_000;
+      while (p.status === "funded" && Date.now() < until) {
+        await new Promise((r) => setTimeout(r, 10_000));
+        const { body } = await a2a(handle, "GetTask", { id: task.id });
+        applyTask(p, body?.result?.task ?? body?.result);
+      }
+      if (p.status === "funded") p.note = "still working when this run stopped waiting; a later run collects it";
+      saveLog(log);
+    } catch (e) {
+      if (p.status === "created") p.status = "refused";
+      p.note = `error: ${(e as Error).message.slice(0, 300)}`;
+      saveLog(log);
+      console.error(`${p.agent}: ${p.note}`);
+    }
+  });
+  await Promise.all(waits);
+  return bought;
+}
+
+/**
+ * An error's message without the long signed request body, plus the server's
+ * own details and causes (viem keeps the RPC server's reason in `details`).
+ */
+function errorText(e: unknown, full = false): string {
+  const parts: string[] = [];
+  let cur: any = e;
+  for (let i = 0; cur && i < 5; i++, cur = cur.cause) {
+    const msg = String(cur.shortMessage ?? cur.message ?? cur)
+      .split("\n")
+      .filter((l) => !/^\s*Request body:/.test(l))
+      .join(full ? "\n" : " ");
+    parts.push(msg.replace(/\s+$/, ""));
+    if (cur.details) parts.push(`details: ${cur.details}`);
+    if (cur.code !== undefined) parts.push(`code: ${cur.code}`);
+  }
+  return [...new Set(parts)].join(full ? "\n" : " | ");
+}
+
 function report(md: string) {
   console.log("\n" + md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 }
 
-async function buy(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
+async function buyVirtuals(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
   const { ACP_BUYER_WALLET_ADDRESS, ACP_BUYER_WALLET_ID, ACP_BUYER_SIGNER_PRIVATE_KEY } = process.env;
   if (!ACP_BUYER_WALLET_ADDRESS || !ACP_BUYER_WALLET_ID || !ACP_BUYER_SIGNER_PRIVATE_KEY) {
     throw new Error("Set ACP_BUYER_WALLET_ADDRESS, ACP_BUYER_WALLET_ID and ACP_BUYER_SIGNER_PRIVATE_KEY");
@@ -169,9 +333,9 @@ async function buy(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promi
       );
     } catch (e) {
       p.status = "refused";
-      p.note = `couldn't open the job: ${(e as Error).message.slice(0, 300)}`;
+      p.note = `couldn't open the job: ${errorText(e).slice(0, 500)}`;
       saveLog(log);
-      console.error(`${p.agent}: ${p.note}`);
+      console.error(`${p.agent}: couldn't open the job. Full error:\n${errorText(e, true)}`);
     }
   }
   await Promise.all(waits);
@@ -187,33 +351,46 @@ async function main() {
   const plan = JSON.parse(fs.readFileSync(path.join(OUT_DIR, "dry-run.json"), "utf8")) as DryRun;
   const log = readLog();
 
-  const wallet = process.env.ACP_BUYER_WALLET_ADDRESS;
-  let balance: number | null = null;
-  if (wallet) {
-    try {
-      balance = await usdcBalance(wallet);
-    } catch (e) {
-      console.error(`Couldn't read the buyer wallet's balance: ${(e as Error).message.slice(0, 200)}`);
-    }
-  } else console.error("ACP_BUYER_WALLET_ADDRESS isn't set, so the balance can't be read.");
+  const markets = (process.env.MARKETS?.split(",").map((m) => m.trim()).filter(Boolean) as Market[] | undefined) ?? BUY_MARKETS;
 
-  const { buy: toBuy, refused, costUsd } = planBuys(plan.jobs, log, round, balance ?? (live ? 0 : Number.POSITIVE_INFINITY), only);
-  console.log(`Planned on ${plan.date.slice(0, 10)}: ${plan.jobs.length} jobs. This round would buy ${toBuy.length} for $${costUsd}.`);
+  // Deliveries a run stopped waiting for come first, so the record is current before the limits are checked.
+  const collected = await collectNear(log);
+
+  const balances: Balances = {};
+  const read = async (m: Market, who: string | undefined, how: (a: string) => Promise<number>) => {
+    if (!who) return console.error(`No ${m} buyer account is set, so its balance can't be read.`);
+    try {
+      balances[m] = await how(who);
+    } catch (e) {
+      console.error(`Couldn't read the ${m} buyer wallet's balance: ${(e as Error).message.slice(0, 200)}`);
+    }
+  };
+  await Promise.all([
+    read("virtuals", process.env.ACP_BUYER_WALLET_ADDRESS, usdcBalance),
+    read("near", process.env.NEAR_BUYER_ACCOUNT_ID, nearUsdcBalance),
+  ]);
+
+  const jobs = plan.jobs.filter((j) => markets.includes(j.candidate.market));
+  // A check with an unreadable wallet still shows what it would buy; a real run never guesses a balance.
+  const assumed: Balances = live ? balances : Object.fromEntries(BUY_MARKETS.map((m) => [m, balances[m] ?? Number.POSITIVE_INFINITY]));
+  const { buy: toBuy, refused, costUsd } = planBuys(jobs, log, round, assumed, only);
+  console.log(`Planned on ${plan.date.slice(0, 10)}: ${jobs.length} jobs on ${markets.join(", ")}. This round would buy ${toBuy.length} for $${costUsd}.`);
 
   if (!live) {
-    const would = toBuy.map((j) => newPurchase(j, round, new Date()));
-    for (const p of would) p.note = "would buy";
-    report(buyMarkdown(round, [], refused, balance, log, true) + (would.length ? `\nWould buy: ${would.map((p) => `${p.agent} ($${p.plannedUsd})`).join(", ")}, $${costUsd} in all.\n` : "\nWould buy nothing.\n"));
+    const would = toBuy.map((j) => `${j.candidate.name} ($${j.candidate.priceUsd})`);
+    report(buyMarkdown(round, collected, refused, balances, log, true) + (would.length ? `\nWould buy: ${would.join(", ")}, $${costUsd} in all.\n` : "\nWould buy nothing.\n"));
     return;
   }
-  if (balance === null) throw new Error("Not buying: the buyer wallet's balance couldn't be read.");
   if (!toBuy.length) {
-    report(buyMarkdown(round, [], refused, balance, log, false));
+    report(buyMarkdown(round, collected, refused, balances, log, false));
     return;
   }
-  const bought = await buy(toBuy, round, log);
+  const [v, n] = await Promise.all([
+    toBuy.some((j) => j.candidate.market === "virtuals") ? buyVirtuals(toBuy.filter((j) => j.candidate.market === "virtuals"), round, log) : [],
+    toBuy.some((j) => j.candidate.market === "near") ? buyNear(toBuy.filter((j) => j.candidate.market === "near"), round, log) : [],
+  ]);
   saveLog(log);
-  report(buyMarkdown(round, bought, refused, balance, log, false));
+  report(buyMarkdown(round, [...collected, ...v, ...n], refused, balances, log, false));
 }
 
 main()
