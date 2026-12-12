@@ -1,0 +1,72 @@
+# Polly Mystery Shopper, round 1 buying (scripts/mystery-buy.ts, src/lib/mysteryBuy.ts).
+#
+# Takes the jobs in data/mystery-shop/dry-run.json, keeps the Virtuals ones,
+# checks the pilot limits ($2 a job, $5 an agent, $5 in all) against
+# data/mystery-shop/purchases.json and the buyer wallet's USDC balance, and
+# says what it would buy. It buys only when all three hold:
+#   1. the repository variable MYSTERY_SHOP is 1 (unset until Rob says go),
+#   2. it was started by hand on main (Actions > "Mystery shopper: buy" > Run workflow),
+#   3. the "confirm" box says buy.
+# Otherwise it is a check: balance and plan in the run's summary, nothing bought.
+#
+# Buying pays from our own Virtuals buyer agent (the one acp-test-buy.yml uses):
+# variables ACP_BUYER_WALLET_ADDRESS and ACP_BUYER_WALLET_ID, secret
+# ACP_BUYER_SIGNER_PRIVATE_KEY. The purchase record is saved to main.
+name: "Mystery shopper: buy"
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type buy to really buy (anything else only checks)
+        default: check
+      only:
+        description: Optional, buy only these (Virtuals agent id:offering, comma separated)
+        default: ""
+  pull_request:
+    paths:
+      - scripts/mystery-buy.ts
+      - src/lib/mysteryBuy.ts
+      - .github/workflows/mystery-buy.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mystery-buy
+  cancel-in-progress: false
+
+jobs:
+  shop:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check, or buy
+        run: npx tsx scripts/mystery-buy.ts
+        env:
+          ROUND: "1"
+          ONLY: ${{ inputs.only }}
+          ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}
+          # Only a hand-started run on main can buy.
+          MYSTERY_SHOP: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MYSTERY_SHOP || '' }}
+          CONFIRM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm || '' }}
+          ACP_BUYER_WALLET_ID: ${{ github.event_name == 'workflow_dispatch' && vars.ACP_BUYER_WALLET_ID || '' }}
+          ACP_BUYER_SIGNER_PRIVATE_KEY: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.ACP_BUYER_SIGNER_PRIVATE_KEY || '' }}
+      - name: Save the purchase record
+        if: always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/mystery-shop/purchases.json ] || exit 0
+          git add data/mystery-shop/purchases.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Mystery shopper purchases $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1

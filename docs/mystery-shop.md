@@ -42,3 +42,13 @@ Not legal advice; Rob may want to ask NEAR AI directly before round 1.
 - Each shop is a normal, fully paid job through escrow, evaluated honestly.
 
 **OpenServ** (backup) was not checked; read its terms before adding it.
+
+## Round 1 buying (Virtuals only)
+
+`scripts/mystery-buy.ts`, workflow "Mystery shopper: buy" (`mystery-buy.yml`).
+
+- It buys only when all three hold: the repository variable `MYSTERY_SHOP` is `1`, the run was started by hand on main, and the confirm box says `buy`. Any other run is a check: it reads the buyer wallet's USDC balance and lists what it would buy.
+- It pays from our own Virtuals buyer agent, the one used for the November test order. Its wallet must hold the round's cost in USDC on Base ($0.35 for the two Virtuals picks in round 1).
+- Each job is recorded in `data/mystery-shop/purchases.json` before it is opened, so the limits ($2 a job, $5 an agent, $5 in all, two shops an agent) can't be passed even if a run stops halfway.
+- It pays a seller's budget only if it is no more than the listed price and asks for no extra transfer. The job has no evaluator, so the market pays the seller on delivery. The shopper never rejects or disputes a job.
+- NEAR buying and judging the deliveries come later. Neither changes a grade.

@@ -12,10 +12,9 @@
  * data/mystery-shop/dry-run.json and a table for Rob to review in
  * data/mystery-shop/dry-run.md. It never pays, hires, messages or posts.
  *
- * The switch is the repository variable MYSTERY_SHOP. Until Rob approves the
- * pilot it stays unset, and a run with it set to 1 still refuses to buy:
- * buying comes in its own pull request (round 1), after Rob has reviewed the
- * dry run and funded the pilot wallet.
+ * This script never buys, whatever the switch says. Buying is
+ * scripts/mystery-buy.ts (round 1, Virtuals only), behind the repository
+ * variable MYSTERY_SHOP and a typed confirmation.
  *
  * Costs: the task writer graph, about $0.001 a job (at most MAX_GRAPH_RUNS
  * runs). Listings are read once per run, a few dozen requests in all.
@@ -210,10 +209,6 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
 }
 
 async function main() {
-  if (process.env.MYSTERY_SHOP === "1") {
-    console.error("MYSTERY_SHOP is 1, but buying isn't built yet: it comes in its own pull request after Rob reviews the dry run. Nothing was bought.");
-    process.exit(1);
-  }
   const errors: string[] = [];
   const markets = (process.env.MYSTERY_SHOP_MARKETS?.split(",").map((m) => m.trim()).filter(Boolean) as Market[] | undefined) ?? PILOT_MARKETS;
   const readers: Record<Market, (e: string[]) => Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }>> = { near: nearCandidates, virtuals: virtualsCandidates, x402: bazaarCandidates };
