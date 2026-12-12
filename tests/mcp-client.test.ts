@@ -208,3 +208,29 @@ test("the request form checks an MCP server before quoting a price", async () =>
     restore();
   }
 });
+
+test("a Polly Peek names itself to the server; the paid grade keeps the grader's name", async () => {
+  const { connectMcp } = await import("../src/lib/mcpClient");
+  const { PEEK_CLIENT } = await import("../src/lib/lite");
+  const seen: { ua: string | null; client: unknown }[] = [];
+  const restore = withFetch((url, init) => {
+    if (init?.method === "DELETE") return new Response(null, { status: 200 });
+    const msg = JSON.parse(String(init?.body)) as { id?: number; method: string; params?: { clientInfo?: unknown } };
+    seen.push({ ua: new Headers(init?.headers).get("user-agent"), client: msg.params?.clientInfo });
+    if (msg.id === undefined) return new Response(null, { status: 202 });
+    return Response.json({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2025-03-26", serverInfo: { name: "X" } } });
+  });
+  try {
+    const peek = await connectMcp("https://example.com/mcp", SIGNAL(), PEEK_CLIENT);
+    await peek.close();
+    assert.match(seen[0].ua ?? "", /^AgentParrotPeek\/1\.0 \(\+https:\/\/agentparrot\.app\/peek-bot\)$/);
+    assert.deepEqual(seen[0].client, { name: "agent-parrot-peek", version: "1.0" });
+    seen.length = 0;
+    const grade = await connectMcp("https://example.com/mcp", SIGNAL());
+    await grade.close();
+    assert.equal(seen[0].ua, null);
+    assert.match(String((seen[0].client as { name: string }).name), /-grader$/);
+  } finally {
+    restore();
+  }
+});
