@@ -87,6 +87,50 @@
       "wordBudget": 300,
       "status": "refused",
       "note": "couldn't open the job: Missing or invalid parameters. Double check you have provided the correct parameters. | details: An error occurred while executing user operation: precheck failed: sender balance and deposit together is 0 but must be at least 2713004800000 to pay for this operation | code: -32000 | RPC Request failed. | An error occurred while executing user operation: precheck failed: sender balance and deposit together is 0 but must be at least 2713004800000 to pay for this operation"
+    },
+    {
+      "ref": "",
+      "round": 1,
+      "date": "2026-12-13T10:08:49.725Z",
+      "market": "virtuals",
+      "agent": "GSB Thread Writer: competitive thread",
+      "candidateId": "019d7565-5b56-778e-8550-66ec4b179a81:competitive_thread",
+      "seller": "0x2c281b4ba71e79dd91e3a9d78ed5348bc5774df9",
+      "link": "https://app.virtuals.io/acp/agent-details/019d7565-5b56-778e-8550-66ec4b179a81",
+      "plannedUsd": 0.15,
+      "paidUsd": 0,
+      "prompt": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion.",
+      "criteria": "Compare Arbitrum with all three named competitors, accurately distinguish their scaling approaches, and support activity claims with dated, publicly verifiable on-chain metrics and sources. Present a balanced conclusion without treating changing metrics as timeless facts.",
+      "answerKeys": [
+        "Arbitrum One is an optimistic rollup",
+        "Base uses the OP Stack",
+        "zkSync Era is a ZK rollup"
+      ],
+      "wordBudget": 300,
+      "status": "refused",
+      "note": "couldn't open the job: Missing or invalid parameters. Double check you have provided the correct parameters. | details: An error occurred while executing user operation: precheck failed: sender balance and deposit together is 0 but must be at least 2714455350000 to pay for this operation | code: -32000 | RPC Request failed. | An error occurred while executing user operation: precheck failed: sender balance and deposit together is 0 but must be at least 2714455350000 to pay for this operation"
+    },
+    {
+      "ref": "",
+      "round": 1,
+      "date": "2026-12-13T10:08:52.945Z",
+      "market": "virtuals",
+      "agent": "BitsAndBytesBack: research",
+      "candidateId": "019d7fdd-2cfd-797b-a903-72ac82d8f10c:research",
+      "seller": "0x436f324eff0b32a405c5b9102e1a6ef85451cec1",
+      "link": "https://app.virtuals.io/acp/agent-details/019d7fdd-2cfd-797b-a903-72ac82d8f10c",
+      "plannedUsd": 0.2,
+      "paidUsd": 0,
+      "prompt": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations.",
+      "criteria": "A good answer accurately describes validation from the DNS root through delegated zones using signed records and keys, and states that DNSSEC provides authenticity and integrity but not confidentiality. It identifies two real limitations or deployment challenges and supports key claims with credible public sources.",
+      "answerKeys": [
+        "chain of trust",
+        "authenticity and integrity, not confidentiality",
+        "deployment challenges"
+      ],
+      "wordBudget": 300,
+      "status": "refused",
+      "note": "couldn't open the job: Missing or invalid parameters. Double check you have provided the correct parameters. | details: An error occurred while executing user operation: precheck failed: sender balance and deposit together is 0 but must be at least 2713080575000 to pay for this operation | code: -32000 | RPC Request failed. | An error occurred while executing user operation: precheck failed: sender balance and deposit together is 0 but must be at least 2713080575000 to pay for this operation"
     }
   ]
 }
