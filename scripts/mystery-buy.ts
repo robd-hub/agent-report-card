@@ -41,8 +41,10 @@ import {
   a2aText,
   budgetProblem,
   buyMarkdown,
+  deliveryText,
   findAccepts,
   nearPayment,
+  needsVirtualsDelivery,
   newPurchase,
   planBuys,
   waitMinutes,
@@ -223,22 +225,64 @@ function report(md: string) {
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 }
 
-async function buyVirtuals(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
+function virtualsKeysSet(): boolean {
   const { ACP_BUYER_WALLET_ADDRESS, ACP_BUYER_WALLET_ID, ACP_BUYER_SIGNER_PRIVATE_KEY } = process.env;
-  if (!ACP_BUYER_WALLET_ADDRESS || !ACP_BUYER_WALLET_ID || !ACP_BUYER_SIGNER_PRIVATE_KEY) {
-    throw new Error("Set ACP_BUYER_WALLET_ADDRESS, ACP_BUYER_WALLET_ID and ACP_BUYER_SIGNER_PRIVATE_KEY");
-  }
-  // Loaded only when buying, so the check needs no Virtuals packages at run time.
+  return !!(ACP_BUYER_WALLET_ADDRESS && ACP_BUYER_WALLET_ID && ACP_BUYER_SIGNER_PRIVATE_KEY);
+}
+
+/** Our Virtuals buyer agent. Loaded only when needed, so a check needs no Virtuals packages at run time. */
+async function virtualsBuyer() {
+  if (!virtualsKeysSet()) throw new Error("Set ACP_BUYER_WALLET_ADDRESS, ACP_BUYER_WALLET_ID and ACP_BUYER_SIGNER_PRIVATE_KEY");
   const { AcpAgent, AssetToken, PrivyAlchemyEvmProviderAdapter } = await import("@virtuals-protocol/acp-node-v2");
   const { base: acpBase } = await import("@account-kit/infra");
   const buyer = await AcpAgent.create({
     evmProvider: await PrivyAlchemyEvmProviderAdapter.create({
-      walletAddress: ACP_BUYER_WALLET_ADDRESS as `0x${string}`,
-      walletId: ACP_BUYER_WALLET_ID,
-      signerPrivateKey: ACP_BUYER_SIGNER_PRIVATE_KEY,
+      walletAddress: process.env.ACP_BUYER_WALLET_ADDRESS as `0x${string}`,
+      walletId: process.env.ACP_BUYER_WALLET_ID!,
+      signerPrivateKey: process.env.ACP_BUYER_SIGNER_PRIVATE_KEY!,
       chains: [acpBase],
     }),
   });
+  return { buyer, AssetToken, acpBase };
+}
+
+/**
+ * A job with no evaluator completes on delivery and never sends job.submitted,
+ * so the delivery has to be read from the market. Fills in finished Virtuals
+ * purchases that have no delivery text yet. Reads only: it never pays.
+ */
+async function collectVirtuals(log: PurchaseLog): Promise<Purchase[]> {
+  const todo = log.purchases.filter(needsVirtualsDelivery);
+  if (!todo.length) return [];
+  if (!virtualsKeysSet()) {
+    console.error(`${todo.length} Virtuals purchase(s) have no delivery text yet; the buyer keys aren't set, so they can't be read.`);
+    return [];
+  }
+  const { buyer } = await virtualsBuyer();
+  const got: Purchase[] = [];
+  for (const p of todo) {
+    const [, chainId, jobId] = p.ref.split("-");
+    try {
+      const job = await buyer.getApi().getJob(Number(chainId), jobId);
+      const text = deliveryText(job?.deliverable);
+      if (!text) {
+        console.log(`${p.agent}: the market has no delivery for job ${chainId}-${jobId}.`);
+        continue;
+      }
+      p.deliverable = text;
+      p.deliveredAt ??= new Date().toISOString();
+      saveLog(log);
+      got.push(p);
+      console.log(`${p.agent}: read the delivery for job ${chainId}-${jobId} (${text.length} characters).`);
+    } catch (e) {
+      console.error(`${p.agent}: couldn't read job ${chainId}-${jobId}: ${(e as Error).message.slice(0, 200)}`);
+    }
+  }
+  return got;
+}
+
+async function buyVirtuals(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
+  const { buyer, AssetToken, acpBase } = await virtualsBuyer();
 
   const open = new Map<string, { p: Purchase; done: () => void; started: number }>();
   const settle = (key: string) => {
@@ -255,7 +299,7 @@ async function buyVirtuals(jobs: DryRun["jobs"], round: number, log: PurchaseLog
     const { p } = o;
     try {
       if (entry.kind === "message") {
-        if (entry.contentType === "deliverable" && !p.deliverable) p.deliverable = entry.content.slice(0, DELIVERY_KEEP_CHARS);
+        if (entry.contentType === "deliverable" && !p.deliverable) p.deliverable = deliveryText(entry.content);
         return;
       }
       const ev = entry.event;
@@ -276,13 +320,26 @@ async function buyVirtuals(jobs: DryRun["jobs"], round: number, log: PurchaseLog
         console.log(`${p.agent}: paid $${ev.amount} into escrow.`);
       } else if (ev.type === "job.submitted") {
         p.status = "delivered";
-        p.deliverable = (ev.deliverable || p.deliverable || "").slice(0, DELIVERY_KEEP_CHARS);
+        p.deliverable = deliveryText(ev.deliverable) || p.deliverable || "";
         p.deliveredAt = new Date().toISOString();
         p.minutesToDeliver = Math.round((Date.now() - o.started) / 6000) / 10;
         saveLog(log);
         console.log(`${p.agent}: delivered after ${p.minutesToDeliver} minutes.`);
       } else if (ev.type === "job.completed") {
         p.status = "completed";
+        // With no evaluator the job completes on delivery and job.submitted never fires: read the delivery from the market.
+        if (!p.deliverable) {
+          try {
+            p.deliverable = deliveryText((await session.fetchJob()).deliverable) || undefined;
+          } catch (e) {
+            p.note = `delivered, but the delivery couldn't be read: ${(e as Error).message.slice(0, 200)}`;
+          }
+        }
+        if (!p.deliveredAt) {
+          p.deliveredAt = new Date().toISOString();
+          p.minutesToDeliver = Math.round((Date.now() - o.started) / 6000) / 10;
+        }
+        if (p.deliverable) console.log(`${p.agent}: delivered after ${p.minutesToDeliver} minutes.`);
         saveLog(log);
         settle(key);
       } else if (ev.type === "job.rejected" || ev.type === "job.expired") {
@@ -354,7 +411,7 @@ async function main() {
   const markets = (process.env.MARKETS?.split(",").map((m) => m.trim()).filter(Boolean) as Market[] | undefined) ?? BUY_MARKETS;
 
   // Deliveries a run stopped waiting for come first, so the record is current before the limits are checked.
-  const collected = await collectNear(log);
+  const collected = [...(await collectVirtuals(log)), ...(await collectNear(log))];
 
   const balances: Balances = {};
   const read = async (m: Market, who: string | undefined, how: (a: string) => Promise<number>) => {

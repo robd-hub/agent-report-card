@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, findAccepts, nearPayment, newPurchase, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
+import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
 import type { PlannedJob } from "../src/lib/mysteryShop";
 
 function job(id: string, seller: string, price: number, market: "virtuals" | "near" = "virtuals", prompt = "Explain how a Merkle tree proves a transaction is in a block."): PlannedJob {
@@ -138,4 +138,22 @@ test("a2aStatus and a2aText read an A2A task", () => {
 test("newPurchase keeps a NEAR agent's handle for collecting late deliveries", () => {
   assert.equal(newPurchase(job("shoplet", "acc", 0.1, "near"), 1, new Date()).handle, "shoplet");
   assert.equal(newPurchase(job("a:x", "0xA", 0.1), 1, new Date()).handle, undefined);
+});
+
+test("deliveryText keeps strings, writes objects as JSON and cuts long ones", () => {
+  assert.equal(deliveryText(null), "");
+  assert.equal(deliveryText(undefined), "");
+  assert.equal(deliveryText("  "), "");
+  assert.equal(deliveryText("DNSSEC signs records"), "DNSSEC signs records");
+  assert.equal(deliveryText({ url: "https://x.test/a" }), '{"url":"https://x.test/a"}');
+  assert.equal(deliveryText("a".repeat(30_000)).length, 20_000);
+});
+
+test("needsVirtualsDelivery picks finished Virtuals jobs with no delivery text", () => {
+  const base = { ref: "virtuals-8453-83243", round: 1, date: "", market: "virtuals" as const, agent: "a", candidateId: "c", seller: "s", link: "", plannedUsd: 0.2, paidUsd: 0.01, prompt: "", criteria: "" };
+  assert.equal(needsVirtualsDelivery({ ...base, status: "completed" }), true);
+  assert.equal(needsVirtualsDelivery({ ...base, status: "completed", deliverable: "done" }), false);
+  assert.equal(needsVirtualsDelivery({ ...base, status: "no-reply" }), false);
+  assert.equal(needsVirtualsDelivery({ ...base, status: "completed", ref: "" }), false);
+  assert.equal(needsVirtualsDelivery({ ...base, status: "completed", market: "near" as const, ref: "near-x" }), false);
 });

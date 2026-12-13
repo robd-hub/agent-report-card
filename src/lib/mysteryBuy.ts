@@ -21,6 +21,18 @@ export type Balances = Partial<Record<Market, number>>;
 /** Most of a delivery kept in the record. */
 export const DELIVERY_KEEP_CHARS = 20_000;
 
+/** A delivery as text for the record: objects as JSON, cut to DELIVERY_KEEP_CHARS; "" when there is none. */
+export function deliveryText(d: unknown): string {
+  if (d === null || d === undefined) return "";
+  const text = typeof d === "string" ? d : JSON.stringify(d);
+  return text.trim() ? text.slice(0, DELIVERY_KEEP_CHARS) : "";
+}
+
+/** A finished Virtuals purchase whose delivery text is still missing (read it from the market). */
+export function needsVirtualsDelivery(p: Purchase): boolean {
+  return p.market === "virtuals" && /^virtuals-\d+-\d+$/.test(p.ref) && (p.status === "completed" || p.status === "delivered") && !p.deliverable;
+}
+
 /** Longest a run waits for one job, in minutes (on top of the job's own time limit). */
 export const WAIT_EXTRA_MINUTES = 10;
 export const WAIT_MAX_MINUTES = 40;
