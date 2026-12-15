@@ -195,6 +195,17 @@ jobs:
               ;;
           esac
 
+      # A provisional grade often finishes during a later request's run. This tells those earlier
+      # requests their final grade and closes them (scripts/finish-provisional.ts); it never fails the run.
+      - name: Tell earlier requests their final grade
+        if: always() && steps.issue.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --ff-only origin main || true
+          npx tsx scripts/finish-provisional.ts
+
       # A push made with the workflow's own token doesn't start other
       # workflows, so start the site build directly.
       - name: Republish the site
