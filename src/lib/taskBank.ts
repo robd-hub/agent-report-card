@@ -142,3 +142,41 @@ export function freshRegradePlan(
   const keep = core.slice(0, REGRADE_ANCHORS);
   return { keep, write: Math.max(0, written - keep.length) };
 }
+
+/** Word overlap at or above this counts as the same task reworded (15 Dec 2026: a "fresh" regrade copied 6 old prompts). */
+export const SAME_TASK_OVERLAP = 0.6;
+
+function words(text: string): Set<string> {
+  return new Set(text.toLowerCase().replace(/[^a-z0-9$.%]+/g, " ").split(" ").filter((w) => w.length > 2));
+}
+
+/** Share of words two prompts have in common (Jaccard, 0 to 1). */
+export function promptOverlap(a: string, b: string): number {
+  const x = words(a);
+  const y = words(b);
+  if (!x.size || !y.size) return 0;
+  let both = 0;
+  for (const w of x) if (y.has(w)) both++;
+  return both / (x.size + y.size - both);
+}
+
+/**
+ * Drops written tasks that copy, or barely reword, a prompt the agent has already been asked (or another
+ * task in the same batch). A regrade promises unseen tasks; without this check SERV repeated old prompts.
+ */
+export function dropSeenTasks<T extends { prompt: string }>(tasks: T[], seenPrompts: string[]): T[] {
+  const kept: T[] = [];
+  for (const t of tasks) {
+    const all = [...seenPrompts, ...kept.map((k) => k.prompt)];
+    if (all.some((p) => promptOverlap(t.prompt, p) >= SAME_TASK_OVERLAP)) continue;
+    kept.push(t);
+  }
+  return kept;
+}
+
+/** Every prompt an agent has been asked in any saved run, so fresh tasks can avoid all of them. */
+export function pastPrompts(runs: { tasks: { prompt?: string }[] }[]): string[] {
+  const set = new Set<string>();
+  for (const r of runs) for (const t of r.tasks) if (t.prompt) set.add(t.prompt);
+  return [...set];
+}
