@@ -153,5 +153,14 @@
     "from": "",
     "date": "2026-12-15T11:45:49.240Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-132",
+    "issue": 132,
+    "agentId": "cheap-first",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-15T12:23:47.146Z",
+    "requester": "robd-hub"
   }
 ]
