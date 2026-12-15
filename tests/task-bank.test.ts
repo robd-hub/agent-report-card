@@ -90,3 +90,16 @@ test("a regrade keeps two earlier core tasks and writes the rest fresh; MCP and 
 test("the bank checkout can never be committed to this public repo", () => {
   assert.match(fs.readFileSync(path.join(process.cwd(), ".gitignore"), "utf8"), /^\.task-bank\/$/m);
 });
+
+test("fresh regrade tasks: copies of earlier prompts are dropped, new ones kept", async () => {
+  const { dropSeenTasks, pastPrompts, promptOverlap } = await import("../src/lib/taskBank");
+  const old = "A shop sells notebooks at $3.40 each, or in packs of 12 for $36. Ali needs exactly 30 notebooks and doesn't want spares. What is the cheapest way to buy them?";
+  const reworded = "A shop sells notebooks at $3.40 each or in packs of 12 for $36. Ali needs exactly 30 notebooks with no spares. What's the cheapest way to buy them?";
+  const fresh = "A bakery delivers to four cafes. Each van holds 40 loaves and the cafes need 35, 52, 18 and 61 loaves. How many van trips are needed at least?";
+  assert.equal(promptOverlap(old, old), 1);
+  assert.ok(promptOverlap(old, reworded) >= 0.6);
+  assert.ok(promptOverlap(old, fresh) < 0.2);
+  const kept = dropSeenTasks([{ prompt: old }, { prompt: reworded }, { prompt: fresh }, { prompt: fresh }], [old]);
+  assert.deepEqual(kept.map((t) => t.prompt), [fresh]);
+  assert.deepEqual(pastPrompts([{ tasks: [{ prompt: "a" }, { prompt: "b" }] }, { tasks: [{ prompt: "a" }, {}] }]), ["a", "b"]);
+});
