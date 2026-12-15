@@ -72,6 +72,15 @@
         "badge": "JyP9YGLug2S48Zqp7H82e",
         "tx": "56e50839c784990c4066f8056a1a8c1b48bc9ac187a15b718fbc46f9bc4ef8bf",
         "anchoredAt": "2026-12-15T11:50:41.707Z"
+      },
+      {
+        "runDate": "2026-12-15T13:12:24.301Z",
+        "grade": "A",
+        "score": 99,
+        "reportHash": "d3e1786f6dfc8750914f172e03f048ed4ec09eca7040a5481e6d70496d588c51",
+        "badge": "JyP9YGLug2S48Zqp7H82e",
+        "tx": "94e298d0c5df02a8302ea357f93878f1454b451a1bd1d8e922332810fc2cb85f",
+        "anchoredAt": "2026-12-15T13:17:54.018Z"
       }
     ],
     "serv-baseline": [
@@ -815,7 +824,7 @@
       "tokenId": 1256,
       "verified": true,
       "owner": "3ZdJsmDtyeXqzsd29MNkF7NcGdDk7ZLPXS8uJfu8WgEGdLXY68",
-      "checkedAt": "2026-12-15T11:50:30.463Z"
+      "checkedAt": "2026-12-15T13:17:42.639Z"
     }
   }
 }
