@@ -9,6 +9,7 @@ import { BadgePicker } from "./BadgePicker";
 import { anchorFor, badgeCheckUrl, explorerTx, loadCcd } from "@/lib/concordium";
 import { taskWording } from "@/lib/types";
 import { runShape, type TaskShape } from "@/lib/shape";
+import { formatAnswerTime, medianAnswerMs } from "@/lib/speed";
 import { latestReply, type BuilderReply } from "@/lib/replies";
 import { builderReplyUrl, parrotAgentUrl, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
 
@@ -125,6 +126,9 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
             ) : null}
             {run.consistency ? (
               <p className="meaning"><b>Consistency: {run.consistency.label}.</b> Each task was answered {run.consistency.runs} times and the middle answer was graded. {run.consistency.steady} of {run.consistency.tasks} tasks scored within {STEADY_SPREAD} points every time (average spread {run.consistency.avgSpread} points). This doesn't change the score.</p>
+            ) : null}
+            {formatAnswerTime(medianAnswerMs(run.tasks)) ? (
+              <p className="meaning"><b>Response time:</b> {formatAnswerTime(medianAnswerMs(run.tasks))} for a typical task (the middle of its tasks). This doesn't change the score.</p>
             ) : null}
             <p className="verdict">{run.summary || "No summary yet."}</p>
             {kinds.length > 2 && (
@@ -251,6 +255,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                     <p className="muted mono">Run as a SERV graph (Graph Sharding){t.serv.graph.runId ? ` · run ${t.serv.graph.runId}` : ""}</p>
                   </details>
                 )}
+                {formatAnswerTime(t.answerMs) && <p className="muted route"><b>Answered in:</b> {formatAnswerTime(t.answerMs)}</p>}
                 {t.meta?.answeredBy && (
                   <p className="muted route">
                     <b>Answered by:</b> the {t.meta.answeredBy} model{t.meta.model ? ` (${t.meta.model})` : ""}
