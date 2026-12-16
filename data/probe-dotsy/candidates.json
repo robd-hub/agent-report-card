@@ -1,0 +1,7 @@
+[
+ {
+  "name": "dotsy",
+  "endpoint": "https://mcp.dotsy.ai/mcp",
+  "whatItDoes": "Lets a user's AI agent build and edit websites; each new page starts as a draft for review"
+ }
+]
