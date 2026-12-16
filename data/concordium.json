@@ -816,6 +816,16 @@
         "tx": "a15a68152eff64f7d0b75bd15d2804f9e616074c81650bb797940ba284c30fd5",
         "anchoredAt": "2026-12-07T20:59:49.192Z"
       }
+    ],
+    "dotsy": [
+      {
+        "runDate": "2026-12-16T16:09:00.874Z",
+        "grade": "F",
+        "score": 26,
+        "reportHash": "21e571729381642d4d8dca46b786117feb1afb812edde7ef972e55c79e8c649c",
+        "tx": "974d7e0c16526c1338fc41c43491af396447198c03214d673672074d7c2e3b09",
+        "anchoredAt": "2026-12-16T16:12:47.551Z"
+      }
     ]
   },
   "badges": {

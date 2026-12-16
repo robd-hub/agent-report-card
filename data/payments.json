@@ -189,5 +189,14 @@
     "from": "",
     "date": "2026-12-16T15:42:39.502Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-137",
+    "issue": 137,
+    "agentId": "dotsy",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-16T16:09:00.456Z",
+    "requester": "robd-hub"
   }
 ]
