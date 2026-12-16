@@ -102,6 +102,9 @@ jobs:
           # Repeat runs (src/lib/repeats.ts): answers per task; empty or 1 means off.
           GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
+          # Test keys for MCP servers whose tools need a sign-in (src/lib/mcpKeys.ts):
+          # JSON keyed by server origin. Empty means none.
+          MCP_SERVER_KEYS: ${{ secrets.MCP_SERVER_KEYS }}
           # Second cheap judge (src/lib/pair.ts); empty means the default.
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
           OPENSERV_USER_API_KEY: ${{ secrets.OPENSERV_USER_API_KEY }}

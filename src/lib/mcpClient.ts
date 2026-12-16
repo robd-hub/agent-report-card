@@ -21,6 +21,7 @@
  */
 import { isPublicHttpsUrl } from "./adapters";
 import { MCP_SERVER } from "./mcp";
+import { hideKeys, keyHeadersFor } from "./mcpKeys";
 import { servChat, servConfigured } from "./serv";
 
 export const MCP_CLIENT_PROTOCOL = "2025-06-18";
@@ -155,7 +156,9 @@ function streamableSession(url: string, signal: AbortSignal, client: McpClientId
   let sessionId: string | undefined;
   let protocol: string | undefined;
   let nextId = 1;
+  const keyHeaders = keyHeadersFor(url);
   const headers = () => ({
+    ...keyHeaders,
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
     ...(client.userAgent ? { "User-Agent": client.userAgent } : {}),
@@ -204,7 +207,7 @@ function streamableSession(url: string, signal: AbortSignal, client: McpClientId
 
 /** The older HTTP+SSE transport: a GET event stream names the address to POST messages to. */
 async function legacySseSession(url: string, signal: AbortSignal, client: McpClientId): Promise<Session> {
-  const ua: Record<string, string> = client.userAgent ? { "User-Agent": client.userAgent } : {};
+  const ua: Record<string, string> = { ...keyHeadersFor(url), ...(client.userAgent ? { "User-Agent": client.userAgent } : {}) };
   // Its own switch, so closing the session ends the stream straight away.
   const stop = new AbortController();
   const res = await fetch(url, { headers: { Accept: "text/event-stream", ...ua }, signal: AbortSignal.any([signal, stop.signal]), redirect: "error" });
@@ -405,7 +408,8 @@ export function resultText(result: unknown): { text: string; isError: boolean } 
   }
   let text = parts.join("\n\n").trim();
   if (!text && r.structuredContent !== undefined) text = JSON.stringify(r.structuredContent, null, 2);
-  return { text: text.slice(0, MAX_RESULT_CHARS), isError: r.isError === true };
+  // A server that echoes its key back must not put it in a saved answer or a public report.
+  return { text: hideKeys(text).slice(0, MAX_RESULT_CHARS), isError: r.isError === true };
 }
 
 export interface ToolCall {
