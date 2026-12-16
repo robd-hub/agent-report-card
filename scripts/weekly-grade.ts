@@ -56,7 +56,7 @@ export function describe(agent: AgentConfig, c: Check): string | null {
     case "ok":
       return null;
     case "no-run":
-      return `**${agent.name}: not graded this week.** At least one task couldn't run (the agent was down, too slow or returned nothing). Nothing was saved and no Reppo credits were spent. See the workflow log for the error.`;
+      return `**${agent.name}: not graded this week.** At least one task couldn't run (the agent was down, too slow or returned nothing), or most answers were only "not found", empty or "not allowed" replies (couldn't check). Nothing was saved and no Reppo credits were spent. See the workflow log for the reason.`;
     case "provisional":
       return (
         `**${agent.name}: grade is still provisional.** Reppo didn't finish judging every answer. ` +

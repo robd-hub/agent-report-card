@@ -87,6 +87,17 @@
         "Why: in the first quarterly judge check (100 planted errors, 50 clean answers), 20 of the 26 answers sent to Reppo had already been failed by both judges. Replayed on the same scores, the new rule sends 9 instead of 26, misses none and fails no clean answer. Replayed on 40 real graded answers, it changes no result.",
         "Anything a judge passes, anything near the 70 pass line, and wider splits still go to Reppo, as do the 1 in 10 spot check and every task of a run that could be an A."
       ]
+    },
+    {
+      "version": "3.5",
+      "from": "2026-12-16",
+      "title": "Couldn't check, and low grades checked by hand",
+      "changes": [
+        "When most failing answers (or most of all answers) are only \"not found\", empty or \"not allowed\" replies, the test is marked \"couldn't check\" and no grade is given. That usually means an empty test account or a key that doesn't reach the data, which tests our setup, not the agent.",
+        "A score under 65 from an agent whose tools work on an account (a maker's test key, or a site, project or mailbox of its own) is held for review. It is not published until the maintainer has read the failing answers. A held grade is published unchanged or thrown away as an unfair test; it is never rescored by hand.",
+        "Why: on 16 December 2026 a test key opened an empty workspace, every tool answered \"site not found\", and the agent was graded F. That grade was withdrawn.",
+        "Scoring, judges and letters are unchanged."
+      ]
     }
   ]
 }
