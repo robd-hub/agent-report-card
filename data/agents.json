@@ -642,5 +642,101 @@
         "wordBudget": 140
       }
     ]
+  },
+  {
+    "id": "dotsy",
+    "name": "dotsy",
+    "description": "redacted.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.dotsy.ai/mcp",
+    "tasks": [
+      {
+        "id": "core-1",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, find the site's public URL and whether the site is currently live-ready. Use only the read-only site detail tool.",
+        "criteria": "The output must contain the site's public URL and a readiness or live-ready flag from the site record. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "publicUrl",
+          "liveReady"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "core-2",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, list the site's published route for the home page and its title or nav label. Use the route listing tool only.",
+        "criteria": "The output must contain the home route path and either its title or nav label from the page list. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "title"
+        ],
+        "wordBudget": 45
+      },
+      {
+        "id": "core-3",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, check whether there are any draft changes waiting to be published, and whether a publish confirmation decision is required. Use only the draft status tool.",
+        "criteria": "The output must contain draft change status information and any requiredDecision value related to publishing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "requiredDecision",
+          "publish_confirm"
+        ],
+        "wordBudget": 45
+      },
+      {
+        "id": "core-4",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, inspect the site outline and identify the shared sections and the number of menus or redirects described there. Use only the site outline tool.",
+        "criteria": "The output must contain shared section information and at least one site-shape count such as menus or redirects from the outline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "sections",
+          "redirects"
+        ],
+        "wordBudget": 55
+      },
+      {
+        "id": "core-5",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, read the site-wide custom code state and identify what is queued for the next publish in the head or body. Use only the custom code tool.",
+        "criteria": "The output must contain draft custom code state and distinguish head/body placement or pending run state. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "draft",
+          "body"
+        ],
+        "wordBudget": 55
+      },
+      {
+        "id": "core-6",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, check the prepublish lint summary and report the top-level health result and any blocking issue codes if present. Use only the verify tool.",
+        "criteria": "The output must contain a health summary and any issue codes or blocking codes returned by the lint check. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "health",
+          "code"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "core-7",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, get the traffic overview and report one page-view breakdown plus one non-page dimension such as source or country. Use only the analytics tool.",
+        "criteria": "The output must contain traffic analytics and at least one breakdown dimension such as pages, sources, or countries. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "pages",
+          "sources"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "core-8",
+        "kind": "core",
+        "prompt": "For the site 'the-sound-of-something' on dotsy, list the site's collections and identify one collection's item count or URL pattern. Use only the collections listing tool.",
+        "criteria": "The output must contain collection names and one collection attribute such as item count or URL pattern. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "collection",
+          "URL pattern"
+        ],
+        "wordBudget": 50
+      }
+    ]
   }
 ]
