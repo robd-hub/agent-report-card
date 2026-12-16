@@ -23,12 +23,13 @@
  */
 import fs from "node:fs";
 import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
-import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, disagreement, gradeRun, isProvisional, pairFirstOn } from "../src/lib/grade";
+import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, disagreement, gradeRun, isProvisional, pairFirstOn, taskScore } from "../src/lib/grade";
 import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor } from "../src/lib/rulebook";
 import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
-import { loadAgents, loadReport, saveReport } from "../src/lib/data";
+import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
+import { couldntCheck, needsReview, HOLD_BELOW, type GradeOutcome } from "../src/lib/gradeGuard";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
@@ -44,6 +45,25 @@ function noteFailure(taskId: string, message: string): void {
   if (!file) return;
   const clean = message.replace(/[A-Za-z0-9_\-]{32,}/g, "[hidden]").replace(/\s+/g, " ").slice(0, 300);
   fs.appendFileSync(file, `${taskId}: ${clean}\n`);
+}
+
+/**
+ * With GRADE_OUTCOME_FILE set (auto-grade.ts sets it), a run that was not published is described there
+ * as JSON, so the grade request reply can say why: "couldnt-check" or "held" (src/lib/gradeGuard.ts).
+ */
+function noteOutcome(outcome: GradeOutcome): void {
+  const file = process.env.GRADE_OUTCOME_FILE;
+  if (file) fs.writeFileSync(file, JSON.stringify(outcome, null, 2) + "\n");
+}
+
+/** A task's score before Reppo: the cheap pair's average where it has one, otherwise the usual score (SERV alone until Reppo is in). */
+function earlyScore(t: TaskResult): number | null {
+  return t.pair?.score ?? taskScore(t);
+}
+
+function earlyRunScore(tasks: TaskResult[]): number | null {
+  const scores = tasks.map(earlyScore).filter((s): s is number => s !== null);
+  return scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
 }
 
 /** Runs one task, trying once more if the agent errors or times out. */
@@ -101,6 +121,24 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   );
   // A grade with a missing task wouldn't be fair, so don't save a partial run.
   if (failed) return;
+  // Mostly "not found", empty or "unauthorized" replies test our setup, not the agent: no grade at all,
+  // and nothing goes to Reppo (src/lib/gradeGuard.ts).
+  const blocked = couldntCheck(tasks.map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
+  if (blocked) {
+    console.log(`  Couldn't check: ${blocked.reason} Nothing saved, no Reppo credits spent.`);
+    noteOutcome({ kind: "couldnt-check", agentId: agent.id, ...blocked });
+    return;
+  }
+  // A very low score from a server that works on an account waits for the maintainer before Reppo or publishing.
+  const early = earlyRunScore(tasks);
+  if (needsReview(agent, early)) {
+    const reason = `The first scores average ${early}/100, under ${HOLD_BELOW}, and ${agent.name}'s tools work on an account, so the answers are checked by hand before anything is published.`;
+    console.log(`  Held for review: ${reason} Saved to data/held/${agent.id}.json; nothing sent to Reppo.`);
+    const issue = Number(process.env.ISSUE_NUMBER) || undefined;
+    saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: await buildRun(agent, tasks, runDate) });
+    noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
+    return;
+  }
   if (pairFirst) {
     const sent = confirmPossibleA(tasks);
     if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);

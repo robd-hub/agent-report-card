@@ -33,6 +33,7 @@ import { ACP_WRITTEN_TASKS, closeAcp, fetchAcpAgent, findAcpWallet, MAX_TASK_USD
 export { findEndpoint, findMarketplaceId };
 import { GRADE_PRICE_USD, PAY_ADDRESS, REGRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
 import { disagreement, disagreementNote, taskScore } from "../src/lib/grade";
+import { notPublishedReply, type GradeOutcome } from "../src/lib/gradeGuard";
 import { checkKitePayment, checkPayment, findTxHash, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
 import { badgeCheckUrl, CCD_ACCOUNT, CCD_FREE_GRADES, ccdEnabledForBot, findBadge, findCcdTxHash, GRADE_PRICE_CCD, REGRADE_PRICE_CCD } from "../src/lib/concordium";
 import { isSafeTool, probeMcp, type McpTool } from "../src/lib/mcpClient";
@@ -708,6 +709,10 @@ async function main() {
   const errorsFile = path.join(os.tmpdir(), `grade-errors-${issue}.txt`);
   fs.rmSync(errorsFile, { force: true });
   process.env.GRADE_ERRORS_FILE = errorsFile;
+  // scripts/grade.ts writes here when a run was not published: "couldn't check" or held for review (src/lib/gradeGuard.ts).
+  const outcomeFile = path.join(os.tmpdir(), `grade-outcome-${issue}.json`);
+  fs.rmSync(outcomeFile, { force: true });
+  process.env.GRADE_OUTCOME_FILE = outcomeFile;
   try {
     runGrader([agent.id]);
     if (loadReport(agent.id).runs.length > runsBefore) runGrader(["--watch"]);
@@ -724,6 +729,10 @@ async function main() {
     saveReport(report);
   }
   const page = `${SITE}/agents/${agent.id}/`;
+  if (!run && fs.existsSync(outcomeFile)) {
+    const outcome = JSON.parse(fs.readFileSync(outcomeFile, "utf8")) as GradeOutcome;
+    return finish("needs-attention", `${received} ${notPublishedReply(agent.name, outcome)}`);
+  }
   if (!run) {
     return finish(
       "needs-attention",

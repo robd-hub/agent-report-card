@@ -26,6 +26,12 @@ export interface AgentConfig {
    */
   acpWallet?: string;
   acpOffering?: string;
+  /**
+   * Set when the agent's tools work on the caller's own account or workspace (a site, a project, a
+   * mailbox). A very low grade from such an agent is held for review before it is published
+   * (src/lib/gradeGuard.ts). An MCP server with a maker's test key in MCP_SERVER_KEYS counts anyway.
+   */
+  account?: boolean;
   /** Test tasks the agent is given on every run. */
   tasks: TestTask[];
   /**
@@ -245,4 +251,20 @@ export type Grade = "A" | "B" | "C" | "D" | "F";
 export interface AgentReport {
   agentId: string;
   runs: GradingRun[]; // oldest first
+}
+
+/**
+ * A run held for review (src/lib/gradeGuard.ts needsReview), saved to data/held/<agentId>.json.
+ * It is not published, and none of its answers has gone to Reppo, until it is released with
+ * `npx tsx scripts/held.ts release <agentId>`.
+ */
+export interface HeldRun {
+  agentId: string;
+  /** The grade request issue, when the run came from one. */
+  issue?: number;
+  /** Why it was held, in plain words. */
+  reason: string;
+  /** When it was held (ISO). */
+  heldAt: string;
+  run: GradingRun;
 }
