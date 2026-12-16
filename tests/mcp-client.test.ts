@@ -107,6 +107,29 @@ test("replies sent as an event stream are read", async () => {
   }
 });
 
+test("the server's own time is timed, not the model choosing its tools", async () => {
+  const tools: McpTool[] = [
+    { name: "search", inputSchema: { properties: { q: { type: "string" } }, required: ["q"] } },
+    { name: "fetch_page", inputSchema: { properties: { id: { type: "string" } }, required: ["id"] } },
+  ];
+  const s = fakeServer(tools, () => "the answer is 7");
+  const restore = withFetch(s.handler);
+  let step = 0;
+  const slowChat = async () => {
+    await new Promise((r) => setTimeout(r, 150));
+    return ++step === 1 ? '{"tool": "search", "arguments": {"q": "answer"}}' : '{"tool": null}';
+  };
+  try {
+    const timing = { ms: 0 };
+    await runMcpTask({ id: "d", endpoint: "https://docs.example/mcp" }, "What is the answer?", SIGNAL(), slowChat, timing);
+    assert.equal(s.calls.length, 1);
+    assert.ok(timing.ms > 0, "some server time was counted");
+    assert.ok(timing.ms < 150, `the model's 300ms of choosing was left out (got ${timing.ms}ms)`);
+  } finally {
+    restore();
+  }
+});
+
 test("with several tools the driver picks, can chain calls, and never reaches a tool that changes things", async () => {
   const tools: McpTool[] = [
     { name: "search", inputSchema: { properties: { q: { type: "string" } }, required: ["q"] } },

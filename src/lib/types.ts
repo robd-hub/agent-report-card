@@ -143,6 +143,13 @@ export interface TaskResult {
    */
   meta?: { answeredBy?: string; model?: string; costUsd?: number };
   /**
+   * How long the agent took to give this answer, in milliseconds. For an MCP server it
+   * counts only the server's own time (connecting, listing tools and the tool calls), not
+   * the grader's model choosing which tool to call. Display only: it never changes a score.
+   * Runs from before 16 Dec 2026 don't have it.
+   */
+  answerMs?: number;
+  /**
    * The third judge's score, added only when Reppo and SERV are
    * DISAGREEMENT_GAP or more points apart (src/lib/tiebreak.ts). The task then
    * scores the middle of the three.

@@ -67,13 +67,20 @@ function earlyRunScore(tasks: TaskResult[]): number | null {
 }
 
 /** Runs one task, trying once more if the agent errors or times out. */
-async function runWithRetry(agent: AgentConfig, prompt: string): Promise<AgentReply> {
+/** Asks the agent once, timing the attempt that answered (the agent's own time when the adapter knows it). */
+async function timedRun(agent: AgentConfig, prompt: string): Promise<AgentReply & { answerMs: number }> {
+  const start = performance.now();
+  const reply = await runAgent(agent, prompt);
+  return { ...reply, answerMs: reply.agentMs ?? Math.round(performance.now() - start) };
+}
+
+async function runWithRetry(agent: AgentConfig, prompt: string): Promise<AgentReply & { answerMs: number }> {
   try {
-    return await runAgent(agent, prompt);
+    return await timedRun(agent, prompt);
   } catch (e) {
     console.log(`  retrying after: ${(e as Error).message}`);
     await new Promise((r) => setTimeout(r, 10_000));
-    return runAgent(agent, prompt);
+    return timedRun(agent, prompt);
   }
 }
 
@@ -90,20 +97,21 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
       // Each answer is judged by the cheap judges; with repeat runs the middle one is kept.
-      const answers: { output: string; meta: TaskResult["meta"]; serv: TaskResult["serv"]; pair?: PairCheck; score: number | null }[] = [];
+      const answers: { output: string; meta: TaskResult["meta"]; answerMs: number; serv: TaskResult["serv"]; pair?: PairCheck; score: number | null }[] = [];
       const errors: string[] = [];
       for (let i = 0; i < runs; i++) {
         let output = "";
         let meta: TaskResult["meta"];
+        let answerMs = 0;
         try {
-          ({ answer: output, meta } = await runWithRetry(agent, task.prompt));
+          ({ answer: output, meta, answerMs } = await runWithRetry(agent, task.prompt));
         } catch (e) {
           errors.push((e as Error).message);
           continue;
         }
         const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
         const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate) : undefined;
-        answers.push({ output, meta, serv, pair, score: pair?.score ?? serv?.score ?? null });
+        answers.push({ output, meta, answerMs, serv, pair, score: pair?.score ?? serv?.score ?? null });
       }
       if (!answers.length) {
         console.log(`  ${task.id}: could not run (${errors.at(-1)})`);
@@ -112,11 +120,11 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
         return null as unknown as TaskResult;
       }
       const record = runs > 1 ? repeatRecord([...answers.map((a) => ({ output: a.output, score: a.score })), ...errors.map((m) => ({ output: `(no answer: ${m})`, score: null }))]) : undefined;
-      const { output, meta, serv, pair } = answers[record?.kept ?? 0];
+      const { output, meta, answerMs, serv, pair } = answers[record?.kept ?? 0];
       let reppo: ReppoResult = reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
       if (pair && !pair.escalate) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
       console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
-      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}), ...(record ? { repeats: record } : {}) };
+      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}), answerMs, ...(record ? { repeats: record } : {}) };
     }),
   );
   // A grade with a missing task wouldn't be fair, so don't save a partial run.

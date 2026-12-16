@@ -474,16 +474,25 @@ export interface McpAgentTarget {
 }
 
 /** Runs one task against an MCP server and returns the answer to grade. */
-export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat): Promise<string> {
+export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }): Promise<string> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https MCP address`);
-  const conn = await connectMcp(agent.endpoint, signal);
+  // timing.ms adds up only the server's own time (connect, list, tool calls), not our model choosing tools.
+  const timed = async <T>(work: Promise<T>): Promise<T> => {
+    const start = performance.now();
+    try {
+      return await work;
+    } finally {
+      if (timing) timing.ms += performance.now() - start;
+    }
+  };
+  const conn = await timed(connectMcp(agent.endpoint, signal));
   try {
-    const all = await listTools(conn);
+    const all = await timed(listTools(conn));
     const tools = all.filter(isSafeTool);
     if (!tools.length) throw new Error(`Agent ${agent.id} has no read-only tools we can call (${all.length} listed)`);
     const calls: CallRecord[] = [];
     const call = async (c: ToolCall) => {
-      const { text, isError } = resultText(await conn.request("tools/call", { name: c.tool, arguments: c.arguments }));
+      const { text, isError } = resultText(await timed(conn.request("tools/call", { name: c.tool, arguments: c.arguments })));
       calls.push({ ...c, text, isError });
     };
 

@@ -4,6 +4,8 @@ import type { AgentConfig, TaskResult } from "./types";
 export interface AgentReply {
   answer: string;
   meta?: TaskResult["meta"];
+  /** The agent's own time, when the adapter can tell it apart from the grader's (MCP). */
+  agentMs?: number;
 }
 
 /** Send a task to the agent under test and return its answer. */
@@ -67,9 +69,10 @@ async function runVirtualsAcp(agent: AgentConfig, prompt: string): Promise<Agent
  */
 async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   const { runMcpTask } = await import("./mcpClient");
-  const answer = await runMcpTask(agent, prompt, AbortSignal.timeout(ENDPOINT_TIMEOUT_MS));
+  const timing = { ms: 0 };
+  const answer = await runMcpTask(agent, prompt, AbortSignal.timeout(ENDPOINT_TIMEOUT_MS), undefined, timing);
   if (!answer.trim()) throw new Error(`Agent ${agent.id} returned no answer we could read`);
-  return { answer };
+  return { answer, agentMs: Math.round(timing.ms) };
 }
 
 /** How long an agent's own server may take to answer one task. */
