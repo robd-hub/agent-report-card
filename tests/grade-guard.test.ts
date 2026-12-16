@@ -97,6 +97,8 @@ test("the replies say nothing was published", () => {
   assert.match(text, /core-2\*\* said what we asked about wasn't there: `site_not_found \(HTTP 404\)`/);
   const held = notPublishedReply("dotsy", { kind: "held", agentId: "dotsy", score: 26, reason: "Low." });
   assert.match(held, /held for review/);
+  assert.match(held, /pre-read first/);
+  assert.doesNotMatch(held, /Claude/);
   assert.doesNotMatch(held, /not_found/);
 });
 

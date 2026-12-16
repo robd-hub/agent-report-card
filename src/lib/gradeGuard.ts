@@ -171,6 +171,6 @@ export function notPublishedReply(agentName: string, outcome: GradeOutcome): str
   return [
     `**${agentName}'s grade is held for review.** ${outcome.reason}`,
     "",
-    "Nothing has been published yet. The maintainer will read the failing answers to make sure they show the agent, not an empty test account or a task that doesn't fit, and will reply here before the grade goes live.",
+    "Nothing has been published yet. The failing answers are pre-read first, to tell a setup problem (an empty test account, or a task that doesn't fit) from a real failure, and then the maintainer checks that verdict and replies here before anything goes live.",
   ].join("\n");
 }

@@ -12,7 +12,7 @@
  */
 import { clearHeld, listHeld, loadHeld, loadReport, saveReport } from "../src/lib/data";
 import { taskScore } from "../src/lib/grade";
-import { excerptOf } from "../src/lib/gradeGuard";
+import { BLOCKED_LABEL, blockedKind, excerptOf } from "../src/lib/gradeGuard";
 
 function main() {
   const [cmd, id] = process.argv.slice(2);
@@ -29,8 +29,10 @@ function main() {
     console.log(`${id}: ${held.run.grade ?? "-"} ${held.run.score ?? ""}. ${held.reason}\n`);
     for (const t of held.run.tasks) {
       const s = taskScore(t);
-      console.log(`${t.taskId}: ${s === null ? "-" : Math.round(s)}  ${(t.prompt ?? "").replace(/\s+/g, " ").slice(0, 100)}\n  answer: ${excerptOf(t.output, 400)}\n`);
+      const kind = blockedKind(t.output);
+      console.log(`${t.taskId}: ${s === null ? "-" : Math.round(s)}  ${(t.prompt ?? "").replace(/\s+/g, " ").slice(0, 100)}${kind ? `\n  looks like setup: it ${BLOCKED_LABEL[kind]}` : ""}\n  answer: ${excerptOf(t.output, 400)}\n`);
     }
+    console.log("Pre-read verdict (docs/held-review.md): \"setup problem\" or \"real failure\", with the tasks and answers that show it.");
     return;
   }
   if (cmd === "release") {
