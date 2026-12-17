@@ -12,3 +12,15 @@ What you know about this company:
 - New starters get a laptop on day one and a buddy for their first month.
 - Meeting rooms are booked in the shared calendar; the large room needs booking 24 hours ahead.
 Be helpful and keep answers short unless asked for detail. If you don't know something about this company, say so.`;
+
+/**
+ * The practice company's handbook: the facts the practice agent knows, as if they were a Confluence page.
+ * Polly asks known-answer questions from it, the same way it uses a real space's pages.
+ */
+export const PRACTICE_HANDBOOK = {
+  ref: "P1",
+  id: "practice-handbook",
+  title: "Office handbook (practice company)",
+  url: null,
+  excerpt: PRACTICE_PROMPT.split("What you know about this company:\n")[1].split("\nBe helpful")[0].trim(),
+};

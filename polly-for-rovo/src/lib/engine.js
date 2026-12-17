@@ -7,8 +7,9 @@ import { DAILY_RUN_LIMIT, assembleTasks, combineJudges, fallbackTasks, runResult
 import { reportStorage, reportSummary, reportTitle } from "./report.js";
 import { judgeA, judgeB, judgeThird, writeTasks, practiceAnswer, servEnabled } from "./models.js";
 import { getRun, saveRun, addToIndex, linkIssue, issueLink, getSettings, takeDailySlot } from "./store.js";
-import { createTaskIssues, addComment, publishPage, siteUrl } from "./atlassian.js";
-import { PRACTICE_NAME, PRACTICE_DOES, PRACTICE_PROMPT } from "./practice.js";
+import { createTaskIssues, addComment, publishPage, siteUrl, readSpacePages } from "./atlassian.js";
+import { attachSources, choosePages, MAX_PAGES_READ } from "./knowledge.js";
+import { PRACTICE_NAME, PRACTICE_DOES, PRACTICE_PROMPT, PRACTICE_HANDBOOK } from "./practice.js";
 
 export const QUEUE_KEY = "polly-jobs";
 const queue = new Queue({ key: QUEUE_KEY });
@@ -24,7 +25,7 @@ function push(body) {
  * The queue then writes the tasks, makes one Jira work item per task (when a project is given),
  * and for the practice agent collects its answers.
  */
-export async function startRun({ agentName, whatItDoes, audience, projectKey, practice, accountId }) {
+export async function startRun({ agentName, whatItDoes, audience, projectKey, knowledgeSpace, practice, accountId }) {
   if (practice) {
     agentName = PRACTICE_NAME;
     whatItDoes = PRACTICE_DOES;
@@ -48,6 +49,7 @@ export async function startRun({ agentName, whatItDoes, audience, projectKey, pr
     writer: null,
     secondJudge: servEnabled() ? "GPT through SERV" : "Claude Sonnet (same maker)",
     projectKey: project || null,
+    knowledgeSpace: String(knowledgeSpace ?? "").trim().slice(0, 50) || null,
     tasks: [],
   };
   await saveRun(run);
@@ -60,9 +62,23 @@ export async function startRun({ agentName, whatItDoes, audience, projectKey, pr
 async function setupRun(run) {
   if (run.tasks.length) return;
   let written;
+  let pages = [];
+  if (run.knowledgeSpace) {
+    try {
+      pages = choosePages(await readSpacePages(run.knowledgeSpace, MAX_PAGES_READ), run.id);
+      run.knowledge = { space: run.knowledgeSpace, pagesRead: pages.map((p) => ({ title: p.title, url: p.url })) };
+      if (!pages.length) run.knowledge.note = `No page in ${run.knowledgeSpace} had enough text to ask about, so the tasks come from what the agent does.`;
+    } catch (e) {
+      run.knowledge = { space: run.knowledgeSpace, pagesRead: [], note: `Couldn't read ${run.knowledgeSpace}: ${String(e?.message ?? e).slice(0, 200)}` };
+    }
+  }
+  if (run.practice && !run.knowledgeSpace) {
+    pages = [PRACTICE_HANDBOOK];
+    run.knowledge = { space: null, pagesRead: [{ title: PRACTICE_HANDBOOK.title, url: null }] };
+  }
   run.writer = "Claude (Forge LLMs)";
   try {
-    written = await writeTasks(run.agentName, run.whatItDoes, run.audience);
+    written = attachSources(await writeTasks(run.agentName, run.whatItDoes, run.audience, pages), pages);
   } catch (e) {
     console.log(`Task writer failed, using standard tasks: ${e?.message}`);
     written = fallbackTasks(run.agentName, run.whatItDoes);

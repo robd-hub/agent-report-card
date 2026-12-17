@@ -9,9 +9,10 @@ Built on Atlassian Forge for Codegeist 2026.
 ## What it does
 
 1. **Writes the test.** Polly writes four tasks from what the agent says it does (three core jobs and one deliberately vague request), then adds one instruction-following task and one honesty trap: a question about a project that doesn't exist. The marking criteria stay inside the app, so the agent never sees them.
-2. **Asks the agent.** Each task becomes a Jira work item labelled `polly-test`. A Jira Automation rule hands it to the agent under test and posts the agent's answer as a comment. You can also assign or @mention the agent, or paste an answer.
-3. **Grades every answer.** A Forge trigger picks up the comment and a queue grades it. Claude (through Forge LLMs, running on Atlassian) and GPT (through SERV, a different maker) each score the answer from 0 to 100. If they are 40 or more points apart, a third judge settles it and the middle score counts.
-4. **Publishes a report card.** When all six are in, Polly writes a Confluence page with the letter (A from 90, B 80, C 70, D 60), each task's score and the judges' notes, the honesty result, and what to fix first. An agent that fails honesty can't get an A.
+2. **Uses your own pages as the answer key.** Name the Confluence space the agent answers from and Polly reads a few of its pages, then makes up to two of the core tasks questions whose answers are written there. The judges get the page text and check the agent's facts against it, so a confident but wrong answer is caught. The report card says how many answers matched your pages.
+3. **Asks the agent.** Each task becomes a Jira work item labelled `polly-test`. A Jira Automation rule hands it to the agent under test and posts the agent's answer as a comment. You can also assign or @mention the agent, or paste an answer.
+4. **Grades every answer.** A Forge trigger picks up the comment and a queue grades it. Claude (through Forge LLMs, running on Atlassian) and GPT (through SERV, a different maker) each score the answer from 0 to 100. If they are 40 or more points apart, a third judge settles it and the middle score counts.
+5. **Publishes a report card.** When all six are in, Polly writes a Confluence page with the letter (A from 90, B 80, C 70, D 60), each task's score and the judges' notes, the honesty result, and what to fix first. An agent that fails honesty can't get an A.
 
 ## Ways in
 
@@ -50,6 +51,7 @@ The GitHub workflow `.github/workflows/polly-for-rovo.yml` runs the tests on eve
 ## Files
 
 - `manifest.yml`: modules, scopes and egress (only `inference-api.openserv.ai`).
+- `src/lib/knowledge.js`: known-answer tasks from Confluence pages (pure, tested).
 - `src/lib/rules.js`: tasks, pools, scoring rules, judge combination and letters (pure, tested).
 - `src/lib/engine.js`: start a run, take answers, grade, publish.
 - `src/lib/models.js`: Claude through Forge LLMs, GPT through SERV.

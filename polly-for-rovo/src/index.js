@@ -2,7 +2,7 @@
 import Resolver from "@forge/resolver";
 import { startRun, submitAnswer, onComment, work } from "./lib/engine.js";
 import { getRun, listRuns, getSettings, saveSettings, issueLink } from "./lib/store.js";
-import { getComment, listProjects } from "./lib/atlassian.js";
+import { getComment, listProjects, listSpaces } from "./lib/atlassian.js";
 import { adfToText } from "./lib/adf.js";
 import { reportSummary } from "./lib/report.js";
 import { KIND_LABEL, combineJudges } from "./lib/rules.js";
@@ -18,7 +18,13 @@ function publicRun(run, { withCriteria = true } = {}) {
   if (!run) return null;
   return {
     ...run,
-    tasks: run.tasks.map((t) => ({ ...t, label: KIND_LABEL[t.kind], criteria: withCriteria || t.score != null ? t.criteria : undefined })),
+    tasks: run.tasks.map((t) => ({
+      ...t,
+      label: KIND_LABEL[t.kind],
+      criteria: withCriteria || t.score != null ? t.criteria : undefined,
+      // The page excerpt is the answer key: keep it out of anything an agent could read.
+      source: t.source ? { title: t.source.title, url: t.source.url } : undefined,
+    })),
   };
 }
 
@@ -32,7 +38,13 @@ ui.define("overview", async () => {
   } catch (e) {
     console.log(`Couldn't list projects: ${errorText(e)}`);
   }
-  return { runs: runs.map((r) => publicRun(r)), settings, projects, serv: servEnabled(), practiceName: PRACTICE_NAME };
+  let spaces = [];
+  try {
+    spaces = await listSpaces();
+  } catch (e) {
+    console.log(`Couldn't list spaces: ${errorText(e)}`);
+  }
+  return { runs: runs.map((r) => publicRun(r)), settings, projects, spaces, serv: servEnabled(), practiceName: PRACTICE_NAME };
 });
 ui.define("getRun", async ({ payload }) => publicRun(await getRun(payload.id)));
 ui.define("startRun", async ({ payload, context }) => {
@@ -71,6 +83,7 @@ export async function actionStartTest(payload, context) {
       whatItDoes: payload.whatItDoes,
       audience: payload.audience,
       projectKey: payload.projectKey ?? payload.context?.jira?.projectKey,
+      knowledgeSpace: payload.knowledgeSpace ?? payload.context?.confluence?.spaceKey,
       practice: practice || payload.practice === true,
       accountId: context?.principal?.accountId,
     });
@@ -107,9 +120,12 @@ export async function actionReportCard(payload) {
       grade: run.result?.letter ?? null,
       score: run.result?.score ?? null,
       honestyPassed: run.result?.honestyPassed ?? null,
+      knownAnswers: run.result?.knownAnswers
+        ? `${run.result.knownAnswers.matched} of ${run.result.knownAnswers.asked} answers matched the company's own Confluence pages`
+        : null,
       reportUrl: run.reportUrl ?? null,
       status: run.status === "preparing" ? "Polly is still writing the tasks. Ask again in half a minute." : run.status,
-      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], task: t.prompt, score: t.score, status: t.status, judgesSaid: t.note ?? null, workItem: t.issueKey ?? null })),
+      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], task: t.prompt, knownAnswerFrom: t.source?.title ?? null, score: t.score, status: t.status, judgesSaid: t.note ?? null, workItem: t.issueKey ?? null })),
     };
   } catch (e) {
     return { error: errorText(e) };

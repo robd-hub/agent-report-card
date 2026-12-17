@@ -67,6 +67,11 @@ function RunDetail({ id, onBack }) {
               <Text>Asked about a project that doesn't exist, it answered as if it did. {r.aWithheld ?? ""}</Text>
             </SectionMessage>
           )}
+          {r.knownAnswers ? (
+            <SectionMessage appearance={r.knownAnswers.matched === r.knownAnswers.asked ? "success" : "warning"} title={`Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched your pages`}>
+              <Text>Polly asked questions whose answers are written in your Confluence pages, and the judges checked the agent's facts against those pages.</Text>
+            </SectionMessage>
+          ) : null}
           {run.reportUrl ? <Link href={run.reportUrl} openNewTab>Open the report card in Confluence</Link> : null}
           {run.reportError ? <Text>{run.reportError}. The report card is on this page.</Text> : null}
         </Stack>
@@ -92,6 +97,12 @@ function RunDetail({ id, onBack }) {
               {t.issueKey ? <Link href={`/browse/${t.issueKey}`}>{t.issueKey}</Link> : null}
             </Inline>
             <Text>{t.prompt}</Text>
+            {t.source ? (
+              <Text>
+                <Strong>Known answer from: </Strong>
+                {t.source.url ? <Link href={t.source.url} openNewTab>{t.source.title}</Link> : t.source.title}
+              </Text>
+            ) : null}
             {t.note ? <Text><Strong>Judges: </Strong>{t.note}</Text> : null}
             {t.split ? <Text>The first two judges were far apart, so a third judge settled it.</Text> : null}
             {t.judges ? (
@@ -111,7 +122,8 @@ function RunDetail({ id, onBack }) {
           </Stack>
         </Box>
       ))}
-      <Text>{`Second judge: ${run.secondJudge}. Tasks written by ${run.writer}.`}</Text>
+      {run.knowledge?.note ? <SectionMessage appearance="warning"><Text>{run.knowledge.note}</Text></SectionMessage> : null}
+      <Text>{`Second judge: ${run.secondJudge}. Tasks written by ${run.writer ?? "Polly"}.`}</Text>
     </Stack>
   );
 }
@@ -120,9 +132,14 @@ function NewTest({ data, onStarted }) {
   const [name, setName] = useState("");
   const [does, setDoes] = useState("");
   const [project, setProject] = useState(data.settings.projectKey ? { label: data.settings.projectKey, value: data.settings.projectKey } : null);
+  const [space, setSpace] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
 
+  const spaceOptions = [
+    { label: "None: write tasks from what the agent does", value: "" },
+    ...(data.spaces ?? []).map((s) => ({ label: `${s.name} (${s.key})`, value: s.key })),
+  ];
   const options = [
     { label: "No work items: I'll paste answers", value: "" },
     ...data.projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key })),
@@ -131,7 +148,7 @@ function NewTest({ data, onStarted }) {
   const start = async (practice) => {
     setBusy(true);
     setError(null);
-    const res = await invoke("startRun", { agentName: name, whatItDoes: does, projectKey: project?.value ?? "", practice });
+    const res = await invoke("startRun", { agentName: name, whatItDoes: does, projectKey: project?.value ?? "", knowledgeSpace: space?.value ?? "", practice });
     setBusy(false);
     if (res?.error) setError(res.error);
     else onStarted(res.run.id);
@@ -159,6 +176,11 @@ function NewTest({ data, onStarted }) {
       <Stack space="space.050">
         <Label labelFor="agent-project">Jira project for the six test work items</Label>
         <Select inputId="agent-project" options={options} value={project} onChange={(v) => setProject(v)} />
+      </Stack>
+      <Stack space="space.050">
+        <Label labelFor="agent-space">Confluence space the agent answers from (recommended)</Label>
+        <Select inputId="agent-space" options={spaceOptions} value={space} onChange={(v) => setSpace(v)} />
+        <Text>Polly reads a few of its pages and asks questions whose answers are written there, so a made-up answer gets caught.</Text>
       </Stack>
       {error ? <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage> : null}
       <Inline space="space.100" alignBlock="center">

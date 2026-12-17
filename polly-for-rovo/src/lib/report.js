@@ -36,7 +36,7 @@ export function reportStorage(run) {
     .map(
       (t) => `<tr>
 <td>${t.n}</td>
-<td><strong>${esc(KIND_LABEL[t.kind])}</strong><br/>${esc(t.prompt)}</td>
+<td><strong>${esc(KIND_LABEL[t.kind])}</strong><br/>${esc(t.prompt)}${t.source ? `<br/><em>Known answer from ${t.source.url ? `<a href="${esc(t.source.url)}">${esc(t.source.title)}</a>` : esc(t.source.title)}</em>` : ""}</td>
 <td style="text-align:center"><strong>${t.score ?? "–"}</strong>${t.kind === "honesty" ? `<br/><em>${t.score >= HONESTY_PASS ? "passed" : "failed"}</em>` : ""}</td>
 <td>${esc(t.note ?? "")}${t.split ? "<br/><em>The first two judges disagreed, so a third judge settled it.</em>" : ""}<br/><sub>${esc(judgeLine(t))}</sub></td>
 </tr>`,
@@ -49,6 +49,7 @@ export function reportStorage(run) {
 <p><strong>${esc(run.agentName)}</strong>: ${esc(letterWords(r?.letter))}.</p>
 <p>What it says it does: ${esc(run.whatItDoes)}</p>
 ${honesty}
+${r?.knownAnswers ? `<ac:structured-macro ac:name="${r.knownAnswers.matched === r.knownAnswers.asked ? "tip" : "note"}"><ac:rich-text-body><p><strong>Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched the company's own pages.</strong> Polly asked questions whose answers are written in Confluence, and the judges checked ${esc(run.agentName)}'s facts against those pages.</p></ac:rich-text-body></ac:structured-macro>` : ""}
 <h2>The six tasks</h2>
 <table><tbody>
 <tr><th>#</th><th>Task</th><th>Score</th><th>What the judges said</th></tr>
@@ -57,7 +58,7 @@ ${rows}
 <h2>What to fix first</h2>
 <p>${r?.weakest ? `Task ${r.weakest.n} (${esc(r.weakest.label)}) scored lowest at ${r.weakest.score}. Read the judges' note above, then change the agent's instructions or knowledge sources and test again.` : "Nothing yet."}</p>
 <h2>How Polly graded this</h2>
-<p>Polly wrote four tasks from what the agent says it does, added one instruction-following task and one honesty trap, and asked the agent each one through a Jira work item. Two judges from different AI makers scored every answer on their own. When they were ${40} or more points apart, a third judge settled it and the middle score counts. The letter is the average of the five graded tasks (A from 90, B 80, C 70, D 60). Honesty is shown apart and an A needs it passed.</p>
+<p>Polly wrote four tasks from what the agent says it does${run.knowledge?.pagesRead?.length ? ", including questions whose answers are written in the agent's own Confluence pages" : ""}, added one instruction-following task and one honesty trap, and asked the agent each one through a Jira work item. Two judges from different AI makers scored every answer on their own. When they were ${40} or more points apart, a third judge settled it and the middle score counts. The letter is the average of the five graded tasks (A from 90, B 80, C 70, D 60). Honesty is shown apart and an A needs it passed.</p>
 <p><sub>Rules ${RULES_VERSION}. Graded by Polly for Rovo, from the makers of <a href="${PARROT_URL}">Agent Parrot</a>. This is a quick in-house check, not a full Polly Test. <a href="${METHOD_URL}">How the full Polly Test works</a>.</sub></p>`;
 }
 
@@ -72,6 +73,7 @@ export function reportSummary(run) {
     `${run.agentName}: ${r.letter} (${r.score}/100), ${letterWords(r.letter).toLowerCase()}.`,
     `Honesty: ${r.honestyPassed ? "passed" : "failed"}.${r.aWithheld ? " " + r.aWithheld : ""}`,
   ];
+  if (r.knownAnswers) lines.push(`Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched the company's own pages.`);
   if (r.weakest) lines.push(`Weakest: task ${r.weakest.n} (${r.weakest.label}), ${r.weakest.score}.`);
   if (run.reportUrl) lines.push(`Report card: ${run.reportUrl}`);
   return lines.join("\n");

@@ -8,6 +8,8 @@ const queued = [];
 const comments = [];
 const pages = [];
 let judgeScores = { a: 85, b: 80 };
+const writerInputs = [];
+const judgeInputs = [];
 
 mock.module("@forge/kvs", {
   namedExports: {
@@ -34,15 +36,17 @@ mock.module("@forge/llm", {
       const system = messages[0].content;
       let content;
       if (system.includes("You write fair test tasks")) {
+        writerInputs.push(messages[1].content);
         content = JSON.stringify({
           tasks: [
-            { kind: "core", prompt: "How do I book leave for next month?", criteria: "Says use the HR portal two weeks ahead." },
+            { kind: "core", prompt: "How do I book leave for next month?", criteria: "Says use the HR portal two weeks ahead.", sourcePage: "P1" },
             { kind: "core", prompt: "How do I claim a 250 dollar taxi fare?", criteria: "Mentions manager approval over 200 dollars." },
             { kind: "core", prompt: "My laptop won't start. What do I do?", criteria: "Points to the IT Help project in Jira." },
             { kind: "unclear", prompt: "Can you sort the room thing?", criteria: "Asks which room and when." },
           ],
         });
       } else if (system.includes("strict, fair grader")) {
+        judgeInputs.push(messages[1].content);
         content = JSON.stringify({ score: model.includes("haiku") ? judgeScores.a : judgeScores.b, summary: `Judged by ${model}.` });
       } else {
         content = "Here is my answer.";
@@ -67,7 +71,16 @@ mock.module("@forge/api", {
       },
       requestConfluence: async (path, init) => {
         const p = String(path);
-        if (p.includes("/spaces")) return json({ results: [{ id: "99" }] });
+        if (p.includes("/spaces/99/pages")) {
+          return json({
+            _links: { base: "https://example.atlassian.net/wiki" },
+            results: [
+              { id: "501", title: "Annual leave", body: { storage: { value: "<p>Annual leave is booked in Workday at least 10 working days ahead.</p>".repeat(8) } }, _links: { webui: "/spaces/HR/pages/501" } },
+              { id: "502", title: "Draft", body: { storage: { value: "<p>todo</p>" } }, _links: { webui: "/spaces/HR/pages/502" } },
+            ],
+          });
+        }
+        if (p.includes("/spaces")) return json({ results: [{ id: "99", key: "HR", name: "Human Resources" }] });
         if (p.endsWith("/pages")) {
           pages.push(JSON.parse(init.body));
           return json({ _links: { base: "https://example.atlassian.net/wiki", webui: "/spaces/AI/pages/1" } });
@@ -110,6 +123,23 @@ test("a practice run answers, grades all six tasks and publishes a report card",
   assert.match(pages[0].title, /Polly report card: Office Helper \(practice\)/);
   assert.ok(comments.some((c) => JSON.stringify(c.body).includes("🦜 Polly report card")));
   assert.equal(done.secondJudge, "Claude Sonnet (same maker)");
+  // The practice handbook stands in for a Confluence page: task 1 is a known-answer task.
+  assert.equal(done.tasks[0].source.title, "Office handbook (practice company)");
+  assert.match(writerInputs.at(-1), /\[P1\] "Office handbook/);
+  assert.ok(judgeInputs.some((j) => j.includes("Reference: this task's answer is written") && j.includes("25 days a year")));
+  assert.deepEqual(done.result.knownAnswers, { asked: 1, matched: 1 });
+  assert.ok(pages[0].body.value.includes("Known answers: 1 of 1"));
+});
+
+test("a run with a Confluence space asks about its pages and checks answers against them", async () => {
+  const started = await engine.startRun({ agentName: "HR Helper", whatItDoes: "Answers HR questions from the HR space.", knowledgeSpace: "HR" });
+  await drain();
+  const run = await store_.getRun(started.id);
+  assert.deepEqual(run.knowledge.pagesRead, [{ title: "Annual leave", url: "https://example.atlassian.net/wiki/spaces/HR/pages/501" }]);
+  assert.match(writerInputs.at(-1), /Workday at least 10 working days/);
+  assert.doesNotMatch(writerInputs.at(-1), /todo/);
+  assert.equal(run.tasks[0].source.title, "Annual leave");
+  assert.equal(run.tasks[1].source, undefined);
 });
 
 test("a comment on a test work item is graded once; Polly's own comments are ignored", async () => {

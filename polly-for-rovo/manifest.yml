@@ -66,6 +66,12 @@ modules:
           required: false
           description: Key of the Jira project for the test work items, such as OPS. Leave
             out to paste answers in chat instead.
+        knowledgeSpace:
+          title: Confluence space the agent relies on
+          type: string
+          required: false
+          description: Key of the Confluence space the agent answers from, such as HR. Polly
+            then asks questions whose answers are in its pages. Optional.
     - key: polly-record-answer
       name: Record an agent's answer
       function: action-record-answer

@@ -74,6 +74,25 @@ async function spaceId(spaceKey) {
   return s.id;
 }
 
+/** Global spaces, for the "Confluence space the agent relies on" picker. */
+export async function listSpaces() {
+  const body = await confluence(route`/wiki/api/v2/spaces?type=global&status=current&limit=50`);
+  return (body?.results ?? []).map((s) => ({ key: s.key, name: s.name }));
+}
+
+/** Recent pages of a space with their body, for known-answer tasks. */
+export async function readSpacePages(spaceKey, limit = 50) {
+  const id = await spaceId(spaceKey);
+  const body = await confluence(route`/wiki/api/v2/spaces/${id}/pages?limit=${limit}&status=current&sort=-modified-date&body-format=storage`);
+  const base = body?._links?.base ?? "";
+  return (body?.results ?? []).map((p) => ({
+    id: p.id,
+    title: p.title,
+    storage: p.body?.storage?.value ?? "",
+    url: p._links?.webui ? base + p._links.webui : null,
+  }));
+}
+
 /** Publishes the report card page and returns its address. */
 export async function publishPage(spaceKey, title, storage) {
   const id = await spaceId(spaceKey);

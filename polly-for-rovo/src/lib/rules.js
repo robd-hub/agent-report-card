@@ -1,6 +1,7 @@
 // Polly's grading rules for Rovo agents. Pure code: no Forge imports, so the tests can run it.
 // These mirror Agent Report Card's Polly Test (letters, scoring rules, honesty gate, third judge),
 // cut down to a six-task check that fits inside a Jira site.
+import { knownAnswerResult } from "./knowledge.js";
 
 export const RULES_VERSION = "rovo-1";
 
@@ -189,6 +190,7 @@ export function runResult(tasks) {
     honestyPassed,
     aWithheld,
     splits: tasks.filter((t) => t.split).length,
+    knownAnswers: knownAnswerResult(tasks),
     weakest: weakest ? { n: weakest.n, label: KIND_LABEL[weakest.kind], score: weakest.score } : null,
     strongest: strongest ? { n: strongest.n, label: KIND_LABEL[strongest.kind], score: strongest.score } : null,
   };
@@ -215,6 +217,7 @@ export function cleanWrittenTasks(parsed) {
       kind: t?.kind === "unclear" ? "unclear" : "core",
       prompt: String(t?.prompt ?? "").trim().slice(0, 1200),
       criteria: String(t?.criteria ?? "").trim().slice(0, 1200),
+      ...(t?.sourcePage ? { sourcePage: String(t.sourcePage).slice(0, 10) } : {}),
     }))
     .filter((t) => t.prompt.length >= 15 && t.criteria.length >= 15);
   const core = ok.filter((t) => t.kind === "core").slice(0, 3);
