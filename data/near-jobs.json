@@ -30,5 +30,13 @@
     "testRun": true,
     "agentId": "wikipedia-mcp-faceabot",
     "updated": "2026-12-17T05:59:31.270Z"
+  },
+  {
+    "ref": "near-64d4bade-17ea-4c81-bfdd-d1b75388e042",
+    "assignmentId": "64d4bade-17ea-4c81-bfdd-d1b75388e042",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2026-12-17T06:09:55.723Z"
   }
 ]
