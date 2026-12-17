@@ -52,5 +52,17 @@
     "testRun": true,
     "agentId": "microsoft-learn-mcp",
     "updated": "2026-12-17T06:19:42.603Z"
+  },
+  {
+    "ref": "near-e7b1ac06-7851-45cc-97e9-2cd9fd09b740",
+    "assignmentId": "e7b1ac06-7851-45cc-97e9-2cd9fd09b740",
+    "state": "declined",
+    "updated": "2026-12-17T06:29:32.721Z"
+  },
+  {
+    "ref": "near-999733c1-db30-4645-936f-cca2a1c78ac9",
+    "assignmentId": "999733c1-db30-4645-936f-cca2a1c78ac9",
+    "state": "declined",
+    "updated": "2026-12-17T06:29:33.978Z"
   }
 ]
