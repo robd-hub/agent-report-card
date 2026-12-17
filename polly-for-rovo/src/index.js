@@ -9,6 +9,8 @@ import { KIND_LABEL, combineJudges } from "./lib/rules.js";
 import { judgeA, judgeB, judgeThird, servEnabled } from "./lib/models.js";
 import { PRACTICE_NAME } from "./lib/practice.js";
 
+/** The check-answer action calls the third judge only if the first two answered within this time. */
+export const THIRD_JUDGE_BEFORE_MS = 12000;
 const errorText = (e) => String(e?.message ?? e).slice(0, 300);
 
 /** What the UI and Rovo see of a run: no hidden criteria for tasks still waiting for an answer. */
@@ -75,12 +77,12 @@ export async function actionStartTest(payload, context) {
     return {
       testId: run.id,
       agent: run.agentName,
-      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], task: t.prompt, workItem: t.issueKey ?? null })),
+      status: "Polly is writing the six tasks now. It takes about half a minute.",
       next: run.practice
-        ? "The practice agent is answering now. Ask for the report card in about a minute."
-        : run.tasks[0].issueKey
-          ? "Each task is a Jira work item labelled polly-test. Hand them to the agent (assign it, or use the Jira Automation rule in the setup guide) and Polly grades each answer when it's posted as a comment. You can also paste an answer here."
-          : `No Jira work items were made${run.issueError ? ` (${run.issueError})` : ""}. Paste each of the agent's answers here with the task number.`,
+        ? "The practice agent answers by itself once the tasks are written. Ask for the report card in about two minutes."
+        : run.projectKey
+          ? `Each task becomes a Jira work item in ${run.projectKey}, labelled polly-test. In half a minute, ask for this test's report card to see the tasks and their work items. Hand them to the agent (assign it, or use the Jira Automation rule in the setup guide) and Polly grades each answer when it's posted as a comment.`
+          : "In half a minute, ask for this test's report card to see the six tasks, then paste the agent's answer to each one here with its task number.",
     };
   } catch (e) {
     return { error: errorText(e) };
@@ -106,7 +108,8 @@ export async function actionReportCard(payload) {
       score: run.result?.score ?? null,
       honestyPassed: run.result?.honestyPassed ?? null,
       reportUrl: run.reportUrl ?? null,
-      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], score: t.score, status: t.status, judgesSaid: t.note ?? null, workItem: t.issueKey ?? null })),
+      status: run.status === "preparing" ? "Polly is still writing the tasks. Ask again in half a minute." : run.status,
+      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], task: t.prompt, score: t.score, status: t.status, judgesSaid: t.note ?? null, workItem: t.issueKey ?? null })),
     };
   } catch (e) {
     return { error: errorText(e) };
@@ -124,17 +127,20 @@ export async function actionCheckAnswer(payload) {
   const task = { prompt: String(payload.task ?? ""), criteria: String(payload.goodAnswer ?? "") };
   const answer = String(payload.answer ?? "");
   if (task.prompt.length < 5 || task.criteria.length < 5 || !answer.trim()) return { error: "Give the task, what a good answer looks like, and the answer." };
+  const started = Date.now();
   const [a, b] = await Promise.all([judgeA(task, answer), judgeB(task, answer)]);
   let c = combineJudges(a, b);
   let third = null;
-  if (c.needsThird) {
+  // A Rovo action has about 25 seconds. Only call the third judge when there's time for it.
+  if (c.needsThird && Date.now() - started < THIRD_JUDGE_BEFORE_MS) {
     third = await judgeThird(task, answer);
     c = combineJudges(a, b, third);
   }
   return {
     score: c.score,
     judges: [a, b, third].filter(Boolean).map((j) => ({ judge: j.label, score: j.score, said: j.summary ?? j.error })),
-    judgesDisagreed: Boolean(c.split),
+    judgesDisagreed: Boolean(c.split || c.needsThird),
+    ...(c.needsThird && !third ? { warning: "The two judges disagreed and there wasn't time for a third, so this is their average. Run a full test for a settled score." } : {}),
     note: "Scored by Polly for Rovo: two judges from different AI makers, and a third when they disagree by 40 or more.",
   };
 }

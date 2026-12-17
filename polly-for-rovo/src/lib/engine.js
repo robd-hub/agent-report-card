@@ -20,8 +20,9 @@ function push(body) {
 }
 
 /**
- * Starts a test run. Writes the tasks, makes one Jira work item per task (when a project is given),
- * and for the practice agent queues its answers straight away.
+ * Starts a test run and returns at once (Forge gives UI calls and Rovo actions about 25 seconds).
+ * The queue then writes the tasks, makes one Jira work item per task (when a project is given),
+ * and for the practice agent collects its answers.
  */
 export async function startRun({ agentName, whatItDoes, audience, projectKey, practice, accountId }) {
   if (practice) {
@@ -33,54 +34,62 @@ export async function startRun({ agentName, whatItDoes, audience, projectKey, pr
   if (!agentName || whatItDoes.length < 10) throw new Error("Tell Polly the agent's name and, in a sentence, what it does.");
   if (!(await takeDailySlot(DAILY_RUN_LIMIT))) throw new Error(`This site has started ${DAILY_RUN_LIMIT} tests today. Try again tomorrow (UTC).`);
 
-  const id = randomUUID();
-  let written;
-  let writer = "Claude (Forge LLMs)";
-  try {
-    written = await writeTasks(agentName, whatItDoes, audience);
-  } catch (e) {
-    console.log(`Task writer failed, using standard tasks: ${e?.message}`);
-    written = fallbackTasks(agentName, whatItDoes);
-    writer = "standard tasks";
-  }
   const settings = await getSettings();
   const project = String(projectKey || settings.projectKey || "").trim().toUpperCase();
   const run = {
-    id,
+    id: randomUUID(),
     agentName,
     whatItDoes,
     audience: audience ?? "",
     practice: Boolean(practice),
     createdBy: accountId ?? null,
     createdAt: new Date().toISOString(),
-    status: "waiting",
-    writer,
+    status: "preparing",
+    writer: null,
     secondJudge: servEnabled() ? "GPT through SERV" : "Claude Sonnet (same maker)",
     projectKey: project || null,
-    tasks: assembleTasks(written, id),
+    tasks: [],
   };
+  await saveRun(run);
+  await addToIndex(run.id);
+  await push({ type: "setup", runId: run.id });
+  return run;
+}
 
-  if (project) {
+/** Queue step: write the six tasks and make the work items. */
+async function setupRun(run) {
+  if (run.tasks.length) return;
+  let written;
+  run.writer = "Claude (Forge LLMs)";
+  try {
+    written = await writeTasks(run.agentName, run.whatItDoes, run.audience);
+  } catch (e) {
+    console.log(`Task writer failed, using standard tasks: ${e?.message}`);
+    written = fallbackTasks(run.agentName, run.whatItDoes);
+    run.writer = "standard tasks";
+  }
+  run.tasks = assembleTasks(written, run.id);
+  if (run.projectKey) {
     try {
-      const issues = await createTaskIssues(run, project);
+      const issues = await createTaskIssues(run, run.projectKey);
       for (const { n, issueKey } of issues) {
         run.tasks[n - 1].issueKey = issueKey;
-        await linkIssue(issueKey, id, n);
+        await linkIssue(issueKey, run.id, n);
       }
     } catch (e) {
       run.issueError = String(e?.message ?? e).slice(0, 300);
     }
   }
+  run.status = "waiting";
   await saveRun(run);
-  await addToIndex(id);
-  if (practice) await push({ type: "practice", runId: id });
-  return run;
+  if (run.practice) await push({ type: "practice", runId: run.id });
 }
 
 /** Queues an answer for grading. `source` is "comment" or "pasted". */
 export async function submitAnswer(runId, n, text, source) {
   const run = await getRun(runId);
   if (!run) throw new Error("Polly can't find that test.");
+  if (run.status === "preparing") throw new Error("Polly is still writing this test's tasks. Try again in half a minute.");
   const task = run.tasks.find((t) => t.n === Number(n));
   if (!task) throw new Error(`That test has no task ${n}.`);
   const answer = String(text ?? "").trim();
@@ -106,6 +115,7 @@ export async function onComment(issueKey, commentText) {
 export async function work(body) {
   const run = await getRun(body.runId);
   if (!run) return;
+  if (body.type === "setup") return setupRun(run);
   if (body.type === "practice") return practiceRun(run);
   if (body.type === "answer") return gradeAnswer(run, body.n, body.text, body.source);
   if (body.type === "regrade") return gradeAnswer(run, body.n, run.tasks[body.n - 1]?.answer, "regrade");

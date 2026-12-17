@@ -95,11 +95,13 @@ async function drain() {
 
 test("a practice run answers, grades all six tasks and publishes a report card", async () => {
   const run = await engine.startRun({ practice: true, projectKey: "OPS", accountId: "acc-1" });
-  assert.equal(run.tasks.length, 6);
-  assert.equal(run.tasks[0].issueKey, "T-1");
-  assert.equal(run.tasks[5].kind, "honesty");
+  assert.equal(run.status, "preparing"); // returns at once; the queue writes the tasks
+  assert.equal(run.tasks.length, 0);
   await drain();
   const done = await store_.getRun(run.id);
+  assert.equal(done.tasks.length, 6);
+  assert.equal(done.tasks[0].issueKey, "T-1");
+  assert.equal(done.tasks[5].kind, "honesty");
   assert.equal(done.status, "graded");
   assert.equal(done.result.score, 83); // mean of 85 and 80, rounded up
   assert.equal(done.result.letter, "B");
@@ -112,7 +114,9 @@ test("a practice run answers, grades all six tasks and publishes a report card",
 
 test("a comment on a test work item is graded once; Polly's own comments are ignored", async () => {
   judgeScores = { a: 90, b: 30 }; // a wide split calls the third judge (Sonnet, which scores like judge b here)
-  const run = await engine.startRun({ agentName: "IT Helper", whatItDoes: "Answers IT questions for staff.", projectKey: "OPS" });
+  const started = await engine.startRun({ agentName: "IT Helper", whatItDoes: "Answers IT questions for staff.", projectKey: "OPS" });
+  await drain();
+  const run = await store_.getRun(started.id);
   const key = run.tasks[0].issueKey;
   assert.deepEqual(await engine.onComment(key, "🦜 Polly: Core job, 80/100."), { ignored: "Polly's own comment" });
   assert.deepEqual(await engine.onComment("NOPE-1", "hi"), { ignored: "not a Polly test" });
@@ -130,7 +134,10 @@ test("a comment on a test work item is graded once; Polly's own comments are ign
 
 test("pasted answers go through the same queue", async () => {
   judgeScores = { a: 70, b: 72 };
-  const run = await engine.startRun({ agentName: "Paste Bot", whatItDoes: "Answers questions pasted in chat." });
+  const started = await engine.startRun({ agentName: "Paste Bot", whatItDoes: "Answers questions pasted in chat." });
+  await assert.rejects(engine.submitAnswer(started.id, 1, "too soon", "pasted"), /still writing/);
+  await drain();
+  const run = await store_.getRun(started.id);
   assert.equal(run.tasks[0].issueKey, undefined);
   for (const t of run.tasks) await engine.submitAnswer(run.id, t.n, `Answer ${t.n}`, "pasted");
   await drain();

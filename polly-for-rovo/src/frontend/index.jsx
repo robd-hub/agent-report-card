@@ -6,7 +6,7 @@ import ForgeReconciler, {
 import { invoke } from "@forge/bridge";
 
 const LETTER_APPEARANCE = { A: "success", B: "success", C: "moved", D: "moved", F: "removed" };
-const STATUS_APPEARANCE = { waiting: "default", grading: "inprogress", graded: "success" };
+const STATUS_APPEARANCE = { preparing: "inprogress", waiting: "default", grading: "inprogress", graded: "success" };
 
 function Grade({ result }) {
   if (!result) return <Lozenge>Not graded yet</Lozenge>;
@@ -46,7 +46,14 @@ function RunDetail({ id, onBack }) {
       </Inline>
       <Heading as="h2">{run.agentName}</Heading>
       <Text>{run.whatItDoes}</Text>
-      {r ? (
+      {run.status === "preparing" ? (
+        <SectionMessage appearance="information" title="Polly is writing the six tasks">
+          <Inline space="space.100" alignBlock="center">
+            <Spinner label="Writing the tasks" />
+            <Text>This takes about half a minute. The page refreshes itself.</Text>
+          </Inline>
+        </SectionMessage>
+      ) : r ? (
         <Stack space="space.100">
           <Inline space="space.100" alignBlock="center">
             <Heading as="h1">{`${r.letter} · ${r.score}/100`}</Heading>

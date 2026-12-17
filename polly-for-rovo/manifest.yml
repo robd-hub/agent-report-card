@@ -184,7 +184,6 @@ modules:
   function:
     - key: ui-fn
       handler: index.uiResolver
-      timeoutSeconds: 60
     - key: job-fn
       handler: index.jobWorker
       timeoutSeconds: 900
@@ -192,7 +191,6 @@ modules:
       handler: index.commentTrigger
     - key: action-start-test
       handler: index.actionStartTest
-      timeoutSeconds: 120
     - key: action-record-answer
       handler: index.actionRecordAnswer
     - key: action-report-card
@@ -201,7 +199,6 @@ modules:
       handler: index.actionListTests
     - key: action-check-answer
       handler: index.actionCheckAnswer
-      timeoutSeconds: 120
 
 resources:
   - key: main
