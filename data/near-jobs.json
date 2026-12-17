@@ -22,5 +22,13 @@
     "testRun": true,
     "agentId": "deepwiki-mcp",
     "updated": "2026-12-17T05:49:16.623Z"
+  },
+  {
+    "ref": "near-65ab825c-3acc-4745-9ab6-63aa4c83b7b3",
+    "assignmentId": "65ab825c-3acc-4745-9ab6-63aa4c83b7b3",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "wikipedia-mcp-faceabot",
+    "updated": "2026-12-17T05:59:31.270Z"
   }
 ]
