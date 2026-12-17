@@ -219,6 +219,17 @@ modules:
       resolver:
         function: ui-fn
 
+  macro:
+    - key: polly-grade-macro
+      title: Polly grade
+      description: Shows a Rovo agent's latest Polly grade, honesty, known answers and trend.
+      resource: badge
+      render: native
+      resolver:
+        function: ui-fn
+      config: true
+      layout: block
+
   llm:
     - key: polly-llm
       model:
@@ -255,6 +266,8 @@ resources:
     path: src/frontend/index.jsx
   - key: panel
     path: src/frontend/panel.jsx
+  - key: badge
+    path: src/frontend/badge.jsx
   - key: icons
     path: resources/icons
   - key: prompts

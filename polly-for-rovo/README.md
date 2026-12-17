@@ -14,7 +14,7 @@ Built on Atlassian Forge for Codegeist 2026.
 4. **Grades every answer.** A Forge trigger picks up the comment and a queue grades it. Claude (through Forge LLMs, running on Atlassian) and GPT (through SERV, a different maker) each score the answer from 0 to 100. If they are 40 or more points apart, a third judge settles it and the middle score counts.
 5. **Publishes a report card.** When all six are in, Polly writes a Confluence page with the letter (A from 90, B 80, C 70, D 60), each task's score and the judges' notes, the honesty result, and what to fix first. An agent that fails honesty can't get an A.
 6. **Keeps watching.** Every grade goes into the agent's history. **Retest with the same tasks** after you change an agent's instructions or knowledge, or turn on **Watch weekly**: a daily scheduled trigger reruns the same six tasks each week, so a change in grade means the agent changed, not the test. If the grade, honesty or known answers get worse, Polly opens a Jira work item labelled `polly-alert`.
-7. **Compares agents.** The **Agents** tab ranks every graded Rovo agent on the site with its grade, honesty, known answers, trend and history. Polly answers "which of our agents is best?" in Rovo chat too.
+7. **Compares agents.** The **Agents** tab ranks every graded Rovo agent on the site with its grade, honesty, known answers, trend and history. Polly answers "which of our agents is best?" in Rovo chat too, and the **Polly grade** Confluence macro puts an agent's live grade on any page, such as the agent's own how-to page.
 
 ## Ways in
 
@@ -27,7 +27,7 @@ Built on Atlassian Forge for Codegeist 2026.
 
 ## Forge modules
 
-`rovo:agent` (Polly, and the practice agent), `action` (7), `rovo:mcp`, `trigger` (`avi:jira:commented:issue`, ignoring the app's own comments), `scheduledTrigger` (weekly retests of watched agents), `consumer` (one queue, one job at a time per test so answers never overwrite each other), `jira:globalPage`, `jira:issuePanel`, `llm` (Claude), Forge KVS storage. The app is Jira-first and can connect to Confluence on the same site for the report card pages.
+`rovo:agent` (Polly, and the practice agent), `action` (7), `rovo:mcp`, `trigger` (`avi:jira:commented:issue`, ignoring the app's own comments), `scheduledTrigger` (weekly retests of watched agents), `consumer` (one queue, one job at a time per test so answers never overwrite each other), `jira:globalPage`, `jira:issuePanel`, `macro` (Confluence), `llm` (Claude), Forge KVS storage. The app is Jira-first and can connect to Confluence on the same site for the report card pages.
 
 ## Install (judges and testers)
 

@@ -78,6 +78,12 @@ ui.define("setWatch", async ({ payload }) => {
 });
 ui.define("agent", async ({ payload }) => (await getAgent(agentKey(payload.name))) ?? null);
 ui.define("agents", async () => agentRows(await listAgents()));
+// Confluence macro: one agent's latest grade, found by name (exact first, then the closest match).
+ui.define("badge", async ({ payload }) => {
+  const want = agentKey(payload?.name);
+  const rows = agentRows(await listAgents());
+  return rows.find((r) => agentKey(r.name) === want) ?? rows.find((r) => agentKey(r.name).includes(want) || want.includes(agentKey(r.name))) ?? null;
+});
 ui.define("saveSettings", async ({ payload }) => saveSettings(payload));
 ui.define("issueTask", async ({ context }) => {
   const key = context?.extension?.issue?.key;
