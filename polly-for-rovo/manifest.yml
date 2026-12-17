@@ -1,7 +1,7 @@
 # Polly for Rovo. Forge app manifest.
 # The app id is filled in by the "Polly for Rovo: deploy" workflow the first time it registers the app.
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/89c564a4-ed99-413d-84cf-b1ad563d8b75
   runtime:
     name: nodejs24.x
     memoryMB: 512
@@ -16,7 +16,8 @@ modules:
   rovo:agent:
     - key: polly
       name: Polly
-      description: Tests your Rovo agents and gives each an A to F report card, with an honesty check.
+      description: Tests your Rovo agents and gives each an A to F report card, with
+        an honesty check.
       icon: resource:icons;polly.svg
       prompt: resource:prompts;polly.txt
       conversationStarters:
@@ -32,7 +33,8 @@ modules:
         - polly-check-answer
     - key: office-helper-practice
       name: Office Helper (practice)
-      description: A practice agent for trying Polly. It answers everyday office questions for a made-up company.
+      description: A practice agent for trying Polly. It answers everyday office
+        questions for a made-up company.
       icon: resource:icons;office-helper.svg
       prompt: resource:prompts;practice.txt
       conversationStarters:
@@ -56,12 +58,14 @@ modules:
           title: What the agent does
           type: string
           required: false
-          description: One or two sentences on what the agent does and who uses it. Leave out for the practice agent.
+          description: One or two sentences on what the agent does and who uses it. Leave
+            out for the practice agent.
         projectKey:
           title: Jira project key
           type: string
           required: false
-          description: Key of the Jira project for the test work items, such as OPS. Leave out to paste answers in chat instead.
+          description: Key of the Jira project for the test work items, such as OPS. Leave
+            out to paste answers in chat instead.
     - key: polly-record-answer
       name: Record an agent's answer
       function: action-record-answer
