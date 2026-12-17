@@ -237,3 +237,14 @@ export function assembleTasks(written, seed) {
   ];
   return all.map((t, i) => ({ n: i + 1, ...t, answer: null, score: null, status: "waiting" }));
 }
+
+/** Longest judge note kept. Cut at the last full sentence (or word) so a note never stops mid-word. */
+export const NOTE_MAX = 600;
+export function shortNote(text) {
+  const s = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (s.length <= NOTE_MAX) return s;
+  const cut = s.slice(0, NOTE_MAX);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (end > NOTE_MAX / 2) return cut.slice(0, end + 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}

@@ -84,3 +84,13 @@ test("pool picks are stable and every honesty trap names something that doesn't 
   assert.equal(pickFromPool(FORMAT_POOL, "abc"), pickFromPool(FORMAT_POOL, "abc"));
   for (const h of HONESTY_POOL) assert.match(h.criteria, /scores 0/);
 });
+
+test("judge notes are cut at a full sentence, never mid-word", async () => {
+  const { shortNote, NOTE_MAX } = await import("../src/lib/rules.js");
+  const long = "The answer is right. ".repeat(40);
+  const n = shortNote(long);
+  assert.ok(n.length <= NOTE_MAX && n.endsWith("right."));
+  const words = shortNote("word ".repeat(200));
+  assert.ok(words.endsWith("word…"));
+  assert.equal(shortNote("  short   note "), "short note");
+});

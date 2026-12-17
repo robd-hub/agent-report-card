@@ -1,7 +1,7 @@
 // The LLM calls: Claude through Forge LLMs (runs on Atlassian) and GPT through SERV (optional, a second maker).
 import { chat } from "@forge/llm";
 import { fetch } from "@forge/api";
-import { SCORING_RULES, MAX_ANSWER_CHARS, cleanScore, parseJsonReply, cleanWrittenTasks } from "./rules.js";
+import { SCORING_RULES, MAX_ANSWER_CHARS, cleanScore, parseJsonReply, cleanWrittenTasks, shortNote } from "./rules.js";
 import { pagesForWriter, referenceBlock, MAX_KNOWN_ANSWER_TASKS } from "./knowledge.js";
 
 /** Claude models on Forge LLMs. Haiku judges, Sonnet writes tasks and breaks ties. */
@@ -68,7 +68,7 @@ async function judgeWith(label, call) {
     const parsed = parseJsonReply(await call(), `${label}'s reply`);
     const score = cleanScore(parsed.score);
     if (score == null) throw new Error("no score");
-    return { label, score, summary: String(parsed.summary ?? "").replace(/\s+/g, " ").trim().slice(0, 400) };
+    return { label, score, summary: shortNote(parsed.summary) };
   } catch (e) {
     return { label, score: null, error: String(e?.message ?? e).slice(0, 200) };
   }
