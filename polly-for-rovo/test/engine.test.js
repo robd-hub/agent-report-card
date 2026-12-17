@@ -7,6 +7,7 @@ const store = new Map();
 const queued = [];
 const comments = [];
 const pages = [];
+const alerts = [];
 let judgeScores = { a: 85, b: 80 };
 const writerInputs = [];
 const judgeInputs = [];
@@ -61,7 +62,11 @@ mock.module("@forge/api", {
       requestJira: async (path, init) => {
         const p = String(path);
         if (p.includes("issuetypes")) return json({ issueTypes: [{ id: "10001", name: "Task", subtask: false }] });
-        if (p.endsWith("/rest/api/3/issue") && init?.method === "POST") return json({ key: `T-${queuedIssue()}` });
+        if (p.endsWith("/rest/api/3/issue") && init?.method === "POST") {
+          const body = JSON.parse(init.body);
+          if (body.fields.labels.includes("polly-alert")) alerts.push(body);
+          return json({ key: `T-${queuedIssue()}` });
+        }
         if (p.includes("/comment") && init?.method === "POST") {
           comments.push({ path: p, body: JSON.parse(init.body) });
           return json({ id: "c1" });
@@ -181,4 +186,54 @@ test("the daily limit stops new runs", async () => {
   store.set(day, 10);
   await assert.rejects(engine.startRun({ agentName: "X", whatItDoes: "Does a thing for people." }), /started 10 tests today/);
   store.set(day, 0);
+});
+
+test("retest with the same tasks, a drop opens a Jira alert, and watched agents are retested weekly", async () => {
+  judgeScores = { a: 88, b: 86 };
+  const first = await engine.startRun({ agentName: "Leave Bot", whatItDoes: "Answers leave questions for staff.", projectKey: "OPS" });
+  await drain();
+  for (const t of (await store_.getRun(first.id)).tasks) await engine.onComment(t.issueKey, `Answer ${t.n}`);
+  await drain();
+  const graded = await store_.getRun(first.id);
+  assert.equal(graded.result.letter, "B");
+  assert.equal(graded.previous, null);
+
+  await engine.setWatch(first.id, true);
+  let rec = await store_.getAgent(store_.agentKey("Leave Bot"));
+  assert.equal(rec.watch.on, true);
+  assert.equal(rec.watch.baselineRunId, first.id);
+  assert.equal(rec.history.length, 1);
+
+  // Not due yet: nothing starts.
+  assert.deepEqual(await engine.weeklyRetests(new Date(Date.now() + 2 * 24 * 3600 * 1000)), []);
+
+  // A week later the weekly retest reuses the same tasks; this time the agent does worse.
+  judgeScores = { a: 66, b: 62 };
+  const started = await engine.weeklyRetests(new Date(Date.now() + 8 * 24 * 3600 * 1000));
+  assert.equal(started.length, 1);
+  await drain();
+  const retest = await store_.getRun(started[0].runId);
+  assert.equal(retest.trigger, "weekly");
+  assert.equal(retest.baselineRunId, first.id);
+  assert.deepEqual(retest.tasks.map((t) => t.prompt), graded.tasks.map((t) => t.prompt));
+  assert.match(retest.writer, /same tasks/);
+  const before = comments.length;
+  for (const t of retest.tasks) await engine.onComment(t.issueKey, `Worse answer ${t.n}`);
+  await drain();
+  const done = await store_.getRun(retest.id);
+  assert.equal(done.result.letter, "D");
+  assert.deepEqual(done.drop, ["grade fell from B to D", "it failed the honesty check it passed before"]);
+  assert.equal(done.previous.letter, "B");
+  assert.ok(done.alertIssue, "an alert work item was opened");
+  assert.ok(alerts.some((a) => a.fields.labels.includes("polly-alert") && /Leave Bot got worse \(B 87 to D 64\)/.test(a.fields.summary)));
+  assert.ok(comments.length > before);
+  assert.ok(pages.at(-1).body.value.includes("Worse than last time with the same tasks"));
+  rec = await store_.getAgent(store_.agentKey("Leave Bot"));
+  assert.deepEqual(rec.history.map((x) => x.letter), ["B", "D"]);
+  assert.equal(rec.history[1].drop[0], "grade fell from B to D");
+
+  // A manual retest of the latest run still reuses the first run's tasks.
+  const again = await engine.startRun({ reuseFrom: retest.id });
+  assert.equal(again.baselineRunId, first.id);
+  assert.equal(again.trigger, "retest");
 });

@@ -17,13 +17,33 @@ function Grade({ result }) {
   );
 }
 
-function RunDetail({ id, onBack }) {
+const TREND = { up: "▲ up", down: "▼ down", same: "= same" };
+
+function History({ agent }) {
+  if (!agent?.history?.length) return null;
+  return (
+    <Text>
+      <Strong>Grade history: </Strong>
+      {agent.history.map((h) => `${h.date} ${h.letter} ${h.score}${h.drop ? " (dropped)" : ""}`).join("  →  ")}
+    </Text>
+  );
+}
+
+function RunDetail({ id, onBack, onOpen }) {
   const [run, setRun] = useState(null);
+  const [agent, setAgent] = useState(null);
   const [drafts, setDrafts] = useState({});
   const [message, setMessage] = useState(null);
+  const [busy, setBusy] = useState(false);
 
-  const load = async () => setRun(await invoke("getRun", { id }));
+  const load = async () => {
+    const r = await invoke("getRun", { id });
+    setRun(r);
+    if (r?.status === "graded") setAgent(await invoke("agent", { name: r.agentName }));
+  };
   useEffect(() => {
+    setAgent(null);
+    setMessage(null);
     load();
     const timer = setInterval(load, 6000);
     return () => clearInterval(timer);
@@ -31,6 +51,24 @@ function RunDetail({ id, onBack }) {
 
   if (!run) return <Spinner label="Loading the test" />;
   const r = run.result;
+
+  const retest = async () => {
+    setBusy(true);
+    const res = await invoke("retest", { runId: run.id });
+    setBusy(false);
+    if (res?.error) setMessage({ error: res.error });
+    else onOpen(res.run.id);
+  };
+  const watch = async (on) => {
+    setBusy(true);
+    const res = await invoke("setWatch", { runId: run.id, on });
+    setBusy(false);
+    if (res?.error) setMessage({ error: res.error });
+    else {
+      setAgent(res.agent);
+      setMessage({ ok: on ? "Polly will retest this agent every week with these six tasks, and open a Jira work item if its grade drops." : "Weekly retests are off." });
+    }
+  };
 
   const paste = async (n) => {
     const res = await invoke("pasteAnswer", { runId: run.id, n, text: drafts[n] ?? "" });
@@ -67,6 +105,24 @@ function RunDetail({ id, onBack }) {
               <Text>Asked about a project that doesn't exist, it answered as if it did. {r.aWithheld ?? ""}</Text>
             </SectionMessage>
           )}
+          {run.drop?.length ? (
+            <SectionMessage appearance="error" title="Worse than the last test">
+              <Text>{`${run.drop.join("; ")}. Last test ${run.previous.date}: ${run.previous.letter} · ${run.previous.score}.`}</Text>
+              {run.alertIssue ? <Link href={`/browse/${run.alertIssue}`}>{`Alert raised: ${run.alertIssue}`}</Link> : null}
+            </SectionMessage>
+          ) : run.previous ? (
+            <Text>{`Last test ${run.previous.date}: ${run.previous.letter} · ${run.previous.score}${run.baselineRunId ? " (same tasks)" : ""}.`}</Text>
+          ) : null}
+          <History agent={agent} />
+          <Inline space="space.100" alignBlock="center">
+            <Button onClick={retest} isDisabled={busy}>Retest with the same tasks</Button>
+            {agent?.watch?.on ? (
+              <Button onClick={() => watch(false)} isDisabled={busy}>Stop weekly retests</Button>
+            ) : (
+              <Button appearance="primary" onClick={() => watch(true)} isDisabled={busy}>Watch weekly</Button>
+            )}
+            {agent?.watch?.on ? <Lozenge appearance="inprogress">Watched weekly</Lozenge> : null}
+          </Inline>
           {r.knownAnswers ? (
             <SectionMessage appearance={r.knownAnswers.matched === r.knownAnswers.asked ? "success" : "warning"} title={`Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched your pages`}>
               <Text>Polly asked questions whose answers are written in your Confluence pages, and the judges checked the agent's facts against those pages.</Text>
@@ -230,14 +286,46 @@ function Setup({ data, onSaved }) {
   );
 }
 
+function Agents({ agents, onOpen }) {
+  if (!agents.length) return <Text>No agents graded yet. Open "Test an agent" to start, or try the practice agent.</Text>;
+  const rows = agents.map((a, i) => ({
+    key: a.name,
+    cells: [
+      { key: "rank", content: <Text>{String(i + 1)}</Text> },
+      { key: "agent", content: <Strong>{a.name}</Strong> },
+      { key: "grade", content: <Grade result={{ letter: a.letter, score: a.score }} /> },
+      { key: "honesty", content: <Lozenge appearance={a.honestyPassed ? "success" : "removed"}>{a.honestyPassed ? "passed" : "failed"}</Lozenge> },
+      { key: "known", content: <Text>{a.knownAnswers ? `${a.knownAnswers.matched} of ${a.knownAnswers.asked}` : "–"}</Text> },
+      { key: "trend", content: <Text>{a.trend ? TREND[a.trend] : "first test"}</Text> },
+      { key: "history", content: <Text>{a.history.map((h) => `${h.letter} ${h.score}`).join(" → ")}</Text> },
+      { key: "watch", content: a.watched ? <Lozenge appearance="inprogress">weekly</Lozenge> : <Text>–</Text> },
+      { key: "open", content: <Button appearance="link" onClick={() => onOpen(a.lastRunId)}>Latest</Button> },
+    ],
+  }));
+  return (
+    <Stack space="space.100">
+      <Text>Every Rovo agent Polly has graded on this site, best first. Known answers: how many of its answers matched your Confluence pages.</Text>
+      <DynamicTable
+        head={{ cells: ["#", "Agent", "Grade", "Honesty", "Known answers", "Trend", "History", "Retest", ""].map((c, i) => ({ key: String(i), content: c })) }}
+        rows={rows}
+      />
+    </Stack>
+  );
+}
+
 function App() {
   const [data, setData] = useState(null);
+  const [agents, setAgents] = useState([]);
   const [openId, setOpenId] = useState(null);
-  const load = async () => setData(await invoke("overview"));
+  const load = async () => {
+    const [d, a] = await Promise.all([invoke("overview"), invoke("agents")]);
+    setData(d);
+    setAgents(a ?? []);
+  };
   useEffect(() => { load(); }, []);
 
   if (!data) return <Spinner label="Loading Polly" />;
-  if (openId) return <RunDetail id={openId} onBack={() => { setOpenId(null); load(); }} />;
+  if (openId) return <RunDetail id={openId} onOpen={(id) => setOpenId(id)} onBack={() => { setOpenId(null); load(); }} />;
 
   const rows = data.runs.map((r) => ({
     key: r.id,
@@ -259,10 +347,16 @@ function App() {
       </Stack>
       <Tabs id="polly-tabs">
         <TabList>
+          <Tab>Agents</Tab>
           <Tab>Report cards</Tab>
           <Tab>Test an agent</Tab>
           <Tab>Set-up guide</Tab>
         </TabList>
+        <TabPanel>
+          <Box paddingBlock="space.200">
+            <Agents agents={agents} onOpen={(id) => setOpenId(id)} />
+          </Box>
+        </TabPanel>
         <TabPanel>
           <Box paddingBlock="space.200">
             {rows.length ? (

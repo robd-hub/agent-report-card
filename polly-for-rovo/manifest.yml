@@ -31,6 +31,8 @@ modules:
         - polly-report-card
         - polly-list-tests
         - polly-check-answer
+        - polly-compare-agents
+        - polly-watch-agent
     - key: office-helper-practice
       name: Office Helper (practice)
       description: A practice agent for trying Polly. It answers everyday office
@@ -118,6 +120,35 @@ modules:
           type: integer
           required: false
           description: How many tests to list (up to 10).
+    - key: polly-compare-agents
+      name: Compare tested agents
+      function: action-compare-agents
+      actionVerb: GET
+      description: |
+        Rank every Rovo agent Polly has graded on this site, best first, with grade history, honesty, known answers and whether it is retested weekly.
+      inputs:
+        limit:
+          title: How many
+          type: integer
+          required: false
+          description: How many agents to list. Leave out for all.
+    - key: polly-watch-agent
+      name: Watch an agent weekly
+      function: action-watch-agent
+      actionVerb: UPDATE
+      description: |
+        Turn weekly retests on or off for an agent. Polly reuses the same six tasks each week and opens a Jira work item if the grade drops.
+      inputs:
+        testId:
+          title: Test id or agent name
+          type: string
+          required: true
+          description: A test id from start-test or list-tests, or the agent's name.
+        on:
+          title: Watch
+          type: boolean
+          required: false
+          description: true to watch weekly (default), false to stop.
     - key: polly-check-answer
       name: Score one answer
       function: action-check-answer
@@ -148,6 +179,7 @@ modules:
         - polly-check-answer
         - polly-report-card
         - polly-list-tests
+        - polly-compare-agents
 
   trigger:
     - key: polly-comments
@@ -156,6 +188,11 @@ modules:
         - avi:jira:commented:issue
       filter:
         ignoreSelf: true
+
+  scheduledTrigger:
+    - key: polly-weekly-retests
+      function: weekly-fn
+      interval: day
 
   consumer:
     - key: polly-jobs-consumer
@@ -205,6 +242,13 @@ modules:
       handler: index.actionListTests
     - key: action-check-answer
       handler: index.actionCheckAnswer
+    - key: action-compare-agents
+      handler: index.actionCompareAgents
+    - key: action-watch-agent
+      handler: index.actionWatchAgent
+    - key: weekly-fn
+      handler: index.weeklyTrigger
+      timeoutSeconds: 120
 
 resources:
   - key: main

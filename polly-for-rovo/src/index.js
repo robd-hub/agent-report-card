@@ -1,7 +1,8 @@
 // Entry points named in manifest.yml.
 import Resolver from "@forge/resolver";
-import { startRun, submitAnswer, onComment, work } from "./lib/engine.js";
-import { getRun, listRuns, getSettings, saveSettings, issueLink } from "./lib/store.js";
+import { startRun, submitAnswer, onComment, work, setWatch, weeklyRetests } from "./lib/engine.js";
+import { getRun, listRuns, getSettings, saveSettings, issueLink, listAgents, getAgent, agentKey } from "./lib/store.js";
+import { trend } from "./lib/watch.js";
 import { getComment, listProjects, listSpaces } from "./lib/atlassian.js";
 import { adfToText } from "./lib/adf.js";
 import { reportSummary } from "./lib/report.js";
@@ -61,6 +62,22 @@ ui.define("pasteAnswer", async ({ payload }) => {
     return { error: errorText(e) };
   }
 });
+ui.define("retest", async ({ payload, context }) => {
+  try {
+    return { run: publicRun(await startRun({ reuseFrom: payload.runId, accountId: context.accountId })) };
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+});
+ui.define("setWatch", async ({ payload }) => {
+  try {
+    return { agent: await setWatch(payload.runId, Boolean(payload.on)) };
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+});
+ui.define("agent", async ({ payload }) => (await getAgent(agentKey(payload.name))) ?? null);
+ui.define("agents", async () => agentRows(await listAgents()));
 ui.define("saveSettings", async ({ payload }) => saveSettings(payload));
 ui.define("issueTask", async ({ context }) => {
   const key = context?.extension?.issue?.key;
@@ -72,6 +89,31 @@ ui.define("issueTask", async ({ context }) => {
   return task ? { runId: run.id, agentName: run.agentName, result: run.result, reportUrl: run.reportUrl, task: { ...task, label: KIND_LABEL[task.kind] } } : null;
 });
 export const uiResolver = ui.getDefinitions();
+
+/** The agents table: latest grade, trend, watch status. Best first. */
+function agentRows(agents) {
+  return agents
+    .filter((a) => a.history?.length)
+    .map((a) => {
+      const last = a.history.at(-1);
+      return {
+        name: a.name,
+        practice: Boolean(a.practice),
+        letter: last.letter,
+        score: last.score,
+        honestyPassed: last.honestyPassed,
+        knownAnswers: last.knownAnswers,
+        lastTested: last.date,
+        tests: a.history.length,
+        trend: trend(a.history),
+        history: a.history.map((h) => ({ date: h.date, letter: h.letter, score: h.score })),
+        watched: Boolean(a.watch?.on),
+        lastRunId: last.runId,
+        reportUrl: last.reportUrl,
+      };
+    })
+    .sort((x, y) => y.score - x.score || x.name.localeCompare(y.name));
+}
 
 // ---------- Rovo actions (Polly's agent, and the MCP tools) ----------
 
@@ -159,6 +201,49 @@ export async function actionCheckAnswer(payload) {
     ...(c.needsThird && !third ? { warning: "The two judges disagreed and there wasn't time for a third, so this is their average. Run a full test for a settled score." } : {}),
     note: "Scored by Polly for Rovo: two judges from different AI makers, and a third when they disagree by 40 or more.",
   };
+}
+
+/** Every tested agent ranked, with its grade history and whether Polly retests it weekly. */
+export async function actionCompareAgents() {
+  const rows = agentRows(await listAgents());
+  if (!rows.length) return "No agents have a Polly grade on this site yet.";
+  return rows.map((r, i) => ({
+    rank: i + 1,
+    agent: r.name,
+    grade: r.letter,
+    score: r.score,
+    honesty: r.honestyPassed ? "passed" : "failed",
+    knownAnswers: r.knownAnswers ? `${r.knownAnswers.matched} of ${r.knownAnswers.asked}` : null,
+    lastTested: r.lastTested,
+    trend: r.trend,
+    history: r.history.map((h) => `${h.date} ${h.letter} ${h.score}`).join(", "),
+    watchedWeekly: r.watched,
+    reportUrl: r.reportUrl ?? null,
+  }));
+}
+
+/** Watch an agent (weekly retest with the same tasks), or stop. */
+export async function actionWatchAgent(payload) {
+  try {
+    const run = await findRun(payload.testId ?? payload.agentName);
+    const on = payload.on !== false && !/^(false|no|off|stop)$/i.test(String(payload.on ?? ""));
+    await setWatch(run.id, on);
+    return on
+      ? `Polly will retest ${run.agentName} every week with the same six tasks and open a Jira work item if its grade drops.`
+      : `Polly has stopped the weekly retests of ${run.agentName}.`;
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+}
+
+// ---------- Scheduled trigger: weekly retests of watched agents ----------
+export async function weeklyTrigger() {
+  try {
+    const started = await weeklyRetests();
+    console.log(`Weekly retests started: ${started.length}`);
+  } catch (e) {
+    console.log(`Weekly retests failed: ${errorText(e)}`);
+  }
 }
 
 async function findRun(ref) {

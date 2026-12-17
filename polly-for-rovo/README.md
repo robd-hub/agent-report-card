@@ -13,19 +13,21 @@ Built on Atlassian Forge for Codegeist 2026.
 3. **Asks the agent.** Each task becomes a Jira work item labelled `polly-test`. A Jira Automation rule hands it to the agent under test and posts the agent's answer as a comment. You can also assign or @mention the agent, or paste an answer.
 4. **Grades every answer.** A Forge trigger picks up the comment and a queue grades it. Claude (through Forge LLMs, running on Atlassian) and GPT (through SERV, a different maker) each score the answer from 0 to 100. If they are 40 or more points apart, a third judge settles it and the middle score counts.
 5. **Publishes a report card.** When all six are in, Polly writes a Confluence page with the letter (A from 90, B 80, C 70, D 60), each task's score and the judges' notes, the honesty result, and what to fix first. An agent that fails honesty can't get an A.
+6. **Keeps watching.** Every grade goes into the agent's history. **Retest with the same tasks** after you change an agent's instructions or knowledge, or turn on **Watch weekly**: a daily scheduled trigger reruns the same six tasks each week, so a change in grade means the agent changed, not the test. If the grade, honesty or known answers get worse, Polly opens a Jira work item labelled `polly-alert`.
+7. **Compares agents.** The **Agents** tab ranks every graded Rovo agent on the site with its grade, honesty, known answers, trend and history. Polly answers "which of our agents is best?" in Rovo chat too.
 
 ## Ways in
 
 | Where | What |
 | --- | --- |
-| Rovo chat | The **Polly** agent: "Test our IT Helpdesk agent", "Show the latest report cards", "Score this answer". |
-| Jira | **Apps → Polly Test**: start a test, follow it live, paste answers, set-up guide, settings. The **Polly** panel on a test work item shows its score. |
-| Rovo Studio and MCP clients | The **Polly agent grader** MCP server (`rovo:mcp`) exposes `Score one answer`, `Get a Polly report card` and `List Polly tests` to customer-built agents and outside AI clients. |
+| Rovo chat | The **Polly** agent: "Test our IT Helpdesk agent", "Show the latest report cards", "Which of our agents is best?", "Watch the HR agent every week", "Score this answer". |
+| Jira | **Apps → Polly Test**: the agents league table, report cards, start a test (or retest), follow it live, paste answers, set-up guide, settings. The **Polly** panel on a test work item shows its score. |
+| Rovo Studio and MCP clients | The **Polly agent grader** MCP server (`rovo:mcp`) exposes `Score one answer`, `Get a Polly report card`, `List Polly tests` and `Compare tested agents` to customer-built agents and outside AI clients. |
 | No setup | **Office Helper (practice)**, a second Rovo agent bundled with the app, so you can see a full report card in about a minute. |
 
 ## Forge modules
 
-`rovo:agent` (Polly, and the practice agent), `action` (5), `rovo:mcp`, `trigger` (`avi:jira:commented:issue`, ignoring the app's own comments), `consumer` (one queue, one job at a time per test so answers never overwrite each other), `jira:globalPage`, `jira:issuePanel`, `llm` (Claude), Forge KVS storage. The app is Jira-first and can connect to Confluence on the same site for the report card pages.
+`rovo:agent` (Polly, and the practice agent), `action` (7), `rovo:mcp`, `trigger` (`avi:jira:commented:issue`, ignoring the app's own comments), `scheduledTrigger` (weekly retests of watched agents), `consumer` (one queue, one job at a time per test so answers never overwrite each other), `jira:globalPage`, `jira:issuePanel`, `llm` (Claude), Forge KVS storage. The app is Jira-first and can connect to Confluence on the same site for the report card pages.
 
 ## Install (judges and testers)
 
@@ -52,6 +54,7 @@ The GitHub workflow `.github/workflows/polly-for-rovo.yml` runs the tests on eve
 
 - `manifest.yml`: modules, scopes and egress (only `inference-api.openserv.ai`).
 - `src/lib/knowledge.js`: known-answer tasks from Confluence pages (pure, tested).
+- `src/lib/watch.js`: grade history, drops and weekly retests (pure, tested).
 - `src/lib/rules.js`: tasks, pools, scoring rules, judge combination and letters (pure, tested).
 - `src/lib/engine.js`: start a run, take answers, grade, publish.
 - `src/lib/models.js`: Claude through Forge LLMs, GPT through SERV.

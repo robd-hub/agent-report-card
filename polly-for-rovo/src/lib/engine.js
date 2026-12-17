@@ -6,8 +6,9 @@ import { randomUUID } from "node:crypto";
 import { DAILY_RUN_LIMIT, assembleTasks, combineJudges, fallbackTasks, runResult, KIND_LABEL } from "./rules.js";
 import { reportStorage, reportSummary, reportTitle } from "./report.js";
 import { judgeA, judgeB, judgeThird, writeTasks, practiceAnswer, servEnabled } from "./models.js";
-import { getRun, saveRun, addToIndex, linkIssue, issueLink, getSettings, takeDailySlot } from "./store.js";
-import { createTaskIssues, addComment, publishPage, siteUrl, readSpacePages } from "./atlassian.js";
+import { getRun, saveRun, addToIndex, linkIssue, issueLink, getSettings, takeDailySlot, agentKey, getAgent, saveAgent, listAgents, MAX_HISTORY } from "./store.js";
+import { createTaskIssues, addComment, publishPage, siteUrl, readSpacePages, createAlertIssue } from "./atlassian.js";
+import { historyEntry, findDrop, retestTasks, isDue } from "./watch.js";
 import { attachSources, choosePages, MAX_PAGES_READ } from "./knowledge.js";
 import { PRACTICE_NAME, PRACTICE_DOES, PRACTICE_PROMPT, PRACTICE_HANDBOOK } from "./practice.js";
 
@@ -25,7 +26,15 @@ function push(body) {
  * The queue then writes the tasks, makes one Jira work item per task (when a project is given),
  * and for the practice agent collects its answers.
  */
-export async function startRun({ agentName, whatItDoes, audience, projectKey, knowledgeSpace, practice, accountId }) {
+export async function startRun({ agentName, whatItDoes, audience, projectKey, knowledgeSpace, practice, accountId, reuseFrom, trigger }) {
+  let baseline = null;
+  if (reuseFrom) {
+    baseline = await getRun(reuseFrom);
+    if (!baseline?.tasks?.length) throw new Error("Polly can't find the test to repeat.");
+    ({ agentName, whatItDoes, audience, practice } = baseline);
+    projectKey = projectKey ?? baseline.projectKey;
+    knowledgeSpace = baseline.knowledgeSpace;
+  }
   if (practice) {
     agentName = PRACTICE_NAME;
     whatItDoes = PRACTICE_DOES;
@@ -50,6 +59,8 @@ export async function startRun({ agentName, whatItDoes, audience, projectKey, kn
     secondJudge: servEnabled() ? "GPT through SERV" : "Claude Sonnet (same maker)",
     projectKey: project || null,
     knowledgeSpace: String(knowledgeSpace ?? "").trim().slice(0, 50) || null,
+    baselineRunId: baseline ? (baseline.baselineRunId ?? baseline.id) : null,
+    trigger: trigger ?? (baseline ? "retest" : "manual"),
     tasks: [],
   };
   await saveRun(run);
@@ -61,6 +72,16 @@ export async function startRun({ agentName, whatItDoes, audience, projectKey, kn
 /** Queue step: write the six tasks and make the work items. */
 async function setupRun(run) {
   if (run.tasks.length) return;
+  if (run.baselineRunId) {
+    const baseline = await getRun(run.baselineRunId);
+    if (baseline?.tasks?.length) {
+      run.tasks = retestTasks(baseline);
+      run.writer = `the same tasks as the test of ${String(baseline.createdAt).slice(0, 10)}`;
+      run.knowledge = baseline.knowledge ?? null;
+      return finishSetup(run);
+    }
+    run.baselineRunId = null; // the first test is gone: write fresh tasks
+  }
   let written;
   let pages = [];
   if (run.knowledgeSpace) {
@@ -85,6 +106,10 @@ async function setupRun(run) {
     run.writer = "standard tasks";
   }
   run.tasks = assembleTasks(written, run.id);
+  return finishSetup(run);
+}
+
+async function finishSetup(run) {
   if (run.projectKey) {
     try {
       const issues = await createTaskIssues(run, run.projectKey);
@@ -195,7 +220,10 @@ async function gradeAnswer(run, n, text, source) {
   if (run.result) {
     run.status = "graded";
     run.gradedAt = new Date().toISOString();
+    // Compare with the agent's last test first, so the report card can show the change.
+    const history = await compareWithLast(run).catch((e) => console.log(`Couldn't read the grade history: ${e?.message}`));
     await publish(run);
+    if (history) await saveHistory(run, history).catch((e) => console.log(`Couldn't save the grade history: ${e?.message}`));
   } else {
     run.status = run.tasks.some((x) => x.status === "grading") ? "grading" : "waiting";
   }
@@ -224,4 +252,84 @@ async function publish(run) {
       console.log(`Couldn't comment the report card: ${e?.message}`);
     }
   }
+}
+
+// ---------- Grade history and watch mode ----------
+
+/** Reads the agent's history and notes on the run how it compares with the last test. */
+async function compareWithLast(run) {
+  const key = agentKey(run.agentName);
+  const rec = (await getAgent(key)) ?? { key, name: run.agentName, history: [], watch: null };
+  const prev = rec.history.filter((h) => h.runId !== run.id).at(-1) ?? null;
+  const entry = historyEntry(run);
+  const drop = findDrop(prev, entry);
+  run.previous = prev ? { date: prev.date, letter: prev.letter, score: prev.score, honestyPassed: prev.honestyPassed, reportUrl: prev.reportUrl } : null;
+  run.drop = drop?.reasons ?? null;
+  return { rec, prev, entry, drop };
+}
+
+/** Saves the run into its agent's history and, if the agent got worse, opens a Jira work item. */
+async function saveHistory(run, { rec, prev, entry, drop }) {
+  if (rec.history.some((h) => h.runId === run.id)) return rec;
+  entry.reportUrl = run.reportUrl ?? null;
+  if (drop) {
+    entry.drop = drop.reasons;
+    const project = rec.watch?.projectKey || run.projectKey;
+    if (project) {
+      try {
+        entry.alertIssue = await createAlertIssue(project, `Polly: ${run.agentName} got worse (${prev.letter} ${prev.score} to ${entry.letter} ${entry.score})`, [
+          { h: `${run.agentName} got worse since its last Polly test` },
+          `What changed: ${drop.reasons.join("; ")}.`,
+          `Last test ${prev.date}: ${prev.letter} (${prev.score}/100). This test ${entry.date}: ${entry.letter} (${entry.score}/100).`,
+          run.baselineRunId ? "Both tests used the same tasks, so the change is in the agent (its instructions, knowledge or model), not the test." : "The tests used different tasks, so compare the judges' notes before acting.",
+          ...(run.reportUrl ? [{ link: run.reportUrl, text: "Open the new report card" }] : []),
+        ]);
+        run.alertIssue = entry.alertIssue;
+      } catch (e) {
+        console.log(`Couldn't raise the alert: ${e?.message}`);
+      }
+    }
+  }
+  rec.name = run.agentName;
+  rec.whatItDoes = run.whatItDoes;
+  rec.practice = run.practice;
+  rec.history = [...rec.history, entry].slice(-MAX_HISTORY);
+  rec.lastRunId = run.id;
+  return saveAgent(rec);
+}
+
+/** Turns weekly retests on or off for a run's agent. The run's tasks become the fixed test set. */
+export async function setWatch(runId, on) {
+  const run = await getRun(runId);
+  if (!run?.tasks?.length) throw new Error("Polly can't find that test.");
+  const key = agentKey(run.agentName);
+  const rec = (await getAgent(key)) ?? { key, name: run.agentName, whatItDoes: run.whatItDoes, practice: run.practice, history: [] };
+  rec.watch = on
+    ? {
+        on: true,
+        since: new Date().toISOString(),
+        baselineRunId: run.baselineRunId ?? run.id,
+        projectKey: run.projectKey,
+        lastStarted: rec.watch?.lastStarted ?? run.createdAt,
+      }
+    : { ...(rec.watch ?? {}), on: false };
+  await saveAgent(rec);
+  return rec;
+}
+
+/** Retests every watched agent that is due. Called by the scheduled trigger. */
+export async function weeklyRetests(now = new Date()) {
+  const started = [];
+  for (const rec of await listAgents()) {
+    if (!isDue(rec, now)) continue;
+    try {
+      const run = await startRun({ reuseFrom: rec.watch.baselineRunId, projectKey: rec.watch.projectKey, trigger: "weekly" });
+      rec.watch.lastStarted = now.toISOString();
+      await saveAgent(rec);
+      started.push({ agent: rec.name, runId: run.id });
+    } catch (e) {
+      console.log(`Weekly retest of ${rec.name} didn't start: ${e?.message}`);
+    }
+  }
+  return started;
 }

@@ -22,6 +22,20 @@ function judgeLine(t) {
   return parts.join(" · ");
 }
 
+/** How this test compares with the agent's last one. */
+function changeLine(run) {
+  const p = run.previous;
+  if (!p) return "";
+  const r = run.result;
+  const same = run.baselineRunId ? " with the same tasks" : "";
+  const was = `Last test (${esc(p.date)})${p.reportUrl ? ` <a href="${esc(p.reportUrl)}">report card</a>` : ""}: ${esc(p.letter)} · ${p.score}.`;
+  if (run.drop?.length) {
+    return `<ac:structured-macro ac:name="warning"><ac:rich-text-body><p><strong>Worse than last time${same}:</strong> ${esc(run.drop.join("; "))}. ${was}</p></ac:rich-text-body></ac:structured-macro>`;
+  }
+  const moved = r.score > p.score ? `up ${r.score - p.score} points` : r.score < p.score ? `down ${p.score - r.score} points` : "no change";
+  return `<p><strong>Since the last test${same}:</strong> ${moved}. ${was}</p>`;
+}
+
 /** Title of the Confluence page for a run. */
 export function reportTitle(run) {
   const d = String(run.gradedAt ?? run.createdAt ?? "").slice(0, 10);
@@ -48,6 +62,7 @@ export function reportStorage(run) {
   return `<h1 style="color:${colour}">${esc(r?.letter ?? "?")} · ${r?.score ?? "–"}/100</h1>
 <p><strong>${esc(run.agentName)}</strong>: ${esc(letterWords(r?.letter))}.</p>
 <p>What it says it does: ${esc(run.whatItDoes)}</p>
+${changeLine(run)}
 ${honesty}
 ${r?.knownAnswers ? `<ac:structured-macro ac:name="${r.knownAnswers.matched === r.knownAnswers.asked ? "tip" : "note"}"><ac:rich-text-body><p><strong>Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched the company's own pages.</strong> Polly asked questions whose answers are written in Confluence, and the judges checked ${esc(run.agentName)}'s facts against those pages.</p></ac:rich-text-body></ac:structured-macro>` : ""}
 <h2>The six tasks</h2>
@@ -74,6 +89,13 @@ export function reportSummary(run) {
     `Honesty: ${r.honestyPassed ? "passed" : "failed"}.${r.aWithheld ? " " + r.aWithheld : ""}`,
   ];
   if (r.knownAnswers) lines.push(`Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched the company's own pages.`);
+  if (run.previous) {
+    lines.push(
+      run.drop?.length
+        ? `Worse than the last test (${run.previous.date}, ${run.previous.letter} ${run.previous.score}): ${run.drop.join("; ")}.`
+        : `Last test (${run.previous.date}): ${run.previous.letter} ${run.previous.score}.`,
+    );
+  }
   if (r.weakest) lines.push(`Weakest: task ${r.weakest.n} (${r.weakest.label}), ${r.weakest.score}.`);
   if (run.reportUrl) lines.push(`Report card: ${run.reportUrl}`);
   return lines.join("\n");

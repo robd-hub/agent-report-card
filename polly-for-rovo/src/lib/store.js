@@ -41,3 +41,32 @@ export async function takeDailySlot(limit) {
   await kvs.set(key, used + 1);
   return true;
 }
+
+// ---------- Agents: grade history and watch mode ----------
+
+const AGENTS = "agents:index";
+/** Grades kept per agent. */
+export const MAX_HISTORY = 30;
+
+/** One record per agent name, so retests and new tests of the same agent share a history. */
+export function agentKey(name) {
+  return String(name ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "agent";
+}
+
+export const getAgent = (key) => kvs.get(`agent:${key}`);
+
+export async function saveAgent(rec) {
+  await kvs.set(`agent:${rec.key}`, rec);
+  const keys = (await kvs.get(AGENTS)) ?? [];
+  if (!keys.includes(rec.key)) await kvs.set(AGENTS, [rec.key, ...keys].slice(0, 200));
+  return rec;
+}
+
+export async function listAgents() {
+  const keys = (await kvs.get(AGENTS)) ?? [];
+  return (await Promise.all(keys.map((k) => getAgent(k)))).filter(Boolean);
+}

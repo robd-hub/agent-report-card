@@ -44,6 +44,24 @@ export async function createTaskIssues(run, projectKey) {
   return out;
 }
 
+/** A work item that tells the team an agent's grade dropped. */
+export async function createAlertIssue(projectKey, summary, blocks) {
+  const typeId = await taskTypeId(projectKey);
+  const created = await jira(route`/rest/api/3/issue`, {
+    method: "POST",
+    body: JSON.stringify({
+      fields: {
+        project: { key: projectKey },
+        issuetype: { id: typeId },
+        summary: summary.slice(0, 250),
+        description: adfDoc(blocks),
+        labels: ["polly-alert"],
+      },
+    }),
+  });
+  return created.key;
+}
+
 export async function getComment(issueKey, commentId) {
   return jira(route`/rest/api/3/issue/${issueKey}/comment/${commentId}`);
 }
