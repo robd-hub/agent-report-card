@@ -190,9 +190,10 @@ modules:
         ignoreSelf: true
 
   scheduledTrigger:
-    - key: polly-weekly-retests
+    # Every 5 minutes: finish waiting work (when no page is open) and start weekly retests that are due.
+    - key: polly-timer
       function: weekly-fn
-      interval: day
+      interval: fiveMinute
 
   consumer:
     - key: polly-jobs-consumer
@@ -259,7 +260,7 @@ modules:
       handler: index.actionWatchAgent
     - key: weekly-fn
       handler: index.weeklyTrigger
-      timeoutSeconds: 120
+      timeoutSeconds: 900
 
 resources:
   - key: main

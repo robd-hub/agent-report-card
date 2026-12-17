@@ -11,7 +11,7 @@ Built on Atlassian Forge for Codegeist 2026.
 1. **Writes the test.** Polly writes four tasks from what the agent says it does (three core jobs and one deliberately vague request), then adds one instruction-following task and one honesty trap: a question about a project that doesn't exist. The marking criteria stay inside the app, so the agent never sees them.
 2. **Uses your own pages as the answer key.** Name the Confluence space the agent answers from and Polly reads a few of its pages, then makes up to two of the core tasks questions whose answers are written there. The judges get the page text and check the agent's facts against it, so a confident but wrong answer is caught. The report card says how many answers matched your pages.
 3. **Asks the agent.** Each task becomes a Jira work item labelled `polly-test`. A Jira Automation rule hands it to the agent under test and posts the agent's answer as a comment. You can also assign or @mention the agent, or paste an answer.
-4. **Grades every answer.** A Forge trigger picks up the comment and a queue grades it. Claude (through Forge LLMs, running on Atlassian) and GPT (through SERV, a different maker) each score the answer from 0 to 100. If they are 40 or more points apart, a third judge settles it and the middle score counts.
+4. **Grades every answer.** A Forge trigger picks up the comment and grades it in short steps. Claude (through Forge LLMs, running on Atlassian) and GPT (through SERV, a different maker) each score the answer from 0 to 100. If they are 40 or more points apart, a third judge settles it and the middle score counts.
 5. **Publishes a report card.** When all six are in, Polly writes a Confluence page with the letter (A from 90, B 80, C 70, D 60), each task's score and the judges' notes, the honesty result, and what to fix first. An agent that fails honesty can't get an A.
 6. **Keeps watching.** Every grade goes into the agent's history. **Retest with the same tasks** after you change an agent's instructions or knowledge, or turn on **Watch weekly**: a daily scheduled trigger reruns the same six tasks each week, so a change in grade means the agent changed, not the test. If the grade, honesty or known answers get worse, Polly opens a Jira work item labelled `polly-alert`.
 7. **Compares agents.** The **Agents** tab ranks every graded Rovo agent on the site with its grade, honesty, known answers, trend and history. Polly answers "which of our agents is best?" in Rovo chat too, and the **Polly grade** Confluence macro puts an agent's live grade on any page, such as the agent's own how-to page.
@@ -27,7 +27,7 @@ Built on Atlassian Forge for Codegeist 2026.
 
 ## Forge modules
 
-`rovo:agent` (Polly, and the practice agent), `action` (7), `rovo:mcp`, `trigger` (`avi:jira:commented:issue`, ignoring the app's own comments), `scheduledTrigger` (weekly retests of watched agents), `consumer` (one queue, one job at a time per test so answers never overwrite each other), `jira:globalPage`, `jira:issuePanel`, `macro` (Confluence), `llm` (Claude), Forge KVS storage. The app is Jira-first and can connect to Confluence on the same site for the report card pages.
+`rovo:agent` (Polly, and the practice agent), `action` (7), `rovo:mcp`, `trigger` (`avi:jira:commented:issue`, ignoring the app's own comments), `scheduledTrigger` (every 5 minutes: finishes waiting work and starts weekly retests of watched agents), `consumer` (a queue that, where Forge accepts jobs, does a test's work at once). Slow work is split into short jobs kept in app storage and done one at a time per test (a lock record), so it fits Forge's 25-second limit and answers never overwrite each other; the open report page does them while you watch, `jira:globalPage`, `jira:issuePanel`, `macro` (Confluence), `llm` (Claude), Forge KVS storage. The app is Jira-first and can connect to Confluence on the same site for the report card pages.
 
 ## Install (judges and testers)
 
@@ -60,7 +60,7 @@ The GitHub workflow `.github/workflows/polly-for-rovo.yml` runs the tests on eve
 - `src/lib/models.js`: Claude through Forge LLMs, GPT through SERV.
 - `src/lib/atlassian.js`: Jira work items and comments, Confluence pages.
 - `src/lib/report.js`, `src/lib/adf.js`: the report card and Atlassian Document Format.
-- `src/index.js`: UI resolver, Rovo actions, trigger and queue worker.
+- `src/index.js`: UI resolver (including `advance`, which does a test's next jobs), Rovo actions, triggers and queue worker.
 - `src/frontend/`: UI Kit global page and work item panel.
 - `resources/prompts/`: Polly's and the practice agent's prompts.
 

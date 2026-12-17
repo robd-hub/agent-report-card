@@ -1,5 +1,5 @@
 // App storage (Forge KVS). One record per run; Jira work items point back to their run.
-import { kvs } from "@forge/kvs";
+import { kvs, WhereConditions } from "@forge/kvs";
 
 const INDEX = "runs:index";
 const MAX_INDEX = 50;
@@ -69,4 +69,51 @@ export async function saveAgent(rec) {
 export async function listAgents() {
   const keys = (await kvs.get(AGENTS)) ?? [];
   return (await Promise.all(keys.map((k) => getAgent(k)))).filter(Boolean);
+}
+
+// ---------- Jobs: slow work waiting to be done ----------
+// Each job is its own record, keyed by run and time, so jobs added side by side never overwrite each other.
+// Whoever has time does them: the open Polly page, the comment trigger, the 5-minute timer, or the queue if it works.
+
+const JOB = "job:";
+let jobSeq = 0;
+
+export async function addJob(runId, body) {
+  const key = `${JOB}${runId}:${String(Date.now()).padStart(15, "0")}-${String(++jobSeq).padStart(4, "0")}-${Math.random().toString(36).slice(2, 8)}`;
+  await kvs.set(key, body);
+  return key;
+}
+
+async function jobsWithPrefix(prefix, limit) {
+  const res = await kvs.query().where("key", WhereConditions.beginsWith(prefix)).limit(limit).getMany();
+  return (res?.results ?? []).map((r) => ({ key: r.key, body: r.value }));
+}
+
+/** The oldest job for a run, or null. */
+export async function nextJob(runId) {
+  return (await jobsWithPrefix(`${JOB}${runId}:`, 1))[0] ?? null;
+}
+
+/** Runs that have jobs waiting, oldest job first. */
+export async function runsWithJobs(limit = 100) {
+  const ids = (await jobsWithPrefix(JOB, limit)).map((j) => j.body?.runId).filter(Boolean);
+  return [...new Set(ids)];
+}
+
+export const dropJob = (key) => kvs.delete(key);
+
+/** One worker per run at a time. Returns a release function, or null if another worker holds the run. */
+export async function takeLock(runId, ms) {
+  const key = `lock:${runId}`;
+  const now = Date.now();
+  const held = await kvs.get(key);
+  if (held && held.until > now) return null;
+  const me = `${now}-${Math.random().toString(36).slice(2)}`;
+  await kvs.set(key, { owner: me, until: now + ms });
+  const check = await kvs.get(key);
+  if (check?.owner !== me) return null;
+  return async () => {
+    const cur = await kvs.get(key);
+    if (cur?.owner === me) await kvs.delete(key);
+  };
 }

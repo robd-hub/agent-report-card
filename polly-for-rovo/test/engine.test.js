@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 delete process.env.SERV_API_KEY;
 const store = new Map();
 const queued = [];
+let queueRefuses = false;
 const comments = [];
 const pages = [];
 const alerts = [];
@@ -18,13 +19,27 @@ mock.module("@forge/kvs", {
       get: async (k) => structuredClone(store.get(k)),
       set: async (k, v) => void store.set(k, structuredClone(v)),
       delete: async (k) => void store.delete(k),
+      query: () => {
+        let prefix = "";
+        let max = 100;
+        const q = {
+          where: (_prop, cond) => ((prefix = cond.prefix), q),
+          limit: (n) => ((max = n), q),
+          getMany: async () => ({
+            results: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, max).map((key) => ({ key, value: structuredClone(store.get(key)) })),
+          }),
+        };
+        return q;
+      },
     },
+    WhereConditions: { beginsWith: (prefix) => ({ prefix }) },
   },
 });
 mock.module("@forge/events", {
   namedExports: {
     Queue: class {
       async push(e) {
+        if (queueRefuses) throw new Error("400 Bad Request");
         queued.push(e);
         return { jobId: "j" };
       }
@@ -107,8 +122,11 @@ const json = (body) => ({ ok: true, status: 200, json: async () => body, text: a
 const engine = await import("../src/lib/engine.js");
 const store_ = await import("../src/lib/store.js");
 
+/** Does every waiting job, the way the open page and the 5-minute timer do. */
 async function drain() {
-  while (queued.length) await engine.work(queued.shift().body);
+  queued.length = 0;
+  for (let i = 0; i < 50 && (await store_.runsWithJobs()).length; i++) await engine.runAllJobs();
+  assert.equal((await store_.runsWithJobs()).length, 0, "no jobs left over");
 }
 
 test("a practice run answers, grades all six tasks and publishes a report card", async () => {
@@ -167,7 +185,7 @@ test("a comment on a test work item is graded once; Polly's own comments are ign
   assert.equal(saved.result, null);
 });
 
-test("pasted answers go through the same queue", async () => {
+test("pasted answers go through the same jobs", async () => {
   judgeScores = { a: 70, b: 72 };
   const started = await engine.startRun({ agentName: "Paste Bot", whatItDoes: "Answers questions pasted in chat." });
   await assert.rejects(engine.submitAnswer(started.id, 1, "too soon", "pasted"), /still writing/);
@@ -179,6 +197,39 @@ test("pasted answers go through the same queue", async () => {
   const saved = await store_.getRun(run.id);
   assert.equal(saved.result.letter, "C");
   await assert.rejects(engine.submitAnswer(run.id, 9, "x", "pasted"), /no task 9/);
+});
+
+test("when Forge's queue refuses jobs, the page's short steps still finish the run; one worker per run", async () => {
+  queueRefuses = true;
+  judgeScores = { a: 80, b: 78 };
+  const run = await engine.startRun({ practice: true });
+  assert.equal(run.status, "preparing");
+  // Another worker holds the run: this call does nothing.
+  const release = await store_.takeLock(run.id, 60000);
+  assert.equal(await engine.runJobs(run.id), 0);
+  await release();
+  // The page calls "advance" again and again; each call starts jobs only for a few seconds.
+  let steps = 0;
+  while ((await store_.getRun(run.id)).status !== "graded" && steps < 40) {
+    await engine.runJobs(run.id, { startWithinMs: 5000, maxJobs: 2 });
+    steps++;
+  }
+  const done = await store_.getRun(run.id);
+  assert.equal(done.status, "graded");
+  assert.equal(done.result.letter, "C");
+  assert.ok(steps > 3, "the work was split into steps");
+  assert.equal(await store_.nextJob(run.id), null);
+  queueRefuses = false;
+});
+
+test("a job that keeps failing is tried three times, then the run shows the problem", async () => {
+  await store_.addJob("r-broken", { type: "setup", runId: "r-broken" });
+  store.set("run:r-broken", { id: "r-broken", status: "preparing", tasks: null });
+  for (let i = 0; i < 5; i++) await engine.runJobs("r-broken");
+  const run = await store_.getRun("r-broken");
+  assert.equal(run.status, "failed");
+  assert.match(run.problem, /couldn't finish a step \(setup\)/);
+  assert.equal(await store_.nextJob("r-broken"), null);
 });
 
 test("the daily limit stops new runs", async () => {

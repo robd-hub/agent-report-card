@@ -6,7 +6,7 @@ import ForgeReconciler, {
 import { invoke } from "@forge/bridge";
 
 const LETTER_APPEARANCE = { A: "success", B: "success", C: "moved", D: "moved", F: "removed" };
-const STATUS_APPEARANCE = { preparing: "inprogress", waiting: "default", grading: "inprogress", graded: "success" };
+const STATUS_APPEARANCE = { preparing: "inprogress", "making work items": "inprogress", waiting: "default", grading: "inprogress", publishing: "inprogress", graded: "success", failed: "removed" };
 
 function Grade({ result }) {
   if (!result) return <Lozenge>Not graded yet</Lozenge>;
@@ -41,12 +41,35 @@ function RunDetail({ id, onBack, onOpen }) {
     setRun(r);
     if (r?.status === "graded") setAgent(await invoke("agent", { name: r.agentName }));
   };
+  // While this page is open it does the run's waiting work in short steps, one call after another.
   useEffect(() => {
+    let stopped = false;
+    let timer;
     setAgent(null);
     setMessage(null);
-    load();
-    const timer = setInterval(load, 6000);
-    return () => clearInterval(timer);
+    const step = async () => {
+      let r = null;
+      try {
+        r = await invoke("advance", { id });
+      } catch {
+        /* try again on the next step */
+      }
+      if (stopped) return;
+      if (r) {
+        setRun(r);
+        if (r.status === "graded") {
+          setAgent(await invoke("agent", { name: r.agentName }));
+          return; // nothing left to do
+        }
+      }
+      timer = setTimeout(step, r && ["waiting", "failed"].includes(r.status) ? 8000 : 1500);
+    };
+    invoke("getRun", { id }).then((r) => !stopped && r && setRun(r));
+    step();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
   }, [id]);
 
   if (!run) return <Spinner label="Loading the test" />;
@@ -84,11 +107,16 @@ function RunDetail({ id, onBack, onOpen }) {
       </Inline>
       <Heading as="h2">{run.agentName}</Heading>
       <Text>{run.whatItDoes}</Text>
-      {run.status === "preparing" ? (
-        <SectionMessage appearance="information" title="Polly is writing the six tasks">
+      {run.problem ? (
+        <SectionMessage appearance="error" title="Something went wrong">
+          <Text>{run.problem}</Text>
+        </SectionMessage>
+      ) : null}
+      {run.status === "failed" ? null : run.status === "preparing" || run.status === "making work items" ? (
+        <SectionMessage appearance="information" title={run.status === "preparing" ? "Polly is writing the six tasks" : "Polly is making the Jira work items"}>
           <Inline space="space.100" alignBlock="center">
             <Spinner label="Writing the tasks" />
-            <Text>This takes about half a minute. The page refreshes itself.</Text>
+            <Text>This takes about half a minute. Keep this page open: it does the work and refreshes itself.</Text>
           </Inline>
         </SectionMessage>
       ) : r ? (

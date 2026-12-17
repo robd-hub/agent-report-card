@@ -2,7 +2,7 @@
 import ResolverModule from "@forge/resolver";
 // @forge/resolver is CommonJS: depending on the bundler, the default import is the class or the whole module.
 const Resolver = ResolverModule.default ?? ResolverModule;
-import { startRun, submitAnswer, onComment, work, setWatch, weeklyRetests } from "./lib/engine.js";
+import { startRun, submitAnswer, onComment, work, setWatch, weeklyRetests, runJobs, runAllJobs } from "./lib/engine.js";
 import { getRun, listRuns, getSettings, saveSettings, issueLink, listAgents, getAgent, agentKey } from "./lib/store.js";
 import { trend } from "./lib/watch.js";
 import { getComment, listProjects, listSpaces } from "./lib/atlassian.js";
@@ -14,6 +14,8 @@ import { PRACTICE_NAME } from "./lib/practice.js";
 
 /** The check-answer action calls the third judge only if the first two answered within this time. */
 export const THIRD_JUDGE_BEFORE_MS = 12000;
+/** A page call only starts a new job within this time, so it ends inside Forge's 25-second limit. */
+export const ADVANCE_START_WITHIN_MS = 5000;
 const errorText = (e) => String(e?.message ?? e).slice(0, 300);
 
 /** What the UI and Rovo see of a run: no hidden criteria for tasks still waiting for an answer. */
@@ -59,6 +61,15 @@ ui.define("overview", async () => {
   return { runs: runs.map((r) => publicRun(r)), settings, projects, spaces, serv: servEnabled(), practiceName: PRACTICE_NAME };
 });
 ui.define("getRun", async ({ payload }) => publicRun(await getRun(payload.id)));
+// The open run page calls this every few seconds: it does the run's next waiting jobs, then returns the run.
+ui.define("advance", async ({ payload }) => {
+  try {
+    await runJobs(payload.id, { startWithinMs: ADVANCE_START_WITHIN_MS });
+  } catch (e) {
+    console.log(`advance failed: ${errorText(e)}`);
+  }
+  return publicRun(await getRun(payload.id));
+});
 ui.define("startRun", async ({ payload, context }) => {
   try {
     return { run: publicRun(await startRun({ ...payload, accountId: context.accountId })) };
@@ -174,7 +185,11 @@ export async function actionRecordAnswer(payload) {
 
 export async function actionReportCard(payload) {
   try {
-    const run = await findRun(payload.testId ?? payload.agentName);
+    let run = await findRun(payload.testId ?? payload.agentName);
+    if (run.status !== "graded") {
+      await runJobs(run.id, { startWithinMs: 3000, maxJobs: 2 }).catch((e) => console.log(`report-card jobs: ${errorText(e)}`));
+      run = (await getRun(run.id)) ?? run;
+    }
     return {
       summary: reportSummary(run),
       grade: run.result?.letter ?? null,
@@ -184,7 +199,7 @@ export async function actionReportCard(payload) {
         ? `${run.result.knownAnswers.matched} of ${run.result.knownAnswers.asked} answers matched the company's own Confluence pages`
         : null,
       reportUrl: run.reportUrl ?? null,
-      status: run.status === "preparing" ? "Polly is still writing the tasks. Ask again in half a minute." : run.status,
+      status: run.status === "preparing" || run.status === "making work items" ? "Polly is still writing the tasks. Ask again in half a minute." : run.status,
       tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], task: t.prompt, knownAnswerFrom: t.source?.title ?? null, score: t.score, status: t.status, judgesSaid: t.note ?? null, workItem: t.issueKey ?? null })),
     };
   } catch (e) {
@@ -255,12 +270,19 @@ export async function actionWatchAgent(payload) {
 }
 
 // ---------- Scheduled trigger: weekly retests of watched agents ----------
+/** Every 5 minutes: start any weekly retests that are due, then do waiting jobs for every run. */
 export async function weeklyTrigger() {
   try {
     const started = await weeklyRetests();
-    console.log(`Weekly retests started: ${started.length}`);
+    if (started.length) console.log(`Weekly retests started: ${started.length}`);
   } catch (e) {
     console.log(`Weekly retests failed: ${errorText(e)}`);
+  }
+  try {
+    const done = await runAllJobs();
+    if (done) console.log(`Timer did ${done} waiting jobs`);
+  } catch (e) {
+    console.log(`Timer jobs failed: ${errorText(e)}`);
   }
 }
 
@@ -284,7 +306,9 @@ export async function commentTrigger(event) {
     if (!issueKey || !commentId) return;
     let body = event.comment.body;
     if (!body) body = (await getComment(issueKey, commentId))?.body;
-    await onComment(issueKey, adfToText(body));
+    const res = await onComment(issueKey, adfToText(body));
+    // Grade it now if there's time; otherwise the page or the 5-minute timer will.
+    if (res?.queued && res.runId) await runJobs(res.runId, { startWithinMs: 3000, maxJobs: 2 });
   } catch (e) {
     console.log(`Comment trigger failed: ${errorText(e)}`);
   }
@@ -293,7 +317,7 @@ export async function commentTrigger(event) {
 // ---------- Queue worker ----------
 const worker = new Resolver();
 worker.define("job", async ({ payload }) => {
-  await work(payload);
+  await work(payload); // "kick": do the run's waiting jobs
 });
 export const jobWorker = worker.getDefinitions();
 
