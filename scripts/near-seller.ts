@@ -265,6 +265,8 @@ export function gradeTestRun(id: string, ref: string, req: GradeRequest): { text
     ...process.env,
     GRADE_TEST_RUN: "1",
     HIDDEN_TASKS: "0",
+    // Test runs stay one answer per task, so a NEAR check costs the same as before.
+    GRADE_REPEATS: "1",
     ISSUE_NUMBER: "0",
     ISSUE_BODY: asIssueBody(req).replace("Paid through Virtuals ACP escrow", "Free test run on NEAR AI Agent Market"),
     ISSUE_AUTHOR: "",

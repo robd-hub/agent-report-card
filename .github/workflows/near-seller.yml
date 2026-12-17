@@ -42,6 +42,16 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # Hidden tasks (src/lib/taskBank.ts), as in auto-grade.yml: paid NEAR grades get the same
+      # unseen honesty prompts as any other paid grade. Free test runs never use the bank.
+      - name: Check out the hidden task bank
+        if: vars.HIDDEN_TASKS == '1'
+        uses: actions/checkout@v4
+        with:
+          repository: robd-hub/polly-task-bank
+          token: ${{ secrets.TASK_BANK_TOKEN }}
+          path: .task-bank
+
       - id: sell
         name: Handle assignments and grade one
         run: npx tsx scripts/near-seller.ts
@@ -49,6 +59,33 @@ jobs:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
           OPENSERV_USER_API_KEY: ${{ secrets.OPENSERV_USER_API_KEY }}
+          # The same grading settings as auto-grade.yml, so a grade bought on NEAR is the same test.
+          # Free test runs override HIDDEN_TASKS and GRADE_REPEATS (scripts/near-seller.ts gradeTestRun).
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
+          MCP_SERVER_KEYS: ${{ secrets.MCP_SERVER_KEYS }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
+          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
+
+      # Bank tasks are retired the moment they are drawn, so this runs even when grading failed.
+      - name: Retire the hidden tasks used
+        if: always() && vars.HIDDEN_TASKS == '1'
+        working-directory: .task-bank
+        env:
+          JOB: ${{ steps.sell.outputs.job }}
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add used.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No bank tasks used."
+          else
+            git commit -m "Used in NEAR job ${JOB:-grade}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
 
       - id: save
         name: Save results
