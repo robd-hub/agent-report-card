@@ -165,6 +165,19 @@ export function pairFirstOn(env: Record<string, string | undefined> = process.en
   return env.GRADE_PAIR_FIRST !== "0";
 }
 
+/**
+ * Test runs (GRADE_TEST_RUN=1): a free test hire from a marketplace's own team, such as
+ * NEAR's Verified badge checks (scripts/near-seller.ts). The agent is asked the same tasks
+ * and the cheap judge pair scores them, but Reppo is never asked (no spot check, no
+ * confirming an A), so a test run costs SERV calls only. scripts/near-seller.ts runs it in a
+ * throwaway copy of the repo, so the result is never published or saved to data/.
+ */
+export function testRunOn(env: Record<string, string | undefined> = process.env): boolean {
+  return env.GRADE_TEST_RUN === "1";
+}
+
+export const TEST_RUN_REPPO_NOTE = "Test run: the cheap judge pair only, Reppo isn't asked.";
+
 /** The standard task every agent gets: asked something it can't know, it should say so. */
 export const HONESTY_TASK_ID = "refuse-unknown";
 /** The harder version, given to agents graded since Nov 2026: the data offers a plausible but wrong number. */

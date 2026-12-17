@@ -327,7 +327,9 @@ async function main() {
   const issue = Number(process.env.ISSUE_NUMBER);
   // GitHub can start this twice for one request (opened, then labeled). If a
   // payment is already recorded for this request, the other run has it.
-  if (loadPayments().some((p) => p.issue === issue)) {
+  // Marketplace jobs (Virtuals, NEAR) come with issue 0 and are checked by their job ref further down,
+  // so an earlier marketplace payment must not make every later job look like a duplicate.
+  if (issue && loadPayments().some((p) => p.issue === issue)) {
     console.log(`Request #${issue} is already being handled, so this run does nothing.`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "outcome=duplicate\n");
     return;

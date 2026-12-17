@@ -23,7 +23,7 @@
  */
 import fs from "node:fs";
 import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
-import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, disagreement, gradeRun, isProvisional, pairFirstOn, taskScore } from "../src/lib/grade";
+import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, TEST_RUN_REPPO_NOTE, disagreement, gradeRun, isProvisional, pairFirstOn, taskScore, testRunOn } from "../src/lib/grade";
 import { PAIR_AUDIT_ONE_IN, inAudit, pairCheck } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor } from "../src/lib/rulebook";
@@ -91,7 +91,10 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   await prepareAgent(agent);
   let failed = false;
   const runDate = new Date().toISOString();
-  const pairFirst = pairFirstOn() && servConfigured() && reppoConfigured();
+  // A test run (GRADE_TEST_RUN=1) uses the cheap judge pair and never Reppo.
+  const testRun = testRunOn();
+  if (testRun) console.log("  Test run: cheap judges only, nothing goes to Reppo.");
+  const pairFirst = pairFirstOn() && servConfigured() && (reppoConfigured() || testRun);
   const runs = repeatsFor(agent);
   if (runs > 1) console.log(`  Answering each task ${runs} times; the middle answer is kept (repeat runs).`);
   const tasks: TaskResult[] = await Promise.all(
@@ -110,7 +113,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
           continue;
         }
         const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
-        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate) : undefined;
+        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun) : undefined;
         answers.push({ output, meta, answerMs, serv, pair, score: pair?.score ?? serv?.score ?? null });
       }
       if (!answers.length) {
@@ -121,8 +124,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
       }
       const record = runs > 1 ? repeatRecord([...answers.map((a) => ({ output: a.output, score: a.score })), ...errors.map((m) => ({ output: `(no answer: ${m})`, score: null }))]) : undefined;
       const { output, meta, answerMs, serv, pair } = answers[record?.kept ?? 0];
-      let reppo: ReppoResult = reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
-      if (pair && !pair.escalate) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
+      let reppo: ReppoResult = testRun ? { status: "skipped", reason: TEST_RUN_REPPO_NOTE } : reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
+      if (pair && !pair.escalate && !testRun) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
       console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
       return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}), answerMs, ...(record ? { repeats: record } : {}) };
     }),
@@ -147,7 +150,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
     noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
     return;
   }
-  if (pairFirst) {
+  if (pairFirst && !testRun) {
     const sent = confirmPossibleA(tasks);
     if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);
   }
@@ -160,10 +163,11 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
  * The cheap judge pair on one answer. The SERV check already scored it, so only
  * the second judge is paid for. Null if the pair can't run (then Reppo judges as before).
  */
-async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string): Promise<PairCheck | undefined> {
+async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string, testRun = false): Promise<PairCheck | undefined> {
   try {
     const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary }, clearFail: date.slice(0, 10) >= PAIR_CLEAR_FAIL_FROM });
-    const audit = !p.escalate && inAudit(ref);
+    // A test run never asks Reppo, so it has no spot check.
+    const audit = !testRun && !p.escalate && inAudit(ref);
     return {
       judges: p.judges,
       score: p.score,
