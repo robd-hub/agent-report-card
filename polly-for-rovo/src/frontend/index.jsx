@@ -317,13 +317,30 @@ function App() {
   const [data, setData] = useState(null);
   const [agents, setAgents] = useState([]);
   const [openId, setOpenId] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const load = async () => {
-    const [d, a] = await Promise.all([invoke("overview"), invoke("agents")]);
-    setData(d);
-    setAgents(a ?? []);
+    try {
+      setData(await invoke("overview"));
+      setLoadError(null);
+    } catch (e) {
+      setLoadError(String(e?.message ?? e));
+    }
+    try {
+      setAgents((await invoke("agents")) ?? []);
+    } catch {
+      setAgents([]);
+    }
   };
   useEffect(() => { load(); }, []);
 
+  if (loadError && !data) {
+    return (
+      <SectionMessage appearance="error" title="Polly couldn't load">
+        <Text>{loadError}</Text>
+        <Button onClick={load}>Try again</Button>
+      </SectionMessage>
+    );
+  }
   if (!data) return <Spinner label="Loading Polly" />;
   if (openId) return <RunDetail id={openId} onOpen={(id) => setOpenId(id)} onBack={() => { setOpenId(null); load(); }} />;
 

@@ -131,3 +131,6 @@ jobs:
           forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product confluence \
             || echo "::warning::Couldn't connect Confluence. Report cards will show in Jira only."
           forge install list --non-interactive || true
+      - name: Recent app logs (for debugging the demo site)
+        if: always() && steps.secrets.outputs.ready == 'yes'
+        run: forge logs --non-interactive -e "$FORGE_ENV" --since 3h -n 200 || true

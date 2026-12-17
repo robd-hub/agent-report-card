@@ -31,20 +31,29 @@ function publicRun(run, { withCriteria = true } = {}) {
 
 // ---------- UI (Jira global page and work item panel) ----------
 const ui = new Resolver();
+/** Resolves to `fallback` if `promise` takes longer than `ms` (the UI call has about 25 seconds in all). */
+function within(ms, promise, fallback, what) {
+  return Promise.race([
+    promise.catch((e) => {
+      console.log(`Couldn't ${what}: ${errorText(e)}`);
+      return fallback;
+    }),
+    new Promise((resolve) => setTimeout(() => {
+      console.log(`Gave up waiting to ${what} after ${ms} ms`);
+      resolve(fallback);
+    }, ms)),
+  ]);
+}
+
 ui.define("overview", async () => {
-  const [runs, settings] = await Promise.all([listRuns(20), getSettings()]);
-  let projects = [];
-  try {
-    projects = await listProjects();
-  } catch (e) {
-    console.log(`Couldn't list projects: ${errorText(e)}`);
-  }
-  let spaces = [];
-  try {
-    spaces = await listSpaces();
-  } catch (e) {
-    console.log(`Couldn't list spaces: ${errorText(e)}`);
-  }
+  console.log("overview: start");
+  const [runs, settings, projects, spaces] = await Promise.all([
+    within(8000, listRuns(20), [], "read the tests"),
+    within(5000, getSettings(), { projectKey: "", spaceKey: "" }, "read the settings"),
+    within(8000, listProjects(), [], "list projects"),
+    within(8000, listSpaces(), [], "list spaces"),
+  ]);
+  console.log(`overview: ${runs.length} runs, ${projects.length} projects, ${spaces.length} spaces`);
   return { runs: runs.map((r) => publicRun(r)), settings, projects, spaces, serv: servEnabled(), practiceName: PRACTICE_NAME };
 });
 ui.define("getRun", async ({ payload }) => publicRun(await getRun(payload.id)));
