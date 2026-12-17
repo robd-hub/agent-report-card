@@ -53,7 +53,7 @@ The GitHub workflow `.github/workflows/polly-for-rovo.yml` runs the tests on eve
 ## Files
 
 - `manifest.yml`: modules, scopes and egress (only `inference-api.openserv.ai`).
-- `src/lib/knowledge.js`: known-answer tasks from Confluence pages (pure, tested).
+- `src/lib/knowledge.js`: known-answer tasks from Confluence pages, and the background pages every other task is judged against, so true company facts are never marked invented (pure, tested).
 - `src/lib/watch.js`: grade history, drops and weekly retests (pure, tested).
 - `src/lib/rules.js`: tasks, pools, scoring rules, judge combination and letters (pure, tested).
 - `src/lib/engine.js`: start a run, take answers, grade, publish.

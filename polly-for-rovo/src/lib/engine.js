@@ -10,7 +10,7 @@ import { judgeA, judgeB, judgeThird, writeTasks, practiceAnswer, servEnabled } f
 import { getRun, saveRun, addToIndex, linkIssue, issueLink, getSettings, takeDailySlot, agentKey, getAgent, saveAgent, listAgents, MAX_HISTORY, addJob, nextJob, dropJob, runsWithJobs, takeLock } from "./store.js";
 import { createTaskIssues, addComment, publishPage, siteUrl, readSpacePages, createAlertIssue } from "./atlassian.js";
 import { historyEntry, findDrop, retestTasks, isDue } from "./watch.js";
-import { attachSources, choosePages, MAX_PAGES_READ } from "./knowledge.js";
+import { attachSources, choosePages, referencePages, MAX_PAGES_READ, PAGES_FOR_WRITER, REFERENCE_PAGES } from "./knowledge.js";
 import { PRACTICE_NAME, PRACTICE_DOES, PRACTICE_PROMPT, PRACTICE_HANDBOOK } from "./practice.js";
 
 export const QUEUE_KEY = "polly-jobs";
@@ -152,8 +152,9 @@ async function setupRun(run) {
   let pages = [];
   if (run.knowledgeSpace) {
     try {
-      pages = choosePages(await readSpacePages(run.knowledgeSpace, MAX_PAGES_READ), run.id);
-      run.knowledge = { space: run.knowledgeSpace, pagesRead: pages.map((p) => ({ title: p.title, url: p.url })) };
+      const read = choosePages(await readSpacePages(run.knowledgeSpace, MAX_PAGES_READ), run.id, REFERENCE_PAGES);
+      pages = read.slice(0, PAGES_FOR_WRITER);
+      run.knowledge = { space: run.knowledgeSpace, pagesRead: pages.map((p) => ({ title: p.title, url: p.url })), reference: referencePages(read) };
       if (!pages.length) run.knowledge.note = `No page in ${run.knowledgeSpace} had enough text to ask about, so the tasks come from what the agent does.`;
     } catch (e) {
       run.knowledge = { space: run.knowledgeSpace, pagesRead: [], note: `Couldn't read ${run.knowledgeSpace}: ${String(e?.message ?? e).slice(0, 200)}` };
@@ -161,7 +162,7 @@ async function setupRun(run) {
   }
   if (run.practice && !run.knowledgeSpace) {
     pages = [PRACTICE_HANDBOOK];
-    run.knowledge = { space: null, pagesRead: [{ title: PRACTICE_HANDBOOK.title, url: null }] };
+    run.knowledge = { space: null, pagesRead: [{ title: PRACTICE_HANDBOOK.title, url: null }], reference: referencePages(pages) };
   }
   run.writer = "Claude (Forge LLMs)";
   try {
@@ -273,7 +274,7 @@ async function gradeAnswer(run, n, text, source) {
   run.status = "grading";
   await saveRun(run);
 
-  const [a, b] = await Promise.all([judgeA(t, t.answer), judgeB(t, t.answer)]);
+  const [a, b] = await Promise.all([judgeA(t, t.answer, run.knowledge?.reference), judgeB(t, t.answer, run.knowledge?.reference)]);
   const combined = combineJudges(a, b);
   if (combined.needsThird) {
     const latest = (await getRun(run.id)) ?? run;
@@ -294,7 +295,7 @@ async function thirdJudge(run, n) {
   const t = run.tasks.find((x) => x.n === Number(n));
   if (!t?.judges || t.score != null) return;
   const { a, b } = t.judges;
-  const third = await judgeThird(t, t.answer);
+  const third = await judgeThird(t, t.answer, run.knowledge?.reference);
   await finishTask(run.id, t, a, b, third, combineJudges(a, b, third));
 }
 

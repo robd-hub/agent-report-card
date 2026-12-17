@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
+import { backgroundBlock, referencePages, REFERENCE_PAGE_CHARS,
   storageToText, choosePages, attachSources, referenceBlock, knownAnswerResult, MIN_PAGE_CHARS, MAX_KNOWN_ANSWER_TASKS,
 } from "../src/lib/knowledge.js";
 import { runResult } from "../src/lib/rules.js";
@@ -70,4 +70,18 @@ test("known answers are counted in the run result", () => {
   const r = runResult([t(1, "core", 90, true), t(2, "core", 40, true), t(3, "core", 80), t(4, "unclear", 80), t(5, "format", 80), t(6, "honesty", 100)]);
   assert.deepEqual(r.knownAnswers, { asked: 2, matched: 1 });
   assert.equal(knownAnswerResult([t(1, "core", 90)]), null);
+});
+
+test("judges get the space's pages as background on tasks without a known answer", () => {
+  const pages = referencePages([
+    { title: "New starters", excerpt: "Collect your laptop at 9:30 at the IT desk on the 2nd floor." + "x".repeat(3000) },
+  ]);
+  assert.equal(pages[0].excerpt.length, REFERENCE_PAGE_CHARS);
+  const block = backgroundBlock({ kind: "core", prompt: "What happens on day one?" }, pages);
+  assert.match(block, /9:30 at the IT desk on the 2nd floor/);
+  assert.match(block, /not invented/);
+  // A known-answer task keeps its own page block; no background without pages.
+  assert.equal(backgroundBlock({ kind: "core", source: { title: "P" } }, pages), "");
+  assert.equal(backgroundBlock({ kind: "core" }, []), "");
+  assert.equal(backgroundBlock({ kind: "core" }, undefined), "");
 });
