@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "ref": "near-bcc1eb65-14d1-4b07-bbc1-78000f458860",
+    "assignmentId": "bcc1eb65-14d1-4b07-bbc1-78000f458860",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "microsoft-learn-mcp",
+    "updated": "2026-12-17T04:53:41.873Z"
+  }
+]
