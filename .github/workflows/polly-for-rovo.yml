@@ -125,9 +125,9 @@ jobs:
             # Free 90-day demo site with Rovo, Jira and Confluence. Already provisioned is fine.
             forge site provision --non-interactive || echo "Demo site already there (or see the message above)."
           fi
-          forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product jira \
-            || forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product jira --upgrade
+          # Upgrade first (picks up new scopes and modules); install if it isn't there yet.
+          forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product jira --upgrade \
+            || forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product jira
           forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product confluence \
-            || forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product confluence --upgrade \
             || echo "::warning::Couldn't connect Confluence. Report cards will show in Jira only."
           forge install list --non-interactive || true
