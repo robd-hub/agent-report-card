@@ -111,7 +111,7 @@ jobs:
           fi
       - name: Give the app its SERV key (second judge)
         if: steps.secrets.outputs.ready == 'yes' && env.SERV_API_KEY != ''
-        run: forge variables set --non-interactive --encrypt -e "$FORGE_ENV" SERV_API_KEY "$SERV_API_KEY"
+        run: printf '%s' "$SERV_API_KEY" | forge variables set --non-interactive --encrypt --read-secret-value -e "$FORGE_ENV" SERV_API_KEY
       - name: Deploy
         if: steps.secrets.outputs.ready == 'yes'
         run: forge deploy --non-interactive -e "$FORGE_ENV"
