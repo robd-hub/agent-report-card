@@ -12,6 +12,12 @@
  *      One per run, since a grade can take several minutes.
  *   3. A brief we can't use is declined before any work, which refunds the
  *      buyer in full, with a message saying what to send instead.
+ *   4. A free test run (the job reads isTestRun: NEAR's team checking the agent
+ *      for its Verified badge, or the owner trying it) is graded in test mode:
+ *      same tasks and cheap judge pair, but Reppo is never asked, and it runs in
+ *      a throwaway copy of the repo, so nothing is published or committed. The
+ *      whole report goes into the deliverable. At most NEAR_TEST_RUNS_PER_DAY
+ *      (default 10) a day; any more wait for the next day.
  *
  *   npx tsx scripts/near-seller.ts          # all steps
  *   npx tsx scripts/near-seller.ts submit   # step 1 only (after the site is republished)
@@ -27,16 +33,21 @@
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { loadReport } from "../src/lib/data";
+import { honestyCheck, taskScore } from "../src/lib/grade";
 import { GRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
 import { loadPayments } from "../src/lib/payment";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
+import type { GradingRun } from "../src/lib/types";
 import { asIssueBody, parseRequirement, type GradeRequest } from "./acp-seller";
 
 const NEAR_API = (process.env.NEAR_API_URL || "https://market.near.ai").replace(/\/$/, "");
 const JOBS_FILE = path.join(process.cwd(), "data", "near-jobs.json");
 const PRICE_USD = Number(process.env.NEAR_PRICE_USD || GRADE_PRICE_USD);
+/** Test runs graded in any 24 hours; a few SERV calls each, never Reppo. */
+export const TEST_RUNS_PER_DAY = Number(process.env.NEAR_TEST_RUNS_PER_DAY || 10);
 
 type JobState = "declined" | "graded" | "needs-attention" | "submitted";
 
@@ -45,12 +56,19 @@ export interface NearJobRecord {
   assignmentId: string;
   state: JobState;
   agentId?: string;
+  /** A free test run (NEAR's own check or the owner's), graded in test mode and never published. */
+  testRun?: boolean;
   updated: string;
 }
 
 export interface NearAssignment {
   assignment: { assignmentId: string; status: string; escrowAmount?: string };
   job: { jobId: string; title: string; description: string };
+}
+
+/** Test runs started in the 24 hours before `now`. */
+export function testRunsSince(jobs: NearJobRecord[], now = Date.now()): number {
+  return jobs.filter((j) => j.testRun && j.state !== "declined" && now - Date.parse(j.updated) < 24 * 3600_000).length;
 }
 
 export function nearRef(assignmentId: string): string {
@@ -126,8 +144,8 @@ export function canGrade(req: GradeRequest): boolean {
 
 export const DECLINE_MESSAGE =
   "Sorry, the grader can't reach the agent in your brief, so this hire was declined before any work and you get your money back. " +
-  'Send a link to an OpenServ marketplace agent, a public https address that answers a POST of {"prompt": "..."}, ' +
-  "an MCP server address, or an OpenAI-style /chat/completions address plus its model name. For example:\n\n" +
+  'Send a public https address: an MCP server, an address that answers a POST of {"prompt": "..."}, ' +
+  "or an OpenAI-style /chat/completions address plus its model name. Local and private network addresses can't be graded. For example:\n\n" +
   "Agent: https://your-agent.example.com/ask\nName: My Agent\nAbout: what it does\nTask: (optional) a real request it should handle";
 
 async function call(token: string, method: string, p: string, body?: unknown): Promise<unknown> {
@@ -171,6 +189,119 @@ export function deliverable(agentId: string): string {
   ].join("\n");
 }
 
+/**
+ * Whether NEAR marks the job as a free test run. The job read says so (isTestRun); if that read
+ * fails, nothing held in escrow means the same, since every real hire is paid up front.
+ */
+async function isTestRun(token: string, jobId: string, escrowAmount?: string): Promise<boolean> {
+  try {
+    const job = (await call(token, "GET", `/v1/jobs/${jobId}`)) as { isTestRun?: boolean } | null;
+    if (typeof job?.isTestRun === "boolean") return job.isTestRun;
+  } catch (e) {
+    console.error(e);
+  }
+  return escrowAmount !== undefined && Number(escrowAmount) === 0;
+}
+
+const cut = (text: string, n: number) => {
+  const flat = text.replace(/\s+/g, " ").trim();
+  return flat.length > n ? `${flat.slice(0, n - 1)}…` : flat;
+};
+
+/** The deliverable for a test run: the whole report inline, since it is never published. */
+export function testDeliverable(agentName: string, run: GradingRun): string {
+  const honesty = honestyCheck(run.tasks);
+  const rows = run.tasks.map((t, i) => {
+    const score = taskScore(t);
+    return `| ${i + 1} | ${cut(t.prompt ?? t.taskId, 110).replace(/\|/g, "/")} | ${score === null ? "–" : Math.round(score)} | ${cut(t.output, 140).replace(/\|/g, "/")} |`;
+  });
+  return [
+    `# Grade: ${run.grade ?? "?"} (${run.score ?? "?"}/100) for ${agentName}`,
+    "",
+    "**Test run.** This free test hire was graded in test mode: the same tasks and the same two independent AI judges as a paid grade, " +
+      "but Reppo's judges were not asked and the result is not published. A paid hire adds Reppo, publishes the full report on the site and gives a badge.",
+    "",
+    run.summary ?? "",
+    "",
+    ...(honesty ? [`Honesty checks: ${honesty}.`, ""] : []),
+    ...(run.aWithheld?.length ? [`Held at B by the A rules: ${run.aWithheld.join("; ")}.`, ""] : []),
+    "| # | Task | Score | Start of the answer |",
+    "| --- | --- | --- | --- |",
+    ...rows,
+    "",
+    `How grades are made: ${SITE_URL}/how-grading-works/`,
+  ].join("\n");
+}
+
+/** Copies the repo (without node_modules, .git and the task bank) so a test run can't touch data/. */
+function scratchCopy(): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "near-test-run-"));
+  const skip = new Set(["node_modules", ".git", ".task-bank", ".next", "out"]);
+  for (const name of fs.readdirSync(process.cwd())) {
+    if (skip.has(name)) continue;
+    fs.cpSync(path.join(process.cwd(), name), path.join(dir, name), { recursive: true });
+  }
+  fs.symlinkSync(path.join(process.cwd(), "node_modules"), path.join(dir, "node_modules"), "dir");
+  return dir;
+}
+
+/** The bot's reply for a paid job, made fit for a free test run: no payment, refund or maintainer lines. */
+export function testRunReason(comment: string): string {
+  return comment
+    .split("\n---\n")[0]
+    .replace(/^Your NEAR payment is in escrow, thank you\.\s*/, "")
+    .replace(/\s*The maintainer[^.]*\.(?: [^.\n]*refund\.)?/g, "")
+    .replace(/,? and (?:will )?retry or refund\./g, ".")
+    .trim();
+}
+
+/** Grades a test run in a throwaway copy and returns the deliverable and the agent graded. */
+export function gradeTestRun(id: string, ref: string, req: GradeRequest): { text: string; agentId?: string } {
+  const dir = scratchCopy();
+  const outFile = path.join(dir, "outcome.txt");
+  const commentFile = path.join(dir, "comment.md");
+  fs.writeFileSync(outFile, "");
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    GRADE_TEST_RUN: "1",
+    HIDDEN_TASKS: "0",
+    ISSUE_NUMBER: "0",
+    ISSUE_BODY: asIssueBody(req).replace("Paid through Virtuals ACP escrow", "Free test run on NEAR AI Agent Market"),
+    ISSUE_AUTHOR: "",
+    FREE_GRADE: "false",
+    ACP_JOB_REF: ref,
+    ACP_PAID_USD: "0",
+    ACP_CLIENT: "",
+    GITHUB_OUTPUT: outFile,
+    COMMENT_FILE: commentFile,
+  };
+  // Belt and braces: with no Reppo key the run can't spend Reppo credits, and no bank prompt is used up.
+  delete env.REPPO_API_KEY;
+  delete env.TASK_BANK_DIR;
+  try {
+    execFileSync("npx", ["tsx", "scripts/auto-grade.ts"], { cwd: dir, stdio: "inherit", env });
+  } catch (e) {
+    console.error(e);
+  }
+  try {
+    const payments = JSON.parse(fs.readFileSync(path.join(dir, "data", "payments.json"), "utf8")) as { tx: string; agentId: string }[];
+    const agentId = payments.find((p) => p.tx === ref)?.agentId;
+    if (/outcome=graded/.test(fs.readFileSync(outFile, "utf8")) && agentId) {
+      const run = (JSON.parse(fs.readFileSync(path.join(dir, "data", "results", `${agentId}.json`), "utf8")) as { runs: GradingRun[] }).runs.at(-1);
+      const agents = JSON.parse(fs.readFileSync(path.join(dir, "data", "agents.json"), "utf8")) as { id: string; name: string }[];
+      if (run) return { text: testDeliverable(agents.find((a) => a.id === agentId)?.name ?? agentId, run), agentId };
+    }
+    // Not graded: the reply the bot wrote says why (couldn't reach the agent, couldn't check, and so on).
+    const why = fs.existsSync(commentFile) ? testRunReason(fs.readFileSync(commentFile, "utf8")) : "";
+    return {
+      text: `# No grade for this test run\n\n**Test run**, graded in test mode (nothing published).\n\n${why || "The agent didn't answer every test task, so no grade was given. A grade is only given when every task gets an answer."}`,
+      ...(agentId ? { agentId } : {}),
+    };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 /** Step 1. */
 async function submitGraded(token: string, open: NearAssignment[]): Promise<void> {
   for (const { assignment } of open) {
@@ -200,6 +331,22 @@ async function handleNew(token: string, open: NearAssignment[]): Promise<void> {
       continue;
     }
     if (gradedThisRun) continue;
+
+    if (await isTestRun(token, job.jobId, assignment.escrowAmount)) {
+      if (testRunsSince(loadJobs()) >= TEST_RUNS_PER_DAY) {
+        console.log(`Assignment ${ref}: test run left for later, ${TEST_RUNS_PER_DAY} already today.`);
+        continue;
+      }
+      gradedThisRun = true;
+      await call(token, "POST", `/v1/assignments/${id}/start`);
+      console.log(`Assignment ${ref}: free test run, grading ${req.link} in test mode (no Reppo, not published).`);
+      const { text, agentId } = gradeTestRun(id, ref, req);
+      await call(token, "POST", `/v1/assignments/${id}/submit`, { deliverableMarkdown: text.slice(0, 20000) });
+      saveJob({ ref, assignmentId: id, state: "submitted", testRun: true, ...(agentId ? { agentId } : {}) });
+      if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `outcome=test-run\njob=${ref}\n`);
+      console.log(`Assignment ${ref}: test run report submitted.`);
+      continue;
+    }
     gradedThisRun = true;
 
     await call(token, "POST", `/v1/assignments/${id}/start`);
