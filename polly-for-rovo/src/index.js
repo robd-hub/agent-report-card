@@ -63,6 +63,7 @@ ui.define("startRun", async ({ payload, context }) => {
   try {
     return { run: publicRun(await startRun({ ...payload, accountId: context.accountId })) };
   } catch (e) {
+    console.log(`startRun failed: ${e?.stack ?? e}`);
     return { error: errorText(e) };
   }
 });

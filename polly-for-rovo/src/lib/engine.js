@@ -17,8 +17,22 @@ const queue = new Queue({ key: QUEUE_KEY });
 /** Marks Polly's own Jira comments so they're never taken for an agent's answer. */
 export const POLLY_MARK = "🦜 Polly";
 
-function push(body) {
-  return queue.push({ body, concurrency: { key: `run-${body.runId}`, limit: 1 } });
+let concurrencyWorks = true;
+/**
+ * Queues one job. Asks for one job at a time per run; if the queue refuses that option
+ * (it answered 400 on the demo site), pushes without it. gradeAnswer re-reads the run
+ * before saving, so answers graded side by side still don't overwrite each other.
+ */
+async function push(body) {
+  if (concurrencyWorks) {
+    try {
+      return await queue.push({ body, concurrency: { key: `run-${body.runId}`, limit: 1 } });
+    } catch (e) {
+      concurrencyWorks = false;
+      console.log(`Queue refused the one-at-a-time option, pushing without it: ${e?.message}`);
+    }
+  }
+  return queue.push({ body });
 }
 
 /**
@@ -179,7 +193,9 @@ async function practiceRun(run) {
         console.log(`Couldn't post the practice answer: ${e?.message}`);
       }
     }
-    await push({ type: "answer", runId: run.id, n: t.n, text: text || "(The practice agent gave no answer.)", source: "practice agent" });
+    // Graded here, one after another, so the practice run never depends on the queue's ordering.
+    const fresh = (await getRun(run.id)) ?? run;
+    await gradeAnswer(fresh, t.n, text || "(The practice agent gave no answer.)", "practice agent");
   }
 }
 
@@ -207,6 +223,14 @@ async function gradeAnswer(run, n, text, source) {
   t.note = [a, b, third].filter((j) => j?.summary).map((j) => j.summary)[0] ?? "";
   t.status = t.score == null ? "judges failed" : "graded";
   t.gradedAt = new Date().toISOString();
+
+  // Another answer may have been saved while the judges worked: take the latest copy, put this task in it.
+  const latest = await getRun(run.id);
+  if (latest) {
+    const i = latest.tasks.findIndex((x) => x.n === t.n);
+    if (i >= 0) latest.tasks[i] = t;
+    run = latest;
+  }
 
   if (t.issueKey && t.score != null) {
     try {
