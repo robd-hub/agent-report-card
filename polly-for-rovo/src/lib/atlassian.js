@@ -3,6 +3,7 @@ import apiModule, { route } from "@forge/api";
 // @forge/api is CommonJS: depending on the bundler, the default import is the API or the whole module.
 const api = apiModule.default ?? apiModule;
 import { adfDoc } from "./adf.js";
+import { pickSpaces } from "./rules.js";
 
 async function jira(path, init) {
   const res = await api.asApp().requestJira(path, { headers: { Accept: "application/json", "Content-Type": "application/json" }, ...init });
@@ -94,10 +95,10 @@ async function spaceId(spaceKey) {
   return s.id;
 }
 
-/** Global spaces, for the "Confluence space the agent relies on" picker. */
+/** Shared spaces, for the "Confluence space the agent relies on" picker. */
 export async function listSpaces() {
-  const body = await confluence(route`/wiki/api/v2/spaces?type=global&status=current&limit=50`);
-  return (body?.results ?? []).map((s) => ({ key: s.key, name: s.name }));
+  const body = await confluence(route`/wiki/api/v2/spaces?status=current&limit=100`);
+  return pickSpaces(body?.results);
 }
 
 /** Recent pages of a space with their body, for known-answer tasks. */

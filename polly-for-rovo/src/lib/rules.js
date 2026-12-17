@@ -248,3 +248,15 @@ export function shortNote(text) {
   if (end > NOTE_MAX / 2) return cut.slice(0, end + 1);
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
+
+/**
+ * Spaces for the Confluence picker. New Confluence spaces are type "collaboration" (older ones "global",
+ * plus "knowledge_base"), so keep every shared space and leave out personal ones. Newest first, so a
+ * space just made for the agent sits at the top.
+ */
+export function pickSpaces(results) {
+  return (results ?? [])
+    .filter((s) => s && s.key && s.type !== "personal" && (s.status ?? "current") === "current")
+    .sort((a, b) => String(b.createdAt ?? "").localeCompare(String(a.createdAt ?? "")))
+    .map((s) => ({ key: s.key, name: s.name }));
+}

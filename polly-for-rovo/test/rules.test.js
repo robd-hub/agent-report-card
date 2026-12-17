@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
+import { pickSpaces,
   letterFor, combineJudges, runResult, cleanScore, parseJsonReply, cleanWrittenTasks, assembleTasks,
   fallbackTasks, pickFromPool, HONESTY_POOL, FORMAT_POOL, DISAGREEMENT_GAP,
 } from "../src/lib/rules.js";
@@ -93,4 +93,15 @@ test("judge notes are cut at a full sentence, never mid-word", async () => {
   const words = shortNote("word ".repeat(200));
   assert.ok(words.endsWith("word…"));
   assert.equal(shortNote("  short   note "), "short note");
+});
+
+test("pickSpaces keeps new collaboration spaces, drops personal ones, newest first", () => {
+  const spaces = pickSpaces([
+    { key: "EO", name: "Employee Onboarding", type: "global", status: "current", createdAt: "2024-04-24T00:00:00Z" },
+    { key: "~rob", name: "Rob", type: "personal", status: "current", createdAt: "2026-12-17T16:10:00Z" },
+    { key: "IH", name: "IT Help", type: "collaboration", status: "current", createdAt: "2026-12-17T16:12:00Z" },
+    { key: "OLD", name: "Archived", type: "global", status: "archived", createdAt: "2020-01-01T00:00:00Z" },
+  ]);
+  assert.deepEqual(spaces, [{ key: "IH", name: "IT Help" }, { key: "EO", name: "Employee Onboarding" }]);
+  assert.deepEqual(pickSpaces(undefined), []);
 });
