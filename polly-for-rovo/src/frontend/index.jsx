@@ -284,11 +284,11 @@ function Setup({ data, onSaved }) {
       <Heading as="h3">Let the agent answer by itself (Jira Automation)</Heading>
       <Text>Polly puts each task in its own work item, labelled polly-test. One automation rule hands those to the agent you're testing and posts its answer as a comment, which Polly then grades.</Text>
       <List type="ordered">
-        <ListItem>In the test project, open Project settings, then Automation, then Create rule.</ListItem>
+        <ListItem>In the test space, open Space settings, then Automation, then Create flow (or Create rule).</ListItem>
         <ListItem>Trigger: Work item created. Condition: Labels contains polly-test.</ListItem>
-        <ListItem>Action: Use Rovo agent. Pick the agent you're testing. Prompt: "Answer the request in this work item's description as you normally would."</ListItem>
-        <ListItem>Action: Add comment, with the value {"{{agentResponse}}"}.</ListItem>
-        <ListItem>Turn the rule on, then start a test here.</ListItem>
+        <ListItem>Action: Use agent (not "Use Rovo", which can't see the work item). Pick the agent you're testing from the My agents tab. Prompt: "Answer this staff request as you normally would. Reply with your answer only. Request: {"{{issue.description}}"}". Leave "Let this agent take actions" off.</ListItem>
+        <ListItem>Action: Comment on work item, with the value {"{{agentResponse}}"}.</ListItem>
+        <ListItem>Turn the flow on, then start a test here.</ListItem>
       </List>
       <Text>No automation? Assign or @mention the agent on each work item, or paste its answers on the test page.</Text>
       <Heading as="h3">Judges</Heading>

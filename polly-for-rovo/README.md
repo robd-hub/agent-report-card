@@ -33,7 +33,7 @@ Built on Atlassian Forge for Codegeist 2026.
 
 1. Open the installation link and install into a site with **Jira and Rovo** (a Forge demo site has both, plus Confluence). Connect Confluence too when asked, for the report card pages.
 2. In Jira, open **Apps → Polly Test**, then **Test an agent → Test the practice agent**. The report card is ready in about a minute.
-3. To test a real Rovo agent: in **Set-up guide**, follow the five steps to add the Jira Automation rule (Work item created, label `polly-test` → Use Rovo agent → Add comment `{{agentResponse}}`). Then start a test and pick that project.
+3. To test a real Rovo agent: in **Set-up guide**, follow the five steps to add the Jira Automation rule (Work item created, label `polly-test` → Use agent, with the agent under test and `{{issue.description}}` in the prompt → Comment on work item `{{agentResponse}}`). Then start a test and pick that project.
 4. Or in Rovo chat, pick **Polly** and say "Try Polly on the practice agent".
 
 Each site can start 10 tests a day. Forge LLMs usage is billed to the app's developer, and capped by Atlassian at $1 an hour.
