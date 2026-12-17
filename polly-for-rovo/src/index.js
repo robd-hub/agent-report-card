@@ -1,5 +1,7 @@
 // Entry points named in manifest.yml.
-import Resolver from "@forge/resolver";
+import ResolverModule from "@forge/resolver";
+// @forge/resolver is CommonJS: depending on the bundler, the default import is the class or the whole module.
+const Resolver = ResolverModule.default ?? ResolverModule;
 import { startRun, submitAnswer, onComment, work, setWatch, weeklyRetests } from "./lib/engine.js";
 import { getRun, listRuns, getSettings, saveSettings, issueLink, listAgents, getAgent, agentKey } from "./lib/store.js";
 import { trend } from "./lib/watch.js";

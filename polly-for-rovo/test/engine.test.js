@@ -237,3 +237,13 @@ test("retest with the same tasks, a drop opens a Jira alert, and watched agents 
   assert.equal(again.baselineRunId, first.id);
   assert.equal(again.trigger, "retest");
 });
+
+test("the entry points load and the resolvers are defined (CommonJS default imports)", async () => {
+  const index = await import("../src/index.js");
+  for (const name of ["uiResolver", "jobWorker"]) assert.equal(typeof index[name], "function", name);
+  for (const name of ["actionStartTest", "actionReportCard", "actionCompareAgents", "actionWatchAgent", "commentTrigger", "weeklyTrigger"]) {
+    assert.equal(typeof index[name], "function", name);
+  }
+  const rows = await index.actionCompareAgents();
+  assert.ok(Array.isArray(rows) && rows[0].rank === 1);
+});

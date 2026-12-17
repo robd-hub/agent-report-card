@@ -1,5 +1,7 @@
 // Jira and Confluence calls. Polly acts as the app, with the scopes in manifest.yml.
-import api, { route } from "@forge/api";
+import apiModule, { route } from "@forge/api";
+// @forge/api is CommonJS: depending on the bundler, the default import is the API or the whole module.
+const api = apiModule.default ?? apiModule;
 import { adfDoc } from "./adf.js";
 
 async function jira(path, init) {
