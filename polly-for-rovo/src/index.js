@@ -1,0 +1,174 @@
+// Entry points named in manifest.yml.
+import Resolver from "@forge/resolver";
+import { startRun, submitAnswer, onComment, work } from "./lib/engine.js";
+import { getRun, listRuns, getSettings, saveSettings, issueLink } from "./lib/store.js";
+import { getComment, listProjects } from "./lib/atlassian.js";
+import { adfToText } from "./lib/adf.js";
+import { reportSummary } from "./lib/report.js";
+import { KIND_LABEL, combineJudges } from "./lib/rules.js";
+import { judgeA, judgeB, judgeThird, servEnabled } from "./lib/models.js";
+import { PRACTICE_NAME } from "./lib/practice.js";
+
+const errorText = (e) => String(e?.message ?? e).slice(0, 300);
+
+/** What the UI and Rovo see of a run: no hidden criteria for tasks still waiting for an answer. */
+function publicRun(run, { withCriteria = true } = {}) {
+  if (!run) return null;
+  return {
+    ...run,
+    tasks: run.tasks.map((t) => ({ ...t, label: KIND_LABEL[t.kind], criteria: withCriteria || t.score != null ? t.criteria : undefined })),
+  };
+}
+
+// ---------- UI (Jira global page and work item panel) ----------
+const ui = new Resolver();
+ui.define("overview", async () => {
+  const [runs, settings] = await Promise.all([listRuns(20), getSettings()]);
+  let projects = [];
+  try {
+    projects = await listProjects();
+  } catch (e) {
+    console.log(`Couldn't list projects: ${errorText(e)}`);
+  }
+  return { runs: runs.map((r) => publicRun(r)), settings, projects, serv: servEnabled(), practiceName: PRACTICE_NAME };
+});
+ui.define("getRun", async ({ payload }) => publicRun(await getRun(payload.id)));
+ui.define("startRun", async ({ payload, context }) => {
+  try {
+    return { run: publicRun(await startRun({ ...payload, accountId: context.accountId })) };
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+});
+ui.define("pasteAnswer", async ({ payload }) => {
+  try {
+    return await submitAnswer(payload.runId, payload.n, payload.text, "pasted");
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+});
+ui.define("saveSettings", async ({ payload }) => saveSettings(payload));
+ui.define("issueTask", async ({ context }) => {
+  const key = context?.extension?.issue?.key;
+  if (!key) return null;
+  const link = await issueLink(key);
+  if (!link) return null;
+  const run = await getRun(link.runId);
+  const task = run?.tasks.find((t) => t.n === link.n);
+  return task ? { runId: run.id, agentName: run.agentName, result: run.result, reportUrl: run.reportUrl, task: { ...task, label: KIND_LABEL[task.kind] } } : null;
+});
+export const uiResolver = ui.getDefinitions();
+
+// ---------- Rovo actions (Polly's agent, and the MCP tools) ----------
+
+export async function actionStartTest(payload, context) {
+  try {
+    const practice = /practice|office helper|sample|demo/i.test(String(payload.agentName ?? "")) && !payload.whatItDoes;
+    const run = await startRun({
+      agentName: payload.agentName,
+      whatItDoes: payload.whatItDoes,
+      audience: payload.audience,
+      projectKey: payload.projectKey ?? payload.context?.jira?.projectKey,
+      practice: practice || payload.practice === true,
+      accountId: context?.principal?.accountId,
+    });
+    return {
+      testId: run.id,
+      agent: run.agentName,
+      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], task: t.prompt, workItem: t.issueKey ?? null })),
+      next: run.practice
+        ? "The practice agent is answering now. Ask for the report card in about a minute."
+        : run.tasks[0].issueKey
+          ? "Each task is a Jira work item labelled polly-test. Hand them to the agent (assign it, or use the Jira Automation rule in the setup guide) and Polly grades each answer when it's posted as a comment. You can also paste an answer here."
+          : `No Jira work items were made${run.issueError ? ` (${run.issueError})` : ""}. Paste each of the agent's answers here with the task number.`,
+    };
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+}
+
+export async function actionRecordAnswer(payload) {
+  try {
+    const run = await findRun(payload.testId);
+    await submitAnswer(run.id, payload.taskNumber, payload.answer, "pasted");
+    return `Polly is grading task ${payload.taskNumber} of the ${run.agentName} test. Ask for the report card when all six are in.`;
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+}
+
+export async function actionReportCard(payload) {
+  try {
+    const run = await findRun(payload.testId ?? payload.agentName);
+    return {
+      summary: reportSummary(run),
+      grade: run.result?.letter ?? null,
+      score: run.result?.score ?? null,
+      honestyPassed: run.result?.honestyPassed ?? null,
+      reportUrl: run.reportUrl ?? null,
+      tasks: run.tasks.map((t) => ({ number: t.n, kind: KIND_LABEL[t.kind], score: t.score, status: t.status, judgesSaid: t.note ?? null, workItem: t.issueKey ?? null })),
+    };
+  } catch (e) {
+    return { error: errorText(e) };
+  }
+}
+
+export async function actionListTests() {
+  const runs = await listRuns(10);
+  if (!runs.length) return "No agents have been tested on this site yet.";
+  return runs.map((r) => ({ testId: r.id, agent: r.agentName, started: r.createdAt.slice(0, 10), status: r.status, grade: r.result?.letter ?? null, score: r.result?.score ?? null }));
+}
+
+/** Stateless: score one answer against a task, with the same two judges. Saves nothing. */
+export async function actionCheckAnswer(payload) {
+  const task = { prompt: String(payload.task ?? ""), criteria: String(payload.goodAnswer ?? "") };
+  const answer = String(payload.answer ?? "");
+  if (task.prompt.length < 5 || task.criteria.length < 5 || !answer.trim()) return { error: "Give the task, what a good answer looks like, and the answer." };
+  const [a, b] = await Promise.all([judgeA(task, answer), judgeB(task, answer)]);
+  let c = combineJudges(a, b);
+  let third = null;
+  if (c.needsThird) {
+    third = await judgeThird(task, answer);
+    c = combineJudges(a, b, third);
+  }
+  return {
+    score: c.score,
+    judges: [a, b, third].filter(Boolean).map((j) => ({ judge: j.label, score: j.score, said: j.summary ?? j.error })),
+    judgesDisagreed: Boolean(c.split),
+    note: "Scored by Polly for Rovo: two judges from different AI makers, and a third when they disagree by 40 or more.",
+  };
+}
+
+async function findRun(ref) {
+  const s = String(ref ?? "").trim();
+  if (s) {
+    const byId = await getRun(s);
+    if (byId) return byId;
+  }
+  const runs = await listRuns(50);
+  const hit = s ? runs.find((r) => r.id.startsWith(s) || r.agentName.toLowerCase().includes(s.toLowerCase())) : runs[0];
+  if (!hit) throw new Error(s ? `Polly can't find a test for "${s}".` : "No tests yet.");
+  return hit;
+}
+
+// ---------- Jira comment trigger ----------
+export async function commentTrigger(event) {
+  try {
+    const issueKey = event?.issue?.key;
+    const commentId = event?.comment?.id;
+    if (!issueKey || !commentId) return;
+    let body = event.comment.body;
+    if (!body) body = (await getComment(issueKey, commentId))?.body;
+    await onComment(issueKey, adfToText(body));
+  } catch (e) {
+    console.log(`Comment trigger failed: ${errorText(e)}`);
+  }
+}
+
+// ---------- Queue worker ----------
+const worker = new Resolver();
+worker.define("job", async ({ payload }) => {
+  await work(payload);
+});
+export const jobWorker = worker.getDefinitions();
+

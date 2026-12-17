@@ -1,0 +1,112 @@
+# Polly for Rovo (Codegeist 2026 entry): tests the Forge app on every change, and deploys it to
+# Atlassian once the two Forge secrets are set.
+#
+# One-time setup (Rob):
+#   1. Create an Atlassian API token at https://id.atlassian.com/manage-profile/security/api-tokens
+#   2. Add repository secrets FORGE_EMAIL (your Atlassian login email) and FORGE_API_TOKEN (the token).
+#   3. Optional: repository variable POLLY_SITE (like yourname.atlassian.net). Without it the app
+#      goes onto your free Forge demo site, which has Rovo, Jira and Confluence.
+# The first deploy registers the app and commits its app id into polly-for-rovo/manifest.yml.
+# The SERV_API_KEY secret (already set for the grader) becomes the app's second judge.
+name: "Polly for Rovo"
+
+on:
+  pull_request:
+    paths: ["polly-for-rovo/**", ".github/workflows/polly-for-rovo.yml"]
+  push:
+    branches: ["main", "claude/**"]
+    paths: ["polly-for-rovo/**", ".github/workflows/polly-for-rovo.yml"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Forge environment (production is what judges install through the sharing link)"
+        type: choice
+        options: [development, production]
+        default: development
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polly-for-rovo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: polly-for-rovo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    name: Deploy to Atlassian
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: polly-for-rovo
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+      POLLY_SITE: ${{ vars.POLLY_SITE }}
+      FORGE_ENV: ${{ github.event.inputs.environment || 'development' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the Forge secrets
+        id: secrets
+        run: |
+          if [ -z "$FORGE_EMAIL" ] || [ -z "$FORGE_API_TOKEN" ]; then
+            echo "::notice::FORGE_EMAIL and FORGE_API_TOKEN aren't set yet, so nothing was deployed."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install the Forge CLI
+        if: steps.secrets.outputs.ready == 'yes'
+        run: |
+          npm ci
+          npm install -g @forge/cli@16
+          forge settings set usage-analytics false
+      - name: Register the app (first run only)
+        if: steps.secrets.outputs.ready == 'yes'
+        run: |
+          if grep -q "app/00000000-0000-0000-0000-000000000000" manifest.yml; then
+            forge register "Polly for Rovo" --non-interactive --accept-terms || forge register "Polly for Rovo" --non-interactive --accept-terms --personal
+            grep "id: ari:cloud:ecosystem::app/" manifest.yml
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add manifest.yml
+            git commit -m "Polly for Rovo: save the Forge app id"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Already registered."
+          fi
+      - name: Give the app its SERV key (second judge)
+        if: steps.secrets.outputs.ready == 'yes' && env.SERV_API_KEY != ''
+        run: forge variables set --non-interactive --encrypt -e "$FORGE_ENV" SERV_API_KEY "$SERV_API_KEY"
+      - name: Deploy
+        if: steps.secrets.outputs.ready == 'yes'
+        run: forge deploy --non-interactive -e "$FORGE_ENV"
+      - name: Install or upgrade on the site
+        if: steps.secrets.outputs.ready == 'yes' && env.FORGE_ENV == 'development'
+        run: |
+          if [ -n "$POLLY_SITE" ]; then WHERE="--site $POLLY_SITE"; else WHERE="--demo-site"; fi
+          forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product jira \
+            || forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product jira --upgrade
+          forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product confluence \
+            || forge install --non-interactive --confirm-scopes -e "$FORGE_ENV" $WHERE --product confluence --upgrade \
+            || echo "::warning::Couldn't connect Confluence. Report cards will show in Jira only."
+          forge install list --non-interactive || true
