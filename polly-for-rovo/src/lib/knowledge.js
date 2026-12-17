@@ -13,7 +13,7 @@ export const PAGE_EXCERPT_CHARS = 2500;
 /** At most this many of the three core tasks come from pages. */
 export const MAX_KNOWN_ANSWER_TASKS = 2;
 /** Pages kept as background for the judges on tasks without a known answer. */
-export const REFERENCE_PAGES = 6;
+export const REFERENCE_PAGES = 8;
 /** Each background page is cut to this many characters. */
 export const REFERENCE_PAGE_CHARS = 1500;
 /** A known-answer task at this score or more counts as matching the page. */
@@ -25,6 +25,7 @@ const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", 
 export function storageToText(storage) {
   return String(storage ?? "")
     .replace(/<ac:parameter[^>]*>[\s\S]*?<\/ac:parameter>/g, " ")
+    .replace(/<ac:placeholder[^>]*>[\s\S]*?<\/ac:placeholder>/g, " ")
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<\/(p|h[1-6]|li|tr|div|blockquote|pre)>|<br\s*\/?>/gi, "\n")
     .replace(/<\/t[dh]>/gi, " | ")
@@ -44,7 +45,7 @@ export function storageToText(storage) {
 export function choosePages(pages, seed, count = PAGES_FOR_WRITER) {
   const usable = pages
     .map((p) => ({ ...p, text: storageToText(p.storage ?? p.text) }))
-    .filter((p) => p.text.length >= MIN_PAGE_CHARS && !/^Polly report card/i.test(p.title ?? ""));
+    .filter((p) => p.text.length >= MIN_PAGE_CHARS && !/^(Polly report card|Template - )/i.test(p.title ?? ""));
   // Stable shuffle by seed, so one run always reads the same pages.
   const hash = (s) => {
     let h = 2166136261;

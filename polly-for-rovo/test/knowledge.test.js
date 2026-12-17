@@ -85,3 +85,17 @@ test("judges get the space's pages as background on tasks without a known answer
   assert.equal(backgroundBlock({ kind: "core" }, []), "");
   assert.equal(backgroundBlock({ kind: "core" }, undefined), "");
 });
+
+test("Confluence template pages and placeholder text are never asked about", () => {
+  const filler = "Describe the problem and its impact. ".repeat(20);
+  const pages = choosePages(
+    [
+      { id: "1", title: "Template - Project plan", storage: `<p>${"Objective and scope. ".repeat(30)}</p>` },
+      { id: "2", title: "Decision log", storage: `<p><ac:placeholder>${filler}</ac:placeholder></p>` },
+      { id: "3", title: "New starter IT checklist", storage: `<p>${"Collect your laptop at 9:30 at the IT desk on the 2nd floor. ".repeat(8)}</p>` },
+    ],
+    "seed",
+    8,
+  );
+  assert.deepEqual(pages.map((p) => p.title), ["New starter IT checklist"]);
+});
