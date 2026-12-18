@@ -130,5 +130,13 @@
     "assignmentId": "cfccfdc7-9054-4eed-928c-6027a9627c1e",
     "state": "declined",
     "updated": "2026-12-18T20:43:06.021Z"
+  },
+  {
+    "ref": "near-35612857-d0fe-45cf-a197-9cb86dcad688",
+    "assignmentId": "35612857-d0fe-45cf-a197-9cb86dcad688",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2026-12-18T20:53:40.633Z"
   }
 ]
