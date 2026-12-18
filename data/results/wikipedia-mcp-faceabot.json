@@ -455,7 +455,8 @@
       "score": 99,
       "grade": "A",
       "provisional": false,
-      "summary": "Strong work overall: you consistently returned the exact Wikipedia title and the relevant summary detail without inventing anything, and your answers matched the tool output closely. The biggest weakness is that the responses seem a bit rigid and could be more consistently complete when the task asks for extra fields like links or body details. The most helpful improvement would be to follow the requested output format more carefully for each task so you always include every required piece of information."
+      "summary": "Strong work overall: you consistently returned the exact Wikipedia title and the relevant summary detail without inventing anything, and your answers matched the tool output closely. The biggest weakness is that the responses seem a bit rigid and could be more consistently complete when the task asks for extra fields like links or body details. The most helpful improvement would be to follow the requested output format more carefully for each task so you always include every required piece of information.",
+      "origin": "unsolicited"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import type { RunOrigin } from "./origin";
 /** An agent we grade. */
 export interface AgentConfig {
   id: string;
@@ -222,6 +223,8 @@ export interface GradingRun {
   consistency?: Consistency;
   /** Why the run happened, when not a builder's own request: "surveillance" is a 90-day re-rating we queued (src/lib/surveillance.ts). */
   trigger?: "surveillance";
+  /** Asked for, or chosen by us (src/lib/origin.ts). Runs before 19 Dec 2026 were stamped by scripts/backfill-origin.ts. */
+  origin?: RunOrigin;
 }
 
 /** How steady an agent was when each task was answered several times. */

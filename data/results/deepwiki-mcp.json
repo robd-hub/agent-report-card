@@ -435,7 +435,8 @@
       "score": 78,
       "grade": "C",
       "provisional": false,
-      "summary": "The agent is strong at pulling the right repository and matching wiki topics, and it does this accurately when the question is straightforward. Its biggest weakness is that it sometimes stops at listing titles instead of giving the actual documented detail the task asks for; the best improvement is to always extract and state the specific answer from the wiki page, not just the page name."
+      "summary": "The agent is strong at pulling the right repository and matching wiki topics, and it does this accurately when the question is straightforward. Its biggest weakness is that it sometimes stops at listing titles instead of giving the actual documented detail the task asks for; the best improvement is to always extract and state the specific answer from the wiki page, not just the page name.",
+      "origin": "unsolicited"
     }
   ]
 }

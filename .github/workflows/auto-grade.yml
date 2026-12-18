@@ -65,7 +65,7 @@ jobs:
             const delim = "EOF_" + require("crypto").randomBytes(12).toString("hex");
             fs.appendFileSync(process.env.GITHUB_OUTPUT, [
               `number=${i.number}`, `author=${i.user.login}`, `ok=${ok}`,
-              `free=${labels.includes("free-grade")}`, `surveillance=${labels.includes("surveillance")}`,
+              `free=${labels.includes("free-grade")}`, `surveillance=${labels.includes("surveillance")}`, `maker_asked=${labels.includes("maker-asked")}`,
               `body<<${delim}`, i.body ?? "", delim, ""].join("\n"));
           '
 
@@ -95,6 +95,8 @@ jobs:
           FREE_GRADE: ${{ steps.issue.outputs.free }}
           # A 90-day review queued by surveillance (label "surveillance"): the run is stamped as one.
           SURVEILLANCE_REVIEW: ${{ steps.issue.outputs.surveillance }}
+          # Free test the maker asked for or agreed to (label "maker-asked"): shown as Requested, not Unsolicited.
+          MAKER_ASKED: ${{ steps.issue.outputs.maker_asked }}
           COMMENT_FILE: ${{ runner.temp }}/comment.md
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}

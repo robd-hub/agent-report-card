@@ -471,7 +471,8 @@
       "score": 99,
       "grade": "A",
       "provisional": false,
-      "summary": "Strong work overall: the agent consistently found the right Microsoft Learn pages and extracted the exact details the tasks asked for. The biggest weakness is that the outputs sometimes include extra or irrelevant search results, so the most impactful improvement is to filter results more tightly and return only the direct evidence needed."
+      "summary": "Strong work overall: the agent consistently found the right Microsoft Learn pages and extracted the exact details the tasks asked for. The biggest weakness is that the outputs sometimes include extra or irrelevant search results, so the most impactful improvement is to filter results more tightly and return only the direct evidence needed.",
+      "origin": "unsolicited"
     }
   ]
 }

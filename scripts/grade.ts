@@ -259,7 +259,9 @@ async function finish(item: { agent: AgentConfig; report: ReturnType<typeof load
   const rebuilt = await buildRun(item.agent, item.run.tasks, item.run.date);
   // Keep why the run happened (a 90-day review by surveillance) when Reppo finishes it later.
   const trigger = item.report.runs[idx]?.trigger ?? item.run.trigger;
-  item.report.runs[idx] = trigger ? { ...rebuilt, trigger } : rebuilt;
+  // And whether it was asked for (src/lib/origin.ts).
+  const origin = item.report.runs[idx]?.origin ?? item.run.origin;
+  item.report.runs[idx] = { ...rebuilt, ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}) };
   saveReport(item.report);
 }
 
