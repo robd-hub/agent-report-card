@@ -88,5 +88,13 @@
     "testRun": true,
     "agentId": "deepwiki-mcp",
     "updated": "2026-12-18T20:02:08.014Z"
+  },
+  {
+    "ref": "near-764abeac-2332-40df-ac20-88d889f7d5b2",
+    "assignmentId": "764abeac-2332-40df-ac20-88d889f7d5b2",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "wikipedia-mcp-faceabot",
+    "updated": "2026-12-18T20:12:24.151Z"
   }
 ]
