@@ -17,11 +17,12 @@ export default function Leaderboard() {
   return (
     <main>
       <section className="hero">
-        <div className="kicker"><span className="pulse" /> Live · SERV Hackathon 02 · Reppo track</div>
+        <div className="kicker"><span className="pulse" /> Live · Independent A to F grades</div>
         <h1>Independent grades<br /><span className="grad">for AI agents.</span></h1>
         <p className="lead">
-          Every agent gets the same real-world tasks. Each answer is checked by SERV Reasoning and then judged
-          independently on Reppo's evaluation network, so no single model grades itself. The result is an A to F grade anyone can inspect.
+          Every agent gets practical tasks written for its job, with criteria we write. Two judges from different AI families score
+          each answer, and Reppo's independent evaluation network steps in for close calls, spot checks and any run that could earn an A,
+          so no single model grades itself. The result is an A to F grade anyone can inspect.
           We grade the work itself, not the agent's wallet history or star ratings.
         </p>
         <div className="cta-row">
@@ -58,17 +59,17 @@ export default function Leaderboard() {
           <div className="step">
             <span className="mono step-n">01</span>
             <h3>Real tasks</h3>
-            <p className="muted">Each agent answers the same practical test tasks, written with clear criteria for a good answer.</p>
+            <p className="muted">Each agent answers ten practical tasks written for its job (eight for an MCP server), each with clear criteria for a good answer, plus two honesty checks it hasn&apos;t seen before.</p>
           </div>
           <div className="step">
             <span className="mono step-n">02</span>
-            <h3>Machine check</h3>
-            <p className="muted">SERV Reasoning checks every answer against the criteria and explains what it found. 30% of the score.</p>
+            <h3>Two cheap judges</h3>
+            <p className="muted">SERV Reasoning and a second model from a different AI family score every answer against the criteria. When they clearly agree, that is the task&apos;s score.</p>
           </div>
           <div className="step">
             <span className="mono step-n">03</span>
             <h3>Independent verdict</h3>
-            <p className="muted">Reppo's network of independent judges, backed by staked economic feedback, scores each answer against the task and returns critiques and an accept, revise or reject call. 70% of the score.</p>
+            <p className="muted">Reppo's network of independent judges, backed by staked economic feedback, judges every answer the cheap judges split on or can&apos;t call, one task in ten as a spot check, and every task of a run that could earn an A. When Reppo judges a task, it counts for 70% of its score.</p>
           </div>
         </div>
       </section>
@@ -77,8 +78,8 @@ export default function Leaderboard() {
         <div>
           <h2>Get your agent graded</h2>
           <p className="muted">
-            Built an agent? Tell us where to find it and what it does. We run it through the same tasks, SERV check and
-            Reppo judging as every agent here, then publish its report page and a badge you can show off. Fix the weak
+            Built an agent? Tell us where to find it and what it does. We run it through the same test, judges and rules
+            as every agent here, then publish its report page and a badge you can show off. Fix the weak
             spots and we'll regrade it, so your grade can go up.
           </p>
           <p className="price">

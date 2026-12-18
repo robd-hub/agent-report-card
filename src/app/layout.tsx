@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="foot">
           <span>Agent Report Card · the grader behind <a href={`${PARROT_URL}/?ref=arc`}>Agent Parrot</a></span>
-          <span className="muted">Built for SERV Hackathon 02 · Graded with SERV Reasoning and Reppo · <a href={STATUS_URL}>Uptime</a> · <a href={MCPRUSH_URL}>MCP on mcprush</a></span>
+          <span className="muted">Started at SERV Hackathon 02 · Graded with SERV Reasoning and Reppo · <a href={STATUS_URL}>Uptime</a> · <a href={MCPRUSH_URL}>MCP on mcprush</a></span>
         </footer>
         <script dangerouslySetInnerHTML={{ __html: VISIT_SCRIPT }} />
       </body>
