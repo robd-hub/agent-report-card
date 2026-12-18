@@ -826,6 +826,16 @@
         "tx": "974d7e0c16526c1338fc41c43491af396447198c03214d673672074d7c2e3b09",
         "anchoredAt": "2026-12-16T16:12:47.551Z"
       }
+    ],
+    "compass": [
+      {
+        "runDate": "2026-12-18T04:53:48.374Z",
+        "grade": "C",
+        "score": 79,
+        "reportHash": "862355bd3a989d1dc1972d668441a20526101de81fe3c8ad565186236515ba7b",
+        "tx": "38d1142685fe65dc4ff34924a202569553ef3f0de954378c0b9df8a7aba74d32",
+        "anchoredAt": "2026-12-18T04:56:50.780Z"
+      }
     ]
   },
   "badges": {
