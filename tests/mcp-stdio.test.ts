@@ -83,7 +83,7 @@ test("stdio MCP reads a published index and matches the lookup library", { timeo
     assert.equal(miss.status, "not_graded");
     assert.equal(miss.recommendation, null);
     assert.equal(miss.message, 'No Agent Report Card grade for "not-a-real-agent" yet.');
-    assert.equal(miss.getGraded.paid.priceUsd, 10);
+    assert.equal(miss.getGraded.paid.priceUsd, 2.5);
 
     const parsed = parseSearch({ grade: "A", limit: "5" });
     assert.equal(parsed.ok, true);
@@ -95,7 +95,7 @@ test("stdio MCP reads a published index and matches the lookup library", { timeo
 
     server.send({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "how_to_get_graded", arguments: {} } });
     const how = payload(await server.next());
-    assert.equal(how.paid.regradeUsd, 10);
+    assert.equal(how.paid.regradeUsd, 2.5);
     assert.equal(how.recommendationRule, RECOMMENDATION_RULE);
     assert.match(how.freeFirstGrade.offer, /free/i);
   } finally {

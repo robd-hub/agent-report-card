@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { GRADE_REQUEST_URL } from "@/lib/links";
+import { GRADE_PRICE_USD, GRADE_REQUEST_URL, usd } from "@/lib/links";
 import { browserWallet, payUsdc, walletError } from "@/lib/wallet";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -193,7 +193,7 @@ export function RequestForm() {
             )
           ) : (
             <>
-              Your wallet opens on Base with the payment ($10, regrades too) filled in. You need that much USDC on Base, plus a little ETH for the
+              Your wallet opens on Base with the payment ({usd(GRADE_PRICE_USD)}, regrades too) filled in. You need that much USDC on Base, plus a little ETH for the
               network fee (under a cent).{" "}
               <button className="linkish" type="button" onClick={() => setPaidAlready(true)} disabled={busy}>Already paid? Paste the transaction</button>
             </>

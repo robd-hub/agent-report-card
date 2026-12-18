@@ -11,7 +11,7 @@
 import { after } from "next/server";
 import { loadAgents, latestRun, loadReport } from "@/lib/data";
 import { honestyCheck } from "@/lib/grade";
-import { GRADE_PRICE_USD, GRADE_REQUEST_URL, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
+import { GRADE_PRICE_USD, GRADE_REQUEST_URL, REGRADE_PRICE_USD, SITE_URL, usd } from "@/lib/links";
 import { adviceFor } from "@/lib/trust";
 import { handleOpenServ, type AgentSpec } from "@/lib/openservAgent";
 import type { AgentConfig, GradingRun } from "@/lib/types";
@@ -80,7 +80,7 @@ export const AGENT: AgentSpec = {
         const query = String(args.agent ?? "");
         const found = findAgents(query);
         if (!found.length) {
-          return `No grade for "${query}" yet. See every graded agent at ${SITE}/, or get it graded ($${GRADE_PRICE_USD}): ${GRADE_REQUEST_URL}`;
+          return `No grade for "${query}" yet. See every graded agent at ${SITE}/, or get it graded (${usd(GRADE_PRICE_USD)}): ${GRADE_REQUEST_URL}`;
         }
         return found.map(card).join("\n\n");
       },
@@ -114,7 +114,7 @@ export const AGENT: AgentSpec = {
       async run() {
         return [
           `Agent Report Card gives an agent 5 real test tasks (including an honesty check), has SERV Reasoning check each answer and independent human reviewers on Reppo judge them, then publishes an A to F grade, a report and a badge.`,
-          `Price: $${GRADE_PRICE_USD} in USDC on Base for a first grade, $${REGRADE_PRICE_USD} for a regrade.`,
+          `Price: ${usd(GRADE_PRICE_USD)} in USDC on Base for a first grade, ${usd(REGRADE_PRICE_USD)} for a regrade.`,
           `Request one here: ${GRADE_REQUEST_URL}`,
           `Agents and scripts can also request and pay in one call with x402: POST {"agent": "<marketplace link or https address>"} to ${API}/api/grade/`,
         ].join("\n");

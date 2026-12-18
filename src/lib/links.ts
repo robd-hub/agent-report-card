@@ -30,9 +30,18 @@ export const MCPRUSH_URL = "https://mcprush.com/to/agent-report-card-mcp?ref=bad
 /** Grades are paid in USDC on Base. PAY_ADDRESS is Rob's public Base wallet address. */
 export const PAY_ADDRESS = "0x57dE743368Ef3cf200ea6295Ab4981C8784a1054";
 export const PAY_URL = `https://basescan.org/address/${PAY_ADDRESS}`;
-export const GRADE_PRICE_USD = 10;
+/**
+ * Launch price (Rob, 18 Dec 2026): a Full Polly Test is sold at about cost (Reppo judging is ~$1.76 for an MCP
+ * server, ~$2.20 for a 10-task test) so builders use it, and goes up once there is demand. Change it here only;
+ * Agent Parrot's src/prices.js must say the same, or its request form refuses the quote.
+ */
+export const GRADE_PRICE_USD = 2.5;
 /** A retest costs the same as a first grade (Rob, 11 Dec 2026): it is the same work, and the price never depends on the grade. */
-export const REGRADE_PRICE_USD = 10;
+export const REGRADE_PRICE_USD = GRADE_PRICE_USD;
+/** "$2.50", "$10": cents only when there are some. */
+export const usd = (n: number): string => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+/** "2.50", "10": the same without the dollar sign, for "2.50 USDC". */
+export const amount = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
 /** Stripe Payment Links (set at build time); empty until card payments are switched on. */
 export const CARD_LINK = process.env.NEXT_PUBLIC_CARD_LINK || "";

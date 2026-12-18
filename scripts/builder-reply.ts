@@ -10,7 +10,7 @@
  */
 import fs from "node:fs";
 import { latestRun, loadAgents, loadReport } from "../src/lib/data";
-import { REGRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
+import { REGRADE_PRICE_USD, SITE_URL, usd } from "../src/lib/links";
 import { loadReplies, parseReplyForm, saveReplies } from "../src/lib/replies";
 import { parseIssueForm } from "./auto-grade";
 
@@ -45,7 +45,7 @@ function main() {
   saveReplies(replies);
 
   const regrade = parsed.reply.wantsRegrade
-    ? `\n\nYou asked for a regrade. It's $${REGRADE_PRICE_USD} and keeps the same tasks, so the report shows each task before and after (agents graded on the older three tasks also get the full ten): ${SITE}/request/`
+    ? `\n\nYou asked for a regrade. It's ${usd(REGRADE_PRICE_USD)} and keeps the same tasks, so the report shows each task before and after (agents graded on the older three tasks also get the full ten): ${SITE}/request/`
     : "";
   out(`Thanks! Your reply is now on ${agent.name}'s report page (it shows up within a few minutes): ${SITE}/agents/${agentId}/${regrade}`, "published");
 }

@@ -4,7 +4,7 @@
  * Built for AI agents and scripts: no GitHub account needed. The caller sends
  *   {"agent": "<OpenServ marketplace link or a public https address>",
  *    "whatItDoes": "...", "task": "...", "model": "...", "contact": "..."}
- * and gets a 402 with the price (GRADE_PRICE_USD, or REGRADE_PRICE_USD for an agent already graded; both $10 since 11 Dec 2026).
+ * and gets a 402 with the price (GRADE_PRICE_USD, or REGRADE_PRICE_USD for an agent already graded; the same price since 11 Dec 2026).
  * An x402 client pays and retries; we settle the payment, then open the
  * usual grade request issue with the payment transaction filled in, so the
  * grading bot (.github/workflows/auto-grade.yml) takes it from there.
@@ -24,7 +24,7 @@ import { issueBody } from "@/lib/issueBody";
 
 export { issueBody };
 import { loadAgents } from "@/lib/data";
-import { GRADE_PRICE_USD, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
+import { GRADE_PRICE_USD, REGRADE_PRICE_USD, SITE_URL, usd } from "@/lib/links";
 import { kiteConfig, kiteNetworkOf, kiteRef, kiteRequirements, settleKite, verifyKite } from "@/lib/kite";
 import { decodePayment, encodeHeader, paymentFrom, paymentRequired, paymentRequiredV2, requirements, settlePayment, settlePaymentV2, verifyPayment, verifyPaymentV2, type Offer, type PaymentRequirements } from "@/lib/x402";
 
@@ -107,7 +107,7 @@ export async function POST(request: Request): Promise<Response> {
   // probe (as x402 directories send) gets the 402 instead of a 400.
   if (!payment && !marketplaceId && !endpoint) {
     const o = offer(GRADE_PRICE_USD);
-    return challenge(resource, `Payment required: $${GRADE_PRICE_USD} in USDC on Base per grade ($${REGRADE_PRICE_USD} for an agent already graded). Send {"agent": "<marketplace link or https address>"}.`, o, requirements(resource, o));
+    return challenge(resource, `Payment required: ${usd(GRADE_PRICE_USD)} in USDC on Base per grade (${usd(REGRADE_PRICE_USD)} for an agent already graded). Send {"agent": "<marketplace link or https address>"}.`, o, requirements(resource, o));
   }
   if (!marketplaceId && !endpoint) {
     return json({ error: "`agent` must be an OpenServ marketplace link or number, or a public https address (OpenAI-style /chat/completions addresses also need `model`; for an MCP server, use its address, or write mcp: before it)." }, 400);

@@ -75,12 +75,12 @@ test("a paid USDC request opens one grade request the bot can read", async () =>
 test("an unpaid or underpaid request opens nothing", async () => {
   process.env.GITHUB_TOKEN = "ghp_x";
   resetRateLimits();
-  const f = fakeFetch(5);
+  const f = fakeFetch(2);
   try {
     const short = await send(form);
     assert.equal(short.status, 400);
     assert.equal(short.body.field, "payment");
-    assert.match(short.body.error, /costs 10/);
+    assert.match(short.body.error, /costs 2\.50/);
     assert.equal((await send({ ...form, payment: "not a hash" })).body.field, "payment");
     assert.equal((await send({ ...form, agent: "my agent" })).body.field, "agent");
     assert.equal((await send({ ...form, whatItDoes: "" })).body.field, "whatItDoes");
@@ -97,7 +97,7 @@ test("an already-graded agent pays the regrade price", async () => {
   try {
     const res = await send({ ...form, agent: "https://platform.openserv.ai/agents/1046", payment: TX.replace("ab", "cd") });
     assert.equal(res.status, 201);
-    assert.equal(res.body.priceUsd as unknown as number, 10);
+    assert.equal(res.body.priceUsd as unknown as number, 2.5);
   } finally {
     f.restore();
   }
@@ -110,9 +110,9 @@ test("the wallet button gets a quote before paying, and nothing opens", async ()
   try {
     const fresh = await send({ agent: "https://example.com/agent", whatItDoes: "Writes research summaries.", check: true } as unknown as Record<string, string>);
     assert.equal(fresh.body.status, "ok");
-    assert.equal(fresh.body.priceUsd as unknown as number, 10);
+    assert.equal(fresh.body.priceUsd as unknown as number, 2.5);
     const regrade = await send({ agent: "https://platform.openserv.ai/agents/1046", whatItDoes: "Writes code.", check: true } as unknown as Record<string, string>);
-    assert.equal(regrade.body.priceUsd as unknown as number, 10);
+    assert.equal(regrade.body.priceUsd as unknown as number, 2.5);
     const bad = await send({ agent: "nope", whatItDoes: "Writes code.", check: true } as unknown as Record<string, string>);
     assert.equal(bad.body.field, "agent");
     assert.equal(f.created.length, 0);
