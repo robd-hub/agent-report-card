@@ -104,5 +104,19 @@
     "testRun": true,
     "agentId": "svelte-mcp",
     "updated": "2026-12-18T20:22:51.337Z"
+  },
+  {
+    "ref": "near-191176d2-aff3-4d3f-b6e2-7997a605fd94",
+    "assignmentId": "191176d2-aff3-4d3f-b6e2-7997a605fd94",
+    "state": "declined",
+    "updated": "2026-12-18T20:33:06.528Z"
+  },
+  {
+    "ref": "near-d6b9b23c-e43d-47e3-9479-53292b00b1a3",
+    "assignmentId": "d6b9b23c-e43d-47e3-9479-53292b00b1a3",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "microsoft-learn-mcp",
+    "updated": "2026-12-18T20:33:22.357Z"
   }
 ]
