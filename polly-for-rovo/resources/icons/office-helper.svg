@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Office Helper (practice)">
+  <circle cx="60" cy="60" r="56" fill="#2f5d8a"/>
+  <rect x="32" y="40" width="56" height="44" rx="6" fill="#ffffff"/>
+  <rect x="48" y="30" width="24" height="12" rx="3" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <rect x="32" y="56" width="56" height="5" fill="#2f5d8a"/>
+  <text x="60" y="104" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffd34d" text-anchor="middle">PRACTICE</text>
+</svg>

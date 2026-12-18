@@ -1,0 +1,289 @@
+# Polly for Rovo. Forge app manifest.
+# The app id is filled in by the "Polly for Rovo: deploy" workflow the first time it registers the app.
+app:
+  id: ari:cloud:ecosystem::app/89c564a4-ed99-413d-84cf-b1ad563d8b75
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+
+modules:
+  rovo:agent:
+    - key: polly
+      name: Polly
+      description: Tests your Rovo agents and gives each an A to F report card, with
+        an honesty check.
+      icon: resource:icons;polly.svg
+      prompt: resource:prompts;polly.txt
+      conversationStarters:
+        - Test one of our Rovo agents
+        - Try Polly on the practice agent
+        - Show the latest report cards
+        - Score one answer for me
+      actions:
+        - polly-start-test
+        - polly-record-answer
+        - polly-report-card
+        - polly-list-tests
+        - polly-check-answer
+        - polly-compare-agents
+        - polly-watch-agent
+    - key: office-helper-practice
+      name: Office Helper (practice)
+      description: A practice agent for trying Polly. It answers everyday office
+        questions for a made-up company.
+      icon: resource:icons;office-helper.svg
+      prompt: resource:prompts;practice.txt
+      conversationStarters:
+        - How do I book leave?
+        - How do I claim an expense?
+
+  action:
+    - key: polly-start-test
+      name: Start a Polly test
+      function: action-start-test
+      actionVerb: CREATE
+      description: |
+        Start testing a Rovo agent: Polly writes six tasks and makes one Jira work item per task. For the practice agent, use agentName "Office Helper (practice)" and leave whatItDoes out.
+      inputs:
+        agentName:
+          title: Agent name
+          type: string
+          required: true
+          description: The name of the Rovo agent to test.
+        whatItDoes:
+          title: What the agent does
+          type: string
+          required: false
+          description: One or two sentences on what the agent does and who uses it. Leave
+            out for the practice agent.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project for the test work items, such as OPS. Leave
+            out to paste answers in chat instead.
+        knowledgeSpace:
+          title: Confluence space the agent relies on
+          type: string
+          required: false
+          description: Key of the Confluence space the agent answers from, such as HR. Polly
+            then asks questions whose answers are in its pages. Optional.
+    - key: polly-record-answer
+      name: Record an agent's answer
+      function: action-record-answer
+      actionVerb: UPDATE
+      description: |
+        Record the tested agent's answer to one task of a Polly test, so Polly can grade it. Pass the full answer text unchanged.
+      inputs:
+        testId:
+          title: Test id
+          type: string
+          required: true
+          description: The id of the Polly test (or the agent's name for its latest test).
+        taskNumber:
+          title: Task number
+          type: integer
+          required: true
+          description: The task number, 1 to 6.
+        answer:
+          title: Answer
+          type: string
+          required: true
+          description: The agent's full answer to that task.
+    - key: polly-report-card
+      name: Get a Polly report card
+      function: action-report-card
+      actionVerb: GET
+      description: |
+        Get the grade, honesty result, task scores and report card link for a Polly test of a Rovo agent. Leave testId out for the latest test.
+      inputs:
+        testId:
+          title: Test id or agent name
+          type: string
+          required: false
+          description: The test id, or the agent's name for its latest test.
+    - key: polly-list-tests
+      name: List Polly tests
+      function: action-list-tests
+      actionVerb: GET
+      description: |
+        List the Rovo agents Polly has tested on this site, newest first, with their grades.
+      inputs:
+        limit:
+          title: How many
+          type: integer
+          required: false
+          description: How many tests to list (up to 10).
+    - key: polly-compare-agents
+      name: Compare tested agents
+      function: action-compare-agents
+      actionVerb: GET
+      description: |
+        Rank every Rovo agent Polly has graded on this site, best first, with grade history, honesty, known answers and whether it is retested weekly.
+      inputs:
+        limit:
+          title: How many
+          type: integer
+          required: false
+          description: How many agents to list. Leave out for all.
+    - key: polly-watch-agent
+      name: Watch an agent weekly
+      function: action-watch-agent
+      actionVerb: UPDATE
+      description: |
+        Turn weekly retests on or off for an agent. Polly reuses the same six tasks each week and opens a Jira work item if the grade drops.
+      inputs:
+        testId:
+          title: Test id or agent name
+          type: string
+          required: true
+          description: A test id from start-test or list-tests, or the agent's name.
+        on:
+          title: Watch
+          type: boolean
+          required: false
+          description: true to watch weekly (default), false to stop.
+    - key: polly-check-answer
+      name: Score one answer
+      function: action-check-answer
+      actionVerb: GET
+      description: |
+        Score a single AI answer from 0 to 100 against a task and a description of a good answer, using two judges from different AI makers (and a third when they disagree). Saves nothing.
+      inputs:
+        task:
+          title: Task
+          type: string
+          required: true
+          description: The request the agent was given.
+        goodAnswer:
+          title: What a good answer looks like
+          type: string
+          required: true
+          description: What a good answer must contain, and any length or format rule.
+        answer:
+          title: Answer
+          type: string
+          required: true
+          description: The answer to score.
+
+  rovo:mcp:
+    - key: polly-mcp
+      name: Polly agent grader
+      tools:
+        - polly-check-answer
+        - polly-report-card
+        - polly-list-tests
+        - polly-compare-agents
+
+  trigger:
+    - key: polly-comments
+      function: comment-fn
+      events:
+        - avi:jira:commented:issue
+      filter:
+        ignoreSelf: true
+
+  scheduledTrigger:
+    # Every 5 minutes: finish waiting work (when no page is open) and start weekly retests that are due.
+    - key: polly-timer
+      function: weekly-fn
+      interval: fiveMinute
+
+  consumer:
+    - key: polly-jobs-consumer
+      queue: polly-jobs
+      resolver:
+        function: job-fn
+        method: job
+
+  jira:globalPage:
+    - key: polly-page
+      title: Polly Test
+      icon: resource:icons;polly.svg
+      resource: main
+      render: native
+      resolver:
+        function: ui-fn
+
+  jira:issuePanel:
+    - key: polly-panel
+      title: Polly
+      icon: resource:icons;polly.svg
+      resource: panel
+      render: native
+      resolver:
+        function: ui-fn
+
+  macro:
+    - key: polly-grade-macro
+      title: Polly grade
+      description: Shows a Rovo agent's latest Polly grade, honesty, known answers and trend.
+      resource: badge
+      render: native
+      resolver:
+        function: ui-fn
+      config: true
+      layout: block
+
+  llm:
+    - key: polly-llm
+      model:
+        - claude
+
+  function:
+    - key: ui-fn
+      handler: index.uiResolver
+    - key: job-fn
+      handler: index.jobWorker
+      timeoutSeconds: 900
+    - key: comment-fn
+      handler: index.commentTrigger
+    - key: action-start-test
+      handler: index.actionStartTest
+    - key: action-record-answer
+      handler: index.actionRecordAnswer
+    - key: action-report-card
+      handler: index.actionReportCard
+    - key: action-list-tests
+      handler: index.actionListTests
+    - key: action-check-answer
+      handler: index.actionCheckAnswer
+    - key: action-compare-agents
+      handler: index.actionCompareAgents
+    - key: action-watch-agent
+      handler: index.actionWatchAgent
+    - key: weekly-fn
+      handler: index.weeklyTrigger
+      timeoutSeconds: 900
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: badge
+    path: src/frontend/badge.jsx
+  - key: icons
+    path: resources/icons
+  - key: prompts
+    path: resources/prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+    - read:chat:rovo
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+  external:
+    fetch:
+      backend:
+        - address: inference-api.openserv.ai
