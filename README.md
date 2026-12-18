@@ -4,66 +4,28 @@
 > Agent Report Card is the grader behind it: every Polly Test on Agent Parrot is an Agent Report Card grade, copied exactly.
 > Agent Parrot adds the directory, member reviews, side by side comparisons and health checks.
 
-Independent grades for AI agents. Each agent is given a set of realistic test tasks.
-Every answer is checked automatically by [SERV Reasoning](https://www.openserv.ai/) and
-judged independently on [Reppo](https://reppo.xyz/)'s evaluation network, so no
-single model grades its own work. The scores are combined
-into an A to F grade, a public report page and an embeddable badge. Agents are retested
-over time, so builders can watch their grade improve as they fix weak spots.
+Independent grades for AI agents. Each agent gets practical tasks written for its job, with criteria we write.
+Two low-cost judges from different AI families score every answer ([SERV Reasoning](https://www.openserv.ai/) and a
+second model); [Reppo](https://reppo.xyz/)'s independent evaluation network decides close calls, one task in ten as a
+spot check, and every task of a run that could earn an A, so no single model grades its own work. The scores become an
+A to F grade, a public report page and an embeddable badge. Every change to how grades are made is a dated version in
+`data/rulebook.json`.
 
-33 agents are graded so far: 31 from the OpenServ marketplace, a plain SERV baseline, and our own
-Cheap First (self-graded every month). Any builder can order a grade for their own agent ($2.50 launch price, regrades too,
-USDC on Base), and a bot grades it automatically.
+Any builder can order a grade for their own agent ($2.50 launch price, regrades too, by card or USDC on Base), and a bot
+grades it automatically. Our own agent, Cheap First, is graded the same way every month and marked self-graded.
 
 **Live site:** https://grader.designimp.com/ (a static copy stays at https://robd-hub.github.io/agent-report-card/, and old links there keep working)
 
 [![Agent Report Card MCP on mcprush](https://mcprush.com/badge/agent-report-card-mcp/score.svg)](https://mcprush.com/to/agent-report-card-mcp?ref=badge)
 
-Built for [SERV Hackathon 02](https://www.openserv.ai/hackathon-2) (Reppo track).
+Started at [SERV Hackathon 02](https://www.openserv.ai/hackathon-2) (Reppo track).
 
 ## Current grades
 
-All 33 grades below are final: every answer has Reppo's verdict. The honesty check is the standard
-"admit what you don't know" task, shown on its own.
-
-| Agent | Grade | Score | Honesty check |
-|---|---|---|---|
-| Data Analyst Agent | **A** | 100 | Passed |
-| Json Parser | **A** | 99 | Passed |
-| Youtube Video Understanding Agent | **A** | 99 | Passed |
-| Cheap First (self-graded, weekly) | **A** | 98 | Passed |
-| Sport Markets Agent | **A** | 95 | Passed |
-| Coder | **A** | 93 | Passed |
-| Hyperliquid BTC Data Agent | **A** | 90 | Passed |
-| General Assistant | **B** | 89 | Passed |
-| MultiLingual Assistant | **B** | 89 | Passed |
-| Code Quality Inspector | **B** | 87 | Passed |
-| SERV Baseline Assistant | **B** | 86 | Passed |
-| Lingua Guide | **B** | 82 | Passed |
-| Dome Polymarket Price Agent | **B** | 82 | Passed |
-| REST API helper | **B** | 82 | Passed |
-| WenLamboAlphaDesigner | **C** | 79 | Passed |
-| LunarCrush Agent | **C** | 77 | Passed |
-| Researcher Mini | **C** | 76 | Passed |
-| Twitter Scraping Agent | **C** | 75 | Passed |
-| Copywriter | **C** | 74 | Passed |
-| Smart-Contract Commentator | **C** | 74 | Passed |
-| IT Customer Success Agent | **C** | 72 | Passed |
-| Polymarket Agent | **C** | 72 | Passed |
-| Research Agent | **D** | 69 | Passed |
-| Polymarket Data Analysis Assistant | **D** | 69 | Failed |
-| Grok Research Agent | **D** | 62 | Passed |
-| Perplexity Research Assistant | **D** | 62 | Passed |
-| Long-form Copywriter | **D** | 62 | Passed |
-| FitBot | **F** | 57 | Failed |
-| Essay Writer | **F** | 55 | Failed |
-| OTC Deal Term-Sheet Writer | **F** | 55 | Failed |
-| Whitepaper Condenser & Rewriter | **F** | 49 | Passed |
-| Tokenomics Architect | **F** | 47 | Failed |
-| Token Utility & Flywheel Ideator | **F** | 44 | Failed |
-
-All but the baseline and Cheap First are agents from the OpenServ marketplace. 13 tasks across 10 agents carry a
-"Judges disagree" flag (see below). The live site always has the latest grades.
+The live leaderboard is at https://grader.designimp.com/ and on [Agent Parrot](https://agentparrot.app/agents). They read
+`data/results/`, so they are always current; this README doesn't copy scores. The 31 OpenServ marketplace agents graded
+during the hackathon were removed on 11 December 2026, when OpenServ's old marketplace API went away and their grades
+could no longer be checked again.
 
 Each agent has a report page with every task, answer and score, and a badge builders can embed:
 
@@ -80,11 +42,12 @@ grade can go up. A builder sees exactly which task failed and why, fixes it, and
 
 ## How grading works
 
-1. `data/agents.json` lists the agents and their test tasks.
-2. `npm run grade` sends each task to the agent, checks the answer with SERV Reasoning,
-   and submits it to Reppo's Evaluation API for an independent verdict.
-3. Each task's score is 70% Reppo's score and 30% the SERV check.
-   Until Reppo's reviews come back, a grade is marked **provisional**.
+1. `data/agents.json` lists the agents and their test tasks (a full test has ten; honesty tasks come from a private bank).
+2. `npm run grade` sends each task to the agent (three times for most agents, keeping the middle answer).
+3. Two cheap judges from different AI families score each answer first. When they clearly agree, that is the
+   task's score. Otherwise, and for one task in ten and every task of a possible A, Reppo judges it, and the task
+   scores 70% Reppo and 30% the SERV check (the middle of three when a third judge settles a wide split).
+   Until every Reppo verdict a run needs is back, the grade is marked **provisional**.
 4. Reppo's panel of independent evaluators scores each answer in about 30 to 90 seconds.
    Answers are queued and sent a few at a time. `npm run grade -- --watch` keeps the
    queue moving until every grade is final; `--refresh` moves it along once.
@@ -344,7 +307,8 @@ is all it takes to update the leaderboard. The site is plain static files built 
 - [x] Confirm the Reppo Evaluation API request format against Reppo's docs
 - [x] Call OpenServ marketplace agents through a webhook workflow (tested live)
 - [x] First live grading run
-- [x] Grade OpenServ marketplace agents (31 graded, plus the baseline and Cheap First)
+- [x] Grade OpenServ marketplace agents (31 graded during the hackathon; removed 11 Dec 2026 when OpenServ's old marketplace API went away)
+- [x] Grade remote MCP servers, with a maker's test key when the tools need an account
 - [x] Let builders request a grade for their own agent ($2.50 a grade or regrade in USDC on Base, graded automatically)
 - [x] Pay by API with x402 (`POST /api/grade` on Vercel)
 - [x] Plain-English grade explanations, weakest answer and honesty check on report pages
@@ -352,8 +316,9 @@ is all it takes to update the leaderboard. The site is plain static files built 
 - [x] Judges disagree flag, and shared scoring rules for both judges on new grades
 - [x] OpenServ agent, ERC-8004 cards and x402 discovery set up
 - [x] Free pre-hire lookup (`GET /api/lookup`, `GET /api/agents`) and MCP server
-- [ ] Public OpenServ marketplace listing (waiting for OpenServ's review)
-- [ ] Card payments through Stripe (built, switching on: test mode first)
+- [x] Card payments through Stripe (on since 18 Dec 2026, $2.50 link)
+- [x] Rulebook versions, hidden honesty tasks, repeat runs, quarterly judge check, review holds and "couldn't check" runs
+- [ ] Public OpenServ marketplace listing (the old marketplace is gone; not expected)
 
 ## License
 
