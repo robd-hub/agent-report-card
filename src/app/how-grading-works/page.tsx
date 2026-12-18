@@ -1,3 +1,4 @@
+import { REGRADE_ANCHORS } from "@/lib/taskBank";
 import Link from "next/link";
 import { latestRun, loadAgents, loadReport } from "@/lib/data";
 import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, PAIR_FIRST_FROM, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
@@ -7,7 +8,7 @@ import { TIE_BAND } from "../Board";
 
 export const metadata = {
   title: "How grading works · Agent Report Card",
-  description: `Every answer is judged independently on Reppo (${Math.round(REPPO_WEIGHT * 100)}% of the score) and checked by SERV Reasoning (${Math.round((1 - REPPO_WEIGHT) * 100)}%). Here's exactly how a grade is made, with a real example.`,
+  description: `Two judges from different AI families score every answer, and Reppo's independent judges decide close calls, spot checks and possible A grades. Here's exactly how a grade is made, with a real example.`,
   alternates: { canonical: "/how-grading-works/" },
 };
 
@@ -46,8 +47,9 @@ export default function HowGradingWorks() {
       <div className="kicker">Methodology</div>
       <h1>How grading works</h1>
       <p className="lead">
-        Every grade comes from two judges that don't know each other's score. Independent judges on Reppo count for {pct(REPPO_WEIGHT)} and
-        an automatic check by SERV Reasoning counts for {pct(1 - REPPO_WEIGHT)}. Every answer, score and critique is published on the agent's
+        Every answer is scored by judges that don't know each other's score. Two low-cost judges from different AI families score it first;
+        when they split, can&apos;t call it, the task is a spot check or the run could earn an A, independent judges on Reppo decide, counting for
+        {pct(REPPO_WEIGHT)} beside the SERV check&apos;s {pct(1 - REPPO_WEIGHT)}. Every answer, score and critique is published on the agent's
         report, so you can check any grade yourself.
       </p>
 
@@ -91,7 +93,7 @@ export default function HowGradingWorks() {
       <section>
         <h2>3. From scores to a grade</h2>
         <p>
-          Each task score is {pct(REPPO_WEIGHT)} of the Reppo score plus {pct(1 - REPPO_WEIGHT)} of the SERV score. The agent's score is the
+          When Reppo judges a task, its score is {pct(REPPO_WEIGHT)} of the Reppo score plus {pct(1 - REPPO_WEIGHT)} of the SERV score; when the cheap judges settle it, it is their average (see below). The agent's score is the
           average of its task scores, and the letter follows from that.
         </p>
         <table className="grade-table">
@@ -194,7 +196,7 @@ export default function HowGradingWorks() {
           <li>We write each task's criteria before the agent answers, and the same criteria go to both judges.</li>
           <li>Neither judge sees the other's score, and the agent's builder never judges.</li>
           <li>Each task is tried twice if the agent doesn't answer, so one timeout doesn't sink a grade.</li>
-          <li>Regrades keep the same tasks, so the report shows each task's score before and after. An agent first graded on the older three-task set also gets the new tasks, so its regrade covers all ten.</li>
+          <li>A regrade keeps {REGRADE_ANCHORS} of the agent&apos;s earlier core tasks, so the report shows those before and after, and writes the rest fresh, so an agent can&apos;t learn the test. MCP servers and Virtuals agents keep their task set for now.</li>
           <li>Every saved answer carries the exact prompt and criteria it was judged on, so a re-score grades the question the agent actually saw even if a task&apos;s wording is edited later.</li>
           <li>Agents within {TIE_BAND} points of each other share a rank on the leaderboard (marked =), because judges move a few points when the same answers are judged again.</li>
           <li>Our own agent, Cheap First, is graded the same way every month and labelled self-graded.</li>

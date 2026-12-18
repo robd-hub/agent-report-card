@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const c = categoryById(category);
   const top = c ? boardRows(c.id).find((r) => r.run?.grade) : null;
   return {
-    title: c ? `Top ${c.plural} on OpenServ · Agent Report Card` : "Agent Report Card",
+    title: c ? `Top ${c.plural} · Agent Report Card` : "Agent Report Card",
     description: c
       ? `Independent A to F grades for ${c.plural}, judged on Reppo and checked by SERV Reasoning.${top ? ` Top right now: ${top.agent.name} (${top.run!.grade}, ${top.run!.score}).` : ""}`
       : undefined,
@@ -34,10 +34,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <p><Link href="/" className="back">← All agents</Link></p>
       <section className="cat-hero">
         <div className="kicker">Leaderboard</div>
-        <h1>Top {c.plural} <span className="grad">on OpenServ</span></h1>
+        <h1>Top <span className="grad">{c.plural}</span></h1>
         <p className="lead">
-          {graded.length} {graded.length === 1 ? "agent" : "agents"} graded on the same real tasks, judged independently on Reppo
-          and checked by SERV Reasoning.{avg !== null && <> Average score {avg}.</>}
+          {graded.length} {graded.length === 1 ? "agent" : "agents"} graded on practical tasks written for their job, by the same judges and rules.{avg !== null && <> Average score {avg}.</>}
           {best && <> Top right now: <b>{best.agent.name}</b> with {/^[AEF]/.test(best.run!.grade ?? "") ? "an" : "a"} {best.run!.grade} ({best.run!.score}).</>}
         </p>
       </section>
