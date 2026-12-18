@@ -108,6 +108,16 @@
         "Why: on 16 and 18 December 2026 tasks for two test accounts named a site, a persona and documents the accounts didn't have, so the tools answered \"not found\" and both runs were thrown away.",
         "Scoring, judges and letters are unchanged."
       ]
+    },
+    {
+      "version": "3.7",
+      "from": "2026-12-18",
+      "title": "An empty search is tried again with fewer words",
+      "changes": [
+        "When the grader's test driver searches an MCP server and gets nothing back, it now tries once more with one or two key words, an id or number from the task, words in the language of the server's own data, or without optional filters, before giving up.",
+        "Why: on 18 December 2026 the driver searched a German test account with whole English phrases, found nothing, and two tasks failed for records the account did hold. That grade was withdrawn.",
+        "Scoring, judges and letters are unchanged."
+      ]
     }
   ]
 }
