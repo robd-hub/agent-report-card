@@ -1,0 +1,67 @@
+# Daily Polly Peek of servers new to the Official MCP Registry (Rob, 19 Dec 2026:
+# be the first place every new MCP server gets checked).
+#
+# Every day at 03:40 UTC: list servers first published in the last 26 hours
+# (own domain, streamable-http; src/lib/registryNew.ts), probe them for free,
+# then Peek the open ones, newest first, inside a small SERV budget. Never Reppo,
+# never a grade. Each Peek's notes go to Agent Parrot's private store
+# (PEEK_BATCH_SECRET), which shows the band and date on the server's listed page.
+# On main nothing is committed here: bands never go in a file in this repo.
+#
+# Repository variables (all optional):
+#   PEEK_DAILY         set to 0 to switch the daily run off
+#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75, about $23 a month; Rob, 19 Dec 2026)
+#   PEEK_DAILY_MAX     most Peeks a day (default 200)
+name: Peek daily (new MCP servers)
+
+on:
+  schedule:
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Look back this many hours"
+        type: number
+        default: 26
+      peek:
+        description: "Also run the Peeks (spends SERV)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: peek-batch
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    if: vars.PEEK_DAILY != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: List new servers (free)
+        env:
+          HOURS: ${{ inputs.hours || 26 }}
+        run: npm run peek-batch -- new --hours "$HOURS" --file data/peek-batch/new.json | tee "$RUNNER_TEMP/new.txt"
+      - name: Free probe
+        run: npm run peek-batch -- probe --file data/peek-batch/new.json | tee "$RUNNER_TEMP/probe.txt"
+      - name: Peek
+        if: github.event_name == 'schedule' || inputs.peek
+        run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
+        env:
+          MAX: ${{ vars.PEEK_DAILY_MAX || 200 }}
+          BUDGET: ${{ vars.PEEK_DAILY_BUDGET || '0.75' }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat "$RUNNER_TEMP/new.txt" 2>/dev/null || true; head -n 60 "$RUNNER_TEMP/probe.txt" 2>/dev/null || true; echo; cat "$RUNNER_TEMP/peek.txt" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

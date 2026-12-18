@@ -9,6 +9,11 @@
  *       found open, own-domain makers first, until --max Peeks or the --budget in US
  *       dollars (SERV estimate) is reached. Saves data/peek-batch/peeks.json.
  *
+ *   npm run peek-batch -- new [--hours 26] [--file data/peek-batch/new.json]
+ *       Free. Lists servers first published in the Official MCP Registry in the
+ *       last --hours (src/lib/registryNew.ts) into --file, newest first, for the
+ *       daily run (workflow peek-daily.yml): new, then probe, then peek.
+ *
  * No Reppo, no grade, no GitHub issue. Bands stay private: this repo is public,
  * so the notes never go in a file here. With PEEK_BATCH_SECRET set, each Peek's
  * notes (band, checks, tasks, findings) are sent to Agent Parrot's private
@@ -19,6 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { connectMcp, isSafeTool, listTools } from "../src/lib/mcpClient";
 import { PEEK_CLIENT, runLite } from "../src/lib/lite";
 import { PARROT_URL } from "../src/lib/links";
+import { newServers } from "../src/lib/registryNew";
 
 interface Candidate {
   name: string;
@@ -147,7 +153,15 @@ async function sendToParrot(results: PeekNote[]) {
   console.log(`Sent ${sent} of ${results.length} Peek notes to Agent Parrot (private).`);
 }
 
-const run = mode === "probe" ? probe() : mode === "peek" ? peek() : Promise.reject(new Error("Usage: peek-batch probe | peek --max N --budget USD"));
+async function listNew() {
+  const hours = Number(opt("hours", "26"));
+  const since = new Date(Date.now() - hours * 3600_000).toISOString();
+  const found = await newServers(since);
+  writeFileSync(file, JSON.stringify(found, null, 1) + "\n");
+  console.log(`${found.length} servers first published in the Official MCP Registry since ${since} (own domain, streamable-http), saved to ${file}.`);
+}
+
+const run = mode === "new" ? listNew() : mode === "probe" ? probe() : mode === "peek" ? peek() : Promise.reject(new Error("Usage: peek-batch probe | peek --max N --budget USD"));
 run.catch((e) => {
   console.error((e as Error).message);
   process.exit(1);
