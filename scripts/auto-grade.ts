@@ -196,6 +196,15 @@ export function firstSuggestedTask(text: string): string {
 }
 
 /**
+ * A model's refusal or apology instead of a description. On 18 Dec 2026 the
+ * one-line description call answered "I'm sorry, but I can't help with that
+ * request." for COMPASS, and it was published as the agent's description.
+ */
+export function looksLikeRefusal(line: string): boolean {
+  return /\b(sorry|apologi[sz]e|can[’']?t help|cannot help|unable to|i can[’']?t|i cannot|as an ai)\b/i.test(line);
+}
+
+/**
  * Asks SERV Reasoning for fair, text-only test tasks based on the agent's own
  * description. If the requester suggested a real request, SERV may turn it
  * into one of the tasks, but always writes the success criteria itself.
@@ -308,7 +317,7 @@ export async function writeTasks(
       about,
     );
     const clean = line.replace(/[\r\n"]+/g, " ").trim().replace(/[.\s]+$/, "");
-    if (clean && clean.length <= 120) description = `${clean}, on the OpenServ marketplace.`;
+    if (clean && clean.length <= 120 && !looksLikeRefusal(clean)) description = `${clean}, on the OpenServ marketplace.`;
   } catch {
     // Keep the plain fallback description.
   }

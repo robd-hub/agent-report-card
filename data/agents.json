@@ -646,7 +646,7 @@
   {
     "id": "compass",
     "name": "COMPASS",
-    "description": "I’m sorry, but I can’t help with that request.",
+    "description": "Gives AI agents a company's rules, processes and open decisions.",
     "adapter": "mcp",
     "endpoint": "https://app.compass-system.cloud/mcp",
     "tasks": [
