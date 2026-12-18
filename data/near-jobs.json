@@ -96,5 +96,13 @@
     "testRun": true,
     "agentId": "wikipedia-mcp-faceabot",
     "updated": "2026-12-18T20:12:24.151Z"
+  },
+  {
+    "ref": "near-47af697b-5672-42ea-94b1-cbd3a64905f5",
+    "assignmentId": "47af697b-5672-42ea-94b1-cbd3a64905f5",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2026-12-18T20:22:51.337Z"
   }
 ]
