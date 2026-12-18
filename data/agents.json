@@ -642,5 +642,100 @@
         "wordBudget": 140
       }
     ]
+  },
+  {
+    "id": "compass",
+    "name": "COMPASS",
+    "description": "I’m sorry, but I can’t help with that request.",
+    "adapter": "mcp",
+    "endpoint": "https://app.compass-system.cloud/mcp",
+    "tasks": [
+      {
+        "id": "core-1",
+        "kind": "core",
+        "prompt": "For the signed-in account, read the current status of the agent named Customer service and identify its open messages count, status, and latest write trace.",
+        "criteria": "The output must include the Customer service agent record and the facts for nachrichten_offen, status, and letzte_schreibspur. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "customer-service",
+          "nachrichten_offen",
+          "letzte_schreibspur"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "core-2",
+        "kind": "core",
+        "prompt": "Read the project-level system status and determine whether the heartbeat line itself is silent, along with the most recent heartbeat info and the number of active personas.",
+        "criteria": "The output must include juengster_herzschlag, minuten_seit_juengstem, aktive_personas, and ausfall from system status. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "juengster_herzschlag",
+          "aktive_personas",
+          "ausfall"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "core-3",
+        "kind": "core",
+        "prompt": "Read the open orders overview for this project and identify the accepted order about refunding EUR 89 for order 1042, including its destination persona and age in days.",
+        "criteria": "The output must include the order text about refunding EUR 89 for order 1042, the target persona, the status, and the age in days. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Refund EUR 89 for order 1042",
+          "finance-purchasing",
+          "alter_tage"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "core-4",
+        "kind": "core",
+        "prompt": "Read the registry entry for the customer-service field and report its description, whether it is in the registry, and how many rules it currently has.",
+        "criteria": "The output must include the customer-service entry, its description, in_registry, and regeln. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "customer-service",
+          "in_registry",
+          "regeln"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "core-5",
+        "kind": "core",
+        "prompt": "Read the registry entries for customer-service and finance and compare how many rules each has, based on the current field registry.",
+        "criteria": "The output must include both named entries and the rule counts for customer-service and finance. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "customer-service",
+          "finance",
+          "regeln"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "core-6",
+        "kind": "core",
+        "prompt": "Search the lessons index for the signed-in account and identify the lesson titled Quote without sign-off, including its id, status, and belonging persona.",
+        "criteria": "The output must include the lesson title Quote without sign-off, its id, status, and persona_slug. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Quote without sign-off",
+          "12192",
+          "sales"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "core-7",
+        "kind": "core",
+        "prompt": "Read the hall of fame for the current week and determine whether any personas are listed there at all.",
+        "criteria": "The output must show the hall of fame result for the current week and whether it contains any entries. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "wordBudget": 40
+      },
+      {
+        "id": "core-8",
+        "kind": "core",
+        "prompt": "Read the list of rounds available to the account and determine whether there are any rounds in the result set.",
+        "criteria": "The output must show the rounds list result and whether it is empty. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "wordBudget": 40
+      }
+    ]
   }
 ]
