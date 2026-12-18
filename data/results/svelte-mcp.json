@@ -457,7 +457,8 @@
       "score": 72,
       "grade": "C",
       "provisional": false,
-      "summary": "One clear strength is factual accuracy: when it does retrieve the right Svelte documentation, it correctly identifies relevant sections and documented use cases. The biggest weakness is instruction adherence, especially missing the exact tool-output or format the task asks for. The most impactful improvement would be to follow the retrieval instructions more strictly and make sure it fetches the specific documentation section before answering."
+      "summary": "One clear strength is factual accuracy: when it does retrieve the right Svelte documentation, it correctly identifies relevant sections and documented use cases. The biggest weakness is instruction adherence, especially missing the exact tool-output or format the task asks for. The most impactful improvement would be to follow the retrieval instructions more strictly and make sure it fetches the specific documentation section before answering.",
+      "origin": "unsolicited"
     }
   ]
 }

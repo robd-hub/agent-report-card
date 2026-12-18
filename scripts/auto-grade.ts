@@ -45,6 +45,7 @@ import { findKiteRef } from "../src/lib/kite";
 import { BANK_LOW, HONESTY_SLOTS, dropSeenTasks, freshRegradePlan, pastPrompts, hiddenTasksOn, loadBank, markUsed, pickHonesty, remaining, withHiddenHonesty } from "../src/lib/taskBank";
 import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
+import { runOrigin } from "../src/lib/origin";
 
 const SITE = SITE_URL;
 const AGENTS_FILE = path.join(process.cwd(), "data", "agents.json");
@@ -751,8 +752,11 @@ async function main() {
   const run = report.runs.length > runsBefore ? report.runs.at(-1)! : null;
   // A 90-day review queued by surveillance (scripts/surveillance.ts, issue labelled "surveillance") is stamped as one,
   // so the rating action says so and its Reppo spend counts towards the quarter's cap.
-  if (run && free && process.env.SURVEILLANCE_REVIEW === "true") {
-    run.trigger = "surveillance";
+  const surveillance = free && process.env.SURVEILLANCE_REVIEW === "true";
+  if (run && surveillance) run.trigger = "surveillance";
+  // Asked for, or chosen by us (src/lib/origin.ts): shown beside the grade on Agent Parrot.
+  if (run) {
+    run.origin = runOrigin({ free, makerAsked: process.env.MAKER_ASKED === "true", surveillance });
     saveReport(report);
   }
   const page = `${SITE}/agents/${agent.id}/`;

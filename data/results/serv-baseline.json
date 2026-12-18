@@ -74,7 +74,8 @@
       "score": 86,
       "grade": "B",
       "provisional": false,
-      "summary": "Strong point: it stays accurate, balanced, and concise, and it handles technical topics in a way that mostly works for a non-technical reader. Biggest weakness: it sometimes leaves important terms and security trade-offs a little underexplained, which can blur the point for readers who are new to the topic."
+      "summary": "Strong point: it stays accurate, balanced, and concise, and it handles technical topics in a way that mostly works for a non-technical reader. Biggest weakness: it sometimes leaves important terms and security trade-offs a little underexplained, which can blur the point for readers who are new to the topic.",
+      "origin": "unsolicited"
     }
   ]
 }

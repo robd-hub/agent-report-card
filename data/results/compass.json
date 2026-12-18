@@ -520,7 +520,8 @@
         "steady": 7,
         "avgSpread": 13,
         "label": "mostly steady"
-      }
+      },
+      "origin": "requested"
     }
   ]
 }

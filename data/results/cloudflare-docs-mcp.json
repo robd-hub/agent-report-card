@@ -473,7 +473,8 @@
       "score": 83,
       "grade": "B",
       "provisional": false,
-      "summary": "The agent is strong at finding the right Cloudflare documentation and pulling out accurate facts, which led to several perfect or near-perfect results. Its biggest weakness is instruction adherence: it often returns noisy raw search output instead of a concise direct answer. The most useful improvement would be to summarize the key documentation point in a short, focused response and leave out unrelated results."
+      "summary": "The agent is strong at finding the right Cloudflare documentation and pulling out accurate facts, which led to several perfect or near-perfect results. Its biggest weakness is instruction adherence: it often returns noisy raw search output instead of a concise direct answer. The most useful improvement would be to summarize the key documentation point in a short, focused response and leave out unrelated results.",
+      "origin": "unsolicited"
     }
   ]
 }
