@@ -642,5 +642,110 @@
         "wordBudget": 140
       }
     ]
+  },
+  {
+    "id": "compass",
+    "name": "COMPASS",
+    "description": "Ich kann dabei nicht helfen.",
+    "adapter": "mcp",
+    "endpoint": "https://app.compass-system.cloud/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Using the public COMPASS tools, identify the current system heartbeat status and the most recent heartbeat time. Include whether the system is in outage state and how many active personas are reported.",
+        "criteria": "The output must contain the latest heartbeat timestamp, the minutes since that heartbeat, the count of active personas, and the outage flag or an equivalent statement of system silence state. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "juengster_herzschlag",
+          "aktive_personas",
+          "ausfall"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "For the COMPASS agent persona named COMPASS, read its public persona brief and report the current allowed local MD-file setting for the project, plus the persona's role or scope as stated there.",
+        "criteria": "The output must contain the persona brief for COMPASS and the setting for whether new local MD files from agents are allowed, along with the role/scope information from that brief. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "agenten_md_erlaubt",
+          "COMPASS",
+          "Regeln"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Find the current project roadmap and report the title, owner persona, and state of the first roadmap item that is scheduled earliest or ranked first.",
+        "criteria": "The output must contain one roadmap item and include its title, owning persona, and current state; it must be identifiable as the earliest or highest-priority item from the roadmap listing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "titel",
+          "eigentuemer_persona",
+          "zustand"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Look up the current sprint backlog from the perspective of the COMPASS persona and report the sprint goal, end date, next ticket, and how many items are still open.",
+        "criteria": "The output must contain the active sprint information, the sprint goal, the sprint end date, the next ticket name or number, and the open-item count. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Ziel",
+          "Ende",
+          "naechstes"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Read the active dashboard list and then open one dashboard of your choice from that list. Report the dashboard name and summarize the categories or grouped cards visible in its current view.",
+        "criteria": "The output must contain a dashboard name from the readable dashboard list and visible grouped card or category information from the opened dashboard view. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Dashboard",
+          "Karten",
+          "lage"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Search the document system for a public document about company rules or processes, then open the document content. Report the document slug or title and one stable fact stated in the content.",
+        "criteria": "The output must contain a matching document identifier and at least one factual statement from the document body, not just the document listing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "dokument",
+          "Titel",
+          "Inhalt"
+        ],
+        "wordBudget": 100
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Use the glossary of current rules to find what currently applies to a public topic of your choice in COMPASS, then explain the rule text and where it comes from.",
+        "criteria": "The output must contain the current rule text for a selected public matter and the source or location information showing where that rule is stored or derived from. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "gilt",
+          "Ort",
+          "Beleg"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Inspect the project learning records and identify one published lesson with a clearly stated outcome or rule proposal. Report the lesson title and the resulting learning or rule change.",
+        "criteria": "The output must contain one lesson record and include a clear outcome, lesson, or rule change derived from that record. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Lehre",
+          "Regelvorschlag",
+          "Wirkung"
+        ],
+        "wordBudget": 110
+      }
+    ]
   }
 ]

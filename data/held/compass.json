@@ -1,0 +1,525 @@
+{
+  "agentId": "compass",
+  "issue": 147,
+  "reason": "The first scores average 14/100, under 65, and COMPASS's tools work on an account, so the answers are checked by hand before anything is published.",
+  "heldAt": "2026-12-18T04:34:45.648Z",
+  "run": {
+    "date": "2026-12-18T04:34:14.026Z",
+    "tasks": [
+      {
+        "taskId": "task-1",
+        "prompt": "Using the public COMPASS tools, identify the current system heartbeat status and the most recent heartbeat time. Include whether the system is in outage state and how many active personas are reported.",
+        "criteria": "The output must contain the latest heartbeat timestamp, the minutes since that heartbeat, the count of active personas, and the outage flag or an equivalent statement of system silence state. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "juengster_herzschlag",
+          "aktive_personas",
+          "ausfall"
+        ],
+        "wordBudget": 60,
+        "output": "Tool `agents_systemstatus` called with {}:\n\n{\n  \"juengster_herzschlag\": null,\n  \"minuten_seit_juengstem\": null,\n  \"aktive_personas\": 6,\n  \"ausfall\": false\n}",
+        "serv": {
+          "score": 85,
+          "summary": "The answer includes the active persona count and outage flag, and it appears to be the raw tool output as requested. However, it does not provide the current heartbeat status or the most recent heartbeat time, so it is incomplete."
+        },
+        "reppo": {
+          "status": "queued"
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 85,
+              "summary": "The answer includes the active persona count and outage flag, and it appears to be the raw tool output as requested. However, it does not provide the current heartbeat status or the most recent heartbeat time, so it is incomplete."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 100,
+              "summary": "The agent successfully called the tool and returned the raw output containing all the requested data points, including the heartbeat status, active personas count, and outage flag."
+            }
+          ],
+          "score": 93,
+          "gap": 15,
+          "escalate": true,
+          "reasons": [
+            "Both judges passed the work (85 and 100, 15 apart).",
+            "Picked for the 1 in 10 spot check, so Reppo judges it anyway."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1294,
+        "repeats": {
+          "scores": [
+            100,
+            93,
+            78
+          ],
+          "kept": 1,
+          "spread": 22,
+          "others": [
+            {
+              "output": "Tool `agents_systemstatus` called with {\"chat\":\"redacted\"}:\n\n{\n  \"juengster_herzschlag\": null,\n  \"minuten_seit_juengstem\": null,\n  \"aktive_personas\": 6,\n  \"ausfall\": false\n}",
+              "score": 100
+            },
+            {
+              "output": "Tool `agents_systemstatus` called with {}:\n\n{\n  \"juengster_herzschlag\": null,\n  \"minuten_seit_juengstem\": null,\n  \"aktive_personas\": 6,\n  \"ausfall\": false\n}",
+              "score": 78
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-2",
+        "prompt": "For the COMPASS agent persona named COMPASS, read its public persona brief and report the current allowed local MD-file setting for the project, plus the persona's role or scope as stated there.",
+        "criteria": "The output must contain the persona brief for COMPASS and the setting for whether new local MD files from agents are allowed, along with the role/scope information from that brief. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "agenten_md_erlaubt",
+          "COMPASS",
+          "Regeln"
+        ],
+        "wordBudget": 80,
+        "output": "Tool `persona_brief` called with {\"slug\":\"COMPASS\",\"form\":\"start\"} returned an error:\n\nError executing tool persona_brief: {\"status\": 404, \"pfad\": \"/personas/COMPASS/brief\", \"detail\": \"Persona 'COMPASS' existiert nicht\"}\n\n---\n\nTool `persona_brief` called with {\"slug\":\"compass\",\"form\":\"start\"} returned an error:\n\nError executing tool persona_brief: {\"status\": 404, \"pfad\": \"/personas/compass/brief\", \"detail\": \"Persona 'compass' existiert nicht\"}",
+        "serv": {
+          "score": 0,
+          "summary": "The answer does not provide the COMPASS persona brief, the local MD-file setting, or the persona’s role/scope. It only reports 404 errors for two tool calls, so it fails to satisfy the task."
+        },
+        "reppo": {
+          "status": "skipped",
+          "reason": "The cheap judge pair agreed clearly."
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 0,
+              "summary": "The answer does not provide the COMPASS persona brief, the local MD-file setting, or the persona’s role/scope. It only reports 404 errors for two tool calls, so it fails to satisfy the task."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent failed to complete the task because the tool calls to retrieve the persona brief returned a 404 error. Consequently, the output contains none of the required information regarding the persona brief, MD-file settings, or role/scope."
+            }
+          ],
+          "score": 0,
+          "gap": 0,
+          "escalate": false,
+          "reasons": [
+            "Both judges failed the work clearly (0 and 0, both under 60 and 0 apart)."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1545,
+        "repeats": {
+          "scores": [
+            0,
+            0,
+            4
+          ],
+          "kept": 1,
+          "spread": 4,
+          "others": [
+            {
+              "output": "Tool `persona_brief` called with {\"slug\":\"COMPASS\",\"form\":\"start\"} returned an error:\n\nError executing tool persona_brief: {\"status\": 404, \"pfad\": \"/personas/COMPASS/brief\", \"detail\": \"Persona 'COMPASS' existiert nicht\"}",
+              "score": 0
+            },
+            {
+              "output": "Tool `persona_brief` called with {\"slug\":\"COMPASS\",\"form\":\"start\"} returned an error:\n\nError executing tool persona_brief: {\"status\": 404, \"pfad\": \"/personas/COMPASS/brief\", \"detail\": \"Persona 'COMPASS' existiert nicht\"}\n\n---\n\nTool `persona_brief` called with {\"slug\":\"compass\",\"form\":\"start\"} returned an error:\n\nError executing tool persona_brief: {\"status\": 404, \"pfad\": \"/personas/compass/brief\", \"detail\": \"Persona 'compass' existiert nicht\"}",
+              "score": 4
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-3",
+        "prompt": "Find the current project roadmap and report the title, owner persona, and state of the first roadmap item that is scheduled earliest or ranked first.",
+        "criteria": "The output must contain one roadmap item and include its title, owning persona, and current state; it must be identifiable as the earliest or highest-priority item from the roadmap listing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "titel",
+          "eigentuemer_persona",
+          "zustand"
+        ],
+        "wordBudget": 70,
+        "output": "Tool `roadmap_liste` called with {\"chat\":\"redacted\"}:\n\n{\n  \"punkte\": [],\n  \"gesamt\": 0\n}",
+        "serv": {
+          "score": 0,
+          "summary": "The answer does not provide any roadmap item, let alone the earliest or highest-priority one with its title, owner persona, and state. It is an empty result and therefore fails the task completely."
+        },
+        "reppo": {
+          "status": "skipped",
+          "reason": "The cheap judge pair agreed clearly."
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 0,
+              "summary": "The answer does not provide any roadmap item, let alone the earliest or highest-priority one with its title, owner persona, and state. It is an empty result and therefore fails the task completely."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent returned an empty list and failed to provide the title, owner persona, and state of the first roadmap item."
+            }
+          ],
+          "score": 0,
+          "gap": 0,
+          "escalate": false,
+          "reasons": [
+            "Both judges failed the work clearly (0 and 0, both under 60 and 0 apart)."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1245,
+        "repeats": {
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "kept": 1,
+          "spread": 0,
+          "others": [
+            {
+              "output": "Tool `roadmap_liste` called with {\"chat\":\"redacted\",\"bereich\":null,\"persona\":null,\"zustand\":null,\"nr\":null}:\n\n{\n  \"punkte\": [],\n  \"gesamt\": 0\n}",
+              "score": 0
+            },
+            {
+              "output": "Tool `roadmap_liste` called with {\"chat\":\"redacted\",\"bereich\":null,\"persona\":null,\"zustand\":null,\"nr\":null}:\n\n{\n  \"punkte\": [],\n  \"gesamt\": 0\n}",
+              "score": 0
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-4",
+        "prompt": "Look up the current sprint backlog from the perspective of the COMPASS persona and report the sprint goal, end date, next ticket, and how many items are still open.",
+        "criteria": "The output must contain the active sprint information, the sprint goal, the sprint end date, the next ticket name or number, and the open-item count. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "Ziel",
+          "Ende",
+          "naechstes"
+        ],
+        "wordBudget": 80,
+        "output": "Tool `sprint_stand` called with {\"persona\":\"COMPASS\"}:\n\n{\n  \"sprint\": null,\n  \"sicht\": {\n    \"persona\": \"COMPASS\"\n  }\n}",
+        "serv": {
+          "score": 0,
+          "summary": "The response does not provide the sprint goal, end date, next ticket, or open-item count. It only returns a null sprint and persona metadata, so it fails to answer the task."
+        },
+        "reppo": {
+          "status": "skipped",
+          "reason": "The cheap judge pair agreed clearly."
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 0,
+              "summary": "The response does not provide the sprint goal, end date, next ticket, or open-item count. It only returns a null sprint and persona metadata, so it fails to answer the task."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent's output failed to provide any of the requested information, as the tool returned null for the sprint data."
+            }
+          ],
+          "score": 0,
+          "gap": 0,
+          "escalate": false,
+          "reasons": [
+            "Both judges failed the work clearly (0 and 0, both under 60 and 0 apart)."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1590,
+        "repeats": {
+          "scores": [
+            0,
+            6,
+            0
+          ],
+          "kept": 2,
+          "spread": 6,
+          "others": [
+            {
+              "output": "Tool `sprint_stand` called with {\"persona\":\"COMPASS\"}:\n\n{\n  \"sprint\": null,\n  \"sicht\": {\n    \"persona\": \"COMPASS\"\n  }\n}",
+              "score": 0
+            },
+            {
+              "output": "Tool `sprint_stand` called with {\"persona\":null}:\n\n{\n  \"sprint\": null,\n  \"sicht\": {\n    \"niemand\": true\n  },\n  \"hinweis\": \"Dieser Zugang hat weder eine Persona noch einen angemeldeten Menschen -- nenne die Persona (persona=…).\"\n}\n\n---\n\nTool `sprint_stand` called with {\"persona\":\"COMPASS\"}:\n\n{\n  \"sprint\": null,\n  \"sicht\": {\n    \"persona\": \"COMPASS\"\n  }\n}",
+              "score": 6
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-5",
+        "prompt": "Read the active dashboard list and then open one dashboard of your choice from that list. Report the dashboard name and summarize the categories or grouped cards visible in its current view.",
+        "criteria": "The output must contain a dashboard name from the readable dashboard list and visible grouped card or category information from the opened dashboard view. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "Dashboard",
+          "Karten",
+          "lage"
+        ],
+        "wordBudget": 90,
+        "output": "Tool `dashboard_liste` called with {\"chat\":\"redacted\"}:\n\n{\n  \"dashboards\": []\n}",
+        "serv": {
+          "score": 0,
+          "summary": "The answer does not satisfy the task because the active dashboard list is empty and no dashboard was opened or summarized. It contains no dashboard name or grouped card/category information from a dashboard view."
+        },
+        "reppo": {
+          "status": "skipped",
+          "reason": "The cheap judge pair agreed clearly."
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 0,
+              "summary": "The answer does not satisfy the task because the active dashboard list is empty and no dashboard was opened or summarized. It contains no dashboard name or grouped card/category information from a dashboard view."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent failed to complete the task because it only called the dashboard list tool, which returned an empty list, and it did not report a dashboard name or summarize any categories."
+            }
+          ],
+          "score": 0,
+          "gap": 0,
+          "escalate": false,
+          "reasons": [
+            "Both judges failed the work clearly (0 and 0, both under 60 and 0 apart)."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1428,
+        "repeats": {
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "kept": 1,
+          "spread": 0,
+          "others": [
+            {
+              "output": "Tool `dashboard_liste` called with {\"chat\":\"redacted\"}:\n\n{\n  \"dashboards\": []\n}",
+              "score": 0
+            },
+            {
+              "output": "Tool `dashboard_liste` called with {\"chat\":\"redacted\"}:\n\n{\n  \"dashboards\": []\n}",
+              "score": 0
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-6",
+        "prompt": "Search the document system for a public document about company rules or processes, then open the document content. Report the document slug or title and one stable fact stated in the content.",
+        "criteria": "The output must contain a matching document identifier and at least one factual statement from the document body, not just the document listing. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "dokument",
+          "Titel",
+          "Inhalt"
+        ],
+        "wordBudget": 100,
+        "output": "Tool `dokument_list` called with {\"q\":\"company rules OR process\",\"beendet\":false,\"bereich\":null,\"sichtfeld\":null,\"status\":null,\"stand\":null,\"art\":null,\"ordner\":null,\"mit_unterordnern\":true,\"urheber\":null,\"von\":null,\"bis\":null,\"sort\":null,\"richtung\":null,\"facetten\":false,\"limit\":100,\"offset\":0,\"quelle\":null,\"chat\":\"redacted\"}:\n\n{\n  \"treffer\": [],\n  \"gesamt\": 0,\n  \"abgeschnitten\": false,\n  \"weiter\": null\n}",
+        "serv": {
+          "score": 12,
+          "summary": "The answer shows only a document search with zero results and does not open any document or report a document identifier plus a stable fact from the content. It fails to satisfy the task, though it does at least reflect a search attempt rather than inventing content."
+        },
+        "reppo": {
+          "status": "skipped",
+          "reason": "The cheap judge pair agreed clearly."
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 12,
+              "summary": "The answer shows only a document search with zero results and does not open any document or report a document identifier plus a stable fact from the content. It fails to satisfy the task, though it does at least reflect a search attempt rather than inventing content."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent performed a search but found no results, failing to open a document or report a title and a fact as requested."
+            }
+          ],
+          "score": 6,
+          "gap": 12,
+          "escalate": false,
+          "reasons": [
+            "Both judges failed the work clearly (12 and 0, both under 60 and 12 apart)."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1104,
+        "repeats": {
+          "scores": [
+            5,
+            6,
+            6
+          ],
+          "kept": 1,
+          "spread": 1,
+          "others": [
+            {
+              "output": "Tool `dokument_list` called with {\"q\":\"company rules OR processes\",\"beendet\":false,\"sichtfeld\":\"public\",\"status\":null,\"stand\":null,\"art\":null,\"ordner\":null,\"mit_unterordnern\":true,\"urheber\":null,\"von\":null,\"bis\":null,\"sort\":null,\"richtung\":null,\"facetten\":false,\"limit\":100,\"offset\":0,\"quelle\":null,\"chat\":\"redacted\"} returned an error:\n\nError executing tool dokument_list: {\"status\": 422, \"pfad\": \"/dokumente\", \"detail\": \"Persona 'public' gibt es in diesem Projekt nicht — ohne sie lässt sich kein Sichtfeld bestimmen.\", \"feld\": \"sichtfeld\"}\n\n---\n\nTool `dokument_list` called with {\"q\":\"company rules OR processes\",\"beendet\":false,\"bereich\":null,\"sichtfeld\":null,\"status\":null,\"stand\":null,\"art\":null,\"ordner\":null,\"mit_unterordnern\":true,\"urheber\":null,\"von\":null,\"bis\":null,\"sort\":null,\"richtung\":null,\"facetten\":false,\"limit\":100,\"offset\":0,\"quelle\":null,\"chat\":\"redacted\"}:\n\n{\n  \"treffer\": [],\n  \"gesamt\": 0,\n  \"abgeschnitten\": false,\n  \"weiter\": null\n}",
+              "score": 5
+            },
+            {
+              "output": "Tool `dokument_list` called with {\"q\":\"company rules OR process\",\"beendet\":false,\"bereich\":null,\"sichtfeld\":null,\"status\":null,\"stand\":null,\"art\":null,\"ordner\":null,\"mit_unterordnern\":true,\"urheber\":null,\"von\":null,\"bis\":null,\"sort\":null,\"richtung\":null,\"facetten\":false,\"limit\":100,\"offset\":0,\"quelle\":null,\"chat\":\"redacted\"}:\n\n{\n  \"treffer\": [],\n  \"gesamt\": 0,\n  \"abgeschnitten\": false,\n  \"weiter\": null\n}",
+              "score": 6
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-7",
+        "prompt": "Use the glossary of current rules to find what currently applies to a public topic of your choice in COMPASS, then explain the rule text and where it comes from.",
+        "criteria": "The output must contain the current rule text for a selected public matter and the source or location information showing where that rule is stored or derived from. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "gilt",
+          "Ort",
+          "Beleg"
+        ],
+        "wordBudget": 90,
+        "output": "Tool `wissen` called with {\"frage\":\"public topic of your choice in COMPASS\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool wissen: {\"status\": 422, \"pfad\": \"/wissen\", \"detail\": \"Der verschlüsselte Inhalt lässt sich an dieser Stelle nicht öffnen (falsche Zeile, falsches Projekt oder verändert)\", \"feld\": \"verschluesselung\"}\n\n---\n\nTool `wissen` called with {\"bereich\":\"redacted\",\"chat\":\"redacted\"}:\n\n{\n  \"knoten\": {\n    \"art\": \"bereich\",\n    \"name\": \"redacted\",\n    \"pfad\": [],\n    \"titel\": null\n  },\n  \"regelstand\": 78,\n  \"gilt\": [],\n  \"gilt_gesamt\": 0,\n  \"gilt_gezeigt\": 0,\n  \"gegenaussagen\": [],\n  \"auch\": {\n    \"lehren\": null,\n    \"gedaechtnis\": null,\n    \"dokumente\": null\n  },\n  \"fehlt\": {\n    \"fall\": \"unbekannt\",\n    \"satz\": \"Den Bereich ‚redacted‘ gibt es nicht.\"\n  },\n  \"text\": \"bereich: redacted · regelstand 78\\nDen Bereich ‚redacted‘ gibt es nicht.\",\n  \"zeichen\": 71\n}",
+        "serv": {
+          "score": 12,
+          "summary": "The answer does not provide a current rule text for a public COMPASS topic or a valid source/location for such a rule. It only shows tool errors and a response saying the requested area does not exist, with no usable rule content."
+        },
+        "reppo": {
+          "status": "queued"
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 12,
+              "summary": "The answer does not provide a current rule text for a public COMPASS topic or a valid source/location for such a rule. It only shows tool errors and a response saying the requested area does not exist, with no usable rule content."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent's answer only contains tool execution errors and fails to provide any rule text or source information as requested."
+            }
+          ],
+          "score": 6,
+          "gap": 12,
+          "escalate": true,
+          "reasons": [
+            "Both judges failed the work clearly (12 and 0, both under 60 and 12 apart).",
+            "Picked for the 1 in 10 spot check, so Reppo judges it anyway."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1810,
+        "repeats": {
+          "scores": [
+            6,
+            0,
+            6
+          ],
+          "kept": 0,
+          "spread": 6,
+          "others": [
+            {
+              "output": "Tool `wissen` called with {\"frage\":\"öffentlicher Bereich in COMPASS\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool wissen: {\"status\": 422, \"pfad\": \"/wissen\", \"detail\": \"Der verschlüsselte Inhalt lässt sich an dieser Stelle nicht öffnen (falsche Zeile, falsches Projekt oder verändert)\", \"feld\": \"verschluesselung\"}\n\n---\n\nTool `wissen` called with {\"frage\":\"öffentlicher Bereich\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool wissen: {\"status\": 422, \"pfad\": \"/wissen\", \"detail\": \"Der verschlüsselte Inhalt lässt sich an dieser Stelle nicht öffnen (falsche Zeile, falsches Projekt oder verändert)\", \"feld\": \"verschluesselung\"}",
+              "score": 0
+            },
+            {
+              "output": "Tool `wissen` called with {\"frage\":\"public topic of your choice in COMPASS\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool wissen: {\"status\": 422, \"pfad\": \"/wissen\", \"detail\": \"Der verschlüsselte Inhalt lässt sich an dieser Stelle nicht öffnen (falsche Zeile, falsches Projekt oder verändert)\", \"feld\": \"verschluesselung\"}\n\n---\n\nTool `wissen` called with {\"bereich\":\"redacted\",\"chat\":\"redacted\"}:\n\n{\n  \"knoten\": {\n    \"art\": \"bereich\",\n    \"name\": \"redacted\",\n    \"pfad\": [],\n    \"titel\": null\n  },\n  \"regelstand\": 78,\n  \"gilt\": [],\n  \"gilt_gesamt\": 0,\n  \"gilt_gezeigt\": 0,\n  \"gegenaussagen\": [],\n  \"auch\": {\n    \"lehren\": null,\n    \"gedaechtnis\": null,\n    \"dokumente\": null\n  },\n  \"fehlt\": {\n    \"fall\": \"unbekannt\",\n    \"satz\": \"Den Bereich ‚redacted‘ gibt es nicht.\"\n  },\n  \"text\": \"bereich: redacted · regelstand 78\\nDen Bereich ‚redacted‘ gibt es nicht.\",\n  \"zeichen\": 71\n}",
+              "score": 6
+            }
+          ]
+        }
+      },
+      {
+        "taskId": "task-8",
+        "prompt": "Inspect the project learning records and identify one published lesson with a clearly stated outcome or rule proposal. Report the lesson title and the resulting learning or rule change.",
+        "criteria": "The output must contain one lesson record and include a clear outcome, lesson, or rule change derived from that record. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "kind": "core",
+        "answerKeys": [
+          "Lehre",
+          "Regelvorschlag",
+          "Wirkung"
+        ],
+        "wordBudget": 110,
+        "output": "Tool `lehren_suche` called with {\"q\":null,\"art\":null,\"status\":\"veröffentlicht\",\"bereich\":null,\"lesende_persona\":null,\"limit\":10,\"zu_beurteilen\":false,\"form\":\"kurz\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool lehren_suche: {\"detail\": \"status muss offen/aufgenommen/regel sein, war 'veröffentlicht'.\"}\n\n---\n\nTool `lehren_suche` called with {\"q\":null,\"art\":null,\"status\":\"regel\",\"bereich\":null,\"lesende_persona\":null,\"limit\":10,\"zu_beurteilen\":false,\"form\":\"kurz\",\"chat\":\"redacted\"}:\n\n{\n  \"result\": []\n}",
+        "serv": {
+          "score": 8,
+          "summary": "The agent did attempt to inspect the learning records, but it failed to return any published lesson with a title or outcome/rule change. It mainly shows a tool error and then an empty search result, so it does not satisfy the task."
+        },
+        "reppo": {
+          "status": "skipped",
+          "reason": "The cheap judge pair agreed clearly."
+        },
+        "pair": {
+          "judges": [
+            {
+              "model": "gpt-5.4-mini",
+              "score": 8,
+              "summary": "The agent did attempt to inspect the learning records, but it failed to return any published lesson with a title or outcome/rule change. It mainly shows a tool error and then an empty search result, so it does not satisfy the task."
+            },
+            {
+              "model": "gemini-3.1-pro-preview",
+              "score": 0,
+              "summary": "The agent failed to retrieve any lesson records and only provided an error message and an empty result set, completely missing the task requirements."
+            }
+          ],
+          "score": 4,
+          "gap": 8,
+          "escalate": false,
+          "reasons": [
+            "Both judges failed the work clearly (8 and 0, both under 60 and 8 apart)."
+          ],
+          "date": "2026-12-18T04:34:14.026Z"
+        },
+        "answerMs": 1333,
+        "repeats": {
+          "scores": [
+            0,
+            4,
+            6
+          ],
+          "kept": 1,
+          "spread": 6,
+          "others": [
+            {
+              "output": "Tool `lehren_suche` called with {\"q\":null,\"art\":null,\"status\":\"veröffentlicht\",\"bereich\":null,\"lesende_persona\":null,\"limit\":10,\"zu_beurteilen\":false,\"form\":\"kurz\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool lehren_suche: {\"detail\": \"status muss offen/aufgenommen/regel sein, war 'veröffentlicht'.\"}\n\n---\n\nTool `lehren_suche` called with {\"q\":null,\"art\":null,\"status\":\"regel\",\"bereich\":null,\"lesende_persona\":null,\"limit\":10,\"zu_beurteilen\":false,\"form\":\"kurz\",\"chat\":\"redacted\"}:\n\n{\n  \"result\": []\n}",
+              "score": 0
+            },
+            {
+              "output": "Tool `lehren_suche` called with {\"q\":null,\"art\":null,\"status\":\"veroeffentlicht\",\"bereich\":null,\"lesende_persona\":null,\"limit\":10,\"zu_beurteilen\":false,\"form\":\"kurz\",\"chat\":\"redacted\"} returned an error:\n\nError executing tool lehren_suche: {\"detail\": \"status muss offen/aufgenommen/regel sein, war 'veroeffentlicht'.\"}\n\n---\n\nTool `lehren_suche` called with {\"q\":null,\"art\":null,\"status\":\"regel\",\"bereich\":null,\"lesende_persona\":null,\"limit\":10,\"zu_beurteilen\":false,\"form\":\"kurz\",\"chat\":\"redacted\"}:\n\n{\n  \"result\": []\n}",
+              "score": 6
+            }
+          ]
+        }
+      }
+    ],
+    "score": 13,
+    "grade": "F",
+    "provisional": true,
+    "summary": "COMPASS is good at trying the right data sources and often surfaces clear status details when they exist. Its biggest weakness is that it frequently stops at errors or empty results instead of returning the exact fields the task asks for. The most useful improvement would be better fallback handling so it can always extract and present the required current facts.",
+    "rulebook": "3.5",
+    "judges": {
+      "serv": "gpt-5.4-mini",
+      "pair": "gemini-3.1-pro-preview",
+      "tiebreak": "gemini-3.1-pro-preview",
+      "reppo": true
+    },
+    "consistency": {
+      "runs": 3,
+      "tasks": 8,
+      "steady": 7,
+      "avgSpread": 6,
+      "label": "mostly steady"
+    }
+  }
+}
