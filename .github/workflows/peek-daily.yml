@@ -10,8 +10,8 @@
 #
 # Repository variables (all optional):
 #   PEEK_DAILY         set to 0 to switch the daily run off
-#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.15, about $4.50 a month)
-#   PEEK_DAILY_MAX     most Peeks a day (default 40)
+#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75, about $23 a month; Rob, 19 Dec 2026)
+#   PEEK_DAILY_MAX     most Peeks a day (default 200)
 name: Peek daily (new MCP servers)
 
 on:
@@ -57,8 +57,8 @@ jobs:
         if: github.event_name == 'schedule' || inputs.peek
         run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
         env:
-          MAX: ${{ vars.PEEK_DAILY_MAX || 40 }}
-          BUDGET: ${{ vars.PEEK_DAILY_BUDGET || '0.15' }}
+          MAX: ${{ vars.PEEK_DAILY_MAX || 200 }}
+          BUDGET: ${{ vars.PEEK_DAILY_BUDGET || '0.75' }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}
       - name: Summary
