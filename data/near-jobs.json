@@ -118,5 +118,17 @@
     "testRun": true,
     "agentId": "microsoft-learn-mcp",
     "updated": "2026-12-18T20:33:22.357Z"
+  },
+  {
+    "ref": "near-56ee220b-bff9-4352-8471-80ac568aae09",
+    "assignmentId": "56ee220b-bff9-4352-8471-80ac568aae09",
+    "state": "declined",
+    "updated": "2026-12-18T20:43:04.829Z"
+  },
+  {
+    "ref": "near-cfccfdc7-9054-4eed-928c-6027a9627c1e",
+    "assignmentId": "cfccfdc7-9054-4eed-928c-6027a9627c1e",
+    "state": "declined",
+    "updated": "2026-12-18T20:43:06.021Z"
   }
 ]
