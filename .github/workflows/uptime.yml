@@ -1,0 +1,66 @@
+# Uptime watch for our three sites: Agent Parrot, this grader and Cheap First. Every 10 minutes it opens each
+# check address; one that fails twice, 30 seconds apart, opens a GitHub issue labelled "uptime" (one at a time),
+# which emails the maintainer and pushes to the GitHub phone app. When every site answers again it comments and
+# closes the issue. Lives in this public repo, where Actions minutes are free. Reads only public pages.
+name: Uptime watch
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the sites
+        id: check
+        run: |
+          # name|address|text the page must contain
+          sites='Agent Parrot|https://agentparrot.app/|Agent Parrot
+          Agent Parrot grades feed|https://agentparrot.app/api/grades.json|"agents"
+          Agent Report Card|https://grader.designimp.com/|Agent Report Card
+          Agent Report Card lookup|https://grader.designimp.com/api/lookup?agent=cheap-first|"graded": true
+          Cheap First|https://cheapfirst.designimp.com/|Cheap First'
+          down=""
+          while IFS='|' read -r name url want; do
+            name=$(echo "$name" | sed 's/^ *//')
+            ok=no
+            for try in 1 2; do
+              body=$(curl -sS -L -m 20 -A "AgentParrotUptime/1.0" -w '\n%{http_code}' "$url" 2>/dev/null || true)
+              code=$(printf '%s' "$body" | tail -n1)
+              if [ "$code" = "200" ] && printf '%s' "$body" | grep -qF "$want"; then ok=yes; break; fi
+              [ "$try" = 1 ] && sleep 30
+            done
+            echo "$name: $ok (HTTP $code)"
+            [ "$ok" = no ] && down="${down}- ${name}: ${url} (HTTP ${code:-none})\n"
+          done <<< "$sites"
+          printf 'down<<EOF\n%b\nEOF\n' "$down" >> "$GITHUB_OUTPUT"
+      - name: Open or close the uptime issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOWN: ${{ steps.check.outputs.down }}
+        run: |
+          open=$(gh api "repos/${GITHUB_REPOSITORY}/issues?labels=uptime&state=open" --jq '.[0].number // empty')
+          now=$(date -u '+%Y-%m-%d %H:%M UTC')
+          if [ -n "$(echo "$DOWN" | tr -d '[:space:]')" ]; then
+            if [ -z "$open" ]; then
+              gh api "repos/${GITHUB_REPOSITORY}/labels" -f name=uptime -f color=d73a4a >/dev/null 2>&1 || true
+              gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Site down: $(echo "$DOWN" | head -n1 | sed 's/^- //; s/:.*//')" \
+                -f body="$(printf 'Found down at %s, after two tries 30 seconds apart:\n\n%s\nRun: %s/%s/actions/runs/%s\n\nThis issue closes itself when every site answers again.' "$now" "$DOWN" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")" \
+                -f "labels[]=uptime" -f "assignees[]=${GITHUB_REPOSITORY_OWNER}" --jq '"Opened issue #\(.number)"'
+            fi
+          elif [ -n "$open" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${open}/comments" -f body="Every site answers again (${now})." >/dev/null
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/${open}" -f state=closed >/dev/null
+            echo "Closed issue #${open}"
+          fi
