@@ -516,6 +516,49 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
   }
 }
 
+/** Most read-only tools called to see what a test account holds before tasks are written. */
+export const SAMPLE_MAX_CALLS = 8;
+/** Characters kept from each tool's reply in the account sample. */
+export const SAMPLE_KEEP_CHARS = 600;
+
+const SAMPLE_NAME_HINT = /list|liste|overview|uebersicht|übersicht|stand|status|summary|recent|get|search|suche|meine|my|all/i;
+
+/** Read-only tools that need no input, best first: the ones a test driver can call with {} to see what an account holds. */
+export function sampleTools(tools: McpTool[]): McpTool[] {
+  return tools
+    .filter((t) => isSafeTool(t) && !(t.inputSchema?.required ?? []).length)
+    .map((t, i) => ({ t, i, hint: SAMPLE_NAME_HINT.test(t.name) ? 0 : 1 }))
+    .sort((a, b) => a.hint - b.hint || a.i - b.i)
+    .slice(0, SAMPLE_MAX_CALLS)
+    .map((x) => x.t);
+}
+
+/**
+ * What a test account holds, read before its tasks are written (18 Dec 2026: dotsy's and COMPASS's tasks named a site,
+ * a persona and documents their test accounts didn't have, so every tool answered "not found"). Calls up to
+ * SAMPLE_MAX_CALLS read-only tools that need no input, each with {}, and returns their replies cut short. Keys are
+ * already blanked out by resultText. An empty string means nothing could be read.
+ */
+export async function sampleAccount(url: string, tools: McpTool[], signal: AbortSignal): Promise<string> {
+  const picked = sampleTools(tools);
+  if (!picked.length) return "";
+  const conn = await connectMcp(url, signal);
+  try {
+    const lines: string[] = [];
+    for (const t of picked) {
+      try {
+        const { text, isError } = resultText(await conn.request("tools/call", { name: t.name, arguments: {} }));
+        lines.push(`- ${t.name}${isError ? " (error)" : ""}: ${(text || "(empty)").replace(/\s+/g, " ").slice(0, SAMPLE_KEEP_CHARS)}`);
+      } catch (e) {
+        lines.push(`- ${t.name} (error): ${(e as Error).message.slice(0, 200)}`);
+      }
+    }
+    return lines.join("\n");
+  } finally {
+    await conn.close();
+  }
+}
+
 export interface McpProbe {
   ok: boolean;
   reason?: string;
