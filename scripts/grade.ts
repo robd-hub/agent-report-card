@@ -29,7 +29,8 @@ import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor } from "../src/lib/rulebook";
 import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
-import { couldntCheck, needsReview, HOLD_BELOW, type GradeOutcome } from "../src/lib/gradeGuard";
+import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
+import { logReview } from "../src/lib/reviewLog";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
@@ -40,6 +41,12 @@ import { taskWording } from "../src/lib/types";
  * With GRADE_ERRORS_FILE set (auto-grade.ts sets it), why a task could not run is written there too,
  * so the grade request reply can say what went wrong. Long tokens are blanked and each line is cut short.
  */
+/** The grade request issue this run came from, for the review log. */
+function issueRef(): { issue?: number } {
+  const issue = Number(process.env.ISSUE_NUMBER) || undefined;
+  return issue ? { issue } : {};
+}
+
 function noteFailure(taskId: string, message: string): void {
   const file = process.env.GRADE_ERRORS_FILE;
   if (!file) return;
@@ -138,16 +145,19 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   if (blocked) {
     console.log(`  Couldn't check: ${blocked.reason} Nothing saved, no Reppo credits spent.`);
     noteOutcome({ kind: "couldnt-check", agentId: agent.id, ...blocked });
+    if (!testRun) logReview({ agentId: agent.id, action: "couldnt-check", ...issueRef(), reason: blocked.reason });
     return;
   }
-  // A very low score from a server that works on an account waits for the maintainer before Reppo or publishing.
+  // A very low or very high score from a server that works on an account waits for the maintainer before Reppo or publishing.
   const early = earlyRunScore(tasks);
-  if (needsReview(agent, early)) {
-    const reason = `The first scores average ${early}/100, under ${HOLD_BELOW}, and ${agent.name}'s tools work on an account, so the answers are checked by hand before anything is published.`;
+  const tail = reviewTail(agent, early, process.env, runDate);
+  if (tail && early !== null) {
+    const reason = holdReason(agent.name, early, tail);
     console.log(`  Held for review: ${reason} Saved to data/held/${agent.id}.json; nothing sent to Reppo.`);
     const issue = Number(process.env.ISSUE_NUMBER) || undefined;
     saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: await buildRun(agent, tasks, runDate) });
     noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
+    logReview({ agentId: agent.id, action: "held", ...issueRef(), score: early, reason });
     return;
   }
   if (pairFirst && !testRun) {
