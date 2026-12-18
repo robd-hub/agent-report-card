@@ -216,7 +216,7 @@ test("the request form checks an MCP server before quoting a price", async () =>
   try {
     const ok = await send("https://weather.example/mcp");
     assert.equal(ok.status, 200);
-    assert.equal(ok.body.priceUsd, 10);
+    assert.equal(ok.body.priceUsd, 2.5);
     assert.equal(ok.body.agentType, "mcp");
     assert.deepEqual(ok.body.mcp, { name: "Weather", tools: 1, usableTools: 1 });
   } finally {

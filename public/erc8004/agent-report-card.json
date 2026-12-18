@@ -47,7 +47,7 @@
     {
       "name": "http",
       "endpoint": "https://agent-report-card.vercel.app/api/grade/",
-      "description": "Request and pay for a new grade in one call ($10, or $5 for a regrade): POST {\"agent\": \"<marketplace link or https address>\"}.",
+      "description": "Request and pay for a new grade in one call ($2.50, regrades too): POST {\"agent\": \"<marketplace link or https address>\"}.",
       "method": "POST"
     },
     {

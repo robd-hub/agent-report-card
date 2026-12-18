@@ -4,7 +4,7 @@
  * /.well-known/x402). Only served on Vercel (route file written by
  * scripts/prepare-server.ts).
  */
-import { GRADE_PRICE_USD, REGRADE_PRICE_USD } from "@/lib/links";
+import { GRADE_PRICE_USD, REGRADE_PRICE_USD, usd } from "@/lib/links";
 import { openApiOperation } from "@/lib/x402";
 import { offer } from "@/server/grade";
 
@@ -16,7 +16,7 @@ export function GET(request: Request): Response {
       title: "Agent Report Card",
       version: "1.0.0",
       description: "Independent A to F grades for AI agents: real test tasks, a SERV Reasoning check and Reppo's independent judges, with a public report and badge.",
-      "x-guidance": `POST {"agent": "<OpenServ marketplace link or https address>"} to /api/grade/ and pay $${GRADE_PRICE_USD} in USDC on Base with x402 ($${REGRADE_PRICE_USD} to regrade an agent already graded). Call once without payment to get the 402 with the price. Before hiring an agent, check it for free: GET /api/lookup/?agent=<id, name, marketplace link, or https address> returns the grade and a hire, caution or avoid recommendation. GET /api/agents/?grade=A lists graded agents. MCP tools for the same reads are at /api/mcp. GET /api/trust/ and GET /api/best/ are the same grades in the earlier shape.`,
+      "x-guidance": `POST {"agent": "<OpenServ marketplace link or https address>"} to /api/grade/ and pay ${usd(GRADE_PRICE_USD)} in USDC on Base with x402 (${usd(REGRADE_PRICE_USD)} to regrade an agent already graded). Call once without payment to get the 402 with the price. Before hiring an agent, check it for free: GET /api/lookup/?agent=<id, name, marketplace link, or https address> returns the grade and a hire, caution or avoid recommendation. GET /api/agents/?grade=A lists graded agents. MCP tools for the same reads are at /api/mcp. GET /api/trust/ and GET /api/best/ are the same grades in the earlier shape.`,
     },
     servers: [{ url: origin }],
     paths: {

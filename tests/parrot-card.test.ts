@@ -99,11 +99,11 @@ test(
     } finally {
       f.restore();
     }
-    f = fakeFetch(session({ amount_total: 500 }));
+    f = fakeFetch(session({ amount_total: 200 }));
     try {
       const short = await send(form, SECRET);
       assert.equal(short.status, 400);
-      assert.match(short.body.error, /costs \$10/);
+      assert.match(short.body.error, /costs \$2\.50/);
       assert.equal(f.created.length, 0);
     } finally {
       f.restore();

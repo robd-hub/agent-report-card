@@ -13,7 +13,7 @@ import { A_CONFIRM_FROM } from "./grade";
 import { PAIR_AUDIT_ONE_IN } from "./pair";
 import { FULL_GRADE_TASKS } from "./taskKinds";
 import { looksLikeMcpUrl } from "./requests";
-import { REGRADE_PRICE_USD } from "./links";
+import { REGRADE_PRICE_USD, usd } from "./links";
 import type { AgentConfig, AgentReport, Grade, GradingRun } from "./types";
 
 /** Days after its test that an A or B rating is due a re-rating. */
@@ -239,7 +239,7 @@ export function surveillanceOn(env: Record<string, string | undefined> = process
 export function pickNext(plan: Plan, spent: number, cap: number): { row: PlanRow | null; why: string } {
   if (!plan.due.length) return { row: null, why: "No A or B rating is due a re-rating today." };
   if (cap <= 0) {
-    return { row: null, why: `Free re-ratings are off (no Reppo budget set in SURVEILLANCE_QUARTER_REPPO), so ${plan.due.length} due ${plan.due.length === 1 ? "rating waits" : "ratings wait"} for a paid $${REGRADE_PRICE_USD} retest.` };
+    return { row: null, why: `Free re-ratings are off (no Reppo budget set in SURVEILLANCE_QUARTER_REPPO), so ${plan.due.length} due ${plan.due.length === 1 ? "rating waits" : "ratings wait"} for a paid ${usd(REGRADE_PRICE_USD)} retest.` };
   }
   for (const row of plan.due) {
     if (spent + (row.cost?.maxReppo ?? 0) <= cap) return { row, why: `${row.name} is the most overdue (${row.reason})` };

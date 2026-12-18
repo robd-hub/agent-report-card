@@ -2,7 +2,7 @@
  * Handles one paid grade request from a GitHub issue, with no one involved:
  *
  *   1. Reads the request form (agent link and payment transaction).
- *   2. Checks the USDC payment on Base ($10 for a new grade, $5 for a regrade),
+ *   2. Checks the USDC payment on Base (GRADE_PRICE_USD, regrades the same),
  *      or, when Concordium is switched on, a CCD payment on the Concordium
  *      test network (10 CCD, 5 for a regrade).
  *   3. Looks the agent up on the OpenServ marketplace. A new agent gets four
@@ -31,7 +31,7 @@ import { loadAgents, loadReport, saveReport } from "../src/lib/data";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
 import { ACP_WRITTEN_TASKS, closeAcp, fetchAcpAgent, findAcpWallet, MAX_TASK_USD, pickOffering } from "../src/lib/acp";
 export { findEndpoint, findMarketplaceId };
-import { GRADE_PRICE_USD, PAY_ADDRESS, REGRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
+import { GRADE_PRICE_USD, PAY_ADDRESS, REGRADE_PRICE_USD, SITE_URL, amount } from "../src/lib/links";
 import { disagreement, disagreementNote, taskScore } from "../src/lib/grade";
 import { notPublishedReply, type GradeOutcome } from "../src/lib/gradeGuard";
 import { checkKitePayment, checkPayment, findTxHash, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
@@ -392,7 +392,7 @@ async function main() {
   if (!labelFree && !tx && !acp && ccdOn && badge && /\bfree\b/i.test(paymentText)) {
     const given = loadPayments().filter((p) => p.tx.startsWith("free-concordium-"));
     if (given.some((p) => p.badge === badge)) {
-      return finish("rejected", `This Concordium badge has already had its free grade. A regrade costs ${REGRADE_PRICE_CCD} CCD or ${REGRADE_PRICE_USD} USDC; see the Get graded section on the site.`);
+      return finish("rejected", `This Concordium badge has already had its free grade. A regrade costs ${REGRADE_PRICE_CCD} CCD or ${amount(REGRADE_PRICE_USD)} USDC; see the Get graded section on the site.`);
     }
     if (given.length >= CCD_FREE_GRADES) {
       return finish("rejected", `Thanks! All ${CCD_FREE_GRADES} free grades for Concordium agents have been given out. The maintainer may still approve this one by hand, or you can pay ${GRADE_PRICE_CCD} CCD on the test network.`);
@@ -429,7 +429,7 @@ async function main() {
   if (!free && !tx) {
     return finish(
       "rejected",
-      `We couldn't find a payment in your request. Send ${GRADE_PRICE_USD} USDC on Base to \`${PAY_ADDRESS}\` (${REGRADE_PRICE_USD} USDC for a regrade), then edit this request and paste the Basescan link` +
+      `We couldn't find a payment in your request. Send ${amount(GRADE_PRICE_USD)} USDC on Base to \`${PAY_ADDRESS}\` (${amount(REGRADE_PRICE_USD)} USDC for a regrade), then edit this request and paste the Basescan link` +
         (process.env.CARD_PAYMENTS ? ", or pay by card on the site and paste the payment code it shows." : ".") +
         (ccdOn ? ` You can also pay ${GRADE_PRICE_CCD} CCD (${REGRADE_PRICE_CCD} for a regrade) on the Concordium test network to \`${CCD_ACCOUNT}\` and paste the CCDExplorer link.` : ""),
     );

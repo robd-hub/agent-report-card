@@ -4,7 +4,7 @@
  *
  * Grading an ACP agent means hiring it: each test task becomes one paid job on
  * the agent's cheapest offering, and its deliverable is the answer. Spending is
- * capped per task and per grading run, so a grade sold for $10 can't cost more
+ * capped per task and per grading run, so a grade sold at its price can't cost more
  * than MAX_SPEND_USD in test jobs.
  *
  * Only used in GitHub Actions, never by the website build.

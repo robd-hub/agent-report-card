@@ -12,7 +12,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { PAY_ADDRESS } from "./links";
+import { amount, PAY_ADDRESS, usd } from "./links";
 import { getSession, isTestSession, testAllowed } from "./stripe";
 import { findKiteRef, kiteConfig } from "./kite";
 
@@ -75,7 +75,7 @@ async function checkCardPayment(id: string, minUsd: number, now: Date): Promise<
   if (session.payment_status !== "paid") return { ok: false, reason: "That card payment hasn't gone through yet." };
   if ((session.currency ?? "").toLowerCase() !== "usd") return { ok: false, reason: "That card payment wasn't in US dollars." };
   const amountUsd = (session.amount_total ?? 0) / 100;
-  if (amountUsd + 1e-9 < minUsd) return { ok: false, reason: `That card payment was $${amountUsd}, but this request costs $${minUsd}.` };
+  if (amountUsd + 1e-9 < minUsd) return { ok: false, reason: `That card payment was ${usd(amountUsd)}, but this request costs ${usd(minUsd)}.` };
   const paidAt = new Date((session.created ?? 0) * 1000);
   if ((now.getTime() - paidAt.getTime()) / 86_400_000 > MAX_PAYMENT_AGE_DAYS) return { ok: false, reason: `That payment is more than ${MAX_PAYMENT_AGE_DAYS} days old.` };
   return { ok: true, amountUsd, from: "card", paidAt, ...(test ? { test: true } : {}) };
@@ -150,7 +150,7 @@ async function checkTokenPayment(tx: string, minUsd: number, rpc: Rpc, now: Date
   // Whole cents are enough to compare with a price, without floating point on 18-decimal amounts.
   const cents = route.decimals >= 2 ? units / 10n ** BigInt(route.decimals - 2) : units * 10n ** BigInt(2 - route.decimals);
   const amountUsd = Number(cents) / 100;
-  if (amountUsd + 1e-9 < minUsd) return { ok: false, reason: `That transaction sent ${amountUsd} ${route.symbol}, but this request costs ${minUsd} ${route.symbol}.` };
+  if (amountUsd + 1e-9 < minUsd) return { ok: false, reason: `That transaction sent ${amountUsd} ${route.symbol}, but this request costs ${amount(minUsd)} ${route.symbol}.` };
 
   const block = (await rpc("eth_getBlockByNumber", [receipt.blockNumber, false])) as { timestamp: string } | null;
   if (!block) return { ok: false, reason: "Couldn't read the block for that transaction. Please try again later." };

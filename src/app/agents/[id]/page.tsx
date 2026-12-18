@@ -11,7 +11,7 @@ import { taskWording } from "@/lib/types";
 import { runShape, type TaskShape } from "@/lib/shape";
 import { formatAnswerTime, medianAnswerMs } from "@/lib/speed";
 import { latestReply, type BuilderReply } from "@/lib/replies";
-import { builderReplyUrl, parrotAgentUrl, REGRADE_PRICE_USD, SITE_URL } from "@/lib/links";
+import { REGRADE_PRICE_USD, SITE_URL, builderReplyUrl, parrotAgentUrl, usd } from "@/lib/links";
 
 export function generateStaticParams() {
   return loadAgents().map((a) => ({ id: a.id }));
@@ -277,7 +277,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
         <p className="muted">Add your side to this report, for example what you&apos;ve fixed since it was graded. Fixed the weak spots? A regrade keeps the same tasks, so this page shows each task before and after, and an agent graded on the older three-task set gets the full ten.</p>
         <div className="cta-actions">
           <a className="btn btn-ghost" href={builderReplyUrl(agent.id)}>Reply to this grade</a>
-          <Link className="btn btn-primary" href="/request">Regrade for ${REGRADE_PRICE_USD}</Link>
+          <Link className="btn btn-primary" href="/request">Regrade for {usd(REGRADE_PRICE_USD)}</Link>
         </div>
       </div>
 

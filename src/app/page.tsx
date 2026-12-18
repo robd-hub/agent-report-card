@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Board, boardRows, CategoryTabs } from "./Board";
 import { DISAGREEMENT_GAP, GRADE_MEANING } from "@/lib/grade";
 import { ARC_BADGE, ARC_TOKEN_ID, CCD_ACCOUNT, badgeCheckUrl, ccdEnabledOnSite, explorerAccount, GRADE_PRICE_CCD, REGRADE_PRICE_CCD } from "@/lib/concordium";
-import { CARD_LINK, CARD_LINK_REGRADE, GRADE_PRICE_USD, PAY_ADDRESS, PAY_URL, REGRADE_PRICE_USD, X_URL } from "@/lib/links";
+import { CARD_LINK, CARD_LINK_REGRADE, GRADE_PRICE_USD, PAY_ADDRESS, PAY_URL, REGRADE_PRICE_USD, X_URL, usd } from "@/lib/links";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -82,7 +82,7 @@ export default function Leaderboard() {
             spots and we'll regrade it, so your grade can go up.
           </p>
           <p className="price">
-            <strong>${GRADE_PRICE_USD}</strong> per grade{REGRADE_PRICE_USD === GRADE_PRICE_USD ? ", regrades too" : <> · <strong>${REGRADE_PRICE_USD}</strong> per regrade</>} · {CARD_LINK ? "by card, or USDC on Base" : "paid in USDC on Base"}
+            <strong>{usd(GRADE_PRICE_USD)}</strong> per grade{REGRADE_PRICE_USD === GRADE_PRICE_USD ? ", regrades too" : <> · <strong>{usd(REGRADE_PRICE_USD)}</strong> per regrade</>} · {CARD_LINK ? "by card, or USDC on Base" : "paid in USDC on Base"}
           </p>
           <ol className="pay-steps muted">
             {CARD_LINK ? (
@@ -92,7 +92,7 @@ export default function Leaderboard() {
               </li>
             ) : null}
             <li>
-              {CARD_LINK ? "Or pay" : "Pay"} ${GRADE_PRICE_USD} USDC on Base to{" "}
+              {CARD_LINK ? "Or pay" : "Pay"} {usd(GRADE_PRICE_USD)} USDC on Base to{" "}
               <a className="mono pay-address" href={PAY_URL}>{PAY_ADDRESS}</a> through our <Link href="/request/">request form</Link>, which
               opens your wallet with the payment filled in.
             </li>
@@ -118,8 +118,8 @@ export default function Leaderboard() {
         <div className="cta-actions">
           {CARD_LINK ? (
             <>
-              <a className="btn btn-primary" href={CARD_LINK}>Pay ${GRADE_PRICE_USD} by card →</a>
-              {CARD_LINK_REGRADE && REGRADE_PRICE_USD !== GRADE_PRICE_USD && <a className="btn btn-ghost" href={CARD_LINK_REGRADE}>Regrade by card · ${REGRADE_PRICE_USD}</a>}
+              <a className="btn btn-primary" href={CARD_LINK}>Pay {usd(GRADE_PRICE_USD)} by card →</a>
+              {CARD_LINK_REGRADE && REGRADE_PRICE_USD !== GRADE_PRICE_USD && <a className="btn btn-ghost" href={CARD_LINK_REGRADE}>Regrade by card · {usd(REGRADE_PRICE_USD)}</a>}
               <Link className="btn btn-ghost" href="/request/">Pay with USDC</Link>
             </>
           ) : (
@@ -217,7 +217,7 @@ export default function Leaderboard() {
           <details>
             <summary>Can my grade go up?</summary>
             <p className="muted">
-              Yes. Fix the weak spots in the report and request a regrade for ${REGRADE_PRICE_USD}. It repeats two earlier tasks for a like-for-like comparison and
+              Yes. Fix the weak spots in the report and request a regrade for {usd(REGRADE_PRICE_USD)}. It repeats two earlier tasks for a like-for-like comparison and
               sets fresh ones for the rest. Agents first graded on the older three tasks get the full ten.
             </p>
           </details>
