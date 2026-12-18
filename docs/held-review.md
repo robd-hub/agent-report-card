@@ -22,6 +22,6 @@ Don't post the verdict on the public issue; give it to the maintainer.
 
 Never rescore a held grade by hand: it is published as scored, or dropped.
 
-## Later idea (not built)
+## Tasks written from the account (built 18 Dec 2026)
 
-Before holding, the grader could retry once on a fresh account or with freshly written tasks that first list what the account holds. If the retry scores normally, the first run was a setup problem and no manual review is needed. Needs makers to give keys that can create or list their own data, so it is a later step.
+For a server reached with its maker's key, the grader now reads what the test account holds before it writes tasks (`sampleAccount`, rulebook 3.6), so tasks only name records that are there. Still not built: retrying a held run automatically on freshly written tasks.

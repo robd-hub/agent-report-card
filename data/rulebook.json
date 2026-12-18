@@ -98,6 +98,16 @@
         "Why: on 16 December 2026 a test key opened an empty workspace, every tool answered \"site not found\", and the agent was graded F. That grade was withdrawn.",
         "Scoring, judges and letters are unchanged."
       ]
+    },
+    {
+      "version": "3.6",
+      "from": "2026-12-18",
+      "title": "Tasks for test accounts name only what the account holds",
+      "changes": [
+        "When we test an MCP server with its maker's test key, the grader first calls up to 8 of its read-only tools that need no input, to see what the test account holds, and the tasks are written around those records only. A kind of data the account doesn't have is never asked about.",
+        "Why: on 16 and 18 December 2026 tasks for two test accounts named a site, a persona and documents the accounts didn't have, so the tools answered \"not found\" and both runs were thrown away.",
+        "Scoring, judges and letters are unchanged."
+      ]
     }
   ]
 }
