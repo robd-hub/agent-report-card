@@ -298,3 +298,10 @@ test("the entry points load and the resolvers are defined (CommonJS default impo
   const rows = await index.actionCompareAgents();
   assert.ok(Array.isArray(rows) && rows[0].rank === 1);
 });
+
+test("a missing Confluence gives a plain reason, never the raw API reply", () => {
+  const text = engine.reportErrorText(new Error('Confluence answered 404: {"timestamp":"2026","status":404}'));
+  assert.match(text, /Confluence isn't connected/);
+  assert.doesNotMatch(text, /timestamp|404/);
+  assert.match(engine.reportErrorText(new Error("socket hang up")), /couldn't write the Confluence page/);
+});

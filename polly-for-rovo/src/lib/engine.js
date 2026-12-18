@@ -344,12 +344,20 @@ async function publishRun(run) {
   await saveRun(run);
 }
 
+/** A short, plain reason for the page, never the raw API reply. */
+export function reportErrorText(e) {
+  const msg = String(e?.message ?? e ?? "");
+  if (/\b(401|403|404)\b/.test(msg)) return "Confluence isn't connected to Polly on this site, so the report card is on this page only";
+  return "Polly couldn't write the Confluence page this time, so the report card is on this page only";
+}
+
 async function publish(run) {
   const settings = await getSettings();
   try {
     run.reportUrl = await publishPage(settings.spaceKey, reportTitle(run), reportStorage(run));
   } catch (e) {
-    run.reportError = `No Confluence page: ${String(e?.message ?? e).slice(0, 200)}`;
+    console.log(`Couldn't publish the Confluence report card: ${String(e?.message ?? e).slice(0, 300)}`);
+    run.reportError = reportErrorText(e);
     try {
       const base = await siteUrl();
       run.reportUrl = null;

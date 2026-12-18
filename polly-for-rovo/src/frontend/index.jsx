@@ -152,12 +152,14 @@ function RunDetail({ id, onBack, onOpen }) {
             {agent?.watch?.on ? <Lozenge appearance="inprogress">Watched weekly</Lozenge> : null}
           </Inline>
           {r.knownAnswers ? (
-            <SectionMessage appearance={r.knownAnswers.matched === r.knownAnswers.asked ? "success" : "warning"} title={`Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched your pages`}>
-              <Text>Polly asked questions whose answers are written in your Confluence pages, and the judges checked the agent's facts against those pages.</Text>
+            <SectionMessage appearance={r.knownAnswers.matched === r.knownAnswers.asked ? "success" : "warning"} title={`Known answers: ${r.knownAnswers.matched} of ${r.knownAnswers.asked} matched ${run.practice ? "the handbook" : "your pages"}`}>
+              <Text>{run.practice
+                ? "Polly asked questions whose answers are written in the practice company's handbook, and the judges checked the agent's facts against it."
+                : "Polly asked questions whose answers are written in your Confluence pages, and the judges checked the agent's facts against those pages."}</Text>
             </SectionMessage>
           ) : null}
           {run.reportUrl ? <Link href={run.reportUrl} openNewTab>Open the report card in Confluence</Link> : null}
-          {run.reportError ? <Text>{run.reportError}. The report card is on this page.</Text> : null}
+          {run.reportError ? <Text>{run.reportError}.</Text> : null}
         </Stack>
       ) : (
         <SectionMessage appearance="information" title="Waiting for answers">
