@@ -118,6 +118,17 @@
         "Why: on 18 December 2026 the driver searched a German test account with whole English phrases, found nothing, and two tasks failed for records the account did hold. That grade was withdrawn.",
         "Scoring, judges and letters are unchanged."
       ]
+    },
+    {
+      "version": "3.8",
+      "from": "2026-12-19",
+      "title": "Very high scores get the same review as very low ones",
+      "changes": [
+        "A run from a server whose tools work on a test account is now held for a hand review when its first scores average 90 or more, as it already was under 65. Nothing is published and nothing goes to Reppo until the answers are read.",
+        "Why: a test account can make a server look better than it is as well as worse, and on 18 December 2026 one server's grade went from F to a withdrawn C to an A within a day while its setup and the rules were being fixed.",
+        "Every run that is held, released, dropped, couldn't be checked or withdrawn after publishing is now added to a public review log.",
+        "Scoring, judges and letters are unchanged."
+      ]
     }
   ]
 }

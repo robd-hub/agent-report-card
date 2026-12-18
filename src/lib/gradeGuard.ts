@@ -144,9 +144,41 @@ export function accountBased(agent: Pick<AgentConfig, "adapter" | "endpoint" | "
   return agent.adapter === "mcp" && !!agent.endpoint && Object.keys(keyHeadersFor(agent.endpoint, env)).length > 0;
 }
 
-/** A very low score from an account-based server waits for the maintainer before it is published. */
-export function needsReview(agent: Pick<AgentConfig, "adapter" | "endpoint" | "account">, score: number | null, env: Record<string, string | undefined> = process.env): boolean {
-  return score !== null && score < HOLD_BELOW && accountBased(agent, env);
+/**
+ * Early scores at or above this, from an account-based server, are held too (rulebook 3.8, from HOLD_HIGH_FROM):
+ * a test account can make a server look better than it is, as well as worse, so both tails get the same review.
+ */
+export const HOLD_ABOVE = 90;
+export const HOLD_HIGH_FROM = "2026-12-19";
+
+/** Which tail a run's early score falls in, if it needs review: "low" under HOLD_BELOW, "high" from HOLD_ABOVE. */
+export function reviewTail(
+  agent: Pick<AgentConfig, "adapter" | "endpoint" | "account">,
+  score: number | null,
+  env: Record<string, string | undefined> = process.env,
+  date: string = new Date().toISOString(),
+): "low" | "high" | null {
+  if (score === null || !accountBased(agent, env)) return null;
+  if (score < HOLD_BELOW) return "low";
+  if (score >= HOLD_ABOVE && date.slice(0, 10) >= HOLD_HIGH_FROM) return "high";
+  return null;
+}
+
+/** A very low, or (from HOLD_HIGH_FROM) a very high, early score from an account-based server waits for the maintainer before it is published. */
+export function needsReview(
+  agent: Pick<AgentConfig, "adapter" | "endpoint" | "account">,
+  score: number | null,
+  env: Record<string, string | undefined> = process.env,
+  date: string = new Date().toISOString(),
+): boolean {
+  return reviewTail(agent, score, env, date) !== null;
+}
+
+/** The plain-words reason a held run gives on its grade request and in the review log. */
+export function holdReason(agentName: string, score: number, tail: "low" | "high"): string {
+  return tail === "low"
+    ? `The first scores average ${score}/100, under ${HOLD_BELOW}, and ${agentName}'s tools work on an account, so the answers are checked by hand before anything is published.`
+    : `The first scores average ${score}/100, ${HOLD_ABOVE} or more, and ${agentName}'s tools work on an account, so the answers are checked by hand before anything is published, the same as for a very low score.`;
 }
 
 /** A run that was not published, as scripts/grade.ts reports it to the grade request bot (GRADE_OUTCOME_FILE). */
@@ -171,6 +203,6 @@ export function notPublishedReply(agentName: string, outcome: GradeOutcome): str
   return [
     `**${agentName}'s grade is held for review.** ${outcome.reason}`,
     "",
-    "Nothing has been published yet. The failing answers are pre-read first, to tell a setup problem (an empty test account, or a task that doesn't fit) from a real failure, and then the maintainer checks that verdict and replies here before anything goes live.",
+    "Nothing has been published yet. The answers are pre-read first, to tell a setup problem (an empty test account, a task that doesn't fit, or one that only the test account makes easy) from a real result, and then the maintainer checks that verdict and replies here before anything goes live.",
   ].join("\n");
 }

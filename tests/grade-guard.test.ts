@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { accountBased, blockedKind, couldntCheck, excerptOf, needsReview, notPublishedReply, HOLD_BELOW } from "../src/lib/gradeGuard";
+import { accountBased, blockedKind, couldntCheck, excerptOf, needsReview, notPublishedReply, holdReason, reviewTail, HOLD_ABOVE, HOLD_BELOW, HOLD_HIGH_FROM } from "../src/lib/gradeGuard";
 
 // dotsy's real answers from 16 Dec 2026 (grade request #137): an empty test workspace, so every tool said "not found".
 const dotsy = [
@@ -87,6 +87,20 @@ test("a low score from an account-based server is held; others and higher scores
   assert.equal(needsReview(keyed, HOLD_BELOW, keys), false);
   assert.equal(needsReview(keyed, null, keys), false);
   assert.equal(needsReview({ adapter: "mcp", endpoint: "https://open.example/mcp" }, 10, keys), false);
+});
+
+test("from rulebook 3.8 a very high score from an account-based server is held too", () => {
+  const keyed = { adapter: "mcp" as const, endpoint: "https://mcp.dotsy.example/mcp" };
+  const after = `${HOLD_HIGH_FROM}T09:00:00Z`;
+  assert.equal(reviewTail(keyed, HOLD_ABOVE, keys, after), "high");
+  assert.equal(reviewTail(keyed, 100, keys, after), "high");
+  assert.equal(reviewTail(keyed, HOLD_ABOVE - 1, keys, after), null);
+  assert.equal(reviewTail(keyed, 20, keys, after), "low");
+  assert.equal(reviewTail(keyed, 100, keys, "2026-12-18T23:00:00Z"), null, "older runs keep the old rule");
+  assert.equal(reviewTail({ adapter: "mcp", endpoint: "https://open.example/mcp" }, 100, keys, after), null);
+  assert.equal(needsReview(keyed, 95, keys, after), true);
+  assert.match(holdReason("dotsy", 95, "high"), /95\/100, 90 or more/);
+  assert.match(holdReason("dotsy", 20, "low"), /under 65/);
 });
 
 test("the replies say nothing was published", () => {

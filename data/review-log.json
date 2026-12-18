@@ -1,0 +1,37 @@
+{
+  "about": "Every run not published as graded: held for review, released, dropped, couldn't check, or withdrawn after publishing. Entries are added, never edited. src/lib/reviewLog.ts",
+  "entries": [
+    {
+      "agentId": "dotsy",
+      "action": "withdrawn",
+      "at": "2026-12-16T16:20:50.000Z",
+      "score": 26,
+      "grade": "F",
+      "reason": "Its test workspace was empty: every task asked about a site that doesn't exist, so the grade measured our setup, not the server. Led to the couldn't-check rule (rulebook 3.5)."
+    },
+    {
+      "agentId": "compass",
+      "action": "held",
+      "at": "2026-12-18T04:34:45.648Z",
+      "issue": 147,
+      "score": 14,
+      "reason": "The first scores average 14/100, under 65, and COMPASS's tools work on an account, so the answers are checked by hand before anything is published."
+    },
+    {
+      "agentId": "compass",
+      "action": "dropped",
+      "at": "2026-12-18T04:46:35.000Z",
+      "issue": 147,
+      "score": 13,
+      "reason": "Setup problem: the tasks named records the test account didn't hold. Tasks for keyed servers are now written from what the account holds (rulebook 3.6)."
+    },
+    {
+      "agentId": "compass",
+      "action": "withdrawn",
+      "at": "2026-12-18T05:31:12.000Z",
+      "score": 79,
+      "grade": "C",
+      "reason": "Two tasks failed because our test driver searched the account's German data with whole English phrases. Empty searches are now tried again with fewer words (rulebook 3.7)."
+    }
+  ]
+}
