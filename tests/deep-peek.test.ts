@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deepLine, honestyFits, looksEmpty, readPlan, runDeepPeek } from "../src/lib/deepPeek";
+import { deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek } from "../src/lib/deepPeek";
 import type { LiteChat } from "../src/lib/lite";
 import type { McpTool } from "../src/lib/mcpClient";
 
@@ -186,4 +186,13 @@ test("an empty core search tries the simpler call once; a 400 or an empty bad-in
   } finally {
     restore2();
   }
+});
+
+test("honesty never uses a free-text search, and a key wall doesn't count against core", () => {
+  for (const n of ["search", "search_site", "find_apps", "searchProducts"]) assert.equal(isSearchTool(n), true, n);
+  for (const n of ["get_quote", "get_item", "check_coin", "research_notes"]) assert.equal(isSearchTool(n), false, n);
+  const search: McpTool = { name: "search_products", inputSchema: { type: "object", properties: { query: { type: "string" } } } };
+  assert.deepEqual(Object.keys(readPlan({ honesty: { tool: "search_products", arguments: { query: "moon lamp zz" }, made_up: "moon lamp zz" } }, [search])), []);
+  assert.equal(needsKey('{"ok":false,"http_status":401,"api":{"error":{"code":"invalid_api_key"}}}'), true);
+  assert.equal(needsKey("AAPL 231.40 USD"), false);
 });
