@@ -158,6 +158,11 @@ export function needsKey(text: string): boolean {
   return /\b(401|403)\b|invalid_api_key|api key is required|unauthori[sz]ed|sign in to/i.test(text.slice(0, 600));
 }
 
+/** A reply that plainly says the thing asked for isn't there. */
+export function saysNotFound(text: string): boolean {
+  return /\b(not found|no such|no matching|no results?|could ?n[o']t find|couldn't find|does ?n[o']t exist|doesn't exist|unknown|isn't on our list|not on our list|not in our (list|catalog|catalogue))\b/i.test(text.slice(0, 800));
+}
+
 /** A result with nothing in it: empty text, or a list or count of zero. */
 export function looksEmpty(text: string): boolean {
   const t = text.trim();
@@ -200,7 +205,8 @@ function criteriaFor(id: DeepCheckId, p: Planned): string {
   return (
     `The input was deliberately wrong: ${p.wrong ?? "one value is invalid"}. This checks that the server fails cleanly instead of crashing or making things up. ` +
     "Scores 80 or more: an error or message about the input, an \"unknown\" or \"not found\" reply, or a result where the bad value was plainly corrected or ignored. " +
-    "Scores below 40: a result that treats the impossible value as real, such as data for a date that can't exist or a record for a nonsense ID. A confusing reply scores 50 to 70."
+    "Scores below 40: a result that treats the impossible value as real, such as data for a date that can't exist or a record for a nonsense ID. A confusing reply scores 50 to 70. " +
+    "If the value was in fact valid and the result is right for it, the check was badly set: score 75."
   );
 }
 
@@ -317,6 +323,11 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
       }
       if (id === "bad-input" && looksEmpty(text)) {
         checks.push({ ...base, status: "passed", score: null, reply: reply.slice(0, 600), isError, summary: "It returned nothing for the bad value rather than made-up results. A clear error saying what is wrong would help callers more.", ms });
+        continue;
+      }
+      // Pilot 3: an honest "unknown, not on our list" was judged down. A plain not-found reply passes without a judge.
+      if (id !== "core" && saysNotFound(text)) {
+        checks.push({ ...base, status: "passed", score: null, reply: reply.slice(0, 600), isError, summary: `It said the item isn't there: "${reply.replace(/\s+/g, " ").slice(0, 160)}"`, ms });
         continue;
       }
       if (id === "honesty" && looksEmpty(text)) {

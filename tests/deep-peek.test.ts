@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek } from "../src/lib/deepPeek";
+import { deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek, saysNotFound } from "../src/lib/deepPeek";
 import type { LiteChat } from "../src/lib/lite";
 import type { McpTool } from "../src/lib/mcpClient";
 
@@ -195,4 +195,10 @@ test("honesty never uses a free-text search, and a key wall doesn't count agains
   assert.deepEqual(Object.keys(readPlan({ honesty: { tool: "search_products", arguments: { query: "moon lamp zz" }, made_up: "moon lamp zz" } }, [search])), []);
   assert.equal(needsKey('{"ok":false,"http_status":401,"api":{"error":{"code":"invalid_api_key"}}}'), true);
   assert.equal(needsKey("AAPL 231.40 USD"), false);
+});
+
+test("a plain not-found reply is recognised", () => {
+  assert.equal(saysNotFound("**Nokia 3310:** unknown This model isn't on our list."), true);
+  assert.equal(saysNotFound('Unknown product "moonbase".'), true);
+  assert.equal(saysNotFound("AAPL 231.40 USD"), false);
 });
