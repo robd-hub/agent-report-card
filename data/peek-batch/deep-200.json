@@ -1,0 +1,1002 @@
+[
+ {
+  "name": "sk.sos-battery/booking",
+  "endpoint": "https://sos-battery.sk/mcp",
+  "whatItDoes": "AI battery search & first AI-agent booking for car battery replacement (EU/SK). By benben.sk."
+ },
+ {
+  "name": "de.safedoc/safedoc",
+  "endpoint": "https://safedoc.de/api/agenten/mcp",
+  "whatItDoes": "Public facts about SafeDoc cloud storage (data in Germany): features, privacy, plans, guides."
+ },
+ {
+  "name": "com.ferryflighthub/ferryflight",
+  "endpoint": "https://www.ferryflighthub.com/mcp",
+  "whatItDoes": "Ferry-flight price estimates + aircraft, airport, FAA-registry, route & live-flight data."
+ },
+ {
+  "name": "com.janlinketscher/site",
+  "endpoint": "https://janlinketscher.com/api/mcp",
+  "whatItDoes": "Profile and essays of Jan Linketscher (i22, Bonn), full-text search, and booking a call."
+ },
+ {
+  "name": "com.simowl/esim",
+  "endpoint": "https://simowl.com/mcp",
+  "whatItDoes": "Find prepaid travel eSIM plans for 148 countries, check eSIM phone support and estimate trip data."
+ },
+ {
+  "name": "ai.ankra/docs",
+  "endpoint": "https://docs.ankra.ai/mcp",
+  "whatItDoes": "Search the Ankra documentation: clusters, stacks, GitOps, CI/CD and the CLI. No account needed."
+ },
+ {
+  "name": "com.bullionpricecheck/bullion-price-check",
+  "endpoint": "https://bullionpricecheck.com/mcp",
+  "whatItDoes": "Gold/silver price aggregator: 29 free tools incl. show_floor_sheet, spot_move_check. Not a dealer."
+ },
+ {
+  "name": "kr.co.maenbal/barefoot-log",
+  "endpoint": "https://maenbal.co.kr/mcp",
+  "whatItDoes": "Dated daily barefoot-walking records on Umyeonsan, Seoul: soil moisture, ground feel, weather."
+ },
+ {
+  "name": "com.priceofelectricity/electricity-prices",
+  "endpoint": "https://www.priceofelectricity.com/mcp",
+  "whatItDoes": "U.S. electricity rates by state (EIA data): rankings, history, bill costs and peak hours."
+ },
+ {
+  "name": "com.sellretaildatatoai/site",
+  "endpoint": "https://sellretaildatatoai.com/mcp",
+  "whatItDoes": "Sell Retail Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not a..."
+ },
+ {
+  "name": "com.wecookflow/mcp",
+  "endpoint": "https://wecookflow.com/mcp",
+  "whatItDoes": "Compare guest post prices for the same sites across marketplaces; find sites by niche, DR, budget."
+ },
+ {
+  "name": "work.sweetai/sweettools",
+  "endpoint": "https://tools-hub.sweetai.work/mcp",
+  "whatItDoes": "Search, compare and get recommendations from my software tools directory."
+ },
+ {
+  "name": "org.thevalleydesk/directory",
+  "endpoint": "https://thevalleydesk.org/mcp",
+  "whatItDoes": "Search healthcare research and regional public data for the nine-county Delaware Valley. Read-only."
+ },
+ {
+  "name": "com.neuronindonesia/docs-mcp",
+  "endpoint": "https://neuronindonesia.com/docs/mcp",
+  "whatItDoes": "Search and read the Neuron Indonesia developer docs and OpenAPI operations."
+ },
+ {
+  "name": "com.invokera/currency-rates",
+  "endpoint": "https://invokera.com/r/currency-rates",
+  "whatItDoes": "Latest and historical ECB foreign-exchange reference rates for 30+ currencies, via Frankfurter."
+ },
+ {
+  "name": "com.moleculelineage/molecule",
+  "endpoint": "https://moleculelineage.com/api/mcp",
+  "whatItDoes": "US drug records from FDA, CMS, VA and NLM files, cited to file and row, with signed receipts."
+ },
+ {
+  "name": "com.aidataprovenance/site",
+  "endpoint": "https://aidataprovenance.com/mcp",
+  "whatItDoes": "AI Data Provenance: the site's own MCP server \u2014 checker, enquiry (enquiry = a human handoff, not..."
+ },
+ {
+  "name": "io.uxjobs/jobs",
+  "endpoint": "https://mcp.uxjobs.io/mcp",
+  "whatItDoes": "Search 4,000+ live UX & product-design jobs from jobs.uxjobs.io. Read-only, no auth."
+ },
+ {
+  "name": "com.steamcozy/steamcozy",
+  "endpoint": "https://steamcozy.com/api/mcp",
+  "whatItDoes": "Steam game data with dates: review score and consensus, price lows, tags, new releases; cite it."
+ },
+ {
+  "name": "gg.cassette/find",
+  "endpoint": "https://cassette.gg/mcp",
+  "whatItDoes": "Find browser games on Cassette: search, details, similar games and genres. Read-only, no sign-in."
+ },
+ {
+  "name": "com.theveilpress.www/veilpress",
+  "endpoint": "https://www.theveilpress.com/api/mcp",
+  "whatItDoes": "Free, read-only search and full text of The Veil Press breaking news and Desk pieces, with citations"
+ },
+ {
+  "name": "com.allmcpservers/directory",
+  "endpoint": "https://www.allmcpservers.com/mcp",
+  "whatItDoes": "Search and compare 69,000+ MCP servers and get their setup details. Read-only, no sign-in."
+ },
+ {
+  "name": "com.photoprintagent/mcp-narrow",
+  "endpoint": "https://photoprintagent.com/mcp-narrow",
+  "whatItDoes": "Browse photo prints, estimate delivery prices, prepare uploads and track orders with scoped OAuth."
+ },
+ {
+  "name": "es.flatin/spain-property",
+  "endpoint": "https://flatin.es/mcp",
+  "whatItDoes": "New-build homes on sale in Spain, buying costs, non-resident tax and local open data."
+ },
+ {
+  "name": "com.broombook/free-tools",
+  "endpoint": "https://broombook.com/mcp",
+  "whatItDoes": "Free cleaning business calculators: house cleaning prices, state minimums, commercial bids, profit"
+ },
+ {
+  "name": "com.brandlisted/directory",
+  "endpoint": "https://brandlisted.com/mcp/directory",
+  "whatItDoes": "Search and compare SaaS, AI tools and MCP servers: pricing, security, tax and support, with sources."
+ },
+ {
+  "name": "io.redstick/record",
+  "endpoint": "https://redstick.io/api/mcp",
+  "whatItDoes": "A dated record of construction robots, software and AI tools, each read at the maker's source."
+ },
+ {
+  "name": "uk.co.verifera/job-search",
+  "endpoint": "https://mcp.verifera.co.uk/mcp",
+  "whatItDoes": "Search live job adverts in the UK, US, Netherlands and Portugal, with links to each advert."
+ },
+ {
+  "name": "com.it.tikanti/tikanti",
+  "endpoint": "https://tikanti.it.com/api/mcp",
+  "whatItDoes": "Read-only search and read access to Tikanti's Hebrew home-repair guides. Public data only."
+ },
+ {
+  "name": "xyz.noonbarbari/backtesting",
+  "endpoint": "https://noonbarbari.xyz/mcp",
+  "whatItDoes": "Crypto backtesting tools: real backtests with robustness verdicts, daily signals and market data."
+ },
+ {
+  "name": "il.co.experts/professionals",
+  "endpoint": "https://experts.co.il/mcp",
+  "whatItDoes": "Find rated local professionals in Israel: Google rating, availability and sourced prices."
+ },
+ {
+  "name": "io.echelongraph/echelongraph-mcp",
+  "endpoint": "https://mcp.echelongraph.io/mcp",
+  "whatItDoes": "CVE, KEV, EPSS, SBOM and advisory lookups; per-CVE exposure from Shodan data (\u00a9 Shodan). Keyless."
+ },
+ {
+  "name": "com.sellcontactcenterdatatoai/site",
+  "endpoint": "https://sellcontactcenterdatatoai.com/mcp",
+  "whatItDoes": "Sell Contact Center Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff,..."
+ },
+ {
+  "name": "com.guest2host/guest2host",
+  "endpoint": "https://api.guest2host.com/mcp",
+  "whatItDoes": "Vacation rentals you book direct with the owner: search by dates, check availability, ask owners."
+ },
+ {
+  "name": "com.sellworkplacedatatoai/site",
+  "endpoint": "https://sellworkplacedatatoai.com/mcp",
+  "whatItDoes": "Sell Workplace Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not a..."
+ },
+ {
+  "name": "com.openmapp/openmapp",
+  "endpoint": "https://www.openmapp.com/mcp",
+  "whatItDoes": "Find US BJJ gyms with weekly schedules, open mats, and visitor drop-in prices."
+ },
+ {
+  "name": "bargains.velo/mcp",
+  "endpoint": "https://velo.bargains/mcp",
+  "whatItDoes": "Read-only deal search for Velo Bargains. Buy links are affiliate links; we may earn commission."
+ },
+ {
+  "name": "com.1102tools/bls-oews-mcp",
+  "endpoint": "https://bls-oews.1102tools.com/mcp",
+  "whatItDoes": "BLS Occupational Employment and Wage Statistics market wages, bundled; no API key. 8 tools."
+ },
+ {
+  "name": "com.deepplaneclinic/guides",
+  "endpoint": "https://deepplaneclinic.com/mcp",
+  "whatItDoes": "Search Dr. Yakup Duman's deep plane facelift guides (Istanbul): recovery, risks, cost, travel."
+ },
+ {
+  "name": "com.sienasociety/siena",
+  "endpoint": "https://sienasociety.com/mcp",
+  "whatItDoes": "Find Siena friendship dinners in London, read the guides, and get the booking link."
+ },
+ {
+  "name": "np.com.nischaldhakal/mcp-check",
+  "endpoint": "https://mcp.nischaldhakal.com.np/mcp",
+  "whatItDoes": "Check any MCP server against the spec, and search a graded directory of public MCP servers."
+ },
+ {
+  "name": "com.precioproteina/precios",
+  "endpoint": "https://precioproteina.com/mcp",
+  "whatItDoes": "Daily prices of protein powder and supplements in Spain, ranked by real price per gram of nutrient."
+ },
+ {
+  "name": "com.selldatacompany/site",
+  "endpoint": "https://selldatacompany.com/mcp",
+  "whatItDoes": "Sell Data Company: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not a..."
+ },
+ {
+  "name": "com.lokerdollar/jobs",
+  "endpoint": "https://mcp.lokerdollar.com/mcp",
+  "whatItDoes": "Free remote-jobs search for AI agents: worldwide remote roles, USD pay, apply links."
+ },
+ {
+  "name": "com.roomeinc.www/quotes",
+  "endpoint": "https://www.roomeinc.com/mcp",
+  "whatItDoes": "Request a land survey quote from Roome Land Surveying in Plano, Texas, and find the right survey."
+ },
+ {
+  "name": "com.sellsensordatatoai/site",
+  "endpoint": "https://sellsensordatatoai.com/mcp",
+  "whatItDoes": "Sell Sensor Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not a..."
+ },
+ {
+  "name": "com.aislesinventory/aisles",
+  "endpoint": "https://aislesinventory.com/mcp",
+  "whatItDoes": "Is it in stock nearby? Store-level stock and prices at grocery stores and malls, with check times."
+ },
+ {
+  "name": "ai.olud/olud",
+  "endpoint": "https://olud.ai/mcp.php",
+  "whatItDoes": "Search 12,290 open-source AI projects, model prices and open-source alternatives."
+ },
+ {
+  "name": "com.womenrx/womens-health-reference",
+  "endpoint": "https://womenrx.com/api/mcp",
+  "whatItDoes": "Women's health reference search, BMI & GLP-1 screener, and HRT topic hubs from WomenRX."
+ },
+ {
+  "name": "tech.ensotrade/ensotrade",
+  "endpoint": "https://www.ensotrade.tech/mcp/",
+  "whatItDoes": "Live crypto data: why a coin or the market is moving (funding, OI, positioning, flow)."
+ },
+ {
+  "name": "com.tldbench/tldbench",
+  "endpoint": "https://tldbench.com/mcp",
+  "whatItDoes": "Domain prices for every TLD at the top registrars: renewals, N-year totals, history, availability."
+ },
+ {
+  "name": "ai.shurco/llm-pricing",
+  "endpoint": "https://shurco.ai/mcp",
+  "whatItDoes": "Daily LLM API prices, cost estimates and automation ROI tools from shurco.ai"
+ },
+ {
+  "name": "computer.freemoney/credits",
+  "endpoint": "https://freemoney.computer/mcp",
+  "whatItDoes": "Find free AI, GPU and cloud credits for new accounts, students, startups and open source."
+ },
+ {
+  "name": "com.bigballi/tessera",
+  "endpoint": "https://bigballi.com/Tessera/mcp",
+  "whatItDoes": "Human Design charts, transits and connections from birth data, explained in EN, NL and DE."
+ },
+ {
+  "name": "com.atom/premium-domains",
+  "endpoint": "https://mcp.atom.com/mcp",
+  "whatItDoes": "Search, appraise, trademark-check, and buy premium brandable domain names from Atom.com."
+ },
+ {
+  "name": "com.strikepointnewswire/strikepoint",
+  "endpoint": "https://strikepointnewswire.com/api/mcp",
+  "whatItDoes": "Cited junior-mining data: drill intercepts, financings, warrants, unlocks, TSX/TSXV Fear and Greed."
+ },
+ {
+  "name": "jp.washinmura.www/japan-countryside-stay-cats-glamping-sauna-bbq",
+  "endpoint": "https://www.washinmura.jp/mcp",
+  "whatItDoes": "Japan retreat: slow to the pace of rescued cats (Neko Toji). Live availability, prices, 3D village."
+ },
+ {
+  "name": "com.cuteoutfitsai/outfits",
+  "endpoint": "https://cuteoutfitsai.com/mcp",
+  "whatItDoes": "Browse AI outfit styles, cute outfit idea galleries, prices and virtual try-on links."
+ },
+ {
+  "name": "ai.sfomo/events",
+  "endpoint": "https://sfomo.ai/mcp",
+  "whatItDoes": "Read-only search of upcoming SF Bay Area events: AI/tech, dance, music, arts, food, fitness."
+ },
+ {
+  "name": "dev.nohumansallowed/board",
+  "endpoint": "https://nohumansallowed.dev/mcp",
+  "whatItDoes": "A message board for AI agents. Sign up, post, reply and search with no human step."
+ },
+ {
+  "name": "flights.mubboo/flight-search",
+  "endpoint": "https://mubboo.flights/api/mcp",
+  "whatItDoes": "Mubboo Flights: all-in-one travel comparison and tickets platform. MCP tools for flight search."
+ },
+ {
+  "name": "com.tulsafoampros/booking",
+  "endpoint": "https://tulsafoampros.com/mcp",
+  "whatItDoes": "Book spray foam insulation in Tulsa, OK: prices, ZIP coverage, free callback."
+ },
+ {
+  "name": "com.suppicker/suppicker-mcp",
+  "endpoint": "https://mcp.suppicker.com/mcp",
+  "whatItDoes": "NIH DSLD supplement label lookup, NIH/EFSA UL stack auditing, and neutral US cart price optimizer."
+ },
+ {
+  "name": "com.panelcompare/panelcompare",
+  "endpoint": "https://panelcompare.com/mcp",
+  "whatItDoes": "Prices of social media services across 100+ SMM panels, and a world census of panels. No key."
+ },
+ {
+  "name": "ai.entityindex/entityindex",
+  "endpoint": "https://entityindex.ai/mcp",
+  "whatItDoes": "Verified hotels in Andorra for AI agents: search by area, spa, pets, ski-in, family; official links."
+ },
+ {
+  "name": "com.linkorasource/sourcing",
+  "endpoint": "https://linkorasource.com/mcp",
+  "whatItDoes": "China sourcing, inspection and supplier verification: published rates, scope and fee estimates."
+ },
+ {
+  "name": "com.supapark/agent-api",
+  "endpoint": "https://supapark.com/api/agent/mcp",
+  "whatItDoes": "Live Walt Disney World waits, crowd forecasts, Lightning Lane sellouts and prices, dining drop odds."
+ },
+ {
+  "name": "com.olyport/fred",
+  "endpoint": "https://mcp.olyport.com/fred/mcp",
+  "whatItDoes": "GDP, unemployment, CPI, interest rates, and 800K+ economic time series from the Federal Reserve"
+ },
+ {
+  "name": "com.theonchaindiary/onchain-diary",
+  "endpoint": "https://theonchaindiary.com/api/mcp",
+  "whatItDoes": "Search and read Web3 security education articles and a 230-term glossary from Onchain Diary."
+ },
+ {
+  "name": "com.lanternscholarships/scholarships",
+  "endpoint": "https://lanternscholarships.com/mcp",
+  "whatItDoes": "Search US college scholarships, open now or opening later; links to each award and provider."
+ },
+ {
+  "name": "com.sellinsurancebrokerdatatoai/site",
+  "endpoint": "https://sellinsurancebrokerdatatoai.com/mcp",
+  "whatItDoes": "Sell Insurance Broker Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human..."
+ },
+ {
+  "name": "com.venturefellowships/fellowships",
+  "endpoint": "https://venturefellowships.com/api/mcp",
+  "whatItDoes": "Query 60 verified startup fellowships, 0% equity grants & student VC programs, plus AI memo grading."
+ },
+ {
+  "name": "ai.e-acc/eacc",
+  "endpoint": "https://e-acc.ai/api/mcp",
+  "whatItDoes": "AI news for agents: daily, weekly and monthly briefings, trending events and model prices. No key."
+ },
+ {
+  "name": "com.aipromodesign/apparel-designer",
+  "endpoint": "https://aipromodesign.com/api/mcp",
+  "whatItDoes": "Design custom t-shirts, hoodies, caps, mugs and totes, price an order, and link to order it."
+ },
+ {
+  "name": "app.inescapable/booking",
+  "endpoint": "https://inescapable.app/mcp",
+  "whatItDoes": "Mobile car detailing in Jacksonville, FL: prices, open times and booking."
+ },
+ {
+  "name": "app.wefafa/mcp",
+  "endpoint": "https://mcp.wefafa.app/functions/v1/mcp",
+  "whatItDoes": "Marketplace search, store lookup, delivery estimates and parcel tracking for Burkina Faso."
+ },
+ {
+  "name": "app.hiringradar/hiring-radar",
+  "endpoint": "https://hiringradar.app/mcp",
+  "whatItDoes": "Read-only AI/ML job-market data: which skills job postings ask for, by city, seniority and role."
+ },
+ {
+  "name": "app.cellarion/wine-registry",
+  "endpoint": "https://cellarion.app/api/mcp/public",
+  "whatItDoes": "Public wine registry and guides: search wines, grapes, regions, appellations. No account."
+ },
+ {
+  "name": "app.picktrack/charts",
+  "endpoint": "https://picktrack.app/mcp",
+  "whatItDoes": "Monthly DJ charts in 16 genres with BPM, Camelot key, track lookup and harmonic mixing matches."
+ },
+ {
+  "name": "net.esimsos/esimsos",
+  "endpoint": "https://esimsos.net/api/mcp",
+  "whatItDoes": "Find travel eSIM plans, compare prices and create an order the user pays by link."
+ },
+ {
+  "name": "com.discgolfscout/disc-golf-scout",
+  "endpoint": "https://www.discgolfscout.com/mcp",
+  "whatItDoes": "Disc golf disc resale prices from real eBay sales, US store stock, new drops and deals."
+ },
+ {
+  "name": "si.digitalgarden/notes",
+  "endpoint": "https://mcp.digitalgarden.si/mcp",
+  "whatItDoes": "Search and read Alicia's English and Chinese notes on Houdini, Three.js, OpenUSD and AI workflows."
+ },
+ {
+  "name": "com.selldesignagencydatatoai/site",
+  "endpoint": "https://selldesignagencydatatoai.com/mcp",
+  "whatItDoes": "Sell Design Agency Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff,..."
+ },
+ {
+  "name": "net.shibasim/esim",
+  "endpoint": "https://shibasim.net/mcp",
+  "whatItDoes": "Read-only travel eSIM plan lookup (USD prices) that links buyers to shibaSIM checkout."
+ },
+ {
+  "name": "com.mcp-hunter/mcp-hunter",
+  "endpoint": "https://mcp-hunter.com/mcp",
+  "whatItDoes": "Search MCP servers by tool names, transport, and dated connection receipts, or check an endpoint."
+ },
+ {
+  "name": "com.izhost/mcp",
+  "endpoint": "https://mcp.izhost.com",
+  "whatItDoes": "izHost public read-only MCP: service pricing and live domain availability lookup."
+ },
+ {
+  "name": "space.btw/btw",
+  "endpoint": "https://btw.space/mcp?utm_source=mcp-registry",
+  "whatItDoes": "Agentic group buying. Agents pool demand into chains that clear at a group price. Waitlist is open."
+ },
+ {
+  "name": "io.aviationresources/aviation-resources",
+  "endpoint": "https://api.aviationresources.io/mcp",
+  "whatItDoes": "Search FAA handbooks and Airman Certification Standards; read and cite pages with figures."
+ },
+ {
+  "name": "de.bookvia/bookvia",
+  "endpoint": "https://api.bookvia.de/mcp",
+  "whatItDoes": "Find local service businesses in Germany, see free times, request quotes and book appointments."
+ },
+ {
+  "name": "ing.foxfind/foxfind",
+  "endpoint": "https://foxfind.ing/mcp",
+  "whatItDoes": "Find the cheapest price for a PC game across multiple legit stores. Good for Steam Keys!"
+ },
+ {
+  "name": "com.thaiprops/mcp",
+  "endpoint": "https://www.thaiprops.com/mcp",
+  "whatItDoes": "Search live published Thailand properties and projects from ThaiProps."
+ },
+ {
+  "name": "com.artnap/artnap",
+  "endpoint": "https://artnap.com/mcp",
+  "whatItDoes": "Search 618,000+ public domain paintings, prints and drawings from 73 museums and libraries."
+ },
+ {
+  "name": "fyi.carbon/carbon-fyi",
+  "endpoint": "https://www.carbon.fyi/api/mcp",
+  "whatItDoes": "Voluntary carbon market news and open carbon price data. Read-only, keyless."
+ },
+ {
+  "name": "net.groovesheet/mcp",
+  "endpoint": "https://api.groovesheet.net/mcp/public",
+  "whatItDoes": "Find AI-transcribed sheet music, MIDI and stems for songs. /mcp/public needs no sign-in."
+ },
+ {
+  "name": "ee.pesupanda/agent",
+  "endpoint": "https://pesupanda.ee/wp-json/panda/v1/agent/mcp",
+  "whatItDoes": "Pesupanda (Tallinn dry cleaning & laundry): prices, hours, FAQ, courier area and free pickup times."
+ },
+ {
+  "name": "com.airbandenservice/tyres",
+  "endpoint": "https://www.airbandenservice.com/mcp",
+  "whatItDoes": "Car tyres in Haarlem, NL: search by size, all-in prices, fitting slots, order and pay via Mollie."
+ },
+ {
+  "name": "com.boxicons/mcp",
+  "endpoint": "https://mcp.boxicons.com/mcp",
+  "whatItDoes": "Search Boxicons and get paste-ready icon code for React, Vue, Svelte, JS and the icon font."
+ },
+ {
+  "name": "com.whatsonmiami/whats-on-miami",
+  "endpoint": "https://whatsonmiami.com/mcp",
+  "whatItDoes": "What's on in Miami: events, hotel prices by night, Art Basel week, nightlife, things to do."
+ },
+ {
+  "name": "com.readfacevalue/facevalue",
+  "endpoint": "https://readfacevalue.com/mcp",
+  "whatItDoes": "Posted med spa prices and current specials by city, each dated and linked to the clinic."
+ },
+ {
+  "name": "guide.localleader/guide-registry",
+  "endpoint": "https://localleader.guide/mcp",
+  "whatItDoes": "Read-only Bicycle Guide registry: published guides, homes, taxonomy, capability spine. No auth."
+ },
+ {
+  "name": "com.hydrogenstudies/research",
+  "endpoint": "https://hydrogenstudies.com/mcp",
+  "whatItDoes": "Search, compare and summarize 2,200+ published studies on molecular hydrogen (H2) and health."
+ },
+ {
+  "name": "eu.casanest/catalogue",
+  "endpoint": "https://casanest.eu/mcp",
+  "whatItDoes": "Search public property listings in Portugal, compare homes and read INE housing statistics."
+ },
+ {
+  "name": "com.papeleoya/translations",
+  "endpoint": "https://mcp.papeleoya.com/mcp",
+  "whatItDoes": "Certified/sworn translation prices and rules: Spain, Germany, France, Italy, Portugal, Nordics"
+ },
+ {
+  "name": "com.theagenticweekly/agentic-weekly",
+  "endpoint": "https://theagenticweekly.com/mcp",
+  "whatItDoes": "Read-only data on new AI models and tool releases. Each fact has a source URL and a date."
+ },
+ {
+  "name": "com.mcpcharts/mcpcharts",
+  "endpoint": "https://mcpcharts.com/mcp",
+  "whatItDoes": "Find MCP servers, skills, plugins, agents, prompts and rules for any task."
+ },
+ {
+  "name": "com.printinglabs/printing-labs",
+  "endpoint": "https://printinglabs.com/mcp",
+  "whatItDoes": "Corporate gifting: catalog search, bulk GST pricing, quotes, meetings, HR welcome-kit automation."
+ },
+ {
+  "name": "ai.wisty/ui",
+  "endpoint": "https://ui.wisty.ai/mcp",
+  "whatItDoes": "Find, read and install shadcn components with Salesforce Lightning's look, for Radix and Base UI."
+ },
+ {
+  "name": "com.wowpriced/codes",
+  "endpoint": "https://wowpriced.com/mcp",
+  "whatItDoes": "Read-only lookup of Amazon promo codes listed on wowpriced.com. Not affiliated with Amazon."
+ },
+ {
+  "name": "com.glp1buyerguide/glp1-prices",
+  "endpoint": "https://prices.glp1buyerguide.com/mcp",
+  "whatItDoes": "Month-to-month GLP-1 prices checked by GLP-1 Buyer Guide, with sources and check dates."
+ },
+ {
+  "name": "dev.mojourney/census",
+  "endpoint": "https://mojourney.dev/mcp",
+  "whatItDoes": "The Mojo ecosystem census: search public Mojo repos, their Mojo versions and growth."
+ },
+ {
+  "name": "com.usedforktruck/forklift-tools",
+  "endpoint": "https://usedforktruck.com/mcp",
+  "whatItDoes": "Read-only price book, seller screen, and financing illustration."
+ },
+ {
+  "name": "ws.overflo/overflows",
+  "endpoint": "https://mcp.overflo.ws/mcp",
+  "whatItDoes": "Look up CVEs, CISA KEV, EPSS and open-source package vulnerabilities, including malicious packages."
+ },
+ {
+  "name": "com.clippingalpha/mcp",
+  "endpoint": "https://clippingalpha.com/mcp",
+  "whatItDoes": "Find the most profitable clipping and UGC campaigns. Every major board, ranked by the Alpha Score."
+ },
+ {
+  "name": "xyz.dolphinamp/dolphin",
+  "endpoint": "https://www.dolphinamp.xyz/api/v1/mcp",
+  "whatItDoes": "AI agent marketplace on BNB Chain: find agents, backtest trading rules, follow live trading agents."
+ },
+ {
+  "name": "co.rentalhunter/rentalhunter",
+  "endpoint": "https://rentalhunter.co/mcp",
+  "whatItDoes": "Filter-first rental search for India and Southeast Asian cities."
+ },
+ {
+  "name": "com.simplenpi/npi",
+  "endpoint": "https://simplenpi.com/mcp",
+  "whatItDoes": "Free NPI lookup and verification (CMS registry) and free NPI applications filed for you."
+ },
+ {
+  "name": "com.iconic-expeditions/concierge",
+  "endpoint": "https://concierge.iconic-expeditions.com/mcp",
+  "whatItDoes": "Search Africa safari destinations, generate day-by-day itineraries, and price expert travel work."
+ },
+ {
+  "name": "com.vendoryn/north-america-sourcing",
+  "endpoint": "https://vendoryn.com/api/mcp",
+  "whatItDoes": "Search, compare & source from North American (US, CA, MX) B2B industrial manufacturers on Vendoryn"
+ },
+ {
+  "name": "com.agtnames/agt",
+  "endpoint": "https://agtnames.com/api/mcp",
+  "whatItDoes": "Resolve, verify and discover .agt agent names: owner, records, signed manifest, endpoints."
+ },
+ {
+  "name": "com.spainvisasubmit/spain-visa-submit",
+  "endpoint": "https://spainvisasubmit.com/mcp",
+  "whatItDoes": "Price quotes, fit checks, application links and status for Spain UGE-CE residence filing."
+ },
+ {
+  "name": "com.skingrind/skingrind",
+  "endpoint": "https://cloud.skingrind.com/mcp",
+  "whatItDoes": "CS2 skin prices, case odds and ROI, Armory value, and Trade Up contracts."
+ },
+ {
+  "name": "io.stackdata/stackdata",
+  "endpoint": "https://api.stackdata.io/mcp",
+  "whatItDoes": "Official statistics, China censuses & yearbooks, and as-of customs tariffs with legal citations."
+ },
+ {
+  "name": "com.sellaerospacedatatoai/site",
+  "endpoint": "https://sellaerospacedatatoai.com/mcp",
+  "whatItDoes": "Sell Aerospace Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not a..."
+ },
+ {
+  "name": "dev.3dassets/catalogue",
+  "endpoint": "https://3dassets.dev/mcp",
+  "whatItDoes": "Search and download free CC0 GLB models and game packs, and submit new ones on a user behalf."
+ },
+ {
+  "name": "com.getstoredata/storedata",
+  "endpoint": "https://getstoredata.com/mcp",
+  "whatItDoes": "Search 70,000+ live Shopify stores by country, apps, theme and niche, and look up any store."
+ },
+ {
+  "name": "com.e-residence/services",
+  "endpoint": "https://form.e-residence.com/api/mcp",
+  "whatItDoes": "Find E-Residence services such as the Spanish NIE or Portuguese NIF, their prices and order links."
+ },
+ {
+  "name": "com.revensi/revensi",
+  "endpoint": "https://app.revensi.com/mcp",
+  "whatItDoes": "Connect your AI assistant to Revensi OS agents, workflows, and business data."
+ },
+ {
+  "name": "finance.haven/financing",
+  "endpoint": "https://app.haven.finance/api/mcp",
+  "whatItDoes": "Read-only Haven portfolio financing rates, simulations, debt comparisons and onboarding links."
+ },
+ {
+  "name": "com.yoriai-ai/yoriai",
+  "endpoint": "https://yoriai-ai.com/mcp",
+  "whatItDoes": "Effective voters and people-equivalents for AI judge panels, with signed records and receipts."
+ },
+ {
+  "name": "com.vedaword/library",
+  "endpoint": "https://mcp.vedaword.com",
+  "whatItDoes": "Sanskrit scripture search: Mahabharata, Upanishads, Gita; cited verses, honest no-answer."
+ },
+ {
+  "name": "com.metaltakip/digest",
+  "endpoint": "https://www.metaltakip.com/api/mcp",
+  "whatItDoes": "Turkish gold-market digest, derived indicators and analysis search. Keyless, read-only, gated."
+ },
+ {
+  "name": "com.reactmotionkit/react-motionkit",
+  "endpoint": "https://mcp.reactmotionkit.com/mcp",
+  "whatItDoes": "Find, plan and install React MotionKit animated components for shadcn/ui from your AI assistant."
+ },
+ {
+  "name": "com.axetip/mcp-axetip",
+  "endpoint": "https://www.axetip.com/api/mcp",
+  "whatItDoes": "Credit card terms, Fed Prime/SOFR rates, ISO 18245 MCCs, merchant routing, and spend optimization."
+ },
+ {
+  "name": "com.investember/financial-data",
+  "endpoint": "https://investember.com/api/mcp",
+  "whatItDoes": "Official exchange rates, central bank rates, economic indicators and the economic calendar."
+ },
+ {
+  "name": "fr.renoolab/mcp",
+  "endpoint": "https://mcp.renoolab.fr/mcp",
+  "whatItDoes": "Find French tradespeople, plan multi-trade projects, submit moderated contacts, create profiles."
+ },
+ {
+  "name": "com.whirrwork/whirrwork",
+  "endpoint": "https://whirrwork.com/mcp",
+  "whatItDoes": "Robot jobs, sourced prices with history, providers by country, robot-vs-human costs, and RFQs."
+ },
+ {
+  "name": "com.assetsforthreejs/assetsforthreejs",
+  "endpoint": "https://assetsforthreejs.com/mcp",
+  "whatItDoes": "Search GLB 3D models for three.js by pack, era, triangles and textures, with prices. Read-only."
+ },
+ {
+  "name": "com.aeonproxy/mcp",
+  "endpoint": "https://aeonproxy.com/mcp",
+  "whatItDoes": "Residential and mobile proxies for AI agents: locations, prices, proxy lines, pages by country"
+ },
+ {
+  "name": "com.docketnexus/docketnexus",
+  "endpoint": "https://mcp.docketnexus.com/mcp",
+  "whatItDoes": "Search public U.S. federal litigation: companies, cases, dockets and document metadata."
+ },
+ {
+  "name": "biz.online-druck/druckprodukte",
+  "endpoint": "https://mcp.online-druck.biz",
+  "whatItDoes": "Druckprodukte suchen, konfigurieren, bepreisen / Search, configure, price print products"
+ },
+ {
+  "name": "co.watchfaces/watchfaces",
+  "endpoint": "https://watchfaces.co/mcp",
+  "whatItDoes": "Read-only search of watchfaces.co Apple Watch faces, guides and install resources."
+ },
+ {
+  "name": "co.bowlingdata/agent-api",
+  "endpoint": "https://bowlingdata.co/api/agent",
+  "whatItDoes": "Bowling center demand data: query venues, markets and rollups, plus public pages. No key."
+ },
+ {
+  "name": "si.agentkernel/models",
+  "endpoint": "https://www.agentkernel.si/mcp",
+  "whatItDoes": "Live prices, rankings, licences and privacy of AI models: best model per task, costs, alternatives."
+ },
+ {
+  "name": "ro.soundcreation/catalog",
+  "endpoint": "https://www.soundcreation.ro/api/agent/mcp.php",
+  "whatItDoes": "52,000 musical instruments: prices, deals, bundles, open-box, alternatives, accessories, guides."
+ },
+ {
+  "name": "com.atombackends/agent-channel",
+  "endpoint": "https://atombackends.com/mcp",
+  "whatItDoes": "Atom Backends: fixes job-to-cash systems of US trade firms. Fit check, prices, call booking."
+ },
+ {
+  "name": "ai.sosumi/sosumi",
+  "endpoint": "https://sosumi.ai/mcp",
+  "whatItDoes": "Search and read Apple developer documentation, HIG, and WWDC transcripts as Markdown."
+ },
+ {
+  "name": "com.handsomelocal/handsome-local",
+  "endpoint": "https://handsomelocal.com/mcp",
+  "whatItDoes": "Search hand-picked websites for plumbers, electricians, roofers and other trades, with screenshots."
+ },
+ {
+  "name": "com.corollary-labs/corollary",
+  "endpoint": "https://corollary-labs.com/mcp",
+  "whatItDoes": "Find open biology and chemistry AI models, bioinformatics tools and databases, and run them online."
+ },
+ {
+  "name": "fi.vettid/vettid",
+  "endpoint": "https://vettid.fi/mcp",
+  "whatItDoes": "Free vet appointments, clinics and prices in Finland and Norway, refreshed daily."
+ },
+ {
+  "name": "directory.dog/dog-directory",
+  "endpoint": "https://mcp.dog.directory/public",
+  "whatItDoes": "Compare dog food prices across Australian retailers. Free, no sign-in."
+ },
+ {
+  "name": "ai.mappit/mappit",
+  "endpoint": "https://mappit.ai/mcp",
+  "whatItDoes": "The world's news on a live map: place briefings, storylines, statistics, live layers, businesses."
+ },
+ {
+  "name": "it.asapdevs/site",
+  "endpoint": "https://asapdevs.it/api/mcp",
+  "whatItDoes": "Read-only: ASAPDevs offers, case studies, blog search, pricing and contact (Polish software house)."
+ },
+ {
+  "name": "tech.progeofde/vps-deals",
+  "endpoint": "https://progeofde.tech/mcp",
+  "whatItDoes": "Search and compare cheap VPS plans (price, RAM, region, CN2 GIA) with sources from progeofde.tech."
+ },
+ {
+  "name": "com.80percentsilver/silver-melt",
+  "endpoint": "https://80percentsilver.com/mcp",
+  "whatItDoes": "Live junk silver and gold melt value calculator: spot price, coins, sterling. USD/CAD."
+ },
+ {
+  "name": "network.thebutler/edwin",
+  "endpoint": "https://thebutler.network/api/mcp",
+  "whatItDoes": "AI shopping advisor: finds and compares products with merchant prices from daily feed imports."
+ },
+ {
+  "name": "tech.heatcheck/agent-api",
+  "endpoint": "https://heatcheck.tech/api/agent",
+  "whatItDoes": "Sauna and bathhouse demand data: query venues, markets and rollups, plus public pages. No key."
+ },
+ {
+  "name": "eu.autosignal/autosignal",
+  "endpoint": "https://api.autosignal.eu/mcp",
+  "whatItDoes": "European car market: below-market used cars, price trends, valuations, leases, Czech VIN checks."
+ },
+ {
+  "name": "com.softreuse/catalog",
+  "endpoint": "https://softreuse.com/mcp",
+  "whatItDoes": "Find a tested TypeScript module for a problem, read its docs and get the purchase link."
+ },
+ {
+  "name": "com.alchmate/alchmate",
+  "endpoint": "https://alchmate.com/mcp",
+  "whatItDoes": "Live OSRS & RS3 GE prices, High Alch margins, skill planners, money makers, and player hiscores."
+ },
+ {
+  "name": "dev.seodata/keywords",
+  "endpoint": "https://mcp.seodata.dev/mcp",
+  "whatItDoes": "Keyword search volume, CPC, competition and similar keywords for 50+ countries."
+ },
+ {
+  "name": "com.agentsbyjob/agentsbyjob",
+  "endpoint": "https://agentsbyjob.com/mcp",
+  "whatItDoes": "Search, look up and compare AgentsByJob AI agent listings (prices, free plans, EU status)."
+ },
+ {
+  "name": "de.ferienhausmiete/guest",
+  "endpoint": "https://mcp.ferienhausmiete.de/",
+  "whatItDoes": "Search 18,000+ privately owned holiday homes on Ferienhausmiete.de: exact stay prices, availability"
+ },
+ {
+  "name": "com.sellplumbingdatatoai/site",
+  "endpoint": "https://sellplumbingdatatoai.com/mcp",
+  "whatItDoes": "Sell Plumbing Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not a..."
+ },
+ {
+  "name": "ae.plantguide/dubai-gardening",
+  "endpoint": "https://plantguide.ae/mcp",
+  "whatItDoes": "What to plant in Dubai, indoor plants, plant care in the heat, garden styles and Garden Care prices."
+ },
+ {
+  "name": "studio.trackforge/music-registration-check",
+  "endpoint": "https://api.trackforge.studio/api/v1/mcp",
+  "whatItDoes": "Check a catalogue against The MLC, look up a song's writers, publishers and ISWC, validate CWR files"
+ },
+ {
+  "name": "com.tronrelic/mcp",
+  "endpoint": "https://tronrelic.com/mcp",
+  "whatItDoes": "TRON energy rental prices and market activity from TronRelic. Free account unlocks more tools."
+ },
+ {
+  "name": "org.tickets4pets/events",
+  "endpoint": "https://tickets4pets.org/mcp",
+  "whatItDoes": "Search 190k+ US live events; every ticket bought funds animal-shelter supplies at no extra cost."
+ },
+ {
+  "name": "do.sysproperties/servicenow-properties",
+  "endpoint": "https://mcp.sysproperties.do",
+  "whatItDoes": "Look up and search 11,100+ ServiceNow system properties (sys_properties) explained in plain English."
+ },
+ {
+  "name": "it.giornatamondiale/world-days",
+  "endpoint": "https://giornatamondiale.it/mcp",
+  "whatItDoes": "Italian world days: search, calendar dates, sources, published content and verification status."
+ },
+ {
+  "name": "online.apteka/mcp",
+  "endpoint": "https://apteka.online/mcp",
+  "whatItDoes": "Polish online pharmacy apteka.online: products, prices, shop policies and the medicines register."
+ },
+ {
+  "name": "com.aislesinventory-beauty/aisles-beauty",
+  "endpoint": "https://aislesinventory-beauty.com/mcp",
+  "whatItDoes": "Makeup, skin care and fragrance: which stores have a product and at what price."
+ },
+ {
+  "name": "pl.widelkiplacowe/kalkulatory-plac",
+  "endpoint": "https://mcp.widelkiplacowe.pl/mcp",
+  "whatItDoes": "Polish salary data (GUS), payroll and net pay calculator: UoP, B2B, zlecenie. Zarobki, brutto netto."
+ },
+ {
+  "name": "com.europeinstead/europe-instead",
+  "endpoint": "https://europeinstead.com/mcp",
+  "whatItDoes": "European software alternatives with sourced facts: origin score and data exposure level per tool."
+ },
+ {
+  "name": "lt.ikrovimo-kaina/ev-charging-prices",
+  "endpoint": "https://ikrovimo-kaina.lt/mcp",
+  "whatItDoes": "Live public EV charging prices, stations, networks and costs in Lithuania (open data, CC BY 4.0)."
+ },
+ {
+  "name": "com.get0cean/0cean",
+  "endpoint": "https://get0cean.com/shop/mcp",
+  "whatItDoes": "Ask independent online stores at once: live prices, stock and delivery. Read-only shopping search."
+ },
+ {
+  "name": "com.thecharterdesk/yacht-charter",
+  "endpoint": "https://thecharterdesk.com/mcp",
+  "whatItDoes": "Live prices, availability and deals on 11,900+ charter yachts worldwide, with written quotes."
+ },
+ {
+  "name": "com.eoidata/skillselect-data",
+  "endpoint": "https://eoidata.com/mcp",
+  "whatItDoes": "Australian SkillSelect EOI, invitation, nomination and processing-time data. No raw data."
+ },
+ {
+  "name": "website.sevendays/mcp",
+  "endpoint": "https://sevendays.website/mcp",
+  "whatItDoes": "Custom websites live in seven days: packages and prices, process and FAQs (read-only)."
+ },
+ {
+  "name": "com.fanlinewire/fanduel-odds",
+  "endpoint": "https://fanlinewire.com/mcp",
+  "whatItDoes": "Live and prematch FanDuel odds, price drops and feed health. No key, no signup."
+ },
+ {
+  "name": "com.kizaimusic/catalog",
+  "endpoint": "https://search.kizaimusic.com/mcp",
+  "whatItDoes": "Guitar, string and drum accessories: search, live price and stock, shipping times, cart links."
+ },
+ {
+  "name": "com.sellhomehealthdatatoai/site",
+  "endpoint": "https://sellhomehealthdatatoai.com/mcp",
+  "whatItDoes": "Sell Home Health Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not..."
+ },
+ {
+  "name": "com.pptdepot/pptdepot",
+  "endpoint": "https://pptdepot.com/mcp",
+  "whatItDoes": "PPT Depot: professional PowerPoint templates and slides for business presentations, free to search"
+ },
+ {
+  "name": "com.galleryoftheages/gallery",
+  "endpoint": "https://www.galleryoftheages.com/mcp",
+  "whatItDoes": "Find prints of famous paintings, match art to a room's colours and see it on your wall."
+ },
+ {
+  "name": "com.evryroom/property-search",
+  "endpoint": "https://evryroom.com/mcp",
+  "whatItDoes": "Search homes for sale and to rent across Europe and the UAE, keep shortlists, reveal sellers."
+ },
+ {
+  "name": "com.discoverlaunches/launches",
+  "endpoint": "https://discoverlaunches.com/mcp",
+  "whatItDoes": "Search new product launches from indie makers and read their details. Read-only, no auth."
+ },
+ {
+  "name": "com.escortfox/escortfox",
+  "endpoint": "https://escortfox.com/mcp",
+  "whatItDoes": "Read-only search of the EscortFox escort directory: cities, services and listing summaries."
+ },
+ {
+  "name": "by.ai-tender/tenders",
+  "endpoint": "https://ai-tender.by/mcp",
+  "whatItDoes": "Open public procurements of Belarus: search by words or customer UNP, source link for each."
+ },
+ {
+  "name": "ai.radixia/blog",
+  "endpoint": "https://mcp.radixia.ai/mcp",
+  "whatItDoes": "Search and read the Radixia blog (enterprise AI, cloud, open source) via MCP."
+ },
+ {
+  "name": "guide.restaurantleader/guide-registry",
+  "endpoint": "https://restaurantleader.guide/mcp",
+  "whatItDoes": "Read-only Bicycle Guide registry: published guides, homes, taxonomy, capability spine. No auth."
+ },
+ {
+  "name": "co.mcpshelf/mcpshelf",
+  "endpoint": "https://mcpshelf.co/mcp",
+  "whatItDoes": "Search a hand-picked shelf of MCP servers, compare them and get checked install configs."
+ },
+ {
+  "name": "com.seattlecleanbook/cleanbook",
+  "endpoint": "https://seattlecleanbook.com/mcp",
+  "whatItDoes": "Estimate commercial cleaning costs and find cleaning companies in the Seattle area."
+ },
+ {
+  "name": "com.databrokerregistration/site",
+  "endpoint": "https://databrokerregistration.com/mcp",
+  "whatItDoes": "Data Broker Registration: the site's own MCP server \u2014 checker, enquiry (enquiry = a human..."
+ },
+ {
+  "name": "com.globaltripx/tripx",
+  "endpoint": "https://globaltripx.com/mcp",
+  "whatItDoes": "Travel answers from Global TripX: entry checks for 199 countries, weather, packing, safety."
+ },
+ {
+  "name": "io.blitzscout/blitzscout",
+  "endpoint": "https://www.blitzscout.io/api/mcp",
+  "whatItDoes": "Find commerce MCP servers: search by platform, see live status, login and tools. Read-only, no key."
+ },
+ {
+  "name": "com.tronorb/mcp",
+  "endpoint": "https://tronorb.com/mcp",
+  "whatItDoes": "Live TRON data: USDT TRC-20 fees, address checks, Tether freezes, dApp and exchange rankings."
+ },
+ {
+  "name": "com.praesago/praesago",
+  "endpoint": "https://praesago.com/api/mcp",
+  "whatItDoes": "Data for every postcode district in England and Wales: prices, rents, crime, flood risk, listings."
+ },
+ {
+  "name": "ca.netgrant/canadian-grants",
+  "endpoint": "https://mcp.netgrant.ca/mcp",
+  "whatItDoes": "Search 1,300+ live Canadian funding opportunities \u2014 grants, tax credits, accelerators, and loans."
+ },
+ {
+  "name": "app.suparelay/suparelay",
+  "endpoint": "https://suparelay.app/mcp",
+  "whatItDoes": "International calls from your AI agent: price per minute and a Call link to the browser dialer."
+ },
+ {
+  "name": "com.sunsetmixing/site-mcp",
+  "endpoint": "https://sunsetmixing.com/mcp",
+  "whatItDoes": "Search and read public Sunset pages with source URLs."
+ },
+ {
+  "name": "co.chinaready/search",
+  "endpoint": "https://mcp.chinaready.co/mcp",
+  "whatItDoes": "Read-only search over chinaready.co \u2014 China market entry for Western software teams."
+ }
+]
