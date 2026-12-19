@@ -93,7 +93,7 @@ jobs:
           path: data/peek-batch/
           if-no-files-found: ignore
       - name: Save the result to the branch
-        if: always() && github.ref_name != 'main'
+        if: always() && github.ref_name != 'main' && inputs.mode != 'deep'
         run: |
           git config user.name "agent-report-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
