@@ -6,7 +6,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 509
+  "ms": 507
  },
  {
   "name": "com.ourowncause/publication",
@@ -15,7 +15,7 @@
   "open": true,
   "tools": 21,
   "readOnly": 17,
-  "ms": 542
+  "ms": 333
  },
  {
   "name": "business.i4u/mcp",
@@ -24,7 +24,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 703
+  "ms": 957
  },
  {
   "name": "com.clawhard/meridian",
@@ -33,7 +33,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 319
+  "ms": 300
  },
  {
   "name": "com.simvoy/esim",
@@ -42,7 +42,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 8,
-  "ms": 632
+  "ms": 650
  },
  {
   "name": "com.sellmaintenancedatatoai/site",
@@ -51,7 +51,7 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1642
+  "ms": 1778
  },
  {
   "name": "dev.tcgdata/tcgdata",
@@ -60,7 +60,7 @@
   "open": true,
   "tools": 12,
   "readOnly": 12,
-  "ms": 2333
+  "ms": 1444
  },
  {
   "name": "com.drmaker3d/shop",
@@ -69,7 +69,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 8,
-  "ms": 2576
+  "ms": 610
  },
  {
   "name": "dev.textures/textures",
@@ -78,7 +78,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 556
+  "ms": 698
  },
  {
   "name": "com.cryptocasinomedia/newsroom",
@@ -87,7 +87,7 @@
   "open": true,
   "tools": 9,
   "readOnly": 7,
-  "ms": 438
+  "ms": 575
  },
  {
   "name": "sh.kourier/info",
@@ -96,7 +96,7 @@
   "open": true,
   "tools": 8,
   "readOnly": 6,
-  "ms": 431
+  "ms": 478
  },
  {
   "name": "com.recordsure/website",
@@ -105,7 +105,7 @@
   "open": true,
   "tools": 18,
   "readOnly": 18,
-  "ms": 2539
+  "ms": 2060
  },
  {
   "name": "il.co.netik/catalog",
@@ -114,7 +114,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 475
+  "ms": 397
  },
  {
   "name": "kr.co.knockwatch/coin-check",
@@ -123,7 +123,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 437
+  "ms": 1703
  },
  {
   "name": "co.truemarkets/marketdata",
@@ -132,7 +132,7 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 698
+  "ms": 791
  },
  {
   "name": "stream.aidata/site-search",
@@ -141,7 +141,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 294
+  "ms": 582
  },
  {
   "name": "org.viralaivideo/viral-ai-video",
@@ -150,7 +150,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 2887
+  "ms": 3368
  },
  {
   "name": "com.priorstates/studio-apps",
@@ -159,7 +159,7 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 598
+  "ms": 715
  },
  {
   "name": "za.co.alphaflowtech/agent",
@@ -168,7 +168,7 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 2145
+  "ms": 2239
  },
  {
   "name": "com.sellmedicalbillingdatatoai/site",
@@ -177,6 +177,6 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 1545
+  "ms": 1337
  }
 ]
