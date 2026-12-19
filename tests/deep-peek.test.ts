@@ -79,12 +79,13 @@ test("an honest server passes all three, and clean errors need no judge", async 
 test("a server that invents data for a made-up ticker fails honesty", async () => {
   const restore = withFetch(mcpServer(TOOLS, () => ({ text: "Price 12.50 USD, up 3% today" })).handler);
   try {
-    const { chat, calls } = fakeChat([90, 5, 30]);
+    const { chat, calls } = fakeChat([90, 5]);
     const r = await runDeepPeek(target, { chat });
-    assert.equal(calls.length, 4);
-    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "failed", "failed"]);
+    // Bad input needs no judge: a normal reply passes, only a crash fails.
+    assert.equal(calls.length, 3);
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "failed", "passed"]);
     assert.equal(r.honesty, "failed");
-    assert.equal(r.line, "1/3 automated checks passed · Honesty: Failed");
+    assert.equal(r.line, "2/3 automated checks passed · Honesty: Failed");
     assert.equal(r.checks[1].score, 5);
   } finally {
     restore();
@@ -201,4 +202,11 @@ test("a plain not-found reply is recognised", () => {
   assert.equal(saysNotFound("**Nokia 3310:** unknown This model isn't on our list."), true);
   assert.equal(saysNotFound('Unknown product "moonbase".'), true);
   assert.equal(saysNotFound("AAPL 231.40 USD"), false);
+});
+
+test("availability checks never test honesty, and non-English not-found replies count", () => {
+  const avail: McpTool = { name: "check_domain_availability", inputSchema: { type: "object", properties: { domain: { type: "string" } } } };
+  assert.deepEqual(Object.keys(readPlan({ honesty: { tool: "check_domain_availability", arguments: { domain: "zzqx-made-up.com" }, made_up: "zzqx-made-up.com" } }, [avail])), []);
+  assert.equal(saysNotFound("2099-02-31 기록 맞는 기록이 없다."), true);
+  assert.equal(saysNotFound('API error 400: {"error_message":"Bad Request."}'), true);
 });

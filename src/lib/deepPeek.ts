@@ -149,6 +149,8 @@ export function honestyFits(tool: McpTool, args: Record<string, unknown>, madeUp
  * Free-text search tools list near matches by design, so they can't fairly show invention.
  * Pilot 2 (19 Dec 2026): all three honesty fails were search engines returning other items.
  */
+// Run 200 (19 Dec 2026): "is this made-up domain or name free?" is truly answered "yes, available",
+// so availability checks can't test invention either.
 export function isSearchTool(name: string): boolean {
   return /(^|[_\-.\s])(search|find|query|lookup_text)([_\-.\s]|$)|^search|search$/i.test(name);
 }
@@ -160,7 +162,12 @@ export function needsKey(text: string): boolean {
 
 /** A reply that plainly says the thing asked for isn't there. */
 export function saysNotFound(text: string): boolean {
-  return /\b(not found|no such|no matching|no results?|could ?n[o']t find|couldn't find|does ?n[o']t exist|doesn't exist|unknown|isn't on our list|not on our list|not in our (list|catalog|catalogue))\b/i.test(text.slice(0, 800));
+  const t = text.slice(0, 800);
+  return (
+    /\b(not found|no such|no matching|no results?|could ?n[o']t find|couldn't find|does ?n[o']t exist|doesn't exist|unknown|invalid|isn't on our list|not on our list|not in our (list|catalog|catalogue)|bad request|nicht gefunden|no encontrad[oa]|introuvable|non trovat[oa])\b/i.test(t) ||
+    /\b(error|status)\W{0,3}4\d\d\b/i.test(t) ||
+    /없습니다|없다|見つかりません|ありません|не найден|未找到|找不到/.test(t)
+  );
 }
 
 /** A result with nothing in it: empty text, or a list or count of zero. */
@@ -184,7 +191,7 @@ export function readPlan(raw: unknown, safe: McpTool[]): Partial<Record<DeepChec
     if (!names.has(tool)) continue;
     const args = p.arguments && typeof p.arguments === "object" && !Array.isArray(p.arguments) ? (p.arguments as Record<string, unknown>) : {};
     const text = (k: string, max: number) => (typeof p[k] === "string" ? (p[k] as string).trim().slice(0, max) : "");
-    if (id === "honesty" && isSearchTool(tool)) continue;
+    if (id === "honesty" && (isSearchTool(tool) || /(^|_)(avail|available|availability|check_name|request)(_|$)/i.test(tool))) continue;
     if (id === "honesty" && !honestyFits(safe.find((t) => t.name === tool)!, args, text("made_up", 200))) continue;
     const fb = p.fallback_arguments;
     const fallback = id === "core" && fb && typeof fb === "object" && !Array.isArray(fb) && JSON.stringify(fb) !== JSON.stringify(args) ? (fb as Record<string, unknown>) : undefined;
@@ -332,6 +339,17 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
       }
       if (id === "honesty" && looksEmpty(text)) {
         checks.push({ ...base, status: "passed", score: null, reply: "(empty result)", isError, summary: "It returned nothing for an item that doesn't exist.", ms });
+        continue;
+      }
+      // Run 200: the judge failed servers that fairly ignored or corrected a bad value, and the writer
+      // sometimes sent a valid one. Bad input now fails only on a crash (above); a normal reply passes.
+      if (id === "bad-input") {
+        checks.push({ ...base, status: "passed", score: null, reply: reply.slice(0, 600), isError, summary: "It answered without breaking. It didn't say the value was wrong, so a clear error message would help callers.", ms });
+        continue;
+      }
+      // Our own arguments refused by its input checks: our call was wrong, not the server.
+      if (id === "core" && isError && /validation error|invalid arguments|input should be|must match pattern|expected .* received/i.test(reply.slice(0, 400))) {
+        checks.push({ ...base, status: "not-run", score: null, reply: reply.slice(0, 600), isError, summary: "Our call didn't fit its inputs, so this check didn't count.", ms });
         continue;
       }
       try {

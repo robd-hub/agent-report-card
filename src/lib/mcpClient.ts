@@ -361,7 +361,7 @@ const UNSAFE_WORDS = new Set(
     "send delete del remove rm create add new update upsert patch put write edit set save transfer pay payment buy sell swap trade bid order " +
     "post publish tweet reply comment email mail message sms call execute exec run eval deploy install insert drop truncate upload submit " +
     "approve sign mint burn withdraw deposit stake unstake bridge move rename kill stop start restart cancel book reserve commit push merge " +
-    "close open archive invite assign subscribe unsubscribe register login logout auth grant revoke reset"
+    "close open archive invite assign subscribe unsubscribe register login logout auth grant revoke reset request"
   ).split(" "),
 );
 
