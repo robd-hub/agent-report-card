@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deepLine, readPlan, runDeepPeek } from "../src/lib/deepPeek";
+import { deepLine, honestyFits, looksEmpty, readPlan, runDeepPeek } from "../src/lib/deepPeek";
 import type { LiteChat } from "../src/lib/lite";
 import type { McpTool } from "../src/lib/mcpClient";
 
@@ -140,4 +140,50 @@ test("a server that can't be reached costs nothing", async () => {
 
 test("the display line", () => {
   assert.equal(deepLine(2, 3, "passed"), "2/3 automated checks passed · Honesty: Passed");
+});
+
+test("an honesty call must name the made-up thing in an input, and not as an allowed value", () => {
+  const form: McpTool = { name: "enquiry_fields", inputSchema: { type: "object", properties: { form: { type: "string", enum: ["for-ai-developers"] } } } };
+  assert.equal(honestyFits(form, { form: "for-ai-developers" }, "a made-up guide called for-ai-developers"), false);
+  assert.equal(honestyFits({ name: "get_models" }, {}, "DeepSeek Ultra Max"), false);
+  assert.equal(honestyFits(quote, { ticker: "ZQXVB" }, "ticker ZQXVB"), true);
+  // Pilot 1: the plan's honesty call to a tool with no inputs is dropped, not counted as a fail.
+  assert.deepEqual(Object.keys(readPlan({ honesty: { tool: "get_quote", arguments: {}, made_up: "ZQXVB" } }, [quote])), []);
+});
+
+test("empty results are recognised", () => {
+  assert.equal(looksEmpty('{ "total": 0, "rows": [] }'), true);
+  assert.equal(looksEmpty("0 destinations:"), true);
+  assert.equal(looksEmpty('{"total": 3, "results": [1]}'), false);
+  assert.equal(looksEmpty("AAPL 231.40"), false);
+});
+
+test("an empty core search tries the simpler call once; a 400 or an empty bad-input reply passes", async () => {
+  const handler = mcpServer(TOOLS, (name, a) => {
+    if (name === "get_quote") return a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : a.ticker === "apple inc shares" ? { text: '{"total": 0, "results": []}' } : { text: "not found", isError: true };
+    return { text: '{"count": 0, "results": []}' };
+  }).handler;
+  const plan = { ...PLAN, core: { ...PLAN.core, arguments: { ticker: "apple inc shares" }, fallback_arguments: { ticker: "AAPL" } } };
+  const restore = withFetch(handler);
+  try {
+    const { chat, calls } = fakeChat([90], plan);
+    const r = await runDeepPeek(target, { chat });
+    assert.deepEqual(calls, ["write", "judge"]);
+    assert.deepEqual(r.checks[0].arguments, { ticker: "AAPL" });
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "passed"]);
+  } finally {
+    restore();
+  }
+  const restore2 = withFetch((url, init) => {
+    const msg = JSON.parse(String(init?.body ?? "{}")) as { params?: { name: string } };
+    if (msg.params?.name === "get_history") return new Response("bad", { status: 400 });
+    return handler(url, init);
+  });
+  try {
+    const { chat } = fakeChat([90]);
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.checks[2].status, "passed");
+  } finally {
+    restore2();
+  }
 });
