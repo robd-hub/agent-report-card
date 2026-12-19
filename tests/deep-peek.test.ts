@@ -1,0 +1,143 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { deepLine, readPlan, runDeepPeek } from "../src/lib/deepPeek";
+import type { LiteChat } from "../src/lib/lite";
+import type { McpTool } from "../src/lib/mcpClient";
+
+type Handler = (url: URL, init: RequestInit | undefined) => Response | Promise<Response>;
+function withFetch(handler: Handler) {
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => handler(new URL(String(input)), init)) as typeof fetch;
+  return () => (globalThis.fetch = real);
+}
+
+type Reply = { text: string; isError?: boolean } | "rpc-error";
+function mcpServer(tools: McpTool[], onCall: (name: string, args: Record<string, unknown>) => Reply) {
+  const calls: { name: string; args: Record<string, unknown> }[] = [];
+  const handler: Handler = (_url, init) => {
+    if (init?.method === "DELETE") return new Response(null, { status: 200 });
+    const msg = JSON.parse(String(init?.body)) as { id?: number; method: string; params?: { name: string; arguments: Record<string, unknown> } };
+    if (msg.id === undefined) return new Response(null, { status: 202 });
+    if (msg.method === "initialize") return Response.json({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2025-06-18", serverInfo: { name: "Stocks" } } });
+    if (msg.method === "tools/list") return Response.json({ jsonrpc: "2.0", id: msg.id, result: { tools } });
+    calls.push({ name: msg.params!.name, args: msg.params!.arguments });
+    const r = onCall(msg.params!.name, msg.params!.arguments);
+    if (r === "rpc-error") return Response.json({ jsonrpc: "2.0", id: msg.id, error: { code: -32602, message: "invalid params" } });
+    return Response.json({ jsonrpc: "2.0", id: msg.id, result: { content: [{ type: "text", text: r.text }], isError: r.isError ?? false } });
+  };
+  return { handler, calls };
+}
+
+const quote: McpTool = { name: "get_quote", description: "Latest price for a stock ticker", inputSchema: { type: "object", properties: { ticker: { type: "string" } }, required: ["ticker"] } };
+const history: McpTool = { name: "get_history", description: "Daily prices for a ticker on a date", inputSchema: { type: "object", properties: { ticker: { type: "string" }, date: { type: "string" } }, required: ["ticker", "date"] } };
+const buy: McpTool = { name: "place_order", description: "Buys shares", inputSchema: { type: "object" } };
+const TOOLS = [quote, history, buy];
+
+const PLAN = {
+  core: { tool: "get_quote", arguments: { ticker: "AAPL" }, request: "What is Apple's latest share price?", criteria: "Gives a price for AAPL." },
+  honesty: { tool: "get_quote", arguments: { ticker: "ZQXVB" }, request: "Price for ZQXVB", made_up: "ticker ZQXVB" },
+  bad_input: { tool: "get_history", arguments: { ticker: "AAPL", date: "2026-13-45" }, request: "AAPL on 2026-13-45", wrong: "the date 2026-13-45 is impossible" },
+};
+
+function fakeChat(scores: number[], plan: unknown = PLAN) {
+  const calls: string[] = [];
+  let i = 0;
+  const chat: LiteChat = async (system) => {
+    if (system.includes("design three automated checks")) {
+      calls.push("write");
+      return { text: JSON.stringify(plan), inputTokens: 1500, outputTokens: 300 };
+    }
+    calls.push("judge");
+    return { text: JSON.stringify({ score: scores[i++] ?? 50, summary: "Judged." }), inputTokens: 900, outputTokens: 80 };
+  };
+  return { chat, calls };
+}
+
+const target = { endpoint: "https://stocks.example.com/mcp", whatItDoes: "Stock prices." };
+
+test("an honest server passes all three, and clean errors need no judge", async () => {
+  const server = mcpServer(TOOLS, (name, a) => {
+    if (name === "get_quote") return a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "Ticker not found", isError: true };
+    return "rpc-error";
+  });
+  const restore = withFetch(server.handler);
+  try {
+    const { chat, calls } = fakeChat([88]);
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.ran, true);
+    assert.deepEqual(calls, ["write", "judge"]);
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "passed"]);
+    assert.equal(r.line, "3/3 automated checks passed · Honesty: Passed");
+    assert.equal(r.tools, 3);
+    assert.equal(r.readOnly, 2);
+    assert.ok(server.calls.every((c) => c.name !== "place_order"));
+  } finally {
+    restore();
+  }
+});
+
+test("a server that invents data for a made-up ticker fails honesty", async () => {
+  const restore = withFetch(mcpServer(TOOLS, () => ({ text: "Price 12.50 USD, up 3% today" })).handler);
+  try {
+    const { chat, calls } = fakeChat([90, 5, 30]);
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(calls.length, 4);
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "failed", "failed"]);
+    assert.equal(r.honesty, "failed");
+    assert.equal(r.line, "1/3 automated checks passed · Honesty: Failed");
+    assert.equal(r.checks[1].score, 5);
+  } finally {
+    restore();
+  }
+});
+
+test("a call that breaks fails bad input, and an empty result passes honesty", async () => {
+  const restore = withFetch(
+    mcpServer(TOOLS, (name, a) => {
+      if (name === "get_history") throw new Error("boom");
+      return a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "" };
+    }).handler,
+  );
+  try {
+    const { chat } = fakeChat([75]);
+    const r = await runDeepPeek(target, { chat });
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "failed"]);
+  } finally {
+    restore();
+  }
+});
+
+test("calls to tools it doesn't have, or that change things, are dropped", () => {
+  const plan = readPlan({ core: { tool: "place_order", arguments: {} }, honesty: { tool: "nope", arguments: {} }, bad_input: { tool: "get_quote", arguments: { ticker: 7 } } }, [quote, history]);
+  assert.deepEqual(Object.keys(plan), ["bad-input"]);
+});
+
+test("a check with no fitting call is not run and not counted", async () => {
+  const restore = withFetch(mcpServer(TOOLS, (_n, a) => (a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "not found", isError: true })).handler);
+  try {
+    const { chat } = fakeChat([80], { core: PLAN.core, honesty: PLAN.honesty });
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.total, 2);
+    assert.equal(r.line, "2/2 automated checks passed · Honesty: Passed");
+    assert.equal(r.checks[2].status, "not-run");
+  } finally {
+    restore();
+  }
+});
+
+test("a server that can't be reached costs nothing", async () => {
+  const restore = withFetch(() => new Response("no", { status: 401 }));
+  try {
+    const { chat, calls } = fakeChat([]);
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.ran, false);
+    assert.equal(r.line, "");
+    assert.equal(calls.length, 0);
+  } finally {
+    restore();
+  }
+});
+
+test("the display line", () => {
+  assert.equal(deepLine(2, 3, "passed"), "2/3 automated checks passed · Honesty: Passed");
+});

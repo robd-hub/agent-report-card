@@ -22,9 +22,9 @@ on:
         type: string
         default: data/peek-batch/candidates.json
       mode:
-        description: "probe (free) or peek (spends SERV)"
+        description: "probe (free), peek or deep (Deep Peek; both spend SERV)"
         type: choice
-        options: [probe, peek]
+        options: [probe, peek, deep]
         default: probe
       max:
         description: "Most Peeks to run"
@@ -34,6 +34,10 @@ on:
         description: "Stop when the estimated SERV spend reaches this many US dollars"
         type: string
         default: "3"
+      seal_key:
+        description: "Deep Peek only: RSA public key (PEM) to seal the full results in the log"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -67,6 +71,16 @@ jobs:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           # Optional. Set, each Peek's notes go to Agent Parrot's private store (same value in Agent Parrot's Vercel).
           PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}
+      - name: Deep Peek
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'deep'
+        run: npm run peek-batch -- deep --max "$MAX" --budget "$BUDGET" --parallel 4 | tee "$RUNNER_TEMP/peek.txt"
+        env:
+          MAX: ${{ inputs.max }}
+          BUDGET: ${{ inputs.budget }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          # Full results stay outside the repo: never committed, never in the artifact.
+          DEEP_OUT: ${{ runner.temp }}/deep.json
+          DEEP_SEAL_KEY: ${{ inputs.seal_key }}
       - name: Summary
         if: always()
         run: |

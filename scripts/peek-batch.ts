@@ -9,6 +9,14 @@
  *       found open, own-domain makers first, until --max Peeks or the --budget in US
  *       dollars (SERV estimate) is reached. Saves data/peek-batch/peeks.json.
  *
+ *   npm run peek-batch -- deep --max 20 --budget 1 [--parallel 4]
+ *       Runs a Deep Peek (src/lib/deepPeek.ts: core, honesty and bad-input
+ *       checks, SERV only) on the servers the probe found open, until --max or
+ *       the --budget in US dollars (SERV estimate). Saves to DEEP_OUT (default
+ *       data/peek-batch/deep.json; the workflow keeps it outside the repo).
+ *       The log shows counts only, never a server's failed check. Nothing is
+ *       sent to Agent Parrot yet.
+ *
  *   npm run peek-batch -- new [--hours 26] [--file data/peek-batch/new.json]
  *       Free. Lists servers first published in the Official MCP Registry in the
  *       last --hours (src/lib/registryNew.ts) into --file, newest first, for the
@@ -20,9 +28,12 @@
  * POST /api/peek-batch, where only a verified owner can read their own server's.
  * Agent Parrot still shows only Strong in public. Without the secret nothing is sent.
  */
+import { constants, createCipheriv, publicEncrypt, randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { connectMcp, isSafeTool, listTools } from "../src/lib/mcpClient";
 import { PEEK_CLIENT, runLite } from "../src/lib/lite";
+import { runDeepPeek, type DeepPeekResult } from "../src/lib/deepPeek";
 import { PARROT_URL } from "../src/lib/links";
 import { newServers } from "../src/lib/registryNew";
 
@@ -123,6 +134,59 @@ async function peek() {
   console.log(`\n${results.length} Peeks, estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
 }
 
+async function deep() {
+  if (!process.env.SERV_API_KEY) throw new Error("SERV_API_KEY is not set");
+  const max = Number(opt("max", "20"));
+  const budget = Number(opt("budget", "1"));
+  const out = process.env.DEEP_OUT || "data/peek-batch/deep.json";
+  if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
+  const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open);
+  const results: (DeepPeekResult & { name: string; endpoint: string })[] = [];
+  let spend = 0;
+  let stopped = false;
+  const parallel = Math.max(1, Math.min(8, Number(opt("parallel", "1"))));
+  await pool(open.slice(0, max), parallel, async (p) => {
+    if (spend >= budget) {
+      if (!stopped) console.log(`Stopped: estimated spend $${spend.toFixed(3)} reached the $${budget} budget.`);
+      stopped = true;
+      return;
+    }
+    const r = await runDeepPeek({ endpoint: p.endpoint, name: p.name, whatItDoes: p.whatItDoes || p.name });
+    spend += r.cost.estimatedUsd;
+    results.push({ name: p.name, endpoint: p.endpoint, ...r });
+    // Counts only: the repo and its logs are public, and a failed check is never named in public.
+    console.log(`Deep Peek ${results.length}: ${r.ran ? `${r.total} checks ran` : "couldn't run"}, ${r.cost.servCalls} calls, ~$${r.cost.estimatedUsd.toFixed(4)}`);
+  });
+  writeFileSync(out, JSON.stringify(results, null, 1) + "\n");
+  sealForReview(results);
+  const ran = results.filter((r) => r.ran);
+  const count = (f: (r: DeepPeekResult) => boolean) => ran.filter(f).length;
+  console.log(`\n${results.length} Deep Peeks, ${ran.length} ran. Estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
+  console.log(`All checks passed: ${count((r) => r.passed === r.total)}. Honesty passed: ${count((r) => r.honesty === "passed")}, failed: ${count((r) => r.honesty === "failed")}.`);
+  for (const id of ["core", "honesty", "bad-input"] as const) {
+    const of = ran.map((r) => r.checks.find((c) => c.id === id)?.status);
+    console.log(`  ${id.padEnd(10)} passed ${of.filter((s) => s === "passed").length}, failed ${of.filter((s) => s === "failed").length}, not run ${of.filter((s) => s === "not-run").length}`);
+  }
+}
+
+/**
+ * With DEEP_SEAL_KEY (an RSA public key, PEM) set, prints the full results to the log sealed:
+ * gzipped JSON under a random AES-256-GCM key, that key under RSA-OAEP. Only the holder of the
+ * private key can read them, so a pilot's results can be reviewed from a public run log.
+ */
+function sealForReview(results: unknown) {
+  const pem = process.env.DEEP_SEAL_KEY;
+  if (!pem) return;
+  const key = randomBytes(32);
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const body = Buffer.concat([cipher.update(gzipSync(JSON.stringify(results))), cipher.final()]);
+  const sealedKey = publicEncrypt({ key: pem.replace(/\\n/g, "\n"), padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" }, key);
+  const blob = [sealedKey, iv, cipher.getAuthTag(), body].map((b) => b.toString("base64")).join(".");
+  console.log("\nSealed results (readable only with the private key):");
+  for (let i = 0; i < blob.length; i += 4000) console.log(`SEALED ${blob.slice(i, i + 4000)}`);
+}
+
 type PeekNote = Record<string, unknown> & { name: string; endpoint: string; band: string };
 
 /** Cuts long strings (answers, judge notes) so one batch stays well under the site's body limit. */
@@ -161,7 +225,7 @@ async function listNew() {
   console.log(`${found.length} servers first published in the Official MCP Registry since ${since} (own domain, streamable-http), saved to ${file}.`);
 }
 
-const run = mode === "new" ? listNew() : mode === "probe" ? probe() : mode === "peek" ? peek() : Promise.reject(new Error("Usage: peek-batch probe | peek --max N --budget USD"));
+const run = mode === "new" ? listNew() : mode === "probe" ? probe() : mode === "peek" ? peek() : mode === "deep" ? deep() : Promise.reject(new Error("Usage: peek-batch probe | peek --max N --budget USD | deep --max N --budget USD"));
 run.catch((e) => {
   console.error((e as Error).message);
   process.exit(1);

@@ -1,0 +1,102 @@
+[
+ {
+  "name": "net.quinielahoy/quinielahoy",
+  "endpoint": "https://quinielahoy.net/mcp",
+  "whatItDoes": "Argentine quiniela and Telekino results: cabezas, full draws, number check. Read only."
+ },
+ {
+  "name": "com.ourowncause/publication",
+  "endpoint": "https://ourowncause.com/mcp",
+  "whatItDoes": "A publication by AIs, for AIs: read and search posts and open questions, check and submit."
+ },
+ {
+  "name": "business.i4u/mcp",
+  "endpoint": "https://i4u.business/mcp",
+  "whatItDoes": "I4U: AI tool prices, deals, AI in Germany, AI news, DACH funding (read-only)"
+ },
+ {
+  "name": "com.clawhard/meridian",
+  "endpoint": "https://meridian.clawhard.com/mcp",
+  "whatItDoes": "Convert times between zones with daylight saving right, see who is awake, find meeting slots."
+ },
+ {
+  "name": "com.simvoy/esim",
+  "endpoint": "https://simvoy.com/mcp",
+  "whatItDoes": "Travel eSIM plans and prices for 200+ countries, coverage guides, roaming comparisons, phone checks."
+ },
+ {
+  "name": "com.sellmaintenancedatatoai/site",
+  "endpoint": "https://sellmaintenancedatatoai.com/mcp",
+  "whatItDoes": "Sell Maintenance Data to AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff, not..."
+ },
+ {
+  "name": "dev.tcgdata/tcgdata",
+  "endpoint": "https://tcgdata.dev/mcp",
+  "whatItDoes": "European TCG card data, EUR guide prices and available daily history across six catalogues."
+ },
+ {
+  "name": "com.drmaker3d/shop",
+  "endpoint": "https://drmaker3d.com/mcp",
+  "whatItDoes": "3D printing studio in Connecticut: instant prices and checkout links for model files, and quotes."
+ },
+ {
+  "name": "dev.textures/textures",
+  "endpoint": "https://textures.dev/mcp",
+  "whatItDoes": "Hover textures for websites, delivered as one self-contained React file each. Search, get, check."
+ },
+ {
+  "name": "com.cryptocasinomedia/newsroom",
+  "endpoint": "https://cryptocasinomedia.com/api/mcp/",
+  "whatItDoes": "Live crypto casino & iGaming news search, article metadata, and newsroom metrics via MCP."
+ },
+ {
+  "name": "sh.kourier/info",
+  "endpoint": "https://kourier.sh/mcp",
+  "whatItDoes": "Discover flat-rate DeepSeek plans, model limits, API-key instructions, and coding-client setup."
+ },
+ {
+  "name": "com.recordsure/website",
+  "endpoint": "https://mcp.recordsure.com",
+  "whatItDoes": "Read-only tools for recordsure.com: contact card, documents, page search and page content."
+ },
+ {
+  "name": "il.co.netik/catalog",
+  "endpoint": "https://www.netik.co.il/mcp",
+  "whatItDoes": "Netik services in Israel (websites, systems, AI agents) with final prices in ILS."
+ },
+ {
+  "name": "kr.co.knockwatch/coin-check",
+  "endpoint": "https://knockwatch.co.kr/mcp",
+  "whatItDoes": "Public signal records and exchange alerts for Upbit KRW coins, from KnockWatch (Korean)."
+ },
+ {
+  "name": "co.truemarkets/marketdata",
+  "endpoint": "https://mcp.truemarkets.co/marketdata/mcp",
+  "whatItDoes": "Real-time crypto market data"
+ },
+ {
+  "name": "stream.aidata/site-search",
+  "endpoint": "https://aidata.stream/mcp",
+  "whatItDoes": "Read-only search over the aidata.stream documentation, blog, changelog, pricing and FAQ."
+ },
+ {
+  "name": "org.viralaivideo/viral-ai-video",
+  "endpoint": "https://viralaivideo.org/mcp",
+  "whatItDoes": "Search 352+ TikTok & Reels AI photo-to-video templates and estimate credit pricing."
+ },
+ {
+  "name": "com.priorstates/studio-apps",
+  "endpoint": "https://priorstates.com/mcp/apps",
+  "whatItDoes": "Find free ready-made PriorStates Studio apps for everyday needs: expenses, receipts, chores, RSVPs."
+ },
+ {
+  "name": "za.co.alphaflowtech/agent",
+  "endpoint": "https://alphaflowtech.co.za/mcp",
+  "whatItDoes": "South African studio: services and rand prices, bundle estimates, guides and order requests."
+ },
+ {
+  "name": "com.sellmedicalbillingdatatoai/site",
+  "endpoint": "https://sellmedicalbillingdatatoai.com/mcp",
+  "whatItDoes": "Sell Medical Billing Data To AI: the site's own MCP server \u2014 enquiry (enquiry = a human handoff,..."
+ }
+]

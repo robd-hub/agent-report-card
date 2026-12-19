@@ -263,7 +263,7 @@ function defaultTaskGraph(): LiteTaskGraph | null {
   return id ? (input) => servGraphTask(input, id, { timeoutMs: LITE_TASK_GRAPH_TIMEOUT_MS }) : null;
 }
 
-class Budget {
+export class Budget {
   calls = 0;
   inputTokens = 0;
   outputTokens = 0;
@@ -293,14 +293,14 @@ class Budget {
   }
 }
 
-function json<T>(text: string, what: string): T {
+export function json<T>(text: string, what: string): T {
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new Error(`${what} didn't come back as JSON`);
   return JSON.parse(match[0]) as T;
 }
 
 /** SERV scores one answer against its criteria, with the same rules as a full grade. */
-async function judge(budget: Budget, prompt: string, criteria: string, answer: string): Promise<{ score: number; summary: string }> {
+export async function judge(budget: Budget, prompt: string, criteria: string, answer: string): Promise<{ score: number; summary: string }> {
   const system =
     "You are a strict, fair evaluator of AI agent answers. Write the summary for the agent's builder: say plainly what was good or what to fix. " +
     'Reply with JSON only: {"score": <integer 0-100>, "summary": "<one or two sentences>"}.';
@@ -385,7 +385,7 @@ function pickText(o: Record<string, unknown>, keys: string[]): string {
   return "";
 }
 
-function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+export function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
   let timer: NodeJS.Timeout;
   return Promise.race([
     p.finally(() => clearTimeout(timer)),
