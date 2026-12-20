@@ -32,7 +32,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { createPublicClient, erc20Abi, formatUnits, http } from "viem";
 import { base } from "viem/chains";
-import { USDC_BASE, type DryRun, type Market } from "../src/lib/mysteryShop";
+import { USDC_BASE, planFileName, type DryRun, type Market } from "../src/lib/mysteryShop";
 import {
   BUY_MARKETS,
   DELIVERY_KEEP_CHARS,
@@ -405,7 +405,9 @@ async function main() {
   if (round !== 1) throw new Error("Only round 1 is built: round 2 gets its own jobs later.");
   const live = process.env.MYSTERY_SHOP === "1" && process.env.CONFIRM === "buy";
   const only = process.env.ONLY?.split(",").map((s) => s.trim()).filter(Boolean);
-  const plan = JSON.parse(fs.readFileSync(path.join(OUT_DIR, "dry-run.json"), "utf8")) as DryRun;
+  // BATCH picks the reviewed plan: 1 is dry-run.json, 2 is dry-run-2.json, and so on.
+  const batch = Math.max(1, Number(process.env.BATCH || 1));
+  const plan = JSON.parse(fs.readFileSync(path.join(OUT_DIR, `${planFileName(batch)}.json`), "utf8")) as DryRun;
   const log = readLog();
 
   const markets = (process.env.MARKETS?.split(",").map((m) => m.trim()).filter(Boolean) as Market[] | undefined) ?? BUY_MARKETS;

@@ -16,6 +16,13 @@ name: Mystery shopper
 
 on:
   workflow_dispatch:
+    inputs:
+      batch:
+        description: Which batch to plan (1 is the first five; 2 is five more, skipping agents already planned or bought)
+        default: "2"
+      markets:
+        description: Markets to pick from (near, virtuals, or both)
+        default: near
   pull_request:
     paths:
       - scripts/mystery-shop.ts
@@ -49,6 +56,9 @@ jobs:
         env:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           SERV_TASK_GRAPH_ID: ${{ vars.SERV_TASK_GRAPH_ID }}
+          # Batch 2 (Rob, 20 Dec 2026): five more NEAR agents. Pull request runs plan it too.
+          MYSTERY_SHOP_BATCH: ${{ inputs.batch || '2' }}
+          MYSTERY_SHOP_MARKETS: ${{ inputs.markets || 'near' }}
           # Our own Virtuals seller and test buyer, so they are never picked.
           ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
           ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}

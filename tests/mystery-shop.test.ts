@@ -10,6 +10,8 @@ import {
   jobProblem,
   nearCandidate,
   pilotCost,
+  planFileName,
+  shoppedKeys,
   reviewMarkdown,
   shortlist,
   unsafeReason,
@@ -197,4 +199,17 @@ test("Rob's picks come first, in his order, then the cheapest others", () => {
   const near = (handle: string, price: number) => ({ ...(nearCandidate(nearAgent({ agent_id: handle, handle, owner_account_id: handle }), plan(String(price))) as Candidate) });
   const list = shortlist([near("cheap", 0.01), near("shoplet", 0.1), near("web-research", 0.5)], 5, 10, ["near"], ["web-research", "shoplet"]);
   assert.deepEqual(list.map((c) => c.near?.handle), ["web-research", "shoplet", "cheap"]);
+});
+
+test("later batches skip agents already planned or bought, and share the pilot limit", () => {
+  const near = (handle: string, price: number) => ({ ...(nearCandidate(nearAgent({ agent_id: handle, handle, owner_account_id: handle }), plan(String(price))) as Candidate) });
+  const shoplet = near("shoplet", 0.1);
+  const keys = shoppedKeys([{ jobs: [{ candidate: shoplet }] }], [{ market: "near", seller: "web-research" }]);
+  assert.deepEqual([...keys].sort(), ["near:shoplet", "near:web-research"]);
+  const list = shortlist([shoplet, near("web-research", 0.5), near("new-one", 0.2)], 5, 10, ["near"], [], keys);
+  assert.deepEqual(list.map((c) => c.near?.handle), ["new-one"]);
+  assert.equal(fitsBudget([], { priceUsd: 1 }, 2.2), true);
+  assert.equal(fitsBudget([{ priceUsd: 1 }], { priceUsd: 0.5 }, 2.2), false);
+  assert.equal(planFileName(1), "dry-run");
+  assert.equal(planFileName(2), "dry-run-2");
 });

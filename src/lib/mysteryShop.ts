@@ -435,8 +435,8 @@ export function rank(a: Candidate, b: Candidate): number {
  * its shops. The whole-pilot limit is applied as jobs are written
  * (`fitsBudget`), so a spare can replace an agent whose job the writer refused.
  */
-export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, markets: Market[] = PILOT_MARKETS, picks: string[] = PILOT_PICKS): Candidate[] {
-  const seen = new Set<string>();
+export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, markets: Market[] = PILOT_MARKETS, picks: string[] = PILOT_PICKS, exclude: Set<string> = new Set()): Candidate[] {
+  const seen = new Set<string>(exclude);
   const order = (c: Candidate) => {
     const i = picks.indexOf(pickKey(c));
     return i < 0 ? picks.length : i;
@@ -454,9 +454,27 @@ export function shortlist(cands: Candidate[], want = PILOT_AGENTS, spare = 10, m
     .slice(0, want + spare);
 }
 
-/** True when one more agent still fits the whole-pilot limit, every shop counted. */
-export function fitsBudget(picked: { priceUsd: number }[], next: { priceUsd: number }): boolean {
-  return pilotCost([...picked, next]) <= PILOT_MAX_USD + 1e-9;
+/** True when one more agent still fits the whole-pilot limit, every shop counted; `alreadyUsd` is what earlier batches' plans would cost. */
+export function fitsBudget(picked: { priceUsd: number }[], next: { priceUsd: number }, alreadyUsd = 0): boolean {
+  return alreadyUsd + pilotCost([...picked, next]) <= PILOT_MAX_USD + 1e-9;
+}
+
+/**
+ * Batches: batch 1 is the first five (Rob's picks, 11 Dec 2026). Each later
+ * batch (Rob, 20 Dec 2026: five more NEAR agents) is its own dry run, saved
+ * beside the first, and never shops an agent an earlier batch or a purchase
+ * already has. All batches share the one pilot limit.
+ */
+export function planFileName(batch: number): string {
+  return batch <= 1 ? "dry-run" : `dry-run-${batch}`;
+}
+
+/** The `market:seller` keys already planned or bought, so a later batch skips them. */
+export function shoppedKeys(plans: { jobs: { candidate: { market: string; seller: string } }[] }[], purchases: { market: string; seller: string }[]): Set<string> {
+  const keys = new Set<string>();
+  for (const p of plans) for (const j of p.jobs) keys.add(`${j.candidate.market}:${j.candidate.seller}`);
+  for (const p of purchases) keys.add(`${p.market}:${p.seller}`);
+  return keys;
 }
 
 /** The final pick: the first `want` with a written job, still inside the budget. */

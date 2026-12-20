@@ -37,6 +37,8 @@ import {
   reviewMarkdown,
   shortlist,
   fitsBudget,
+  planFileName,
+  shoppedKeys,
   writerInput,
   x402Candidate,
   type Candidate,
@@ -161,7 +163,7 @@ async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[];
   return { cands, skipped, seen: byUrl.size };
 }
 
-async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
+async function writeJobs(list: Candidate[], errors: string[], alreadyUsd = 0): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
   const graphId = process.env.SERV_TASK_GRAPH_ID?.trim() || DEFAULT_TASK_GRAPH;
   const jobs: PlannedJob[] = [];
   const noJob: DryRun["noJob"] = [];
@@ -172,7 +174,7 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
   }
   for (const c of list) {
     if (jobs.length >= PILOT_AGENTS) break;
-    if (!fitsBudget(jobs.map((j) => j.candidate), c)) continue;
+    if (!fitsBudget(jobs.map((j) => j.candidate), c, alreadyUsd)) continue;
     let reason = "";
     for (let attempt = 0; attempt < 2 && runs < MAX_GRAPH_RUNS; attempt++) {
       runs++;
@@ -214,9 +216,26 @@ async function main() {
   const readers: Record<Market, (e: string[]) => Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }>> = { near: nearCandidates, virtuals: virtualsCandidates, x402: bazaarCandidates };
   const results = await Promise.all(markets.map(async (m) => [m, await readers[m](errors)] as const));
   const all = results.flatMap(([, r]) => r.cands);
-  const list = shortlist(all, PILOT_AGENTS, 10, markets);
+  // A later batch skips every agent an earlier batch planned or a purchase has, and counts their planned cost against the pilot limit.
+  const batch = Math.max(1, Number(process.env.MYSTERY_SHOP_BATCH || 1));
+  const earlier: DryRun[] = [];
+  for (let b = 1; b < batch; b++) {
+    try {
+      earlier.push(JSON.parse(fs.readFileSync(path.join(OUT_DIR, `${planFileName(b)}.json`), "utf8")) as DryRun);
+    } catch {
+      throw new Error(`Batch ${batch} needs batch ${b}'s plan, data/mystery-shop/${planFileName(b)}.json.`);
+    }
+  }
+  let bought: { market: string; seller: string }[] = [];
+  try {
+    bought = (JSON.parse(fs.readFileSync(path.join(OUT_DIR, "purchases.json"), "utf8")) as { purchases: { market: string; seller: string }[] }).purchases;
+  } catch {}
+  const skip = shoppedKeys(earlier, bought);
+  const alreadyUsd = Math.round(earlier.reduce((s, p) => s + pilotCost(p.jobs.map((j) => j.candidate)), 0) * 100) / 100;
+  const list = batch > 1 ? shortlist(all, PILOT_AGENTS, 10, markets, [], skip) : shortlist(all, PILOT_AGENTS, 10, markets);
+  if (batch > 1) console.log(`Batch ${batch}: skipping ${skip.size} agents already planned or bought; $${alreadyUsd} of the $${PILOT_MAX_USD} limit is planned already.`);
   console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
-  const { jobs, noJob, runs } = await writeJobs(list, errors);
+  const { jobs, noJob, runs } = await writeJobs(list, errors, alreadyUsd);
   if (jobs.length < PILOT_AGENTS) errors.push(`Only ${jobs.length} of ${PILOT_AGENTS} agents have a job.`);
   const tokens = jobs.reduce((s, j) => s + j.writer.tokensIn + j.writer.tokensOut, 0);
   const run: DryRun = {
@@ -235,9 +254,9 @@ async function main() {
   };
   if (tokens) console.log(`Task writer: ${runs} runs, ${tokens} tokens.`);
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUT_DIR, "dry-run.json"), JSON.stringify(run, null, 2) + "\n");
-  const md = reviewMarkdown(run);
-  fs.writeFileSync(path.join(OUT_DIR, "dry-run.md"), md + "\n");
+  fs.writeFileSync(path.join(OUT_DIR, `${planFileName(batch)}.json`), JSON.stringify(run, null, 2) + "\n");
+  const md = (batch > 1 ? `Batch ${batch}. Earlier batches plan $${alreadyUsd} of the $${PILOT_MAX_USD} pilot limit.\n\n` : "") + reviewMarkdown(run);
+  fs.writeFileSync(path.join(OUT_DIR, `${planFileName(batch)}.md`), md + "\n");
   console.log("\n" + md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 }

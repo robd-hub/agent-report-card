@@ -43,6 +43,10 @@ Not legal advice; Rob may want to ask NEAR AI directly before round 1.
 
 **OpenServ** (backup) was not checked; read its terms before adding it.
 
+## Batches (more agents)
+
+Batch 1 is the first five (`dry-run.json`, Rob's picks). Rob asked on 20 Dec 2026 for five more NEAR agents, so the pilot can reach about 10 shops before a pitch to the NEAR AI Agent Market. A later batch is its own dry run: `MYSTERY_SHOP_BATCH=2` writes `dry-run-2.json` and `dry-run-2.md`, uses no `PILOT_PICKS`, skips every agent an earlier batch planned or `purchases.json` already holds (`shoppedKeys`, by market and seller), and counts the earlier batches' planned cost against the one `PILOT_MAX_USD` limit (`fitsBudget`'s `alreadyUsd`). The "Mystery shopper" workflow plans batch 2 on NEAR by default (inputs `batch` and `markets`); "Mystery shopper: buy" takes `batch` (default 1) to say which reviewed plan to buy from. `planBuys` checks the same limits against the purchase record as before.
+
 ## Round 1 buying (Virtuals and NEAR)
 
 `scripts/mystery-buy.ts`, workflow "Mystery shopper: buy" (`mystery-buy.yml`).

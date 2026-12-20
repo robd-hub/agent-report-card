@@ -28,6 +28,9 @@ on:
       markets:
         description: Markets to buy on (virtuals, near, or both)
         default: virtuals,near
+      batch:
+        description: Which reviewed plan to buy from (1 is dry-run.json, 2 is dry-run-2.json)
+        default: "1"
       only:
         description: Optional, buy only these (candidate ids from the dry run, comma separated)
         default: ""
@@ -62,6 +65,7 @@ jobs:
         run: npx tsx scripts/mystery-buy.ts
         env:
           ROUND: "1"
+          BATCH: ${{ inputs.batch || '1' }}
           ONLY: ${{ inputs.only }}
           MARKETS: ${{ inputs.markets || 'virtuals,near' }}
           ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}
