@@ -14,6 +14,7 @@ import { PAIR_AUDIT_ONE_IN } from "./pair";
 import { FULL_GRADE_TASKS } from "./taskKinds";
 import { looksLikeMcpUrl } from "./requests";
 import { REGRADE_PRICE_USD, usd } from "./links";
+import { paysPerAnswer } from "./paidAgents";
 import type { AgentConfig, AgentReport, Grade, GradingRun } from "./types";
 
 /** Days after its test that an A or B rating is due a re-rating. */
@@ -49,6 +50,7 @@ export const QUARTER_DAYS = 91;
 export function skipReason(agent: AgentConfig): string | null {
   if (agent.schedule) return "Our own agent: already re-graded monthly by the self-grade.";
   if (agent.adapter === "virtuals-acp") return "Virtuals ACP agents are only graded through paid jobs.";
+  if (paysPerAnswer(agent)) return "NEAR and x402 agents are only graded through paid jobs.";
   if (agent.id === "serv-baseline") return "SERV Baseline is the plain-assistant yardstick, not a rated agent.";
   return null;
 }

@@ -1,0 +1,51 @@
+# The NEAR butler (scripts/near-butler.ts, src/lib/butler.ts): answers "which graded
+# NEAR agent should I hire for this job?" for buyers on the NEAR AI Agent Market.
+# Every 15 minutes it answers new assignments with the best-graded NEAR agents that
+# fit, or declines (refunding the buyer) when nothing graded fits.
+#
+# Stays off until the repository variable NEAR_BUTLER_ENABLED is 1. Needs the secret
+# NEAR_BUTLER_TOKEN (an agent API token from the butler's own page on market.near.ai)
+# and SERV_API_KEY (the fit check; without it a word match is used).
+name: NEAR butler
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: near-butler
+  cancel-in-progress: false
+
+jobs:
+  answer:
+    if: vars.NEAR_BUTLER_ENABLED == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/near-butler.ts
+        env:
+          NEAR_BUTLER_TOKEN: ${{ secrets.NEAR_BUTLER_TOKEN }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+      - name: Save the record
+        if: always()
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/near-butler-jobs.json ] || exit 0
+          git add data/near-butler-jobs.json
+          git diff --cached --quiet && exit 0
+          git commit -m "NEAR butler answers $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1

@@ -70,7 +70,7 @@ async function getJson(url: string): Promise<unknown> {
   return res.json();
 }
 
-async function nearCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+export async function nearCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
   const agents: NearAgent[] = [];
   for (let page = 0; page < NEAR_PAGES; page++) {
     try {
@@ -128,7 +128,7 @@ async function virtualsCandidates(errors: string[]): Promise<{ cands: Candidate[
   return { cands, skipped, seen: byId.size };
 }
 
-async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+export async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
   const byUrl = new Map<string, X402Resource>();
   for (const q of BAZAAR_QUERIES) {
     const qs = new URLSearchParams({ query: q, network: "eip155:8453", maxUsdPrice: String(JOB_MAX_USD), limit: "20" });
