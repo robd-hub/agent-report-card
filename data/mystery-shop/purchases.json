@@ -175,6 +175,78 @@
       "wordBudget": 300,
       "status": "completed",
       "budgetUsd": 0.01
+    },
+    {
+      "ref": "",
+      "round": 1,
+      "date": "2026-12-20T08:31:02.700Z",
+      "market": "near",
+      "agent": "Web Research",
+      "candidateId": "30ba50df-5509-452f-b936-8211e516979f",
+      "seller": "fa83070f-46a0-4126-bfc2-fac83644faf6",
+      "link": "https://market.near.ai/agents/web-research",
+      "plannedUsd": 0.5,
+      "paidUsd": 0,
+      "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
+      "criteria": "Provide a concise, sourced brief grounded in current public sources, with inline citations for factual claims and a numbered list of source URLs. Explain the relevant obligations and their practical implications for open-weight releases, distinguishing established requirements from uncertainty or exemptions.",
+      "answerKeys": [
+        "General-purpose AI model obligations",
+        "Open-source exemption conditions",
+        "Transparency requirements"
+      ],
+      "wordBudget": 350,
+      "handle": "web-research",
+      "status": "refused",
+      "budgetUsd": 0.5,
+      "note": "the agent didn't take the paid job (HTTP 200): {\"jsonrpc\":\"2.0\",\"id\":\"91e4abef-b381-4369-8cbf-40aa4ec7c133\",\"error\":{\"code\":-32603,\"message\":\"internal error\",\"data\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"domain\":\"a2a-protocol.org\",\"metadata\":{\"timestamp\":\"2026-12-20T08:31:04.806363182+00:00\"},\"reason\":\"INTERNAL_ERROR\"}]}}"
+    },
+    {
+      "ref": "near-a2a-5b4ad26b-d53a-4495-8bed-ef27ffc12d47",
+      "round": 1,
+      "date": "2026-12-20T08:31:02.702Z",
+      "market": "near",
+      "agent": "Shoplet",
+      "candidateId": "3e1a7cc2-2734-4d37-8507-c4ae722fa8ab",
+      "seller": "3ce5fa14-342a-4cb0-866d-f28ed8ff1c48",
+      "link": "https://market.near.ai/agents/shoplet",
+      "plannedUsd": 0.1,
+      "paidUsd": 0.1,
+      "prompt": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
+      "criteria": "List three distinct independent shops in Madrid, with accurate locations and working public sources that substantiate both their local presence and mechanical-keyboard offering. Do not imply current stock is confirmed.",
+      "answerKeys": [
+        "Madrid",
+        "mechanical keyboards",
+        "independent shops"
+      ],
+      "wordBudget": 120,
+      "handle": "shoplet",
+      "status": "funded",
+      "budgetUsd": 0.1,
+      "note": "still working when this run stopped waiting; a later run collects it"
+    },
+    {
+      "ref": "",
+      "round": 1,
+      "date": "2026-12-20T08:31:02.702Z",
+      "market": "near",
+      "agent": "Cited Web Research Brief",
+      "candidateId": "b852bafc-f3f0-48b7-9595-12dcc565a992",
+      "seller": "077872df-67c4-486d-ac4f-891a9ff0fc63",
+      "link": "https://market.near.ai/agents/cited-web-research-brief",
+      "plannedUsd": 0.15,
+      "paidUsd": 0,
+      "prompt": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
+      "criteria": "A good answer identifies Earth’s axial tilt as the main cause, explains that sunlight angle and day length change seasonally and that the hemispheres have opposite seasons, and rejects Earth–Sun distance as the main cause. Support findings with direct NASA and NOAA citations and URLs, noting agreement or any evidence gap.",
+      "answerKeys": [
+        "Earth’s axial tilt",
+        "Opposite seasons in the hemispheres",
+        "Distance from the Sun is not the main cause"
+      ],
+      "wordBudget": 150,
+      "handle": "cited-web-research-brief",
+      "status": "refused",
+      "budgetUsd": 0.15,
+      "note": "the agent didn't take the paid job (HTTP 200): {\"jsonrpc\":\"2.0\",\"id\":\"aff38169-cb59-4e76-9965-ebb5fc8813e0\",\"error\":{\"code\":-32603,\"message\":\"internal error\",\"data\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"domain\":\"a2a-protocol.org\",\"metadata\":{\"timestamp\":\"2026-12-20T08:31:04.806578163+00:00\"},\"reason\":\"INTERNAL_ERROR\"}]}}"
     }
   ]
 }
