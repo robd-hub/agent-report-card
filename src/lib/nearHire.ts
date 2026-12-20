@@ -16,7 +16,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { a2aStatus, a2aText, findAccepts, nearPayment, nextNonce, paymentTtls, refusalNote, serialQueue, windowTooLong } from "./mysteryBuy";
-import { ledger } from "./paidAgents";
+import { ledger, type SpendLedger } from "./paidAgents";
 
 const NEAR_RPC = process.env.NEAR_RPC_URL || "https://rpc.mainnet.fastnear.com";
 /** Longest we wait for one paid answer. */
@@ -61,13 +61,16 @@ function nearSigner() {
   return signerPromise;
 }
 
-/** Hires a NEAR market agent for one task and returns its answer. `listedUsd` is the most we pay. */
-export async function hireNearForAnswer(handle: string, prompt: string, listedUsd: number): Promise<string> {
+/**
+ * Hires a NEAR market agent for one task and returns its answer. `listedUsd` is the most we pay.
+ * `spend` is the cap to check against (the run's ledger by default) and `waitMs` how long to wait for the answer.
+ */
+export async function hireNearForAnswer(handle: string, prompt: string, listedUsd: number, spend: SpendLedger = ledger, waitMs = NEAR_TASK_WAIT_MS): Promise<string> {
   const message = { message: { messageId: randomUUID(), role: "ROLE_USER", parts: [{ text: prompt }] } };
   const ask = await a2a(handle, "SendMessage", message);
   const pay = nearPayment(findAccepts(ask.body), listedUsd);
   if ("problem" in pay) throw new Error(`${handle}: ${pay.problem} (HTTP ${ask.status}); not paid`);
-  const capped = ledger.problem(`near:${handle}`, pay.usd);
+  const capped = spend.problem(`near:${handle}`, pay.usd);
   if (capped) throw new Error(`${handle}: ${capped}; not paid`);
   const { account, signer, near } = await nearSigner();
   const send = (ttl: number) =>
@@ -87,7 +90,7 @@ export async function hireNearForAnswer(handle: string, prompt: string, listedUs
       return a2a(handle, "SendMessage", message, header);
     });
   // Counted before it is sent, so a crash can never let a later task pay past the cap.
-  ledger.add(`near:${handle}`, pay.usd);
+  spend.add(`near:${handle}`, pay.usd);
   let paid!: Awaited<ReturnType<typeof a2a>>;
   let downRetried = false;
   for (const ttl of paymentTtls(pay.row.maxTimeoutSeconds)) {
@@ -101,7 +104,7 @@ export async function hireNearForAnswer(handle: string, prompt: string, listedUs
   }
   let task = paid.body?.result?.task ?? paid.body?.result;
   if (!task?.id) throw new Error(`${handle} didn't take the paid job: ${refusalNote(paid.status, paid.body, paid.headers)}`);
-  const until = Date.now() + NEAR_TASK_WAIT_MS;
+  const until = Date.now() + waitMs;
   while (a2aStatus(task?.status?.state) === "funded" && Date.now() < until) {
     await new Promise((r) => setTimeout(r, 10_000));
     const { body } = await a2a(handle, "GetTask", { id: task.id });
@@ -109,6 +112,6 @@ export async function hireNearForAnswer(handle: string, prompt: string, listedUs
   }
   const state = a2aStatus(task?.status?.state);
   if (state === "rejected") throw new Error(`${handle} ended the task (${task?.status?.state}); not charged`);
-  if (state !== "completed") throw new Error(`${handle} was still working after ${NEAR_TASK_WAIT_MS / 60_000} minutes`);
+  if (state !== "completed") throw new Error(`${handle} was still working after ${Math.round(waitMs / 60_000)} minutes`);
   return a2aText(task);
 }

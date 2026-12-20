@@ -17,7 +17,7 @@
 import { randomBytes } from "node:crypto";
 import { answerFrom, isPublicHttpsUrl } from "./adapters";
 import { BASE_NETWORKS, USDC_BASE } from "./mysteryShop";
-import { ledger } from "./paidAgents";
+import { ledger, type SpendLedger } from "./paidAgents";
 import type { AgentConfig } from "./types";
 
 export interface X402Row {
@@ -115,8 +115,8 @@ export function x402Request(endpoint: string, call: NonNullable<AgentConfig["x40
   return { url: endpoint, init: { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(fields) } };
 }
 
-/** Pays an x402 service for one task and returns its answer. */
-export async function hireX402ForAnswer(endpoint: string, call: NonNullable<AgentConfig["x402Call"]>, prompt: string): Promise<string> {
+/** Pays an x402 service for one task and returns its answer. `spend` is the cap to check against (the run's ledger by default). */
+export async function hireX402ForAnswer(endpoint: string, call: NonNullable<AgentConfig["x402Call"]>, prompt: string, spend: SpendLedger = ledger): Promise<string> {
   if (!isPublicHttpsUrl(endpoint)) throw new Error(`${endpoint} isn't a public https address`);
   const key = process.env.X402_BUYER_PRIVATE_KEY;
   if (!key) throw new Error("Set X402_BUYER_PRIVATE_KEY to grade x402 services");
@@ -134,7 +134,7 @@ export async function hireX402ForAnswer(endpoint: string, call: NonNullable<Agen
   if (!asked) throw new Error(`${endpoint} answered 402 without saying what to pay`);
   const pay = basePayment(asked.rows, call.priceUsd);
   if ("problem" in pay) throw new Error(`${endpoint}: ${pay.problem}; not paid`);
-  const capped = ledger.problem(`x402:${endpoint}`, pay.usd);
+  const capped = spend.problem(`x402:${endpoint}`, pay.usd);
   if (capped) throw new Error(`${endpoint}: ${capped}; not paid`);
   const { privateKeyToAccount } = await import("viem/accounts");
   const account = privateKeyToAccount(key as `0x${string}`);
@@ -142,7 +142,7 @@ export async function hireX402ForAnswer(endpoint: string, call: NonNullable<Agen
   const signature = await account.signTypedData(typed);
   const header = paymentHeader(asked.version, pay.row, signature, typed.message);
   // Counted before it is sent, so a crash can never let a later task pay past the cap.
-  ledger.add(`x402:${endpoint}`, pay.usd);
+  spend.add(`x402:${endpoint}`, pay.usd);
   const paid = await fetch(url, { ...init, headers: { ...(init.headers as Record<string, string>), [header.name]: header.value }, signal: AbortSignal.timeout(5 * 60_000) });
   const text = (await paid.text()).slice(0, 200_000);
   if (!paid.ok) throw new Error(`${endpoint} answered HTTP ${paid.status} after payment: ${text.slice(0, 200)}`);
