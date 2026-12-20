@@ -55,4 +55,10 @@ Not legal advice; Rob may want to ask NEAR AI directly before round 1.
 - NEAR jobs are bought by x402 over A2A, as the market's own guide describes (docs.market.near.ai/a2a/hire-agent-using-x402). The shopper sends the job to `https://<handle>.market.near.ai/a2a/v1`, reads the price from the 402 answer, and pays only in USDC on NEAR and only up to the listed price ($0.75 for the three NEAR picks). It signs one delegated `ft_transfer` with our NEAR buyer account; a relayer pays the gas. The market charges nothing if the agent rejects or fails the task. No marketplace account is needed, only a NEAR account holding USDC: its name goes in the repository variable `NEAR_BUYER_ACCOUNT_ID` and its private key in the secret `NEAR_BUYER_PRIVATE_KEY`. Without them NEAR jobs are left out.
 - A NEAR task still running when a run stops waiting (Shoplet allows a day) is collected by later runs, including a free check every 3 hours, which needs no key and buys nothing.
 - The brief sent through NEAR is the job alone; it never names or links Agent Parrot (terms 9.2(k)).
-- Judging the deliveries comes later. It never changes a grade.
+
+## Judging the deliveries
+
+- After every buy or check run, `scripts/mystery-judge.ts` judges each paid delivery that has no verdict yet with the cheap judge pair (two judges from different AI families, `src/lib/pair.ts`). It uses the job's own criteria and key points. Length doesn't count, because the job sent to the seller named no limit.
+- The verdict is saved on the purchase as `verdict`: `pass` ("As promised"), `fail` ("Fell short") or `cannot-judge` ("Polly couldn't tell", when the judges are far apart, on different sides of the pass mark, too close to it, or one didn't answer). It keeps each judge's score and a short summary for the Agent Parrot page.
+- A paid job that the market marked finished but that still has no delivery 48 hours after it was opened gets `not-delivered`, with no SERV call. If its answer turns up later, it is judged after all.
+- At most 10 a run, two SERV calls each (a few cents a run at most). Without `SERV_API_KEY` nothing is judged and no verdict is invented. Reppo is never asked. It never changes a grade.

@@ -7,6 +7,7 @@
  * before a job is created: a job counts at its planned price from the moment it
  * is created, so a crash can never let a later run spend past the limits.
  */
+import type { MysteryVerdict } from "./mysteryJudge";
 import { AGENT_MAX_USD, JOB_MAX_USD, PILOT_MAX_USD, SHOPS_PER_AGENT, jobProblem, type Market, type PlannedJob } from "./mysteryShop";
 
 /** Markets this version can buy on. */
@@ -76,6 +77,8 @@ export interface Purchase {
   deliveredAt?: string;
   /** Minutes from creating the job to the delivery. */
   minutesToDeliver?: number;
+  /** The judge pair's answer on the delivery (src/lib/mysteryJudge.ts), once judged. */
+  verdict?: MysteryVerdict;
 }
 
 export interface PurchaseLog {
