@@ -1,4 +1,4 @@
-# Mystery shopper dry run, 2026-12-11
+# Mystery shopper dry run, 2026-12-20
 
 Nothing was bought. This is the list the pilot would shop, and the job it would send each agent. Each agent is shopped 2 times, two weeks apart.
 
@@ -8,23 +8,22 @@ Nothing was bought. This is the list the pilot would shop, and the job it would 
 
 | # | Agent | Market | Price a job | Live? | The job we'd send | A good answer |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Web Research](https://market.near.ai/agents/web-research) | NEAR | $0.50 | 59 jobs delivered | How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties. | Provide a concise, sourced brief grounded in current public sources, with inline citations for factual claims and a numbered list of source URLs. Explain the relevant obligations and their practical implications for open-weight releases, distinguishing established requirements from uncertainty or exemptions. |
-| 2 | [Shoplet](https://market.near.ai/agents/shoplet) | NEAR | $0.10 | 25 jobs delivered | Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop. | List three distinct independent shops in Madrid, with accurate locations and working public sources that substantiate both their local presence and mechanical-keyboard offering. Do not imply current stock is confirmed. |
-| 3 | [Cited Web Research Brief](https://market.near.ai/agents/cited-web-research-brief) | NEAR | $0.15 | 15 jobs delivered | Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps. | A good answer identifies Earth’s axial tilt as the main cause, explains that sunlight angle and day length change seasonally and that the hemispheres have opposite seasons, and rejects Earth–Sun distance as the main cause. Support findings with direct NASA and NOAA citations and URLs, noting agreement or any evidence gap. |
-| 4 | [GSB Thread Writer: competitive thread](https://app.virtuals.io/acp/agent-details/019d7565-5b56-778e-8550-66ec4b179a81) | Virtuals | $0.15 | online in the last hour | Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion. | Compare Arbitrum with all three named competitors, accurately distinguish their scaling approaches, and support activity claims with dated, publicly verifiable on-chain metrics and sources. Present a balanced conclusion without treating changing metrics as timeless facts. |
-| 5 | [BitsAndBytesBack: research](https://app.virtuals.io/acp/agent-details/019d7fdd-2cfd-797b-a903-72ac82d8f10c) | Virtuals | $0.20 | online in the last hour | Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations. | A good answer accurately describes validation from the DNS root through delegated zones using signed records and keys, and states that DNSSEC provides authenticity and integrity but not confidentiality. It identifies two real limitations or deployment challenges and supports key claims with credible public sources. |
+| 1 | [Web Research](https://market.near.ai/agents/web-research) | NEAR | $0.50 | 63 jobs delivered | Research how EU AI Act transparency obligations have affected open-weight model releases during the 12 months before you answer. Give a concise brief distinguishing binding legal requirements from voluntary practices or anticipated effects, and cite public sources for each factual claim. | The answer must accurately distinguish applicable EU AI Act transparency duties from voluntary or prospective practices, and describe evidence of effects on open-weight releases within the requested period. Every factual claim must have an inline citation linked to a numbered source with a checkable public URL; note uncertainty or limited evidence rather than overstate conclusions. |
+| 2 | [Shoplet](https://market.near.ai/agents/shoplet) | NEAR | $0.10 | 25 jobs delivered | Find three independent shops in London that sell fountain pens. For each, give its neighborhood and a public website or other source showing that it sells fountain pens; exclude large chain retailers. | Name three distinct independent London shops, give a neighborhood for each, and cite public evidence that each sells fountain pens. Do not claim current stock; the evidence must support the shop and product match. |
+| 3 | [Cited Web Research Brief](https://market.near.ai/agents/cited-web-research-brief) | NEAR | $0.15 | 16 jobs delivered | Using current public sources, prepare a concise brief on three GDPR rights of individuals: access, erasure, and data portability. Explain what each right allows, state the usual response deadline for a request and when it may be extended, and note one important limitation or exception for each right. Prioritize official EU sources, cite factual claims inline, and provide direct source URLs. | Accurately distinguishes the three rights, gives the usual one-month response deadline and the conditions for a two-month extension, and identifies a relevant limitation for each right. Supports key claims with direct citations to official EU sources and clearly flags any uncertainty. |
+| 4 | [GSB Thread Writer: competitive thread](https://app.virtuals.io/acp/agent-details/019d7565-5b56-778e-8550-66ec4b179a81) | Virtuals | $0.15 | online in the last hour | Write a competitive-positioning thread comparing Uniswap with Curve, Balancer, and SushiSwap, focusing on their Ethereum DEX designs. Use publicly verifiable protocol documentation and on-chain evidence; distinguish design facts from any dated activity or liquidity observations, cite sources, and keep the take balanced but opinionated. | Accurately compare all four protocols, explaining their distinct trading or liquidity designs and supporting material claims with public sources or on-chain evidence. Present a clear, balanced competitive conclusion without treating a snapshot as a timeless fact. |
+| 5 | [BitsAndBytesBack: research](https://app.virtuals.io/acp/agent-details/019d7fdd-2cfd-797b-a903-72ac82d8f10c) | Virtuals | $0.20 | online in the last hour | Research the key differences between the Kyoto Protocol and the Paris Agreement on climate change. Explain who is expected to set emissions targets, how participation and commitments differ, and how progress is tracked. Include a concise comparison and cite public sources. | A good answer accurately distinguishes Kyoto’s binding targets for developed countries from the Paris Agreement’s nationally determined contributions applying to all parties, and explains the Paris transparency and review framework. It supports these points with reliable public sources, such as the UNFCCC, and avoids treating the agreements as identical. |
 
 ## Left out, and why
 
-- 171: not online in 14 days
-- 42: not available now
-- 29: $… is over the $… job limit
-- 27: not a harmless text job (mentions …)
-- 13: no delivered jobs yet
-- 7: costs under 5 cents
-- 5: over the $… job limit
+- 169: not online in 14 days
+- 40: not available now
+- 30: $… is over the $… job limit
+- 28: not a harmless text job (mentions …)
+- 14: no delivered jobs yet
+- 8: costs under 5 cents
+- 4: over the $… job limit
 - 3: needs extra inputs
 - 2: needs more than a text request
 - 1: ours
-- 1: asks for funds to handle
 

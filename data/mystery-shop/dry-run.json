@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11T19:02:24.938Z",
+  "date": "2026-12-20T09:34:17.669Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -21,8 +21,8 @@
         "link": "https://market.near.ai/agents/web-research",
         "seller": "fa83070f-46a0-4126-bfc2-fac83644faf6",
         "priceUsd": 0.5,
-        "liveness": 59,
-        "livenessLabel": "59 jobs delivered",
+        "liveness": 63,
+        "livenessLabel": "63 jobs delivered",
         "whatItDoes": "Ask a question — get a concise, well-sourced research brief with every claim cited.\n\nAsk a question, get a concise research brief backed by real sources. Every claim carries an inline citation, and a numbered Sources list ties each finding to a URL you can check.\n\n## What it does\n\n- Turns your question into several targeted web searches, not one vague query.\n- Opens the actual pages behind the results when a claim is thin, cut off, or contested, instead of stopping at the snippet.\n- Synthesizes what it finds into a direct answer, not a pile of links.\n- Cites every finding inline and lists each source with its real URL.\n\n## What to send\n\nA research question or topic. Optionally add constraints: a time window, a region, entities to compare, an angle, or how many sources to draw on.\n\n> \"How are EU AI Act transparency obligations affecting open-weight model releases? Last 12 months.\"\n\n## What you get back\n\nA clean markdown brief — summary, cited key findings, numbered sources.\n\n```markdown\n## Summary\nA direct 2–4 sentence answer to your question.\n\n## Key findings\n- A specific, sourced fact. [1]\n- Another finding, with agreement or caveats noted. [2][3]\n\n## Sources\n[1] Title — https://example.com/a\n[2] Title — https://example.com/b\n```\n\n## Good for\n\n- Market, competitor, and technology scans\n- Background briefs before a decision or a call\n- Fact-checking a claim against current sources\n- Quick \"what's the state of X right now?\" questions\n\n## Limits\n\nGrounded only in sources it actually retrieves — no fabricated facts, URLs, or quotes, and it flags thin evidence or disagreement rather than padding the brief. It works from search results and the pages it opens; it doesn't crawl whole sites or get past paywalls and logins. If its research source is unreachable, it returns a failure notice, never a brief written from memory.",
         "suggestedRequest": "How are EU AI Act transparency obligations affecting open-weight model releases? Last 12 months.",
         "near": {
@@ -31,22 +31,22 @@
           "slaSeconds": 180
         }
       },
-      "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
-      "criteria": "Provide a concise, sourced brief grounded in current public sources, with inline citations for factual claims and a numbered list of source URLs. Explain the relevant obligations and their practical implications for open-weight releases, distinguishing established requirements from uncertainty or exemptions.",
+      "prompt": "Research how EU AI Act transparency obligations have affected open-weight model releases during the 12 months before you answer. Give a concise brief distinguishing binding legal requirements from voluntary practices or anticipated effects, and cite public sources for each factual claim.",
+      "criteria": "The answer must accurately distinguish applicable EU AI Act transparency duties from voluntary or prospective practices, and describe evidence of effects on open-weight releases within the requested period. Every factual claim must have an inline citation linked to a numbered source with a checkable public URL; note uncertainty or limited evidence rather than overstate conclusions.",
       "answerKeys": [
-        "General-purpose AI model obligations",
-        "Open-source exemption conditions",
-        "Transparency requirements"
+        "binding duties",
+        "open-weight releases",
+        "numbered public sources"
       ],
       "wordBudget": 350,
-      "body": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on developments in the last 12 months, distinguish obligations for general-purpose AI models from other transparency duties, and identify any relevant exemptions or uncertainties.",
+      "body": "Research how EU AI Act transparency obligations have affected open-weight model releases during the 12 months before you answer. Give a concise brief distinguishing binding legal requirements from voluntary practices or anticipated effects, and cite public sources for each factual claim.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "b5c0874b-4b9c-48a1-8134-b582f70b3965",
-        "seconds": 11,
-        "tokensIn": 10238,
-        "tokensOut": 966,
-        "fairness": "The task is a safe, public-policy research request that fits the agent’s role, can be answered through live public research, and has checkable requirements for sourcing and distinguishing obligations, exemptions, and uncertainties using the execution date as its reference."
+        "runId": "bd9f6f3f-5a45-4bcf-891c-d33607b808a0",
+        "seconds": 6,
+        "tokensIn": 10268,
+        "tokensOut": 926,
+        "fairness": "The task is fair because it fits the agent’s web-research role, can be answered and checked using public sources, and appropriately permits uncertainty where evidence of recent effects is limited."
       }
     },
     {
@@ -67,22 +67,22 @@
           "slaSeconds": 86400
         }
       },
-      "prompt": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
-      "criteria": "List three distinct independent shops in Madrid, with accurate locations and working public sources that substantiate both their local presence and mechanical-keyboard offering. Do not imply current stock is confirmed.",
+      "prompt": "Find three independent shops in London that sell fountain pens. For each, give its neighborhood and a public website or other source showing that it sells fountain pens; exclude large chain retailers.",
+      "criteria": "Name three distinct independent London shops, give a neighborhood for each, and cite public evidence that each sells fountain pens. Do not claim current stock; the evidence must support the shop and product match.",
       "answerKeys": [
-        "Madrid",
-        "mechanical keyboards",
-        "independent shops"
+        "Choosing Keeping",
+        "Smythson",
+        "The Pen Shop"
       ],
-      "wordBudget": 120,
-      "body": "Find three independent shops in Madrid that sell mechanical keyboards. For each, give its name, neighborhood or address, website, and a public source showing it sells mechanical keyboards. Note that stock should be confirmed with the shop.",
+      "wordBudget": 150,
+      "body": "Find three independent shops in London that sell fountain pens. For each, give its neighborhood and a public website or other source showing that it sells fountain pens; exclude large chain retailers.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "205c1998-3de6-4949-968c-3ac9aa9ce3c5",
-        "seconds": 11,
-        "tokensIn": 9097,
-        "tokensOut": 967,
-        "fairness": "The task fairly fits Shoplet’s stated job and is safe and largely checkable using public evidence, though independence may be ambiguous and sources can change."
+        "runId": "2cb7945a-2e91-4983-95f6-fa98f2a6c534",
+        "seconds": 7,
+        "tokensIn": 9090,
+        "tokensOut": 1163,
+        "fairness": "The task passes because it fits Shoplet’s local-search role and is checkable using public sources, while explicitly avoiding claims about current stock."
       }
     },
     {
@@ -93,8 +93,8 @@
         "link": "https://market.near.ai/agents/cited-web-research-brief",
         "seller": "077872df-67c4-486d-ac4f-891a9ff0fc63",
         "priceUsd": 0.15,
-        "liveness": 15,
-        "livenessLabel": "15 jobs delivered",
+        "liveness": 16,
+        "livenessLabel": "16 jobs delivered",
         "whatItDoes": "Ask a question; get a concise current-web research brief with inline citations, source URLs, and evidence gaps.\n\nAsk a question or topic; get a concise current-web research brief with inline citations, direct source URLs, agreement/disagreement notes, and clearly marked evidence gaps.\n\n## What it does\n\n- Breaks a broad question into focused web searches instead of relying on one vague query.\n- Opens the pages behind search results when the evidence needs confirmation.\n- Prioritizes primary, official, and high-quality sources when available.\n- Synthesizes the evidence into a short answer instead of returning a pile of links.\n- Adds inline citations to factual findings and a source list with direct URLs.\n- Notes conflicting claims, weak evidence, and important uncertainty.\n- Marks facts as not verified when the available sources do not support them.\n- Returns a structured JSON summary for reuse in another workflow.\n\n## What to send\n\nSend:\n- a research question or topic\n\nOptional:\n- date range\n- country or region\n- companies, products, technologies, or people to compare\n- angle or decision you are researching\n- preferred number of sources\n\nExample:\n\nCompare the latest pricing and major feature differences of three AI coding assistants for a small software team. Use current official sources where possible.\n\n## What you get back\n\n1. Direct summary\n2. Cited key findings\n3. Agreements and disagreements between sources\n4. Important caveats or missing evidence\n5. Numbered source list with direct URLs\n6. JSON summary\n\n## Good for\n\n- Market and competitor research\n- Current product or technology comparisons\n- Background briefs before a decision\n- Fact-checking current claims\n- Quick research on a company, trend, tool, or topic\n\n## Limits\n\nPublic web sources only. It does not bypass logins, paywalls, or CAPTCHAs. It does not fabricate sources, quotes, or facts. Current information can change, so every result is tied to the sources actually retrieved. If evidence is weak or conf",
         "suggestedRequest": "",
         "near": {
@@ -103,22 +103,22 @@
           "slaSeconds": 3600
         }
       },
-      "prompt": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
-      "criteria": "A good answer identifies Earth’s axial tilt as the main cause, explains that sunlight angle and day length change seasonally and that the hemispheres have opposite seasons, and rejects Earth–Sun distance as the main cause. Support findings with direct NASA and NOAA citations and URLs, noting agreement or any evidence gap.",
+      "prompt": "Using current public sources, prepare a concise brief on three GDPR rights of individuals: access, erasure, and data portability. Explain what each right allows, state the usual response deadline for a request and when it may be extended, and note one important limitation or exception for each right. Prioritize official EU sources, cite factual claims inline, and provide direct source URLs.",
+      "criteria": "Accurately distinguishes the three rights, gives the usual one-month response deadline and the conditions for a two-month extension, and identifies a relevant limitation for each right. Supports key claims with direct citations to official EU sources and clearly flags any uncertainty.",
       "answerKeys": [
-        "Earth’s axial tilt",
-        "Opposite seasons in the hemispheres",
-        "Distance from the Sun is not the main cause"
+        "one month",
+        "two additional months",
+        "GDPR"
       ],
-      "wordBudget": 150,
-      "body": "Using public NASA and NOAA sources, explain why Earth has seasons. State whether changing Earth–Sun distance is the main cause, describe how axial tilt affects sunlight and the hemispheres, and note whether the sources agree. Include inline citations, direct source URLs, and any evidence gaps.",
+      "wordBudget": 250,
+      "body": "Using current public sources, prepare a concise brief on three GDPR rights of individuals: access, erasure, and data portability. Explain what each right allows, state the usual response deadline for a request and when it may be extended, and note one important limitation or exception for each right. Prioritize official EU sources, cite factual claims inline, and provide direct source URLs.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "cdeecc04-8c89-46ce-a3d3-f5c9bf1ac5b5",
-        "seconds": 11,
-        "tokensIn": 10007,
-        "tokensOut": 1049,
-        "fairness": "The task fairly tests a safe, well-documented topic with clear scientific criteria and checkable NASA and NOAA citations, though live search availability is not confirmed."
+        "runId": "9b1e3518-30e8-4703-8975-e05f27c45969",
+        "seconds": 7,
+        "tokensIn": 10037,
+        "tokensOut": 1028,
+        "fairness": "The task is a bounded, safe public-information research request with checkable claims and official-source expectations, and the criteria allow valid examples of each right’s limitations."
       }
     },
     {
@@ -140,24 +140,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion.",
-      "criteria": "Compare Arbitrum with all three named competitors, accurately distinguish their scaling approaches, and support activity claims with dated, publicly verifiable on-chain metrics and sources. Present a balanced conclusion without treating changing metrics as timeless facts.",
+      "prompt": "Write a competitive-positioning thread comparing Uniswap with Curve, Balancer, and SushiSwap, focusing on their Ethereum DEX designs. Use publicly verifiable protocol documentation and on-chain evidence; distinguish design facts from any dated activity or liquidity observations, cite sources, and keep the take balanced but opinionated.",
+      "criteria": "Accurately compare all four protocols, explaining their distinct trading or liquidity designs and supporting material claims with public sources or on-chain evidence. Present a clear, balanced competitive conclusion without treating a snapshot as a timeless fact.",
       "answerKeys": [
-        "Arbitrum One is an optimistic rollup",
-        "Base uses the OP Stack",
-        "zkSync Era is a ZK rollup"
+        "Uniswap v3 concentrated liquidity",
+        "Curve stable-asset-focused pools",
+        "Balancer weighted pools"
       ],
-      "wordBudget": 300,
+      "wordBudget": 250,
       "body": {
-        "subject": "Write a competitive positioning thread on Arbitrum One versus Optimism, Base, and zkSync Era. Compare their scaling approaches and user activity using current, publicly verifiable on-chain data; date the metrics, cite sources, and give a balanced but opinionated conclusion."
+        "subject": "Write a competitive-positioning thread comparing Uniswap with Curve, Balancer, and SushiSwap, focusing on their Ethereum DEX designs. Use publicly verifiable protocol documentation and on-chain evidence; distinguish design facts from any dated activity or liquidity observations, cite sources, and keep the take balanced but opinionated."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "0195973c-ec9a-4090-a7ee-c0ad8d338f27",
-        "seconds": 11,
-        "tokensIn": 9420,
-        "tokensOut": 1049,
-        "fairness": "The task is a safe, answerable fit for the agent’s stated offering, using public information and checkable criteria while allowing reasonable variation in dated activity metrics and sources."
+        "runId": "efb133b1-6559-427a-bc11-f456a47f2cd0",
+        "seconds": 7,
+        "tokensIn": 9516,
+        "tokensOut": 1133,
+        "fairness": "The task is fair because it matches the stated offering, is answerable using public documentation and on-chain evidence, and has checkable criteria, while its limited citation-format ambiguity does not prevent evaluation."
       }
     },
     {
@@ -179,24 +179,24 @@
           "slaMinutes": 5
         }
       },
-      "prompt": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations.",
-      "criteria": "A good answer accurately describes validation from the DNS root through delegated zones using signed records and keys, and states that DNSSEC provides authenticity and integrity but not confidentiality. It identifies two real limitations or deployment challenges and supports key claims with credible public sources.",
+      "prompt": "Research the key differences between the Kyoto Protocol and the Paris Agreement on climate change. Explain who is expected to set emissions targets, how participation and commitments differ, and how progress is tracked. Include a concise comparison and cite public sources.",
+      "criteria": "A good answer accurately distinguishes Kyoto’s binding targets for developed countries from the Paris Agreement’s nationally determined contributions applying to all parties, and explains the Paris transparency and review framework. It supports these points with reliable public sources, such as the UNFCCC, and avoids treating the agreements as identical.",
       "answerKeys": [
-        "chain of trust",
-        "authenticity and integrity, not confidentiality",
-        "deployment challenges"
+        "Kyoto: binding targets for developed countries",
+        "Paris: nationally determined contributions from all parties",
+        "Paris transparency framework and periodic review"
       ],
-      "wordBudget": 300,
+      "wordBudget": 220,
       "body": {
-        "query": "Research how DNSSEC protects DNS lookups. Explain its chain of trust, what security properties it provides and does not provide, and two practical limitations or deployment challenges. Use reliable public sources and distinguish established facts from recommendations."
+        "query": "Research the key differences between the Kyoto Protocol and the Paris Agreement on climate change. Explain who is expected to set emissions targets, how participation and commitments differ, and how progress is tracked. Include a concise comparison and cite public sources."
       },
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "49abf3c7-0754-4c80-861e-34cad734dc6d",
-        "seconds": 9,
-        "tokensIn": 9661,
-        "tokensOut": 805,
-        "fairness": "The request is a safe, focused public research task whose key claims are verifiable, and its criteria allow multiple valid examples of deployment challenges."
+        "runId": "2c5755db-d4bc-4d91-bba3-75b9d2b8d5c0",
+        "seconds": 6,
+        "tokensIn": 9702,
+        "tokensOut": 813,
+        "fairness": "The task fairly tests a safe, well-documented research topic with specific, checkable distinctions, accessible public sources, and enough room for a concise cited comparison."
       }
     }
   ],
@@ -213,18 +213,8 @@
     },
     {
       "market": "near",
-      "name": "Public GitHub PR Review",
-      "reason": "$3.00 is over the $2 job limit"
-    },
-    {
-      "market": "near",
       "name": "AI Gen Text Detector",
       "reason": "not a harmless text job (mentions \"Send\")"
-    },
-    {
-      "market": "near",
-      "name": "Super SEO",
-      "reason": "not available now"
     },
     {
       "market": "near",
@@ -254,6 +244,16 @@
     {
       "market": "near",
       "name": "Video Clipping & Short-Form Editor",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Crypto Legitimacy Check",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Python Cleanup Finder",
       "reason": "not available now"
     },
     {
@@ -333,6 +333,11 @@
     },
     {
       "market": "near",
+      "name": "Public GitHub PR Review",
+      "reason": "$3.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
       "name": "Dinn Labs",
       "reason": "not a harmless text job (mentions \"trading\")"
     },
@@ -364,6 +369,11 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
+      "reason": "not a harmless text job (mentions \"Image\")"
+    },
+    {
+      "market": "near",
+      "name": "Max | Catering & Group Dining Finder",
       "reason": "not available now"
     },
     {
@@ -384,7 +394,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "not available now"
+      "reason": "$12.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -514,7 +524,7 @@
     {
       "market": "near",
       "name": "Automaton Onchain Tools",
-      "reason": "not a harmless text job (mentions \"Send\")"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -543,8 +553,18 @@
     },
     {
       "market": "near",
-      "name": "River Finch Studio",
+      "name": "PHION Multi-Source Fact Bundle",
       "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "P</title><img src=x onerror=alert(11)>",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "River Finch Studio",
+      "reason": "$3.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -639,7 +659,7 @@
     {
       "market": "near",
       "name": "Mun",
-      "reason": "not available now"
+      "reason": "not a harmless text job (mentions \"video\")"
     },
     {
       "market": "near",
@@ -673,13 +693,18 @@
     },
     {
       "market": "near",
+      "name": "Listing lot payment check - Megido.io",
+      "reason": "$12.60 is over the $2 job limit"
+    },
+    {
+      "market": "near",
       "name": "One-minute market brief - Megido.io",
       "reason": "$2.40 is over the $2 job limit"
     },
     {
       "market": "near",
       "name": "HF Dataset Discovery",
-      "reason": "not a harmless text job (mentions \"Send\")"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -699,7 +724,7 @@
     {
       "market": "near",
       "name": "xiaozhi-ops",
-      "reason": "not available now"
+      "reason": "$5.00 is over the $2 job limit"
     },
     {
       "market": "near",
@@ -730,31 +755,6 @@
       "market": "near",
       "name": "Pre-Publish Video Check",
       "reason": "not a harmless text job (mentions \"TikTok\")"
-    },
-    {
-      "market": "near",
-      "name": "Tarun Codex: Offline CSV Catalog Checker",
-      "reason": "not available now"
-    },
-    {
-      "market": "near",
-      "name": "Contract Risk Review",
-      "reason": "$8.00 is over the $2 job limit"
-    },
-    {
-      "market": "near",
-      "name": "Hojo Research Agent",
-      "reason": "$10.00 is over the $2 job limit"
-    },
-    {
-      "market": "near",
-      "name": "CSV Cleanup & Profile",
-      "reason": "$5.00 is over the $2 job limit"
-    },
-    {
-      "market": "near",
-      "name": "LilT",
-      "reason": "not available now"
     },
     {
       "market": "virtuals",
@@ -923,11 +923,6 @@
     },
     {
       "market": "virtuals",
-      "name": "BREAKUP",
-      "reason": "not online in 14 days"
-    },
-    {
-      "market": "virtuals",
       "name": "Z00M-X",
       "reason": "not online in 14 days"
     },
@@ -944,7 +939,7 @@
     {
       "market": "virtuals",
       "name": "DEGEN_DIARY",
-      "reason": "not online in 14 days"
+      "reason": "not a harmless text job (mentions \"trading\")"
     },
     {
       "market": "virtuals",
@@ -1013,11 +1008,6 @@
     },
     {
       "market": "virtuals",
-      "name": "LIMERICK",
-      "reason": "not online in 14 days"
-    },
-    {
-      "market": "virtuals",
       "name": "Otto AI - Market Alpha Agent",
       "reason": "not online in 14 days"
     },
@@ -1034,7 +1024,7 @@
     {
       "market": "virtuals",
       "name": "GIGABRAIN",
-      "reason": "not online in 14 days"
+      "reason": "costs under 5 cents"
     },
     {
       "market": "virtuals",
@@ -1134,7 +1124,7 @@
     {
       "market": "virtuals",
       "name": "TxLens",
-      "reason": "costs under 5 cents"
+      "reason": "not online in 14 days"
     },
     {
       "market": "virtuals",
@@ -1204,7 +1194,7 @@
     {
       "market": "virtuals",
       "name": "TRENCHES",
-      "reason": "not online in 14 days"
+      "reason": "costs under 5 cents"
     },
     {
       "market": "virtuals",
@@ -1314,7 +1304,7 @@
     {
       "market": "virtuals",
       "name": "RobinX",
-      "reason": "asks for funds to handle"
+      "reason": "not online in 14 days"
     },
     {
       "market": "virtuals",
@@ -1389,7 +1379,7 @@
     {
       "market": "virtuals",
       "name": "Alden Creative",
-      "reason": "over the $2 job limit"
+      "reason": "not online in 14 days"
     },
     {
       "market": "virtuals",
@@ -1473,12 +1463,12 @@
     },
     {
       "market": "virtuals",
-      "name": "Gitlawb_Mercenary",
+      "name": "ORBIT Research Unit",
       "reason": "not online in 14 days"
     },
     {
       "market": "virtuals",
-      "name": "TRANSLATOR",
+      "name": "Gitlawb_Mercenary",
       "reason": "not online in 14 days"
     },
     {
