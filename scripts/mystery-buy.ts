@@ -44,6 +44,8 @@ import {
   deliveryText,
   findAccepts,
   nearPayment,
+  nextNonce,
+  serialQueue,
   needsVirtualsDelivery,
   newPurchase,
   planBuys,
@@ -139,8 +141,13 @@ async function collectNear(log: PurchaseLog): Promise<Purchase[]> {
 async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
   const { NEAR_BUYER_ACCOUNT_ID, NEAR_BUYER_PRIVATE_KEY } = process.env;
   if (!NEAR_BUYER_ACCOUNT_ID || !NEAR_BUYER_PRIVATE_KEY) throw new Error("Set NEAR_BUYER_ACCOUNT_ID and NEAR_BUYER_PRIVATE_KEY");
-  const { Account, actions, encodeSignedDelegate, teraToGas } = await import("near-api-js");
+  const { Account, KeyPairSigner, actions, buildDelegateAction, encodeSignedDelegate, teraToGas } = await import("near-api-js");
   const account = new Account(NEAR_BUYER_ACCOUNT_ID, NEAR_RPC, NEAR_BUYER_PRIVATE_KEY as `ed25519:${string}`);
+  const signer = KeyPairSigner.fromSecretKey(NEAR_BUYER_PRIVATE_KEY as `ed25519:${string}`);
+  // Payments go one at a time, each with its own nonce. On 20 Dec 2026 nine jobs paid side by side all
+  // signed the same nonce (chain nonce + 1), so the market refused every payment (HTTP 402).
+  const oneAtATime = serialQueue();
+  let lastNonce: bigint | undefined;
   const bought: Purchase[] = [];
   const waits = jobs.map(async (j) => {
     const handle = j.candidate.near!.handle;
@@ -160,19 +167,25 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
         return;
       }
       p.budgetUsd = pay.usd;
-      const { signedDelegate } = await account.createSignedMetaTransaction({
-        receiverId: pay.row.asset,
-        actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
-        blockHeightTtl: pay.row.maxTimeoutSeconds ?? 600,
+      const paid = await oneAtATime(async () => {
+        const draft = await account.createMetaTransaction({
+          receiverId: pay.row.asset,
+          actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
+          blockHeightTtl: pay.row.maxTimeoutSeconds ?? 600,
+          publicKey: await signer.getPublicKey(),
+        });
+        const nonce = nextNonce(BigInt(draft.nonce) - 1n, lastNonce);
+        lastNonce = nonce;
+        const { signedDelegate } = await signer.signDelegateAction(buildDelegateAction({ ...draft, nonce }));
+        const header = Buffer.from(
+          JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
+        ).toString("base64");
+        return a2a(handle, "SendMessage", message, header);
       });
-      const header = Buffer.from(
-        JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
-      ).toString("base64");
-      const sent = await a2a(handle, "SendMessage", message, header);
-      const task = sent.body?.result?.task ?? sent.body?.result;
+      const task = paid.body?.result?.task ?? paid.body?.result;
       if (!task?.id) {
         p.status = "refused";
-        p.note = `the agent didn't take the paid job (HTTP ${sent.status}): ${JSON.stringify(sent.body).slice(0, 300)}`;
+        p.note = `the agent didn't take the paid job (HTTP ${paid.status}): ${JSON.stringify(paid.body).slice(0, 300)}`;
         saveLog(log);
         return;
       }
