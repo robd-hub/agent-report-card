@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, nextNonce, serialQueue, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
+import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, nextNonce, refusalNote, serialQueue, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
 import type { PlannedJob } from "../src/lib/mysteryShop";
 
 function job(id: string, seller: string, price: number, market: "virtuals" | "near" = "virtuals", prompt = "Explain how a Merkle tree proves a transaction is in a block."): PlannedJob {
@@ -175,4 +175,15 @@ test("serialQueue runs jobs one after another, even after a failure", async () =
   assert.deepEqual(order, ["a", "b", "c"]);
   assert.equal(results[1].status, "rejected");
   assert.equal(results[2].status, "fulfilled");
+});
+
+test("refusalNote keeps the market's reason and drops the repeated price list", () => {
+  const accepts = [{ amount: "10000", network: "near:mainnet" }];
+  assert.equal(
+    refusalNote(402, { x402Version: 2, error: "invalid_signature", accepts }),
+    'HTTP 402, {"x402Version":2,"error":"invalid_signature"}',
+  );
+  assert.equal(refusalNote(402, { accepts }), "HTTP 402, payment not accepted, price list sent again with no reason");
+  const page = "<!DOCTYPE html><html><head><title>market.near.ai | 502: Bad gateway</title></head><body>Error code 502</body></html>";
+  assert.equal(refusalNote(502, page, { "cf-ray": "abc-SIN" }), 'HTTP 502, HTML page "market.near.ai | 502: Bad gateway", error code 502 (cf-ray: abc-SIN)');
 });

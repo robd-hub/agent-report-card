@@ -335,3 +335,27 @@ export function serialQueue(): <T>(job: () => Promise<T>) => Promise<T> {
     return run;
   };
 }
+
+const NOTE_HEADERS = ["x-payment-response", "payment-response", "www-authenticate", "x-payment-error", "cf-ray", "server"];
+
+/**
+ * Why the market refused a paid job, in a few hundred characters. A 402 answer repeats the price list
+ * (`accepts`), which hid the real reason when the note was cut at 300 characters, so the list is dropped and
+ * any other field (an `error`, a `reason`) is kept. An HTML error page is cut to its title and error code.
+ */
+export function refusalNote(status: number, body: unknown, headers: Record<string, string> = {}): string {
+  let detail: string;
+  if (typeof body === "string") {
+    const title = /<title>([^<]*)<\/title>/i.exec(body)?.[1]?.trim();
+    const code = /Error code\s*(\d+)/i.exec(body)?.[1];
+    detail = title || code ? `HTML page${title ? ` "${title}"` : ""}${code ? `, error code ${code}` : ""}` : body.replace(/\s+/g, " ").slice(0, 300);
+  } else if (body && typeof body === "object") {
+    const { accepts, ...rest } = body as Record<string, unknown>;
+    const extra = JSON.stringify(rest);
+    detail = extra === "{}" ? (accepts ? "payment not accepted, price list sent again with no reason" : "empty answer") : extra.slice(0, 400);
+  } else {
+    detail = String(body).slice(0, 300);
+  }
+  const head = NOTE_HEADERS.filter((h) => headers[h]).map((h) => `${h}: ${headers[h].slice(0, 200)}`);
+  return `HTTP ${status}, ${detail}${head.length ? ` (${head.join("; ")})` : ""}`;
+}
