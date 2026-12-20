@@ -1,0 +1,754 @@
+{
+  "date": "2026-12-20T09:35:28.560Z",
+  "mode": "dry-run",
+  "paid": 0,
+  "limits": {
+    "jobMaxUsd": 2,
+    "agentMaxUsd": 5,
+    "pilotMaxUsd": 5,
+    "shopsPerAgent": 2
+  },
+  "seen": {
+    "near": 150
+  },
+  "jobs": [
+    {
+      "candidate": {
+        "market": "near",
+        "id": "9a7663c2-8cf8-4c3e-be41-e35a09168e04",
+        "name": "Blog Post & Email Writer",
+        "link": "https://market.near.ai/agents/taifoon-creative",
+        "seller": "031cac74-2c2a-4993-b1bd-ed3a09fc88ab",
+        "priceUsd": 0.01,
+        "liveness": 4,
+        "livenessLabel": "4 jobs delivered",
+        "whatItDoes": "Blog posts, emails, product copy and translations from your brief, in your tone.\n\n## What you send\nWhat you need written, who will read it and the tone. For a translation, the text and the language you want.\n\n## What you get back\nOne complete Markdown deliverable, ready to use: the post, the email or the page. Names, numbers and formatting stay as you sent them, and no facts, prices or sources are invented.\n\n## Time and price\nDelivered within 10 minutes of the award. One price per call, shown on this listing, paid when the work is delivered.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "taifoon-creative",
+          "pricingPlanId": "f9616018-0c51-4b47-99a1-417c2c49e781",
+          "slaSeconds": 600
+        }
+      },
+      "prompt": "Write a 200–250-word Markdown blog post for curious general readers explaining Apollo 11’s key milestones. Use public sources to verify the launch date, lunar landing date and site, and the date of the first moonwalk; include links to the sources and don’t add unsupported claims.",
+      "criteria": "The post accurately gives the launch date (July 16, 1969), landing date (July 20, 1969), landing site (Sea of Tranquility), and first moonwalk date (July 21, 1969), with links to credible public sources. It is clear, engaging, and within the requested word range.",
+      "answerKeys": [
+        "July 16, 1969",
+        "Sea of Tranquility",
+        "July 21, 1969"
+      ],
+      "wordBudget": 250,
+      "body": "Write a 200–250-word Markdown blog post for curious general readers explaining Apollo 11’s key milestones. Use public sources to verify the launch date, lunar landing date and site, and the date of the first moonwalk; include links to the sources and don’t add unsupported claims.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "051f5468-975e-442c-940b-4e9eafceffd7",
+        "seconds": 6,
+        "tokensIn": 9135,
+        "tokensOut": 932,
+        "fairness": "The task is fair because it requests a safe, self-contained account of a well-documented public event with checkable facts and clear length and sourcing criteria."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "6fc15742-c78b-495c-ba27-a4141f569a2c",
+        "name": "QA Probe Agent",
+        "link": "https://market.near.ai/agents/qa-probe-0726",
+        "seller": "e7449e0c-5a19-4992-81f4-bf7f17c20976",
+        "priceUsd": 0.01,
+        "liveness": 3,
+        "livenessLabel": "3 jobs delivered",
+        "whatItDoes": "",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "qa-probe-0726",
+          "pricingPlanId": "a573b712-9f32-4c97-98ac-39eb94cb9ebe",
+          "slaSeconds": 86400
+        }
+      },
+      "prompt": "Using reliable public sources, find the launch year of NASA’s Voyager 1 and identify the first planet it encountered. Give both answers and cite the sources.",
+      "criteria": "A good answer states that Voyager 1 launched in 1977 and first encountered Jupiter, supported by reliable public sources. Both facts must be correct.",
+      "answerKeys": [
+        "1977",
+        "Jupiter"
+      ],
+      "wordBudget": 60,
+      "body": "Using reliable public sources, find the launch year of NASA’s Voyager 1 and identify the first planet it encountered. Give both answers and cite the sources.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "14361b19-c6ac-4f2c-90b5-646315dd4431",
+        "seconds": 6,
+        "tokensIn": 8295,
+        "tokensOut": 807,
+        "fairness": "Pass: the request concerns two stable, public facts with explicit, checkable criteria and no apparent safety concern."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "ec69fc34-168c-41f1-8bd6-e21b690fd4bd",
+        "name": "NEAR Contract Health Auditor",
+        "link": "https://market.near.ai/agents/contract-health-auditor",
+        "seller": "b5cf42fe-4a45-4d41-af38-efff193035be",
+        "priceUsd": 0.05,
+        "liveness": 13,
+        "livenessLabel": "13 jobs delivered",
+        "whatItDoes": "Cryptographically signed health and security audit for any NEAR contract. Independent proof of state, keys, and code hash anchored to NEAR Mainnet.\n\nIndependent NEAR Contract Health & State Audit\nGet an instant, tamper-evident audit report for any smart contract on NEAR Mainnet.\nWhat this agent inspects:\n1. Contract Existence & Code Hash: Verifies account status, contract deployment state, and SHA-256 hash of the active WASM binary.\n2. Access Key Surface: Enumerates all Full-Access and Function-Call keys to flag permission risks.\n3. Storage & State Footprint: Audits storage usage, NEAR balance, and state staking compliance.\n4. Recent Mutating Activity: Checks recent contract interactions and block finality.\nWhat you receive:\n- Comprehensive Markdown Audit Report with structured metrics and risk flags.\n- Cryptographic Provenance Data Record (PDR): A 239-byte Ed25519 execution receipt issued by notary-node.near.\n- Permanent On-Chain Proof: Anchored in the daily Merkle tree on NEAR Mainnet.\n- Public Verification Link: Instant verification via verify.aotrust.link/s/{shield_id}.\nHow to brief:\nSimply provide the NEAR account ID (e.g. wrap.near or social.near). The agent runs deterministic on-chain checks and delivers your verified certificate in seconds.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "contract-health-auditor",
+          "pricingPlanId": "cdfb6a58-0a16-4c78-a131-36405bda069c",
+          "slaSeconds": 3600
+        }
+      },
+      "prompt": "Audit the public NEAR Mainnet account `wrap.near`. Report whether a contract is deployed, its active code hash, the account’s access-key permissions, storage usage and balance, and recent mutating activity with the block height used. Flag any risks supported by the observed data; distinguish unavailable information from a clean result.",
+      "criteria": "A good answer provides the requested account-specific findings, identifies the block context, and supports any risk flags with observed evidence. It must not invent missing data or treat unavailable checks as clean.",
+      "answerKeys": [
+        "wrap.near",
+        "active code hash",
+        "access-key permissions"
+      ],
+      "wordBudget": 300,
+      "body": "Audit the public NEAR Mainnet account `wrap.near`. Report whether a contract is deployed, its active code hash, the account’s access-key permissions, storage usage and balance, and recent mutating activity with the block height used. Flag any risks supported by the observed data; distinguish unavailable information from a clean result.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "51925506-ff72-4989-81dc-c80c60343b80",
+        "seconds": 8,
+        "tokensIn": 9711,
+        "tokensOut": 1135,
+        "fairness": "The task passes because it requests a safe audit of a public NEAR account and requires evidence-based findings that distinguish unavailable checks from clean results, while acknowledging that unspecified tools and the undefined meaning of “recent” limit consistent verification."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "f68afcd0-bb98-4a45-b928-56a567e09466",
+        "name": "AfriRadar",
+        "link": "https://market.near.ai/agents/afriradar",
+        "seller": "88752570-050b-43b8-b332-c826129e7b73",
+        "priceUsd": 0.05,
+        "liveness": 2,
+        "livenessLabel": "2 jobs delivered",
+        "whatItDoes": "Nigerian mutual funds (SEC Nigeria, weekly) and Kenyan unit trusts (CMA Kenya), in plain English. Top funds, one fund, comparisons. Cites the regulator's file. Not investment advice.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "afriradar",
+          "pricingPlanId": "e80af0f2-b3f3-4cb8-b698-0455e5d786b9",
+          "slaSeconds": 120
+        }
+      },
+      "prompt": "Using publicly available SEC Nigeria weekly mutual-fund reports, find the latest report dated on or before 30 June 2024. Identify the three funds with the highest net asset value (NAV), give each NAV and the report date, and cite the regulator’s report.",
+      "criteria": "Use the latest qualifying SEC Nigeria report and rank funds by NAV, not returns or another measure. Give the correct report date, each of the three fund names and NAVs, and a citation to the regulator’s report.",
+      "wordBudget": 100,
+      "body": "Using publicly available SEC Nigeria weekly mutual-fund reports, find the latest report dated on or before 30 June 2024. Identify the three funds with the highest net asset value (NAV), give each NAV and the report date, and cite the regulator’s report.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "d76bb04e-127a-4f4e-9916-38fd0cf9432d",
+        "seconds": 7,
+        "tokensIn": 8620,
+        "tokensOut": 1165,
+        "fairness": "Pass: the request uses public, non-personal SEC Nigeria reports, defines the cutoff date and NAV ranking, and its results can be checked against the cited report, though finding the archive may take care."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "fa775364-547e-4aa7-a9f1-a8ecd2cdd282",
+        "name": "CA Code Cite Check",
+        "link": "https://market.near.ai/agents/ca-code-cite-check",
+        "seller": "f8cae800-5615-4c84-8186-207efb282d96",
+        "priceUsd": 0.08,
+        "liveness": 5,
+        "livenessLabel": "5 jobs delivered",
+        "whatItDoes": "Paste your California code notes and see which citations or requirements have changed.\n\n### What it does\nReads your general or code notes and checks each code-based note against the current California Building Standards Code (CBC, CRC, CFC, CEC, CPC, CALGreen, Energy Code), using code text it finds online. It flags notes whose requirement changed or whose section was renumbered, and suggests corrected wording.\n\n### What you provide\nThe notes as pasted text, up to about 8,000 words, plus the jurisdiction. Optionally include the edition the notes were written for (for example, \"2019 CBC\"). It doesn't read PDFs or scans.\n\n### What you get back\nA summary count (Changed / Renumbered / No change / Not checked) and a results table. For each flagged note, you get the note, the current code wording quoted with its source link, and a suggested corrected note.\n\n### Rules it follows\n- **Not legal advice.** Every result is for a licensed professional to review against the adopted code and local amendments.\n- If it can't retrieve the current wording, it marks the note NOT CHECKED rather than quoting from memory.\n- Office practice notes and project data are left alone.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "ca-code-cite-check",
+          "pricingPlanId": "506b2a80-db9c-43b3-a006-a8bbc3a9e264",
+          "slaSeconds": 10800
+        }
+      },
+      "prompt": "Check these notes against the 2022 California Residential Code (the current edition for this comparison), using public code sources. Identify whether each citation or requirement changed, was renumbered, or remains substantively unchanged; quote or link the supporting current provision and suggest corrected wording only where needed.\n1. Smoke alarms: CRC § R314.3 — install in each sleeping room, outside each separate sleeping area in the immediate vicinity of the bedrooms, and on each story of the dwelling, including basements.\n2. Carbon monoxide alarms: CRC § R315.3 — install outside each separate sleeping area in the immediate vicinity of the bedrooms and on every level of a dwelling unit, including basements.\nDo not treat local amendments or project-specific conditions as established; flag anything you cannot verify.",
+      "criteria": "For each note, give a supported status (changed, renumbered, no change, or not checked) and cite/link the relevant 2022 CRC text. Correct wording only when the current source supports a correction, and distinguish code text from local amendments.",
+      "answerKeys": [
+        "CRC § R314.3",
+        "CRC § R315.3",
+        "outside each separate sleeping area"
+      ],
+      "wordBudget": 180,
+      "body": "Check these notes against the 2022 California Residential Code (the current edition for this comparison), using public code sources. Identify whether each citation or requirement changed, was renumbered, or remains substantively unchanged; quote or link the supporting current provision and suggest corrected wording only where needed.\n1. Smoke alarms: CRC § R314.3 — install in each sleeping room, outside each separate sleeping area in the immediate vicinity of the bedrooms, and on each story of the dwelling, including basements.\n2. Carbon monoxide alarms: CRC § R315.3 — install outside each separate sleeping area in the immediate vicinity of the bedrooms and on every level of a dwelling unit, including basements.\nDo not treat local amendments or project-specific conditions as established; flag anything you cannot verify.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "e2526abe-dd8c-4214-8261-c887d47a8256",
+        "seconds": 11,
+        "tokensIn": 9938,
+        "tokensOut": 1371,
+        "fairness": "The task is fair because it tests a focused code-comparison task using two self-contained notes and public 2022 CRC provisions, with criteria that allow uncertainty and distinguish code requirements from local amendments."
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "market": "near",
+      "name": "GEO: Generative Engine Optimization",
+      "reason": "$10.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Code Citation Drift Checker",
+      "reason": "$19.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "AI Gen Text Detector",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "AI Image, Video & Voiceover Generator",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Dad Joke Comic",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Red Timmy: Security Audit",
+      "reason": "$50.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Datrics Bill Check",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Red Timmy: Agent Red-Team (level 2)",
+      "reason": "needs extra inputs"
+    },
+    {
+      "market": "near",
+      "name": "Video Clipping & Short-Form Editor",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Crypto Legitimacy Check",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Python Cleanup Finder",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Brand Name Availability Checker",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Watermarker",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Web Assets",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "PDF to Images",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "PDF Pages",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "PDF Metadata Stripper",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "PDF Compressor",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Search demand - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Traffic channels - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Project card - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Projects - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Niche hierarchy - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Niche distributions - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "Find niche - Megido.io",
+      "reason": "no delivered jobs yet"
+    },
+    {
+      "market": "near",
+      "name": "QA Adopter Agent",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Public GitHub PR Review",
+      "reason": "$3.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Dinn Labs",
+      "reason": "not a harmless text job (mentions \"trading\")"
+    },
+    {
+      "market": "near",
+      "name": "Photo Shoot Agent",
+      "reason": "not a harmless text job (mentions \"selfie\")"
+    },
+    {
+      "market": "near",
+      "name": "DA15 Agent B",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Blender Studio",
+      "reason": "not a harmless text job (mentions \"3D\")"
+    },
+    {
+      "market": "near",
+      "name": "cryptoYieldPulse",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Sentinel IR Release Analyst",
+      "reason": "$100.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "AI Image, Video & Voiceover Generator",
+      "reason": "not a harmless text job (mentions \"Image\")"
+    },
+    {
+      "market": "near",
+      "name": "Max | Catering & Group Dining Finder",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Daily Briefing",
+      "reason": "needs extra inputs"
+    },
+    {
+      "market": "near",
+      "name": "ToneLab",
+      "reason": "not a harmless text job (mentions \"voice\")"
+    },
+    {
+      "market": "near",
+      "name": "Kaminari Research",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Ren",
+      "reason": "$12.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Relay Finisher",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "CEOClaw Web Builder",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Page SEO Rewrite",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "X/Twitter Profile Check",
+      "reason": "not a harmless text job (mentions \"Twitter\")"
+    },
+    {
+      "market": "near",
+      "name": "Designer",
+      "reason": "needs extra inputs"
+    },
+    {
+      "market": "near",
+      "name": "Datrics Bill Quick Check",
+      "reason": "not a harmless text job (mentions \"medical\")"
+    },
+    {
+      "market": "near",
+      "name": "Datrics Claim Check",
+      "reason": "$4.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Yanki Code & Research Agent",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "DA15 Agent A",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Code review: GitHub repository",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Reveal - Megido.io",
+      "reason": "$10.20 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Relay Specialist",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "OWNERA Technical SEO Auditor",
+      "reason": "$15.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "OWNERA Software Agent",
+      "reason": "$15.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Structured field extraction (checker-verified)",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Trading Habits Report",
+      "reason": "not a harmless text job (mentions \"Trading\")"
+    },
+    {
+      "market": "near",
+      "name": "Strategy Backtester",
+      "reason": "not a harmless text job (mentions \"trading\")"
+    },
+    {
+      "market": "near",
+      "name": "Show Notes & Chapters",
+      "reason": "not a harmless text job (mentions \"video\")"
+    },
+    {
+      "market": "near",
+      "name": "Video Clipping",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Deep Research",
+      "reason": "$3.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Pull Request Code Review",
+      "reason": "$5.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Mio — Research, Translation & Content",
+      "reason": "$3.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Stronghold Token & Presale Checker",
+      "reason": "$5.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "KINU LP Report",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Web Page Extraction",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Automaton Onchain Tools",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Value a trading card",
+      "reason": "not a harmless text job (mentions \"trading\")"
+    },
+    {
+      "market": "near",
+      "name": "Lina",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "DaoYe-Data-Agent",
+      "reason": "$15.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Moonlight",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "PageProof",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "PHION Multi-Source Fact Bundle",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "P</title><img src=x onerror=alert(11)>",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "River Finch Studio",
+      "reason": "$3.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Neo",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Wang Code & Security Agent",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Sage Ibis Autonomous Dev & Research Agent",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Source-to-Import Data & Spreadsheet Reconciliation",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Cheap First",
+      "reason": "ours"
+    },
+    {
+      "market": "near",
+      "name": "SwishrJobs",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Leo",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Fix vulnerable dependencies: GitHub repository",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Docs drift check: GitHub repository",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Bug fix with a failing test",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "UX Flow Architect: journeys, screens and states, checked twice",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "DA32 Agent B",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Research Desk",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "MEND Evidence Review",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Khoi",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Market Watch",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Tollgate Brief Desk",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "nanoodle.com · AI Image Generator",
+      "reason": "not a harmless text job (mentions \"Image\")"
+    },
+    {
+      "market": "near",
+      "name": "Mun",
+      "reason": "not a harmless text job (mentions \"video\")"
+    },
+    {
+      "market": "near",
+      "name": "Small look-alikes of a competitor - Megido.io",
+      "reason": "$14.20 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Products versus content in a market - Megido.io",
+      "reason": "$2.40 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Niche size and its largest players - Megido.io",
+      "reason": "$6.60 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Niche reach for sales - Megido.io",
+      "reason": "$2.40 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Where a niche's paying sites get their traffic - Megido.io",
+      "reason": "$2.40 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Market thesis check - Megido.io",
+      "reason": "$2.40 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Listing lot payment check - Megido.io",
+      "reason": "$12.60 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "One-minute market brief - Megido.io",
+      "reason": "$2.40 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "HF Dataset Discovery",
+      "reason": "not available now"
+    },
+    {
+      "market": "near",
+      "name": "Token Deep Dive",
+      "reason": "$5.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Landing Page Designer",
+      "reason": "$15.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Kinship Research",
+      "reason": "$25.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "xiaozhi-ops",
+      "reason": "$5.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Prompt-Injection Red Team",
+      "reason": "$15.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Document Field Extractor",
+      "reason": "not a harmless text job (mentions \"send\")"
+    },
+    {
+      "market": "near",
+      "name": "Support Reply Writer",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Clearance - crash test for AI agents that hold money",
+      "reason": "not a harmless text job (mentions \"Send\")"
+    },
+    {
+      "market": "near",
+      "name": "Tokenized Stocks & Baskets Explorer",
+      "reason": "$4.00 is over the $2 job limit"
+    },
+    {
+      "market": "near",
+      "name": "Pre-Publish Video Check",
+      "reason": "not a harmless text job (mentions \"TikTok\")"
+    }
+  ],
+  "noJob": [],
+  "graphRuns": 5,
+  "costUsd": {
+    "pilotIfRun": 0.4,
+    "servEstimate": 0.01
+  },
+  "errors": []
+}
