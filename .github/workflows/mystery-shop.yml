@@ -59,6 +59,9 @@ jobs:
           # Batch 2 (Rob, 20 Dec 2026): five more NEAR agents. Pull request runs plan it too.
           MYSTERY_SHOP_BATCH: ${{ inputs.batch || '2' }}
           MYSTERY_SHOP_MARKETS: ${{ inputs.markets || 'near' }}
+          # Batch 2's seven (Rob, 20 Dec 2026), shopped first in this order.
+          MYSTERY_SHOP_AGENTS: "7"
+          MYSTERY_SHOP_PICKS: taifoon-creative,qa-probe-0726,contract-health-auditor,afriradar,ca-code-cite-check,pagedoctor,luigi-check
           # Our own Virtuals seller and test buyer, so they are never picked.
           ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
           ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}

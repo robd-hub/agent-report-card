@@ -163,7 +163,7 @@ async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[];
   return { cands, skipped, seen: byUrl.size };
 }
 
-async function writeJobs(list: Candidate[], errors: string[], alreadyUsd = 0): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
+async function writeJobs(list: Candidate[], errors: string[], alreadyUsd = 0, want = PILOT_AGENTS): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
   const graphId = process.env.SERV_TASK_GRAPH_ID?.trim() || DEFAULT_TASK_GRAPH;
   const jobs: PlannedJob[] = [];
   const noJob: DryRun["noJob"] = [];
@@ -173,7 +173,7 @@ async function writeJobs(list: Candidate[], errors: string[], alreadyUsd = 0): P
     return { jobs, noJob, runs };
   }
   for (const c of list) {
-    if (jobs.length >= PILOT_AGENTS) break;
+    if (jobs.length >= want) break;
     if (!fitsBudget(jobs.map((j) => j.candidate), c, alreadyUsd)) continue;
     let reason = "";
     for (let attempt = 0; attempt < 2 && runs < MAX_GRAPH_RUNS; attempt++) {
@@ -202,7 +202,7 @@ async function writeJobs(list: Candidate[], errors: string[], alreadyUsd = 0): P
       }
     }
     if (reason) noJob.push({ name: c.name, market: c.market, reason });
-    if (runs >= MAX_GRAPH_RUNS && jobs.length < PILOT_AGENTS) {
+    if (runs >= MAX_GRAPH_RUNS && jobs.length < want) {
       errors.push(`Stopped at ${MAX_GRAPH_RUNS} task writer runs.`);
       break;
     }
@@ -232,11 +232,14 @@ async function main() {
   } catch {}
   const skip = shoppedKeys(earlier, bought);
   const alreadyUsd = Math.round(earlier.reduce((s, p) => s + pilotCost(p.jobs.map((j) => j.candidate)), 0) * 100) / 100;
-  const list = batch > 1 ? shortlist(all, PILOT_AGENTS, 10, markets, [], skip) : shortlist(all, PILOT_AGENTS, 10, markets);
+  // A later batch may name its agents (MYSTERY_SHOP_PICKS, NEAR handles or Virtuals ids, shopped first) and how many to pick (MYSTERY_SHOP_AGENTS).
+  const want = batch > 1 ? Math.max(1, Math.min(10, Number(process.env.MYSTERY_SHOP_AGENTS || PILOT_AGENTS))) : PILOT_AGENTS;
+  const picks = batch > 1 ? (process.env.MYSTERY_SHOP_PICKS?.split(",").map((x) => x.trim()).filter(Boolean) ?? []) : undefined;
+  const list = batch > 1 ? shortlist(all, want, 10, markets, picks, skip) : shortlist(all, PILOT_AGENTS, 10, markets);
   if (batch > 1) console.log(`Batch ${batch}: skipping ${skip.size} agents already planned or bought; $${alreadyUsd} of the $${PILOT_MAX_USD} limit is planned already.`);
-  console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
-  const { jobs, noJob, runs } = await writeJobs(list, errors, alreadyUsd);
-  if (jobs.length < PILOT_AGENTS) errors.push(`Only ${jobs.length} of ${PILOT_AGENTS} agents have a job.`);
+  console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${want} of ${list.length}.`);
+  const { jobs, noJob, runs } = await writeJobs(list, errors, alreadyUsd, want);
+  if (jobs.length < want) errors.push(`Only ${jobs.length} of ${want} agents have a job.`);
   const tokens = jobs.reduce((s, j) => s + j.writer.tokensIn + j.writer.tokensOut, 0);
   const run: DryRun = {
     date: new Date().toISOString(),
