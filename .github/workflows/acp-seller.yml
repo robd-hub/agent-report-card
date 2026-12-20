@@ -5,7 +5,10 @@
 # the buyer's USDC from escrow to the agent's wallet).
 #
 # Stays off until the repository variable ACP_WALLET_ADDRESS is set
-# (Settings > Secrets and variables > Actions > Variables). Also needs:
+# (Settings > Secrets and variables > Actions > Variables). Each offering also
+# has its own switch: ACP_SELL_GRADES=1 sells paid grades, ACP_SELL_LOOKUPS=1
+# sells grade lookups (answered by the watcher). A job for an offering that is
+# off gets one message and no budget. Also needs:
 #   variable ACP_WALLET_ID, secret ACP_SIGNER_PRIVATE_KEY (both from the agent's
 #   Signers tab on app.virtuals.io), optional variable ACP_BUILDER_CODE,
 #   and the grader's secrets SERV_API_KEY, REPPO_API_KEY, OPENSERV_USER_API_KEY.
@@ -35,6 +38,9 @@ jobs:
       ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
       ACP_WALLET_ID: ${{ vars.ACP_WALLET_ID }}
       ACP_BUILDER_CODE: ${{ vars.ACP_BUILDER_CODE }}
+      # One switch per offering (set to 1 to sell): paid grades, and grade lookups.
+      ACP_SELL_GRADES: ${{ vars.ACP_SELL_GRADES }}
+      ACP_SELL_LOOKUPS: ${{ vars.ACP_SELL_LOOKUPS }}
       ACP_SIGNER_PRIVATE_KEY: ${{ secrets.ACP_SIGNER_PRIVATE_KEY }}
     steps:
       - uses: actions/checkout@v4
