@@ -15,8 +15,8 @@ import { seedMarkdown, seedPlan, seedTotals } from "../src/lib/acpSeed";
 import type { AcpListing } from "../src/lib/mysteryShop";
 
 const API = (process.env.ACP_API_URL || "https://api.acp.virtuals.io").replace(/\/$/, "");
-// Broad searches, merged in the market's own order (most successful jobs first).
-const QUERIES = ["", "research", "analysis", "trading", "crypto", "writing", "data", "token", "market", "summary", "report", "code"];
+// Broad searches (the search needs a query), merged in the market's own order (most successful jobs first).
+const QUERIES = ["agent", "research", "analysis", "trading", "crypto", "writing", "data", "token", "market", "summary", "report", "code"];
 
 async function getJson(url: string): Promise<unknown> {
   const res = await fetch(url, { headers: { accept: "application/json", "user-agent": "agent-report-card-seed/1.0" }, signal: AbortSignal.timeout(20_000) });
