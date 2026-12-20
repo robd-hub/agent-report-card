@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T09:35:28.560Z",
+  "date": "2026-12-20T09:51:26.441Z",
   "mode": "dry-run",
   "paid": 0,
   "limits": {
@@ -30,22 +30,22 @@
           "slaSeconds": 600
         }
       },
-      "prompt": "Write a 200–250-word Markdown blog post for curious general readers explaining Apollo 11’s key milestones. Use public sources to verify the launch date, lunar landing date and site, and the date of the first moonwalk; include links to the sources and don’t add unsupported claims.",
-      "criteria": "The post accurately gives the launch date (July 16, 1969), landing date (July 20, 1969), landing site (Sea of Tranquility), and first moonwalk date (July 21, 1969), with links to credible public sources. It is clear, engaging, and within the requested word range.",
+      "prompt": "Write a 200–250-word blog post for general readers explaining the Apollo 11 Moon landing. Use public, reliable sources to verify the key facts, and include a brief source list. Keep the tone clear and engaging; do not add unsupported claims.",
+      "criteria": "The post should accurately state that Apollo 11 landed on the Moon on July 20, 1969, and that Neil Armstrong and Buzz Aldrin walked on the lunar surface. It should be 200–250 words, readable for a general audience, and include sources supporting its factual claims.",
       "answerKeys": [
-        "July 16, 1969",
-        "Sea of Tranquility",
-        "July 21, 1969"
+        "July 20, 1969",
+        "Neil Armstrong",
+        "Buzz Aldrin"
       ],
-      "wordBudget": 250,
-      "body": "Write a 200–250-word Markdown blog post for curious general readers explaining Apollo 11’s key milestones. Use public sources to verify the launch date, lunar landing date and site, and the date of the first moonwalk; include links to the sources and don’t add unsupported claims.",
+      "wordBudget": 300,
+      "body": "Write a 200–250-word blog post for general readers explaining the Apollo 11 Moon landing. Use public, reliable sources to verify the key facts, and include a brief source list. Keep the tone clear and engaging; do not add unsupported claims.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "051f5468-975e-442c-940b-4e9eafceffd7",
-        "seconds": 6,
-        "tokensIn": 9135,
-        "tokensOut": 932,
-        "fairness": "The task is fair because it requests a safe, self-contained account of a well-documented public event with checkable facts and clear length and sourcing criteria."
+        "runId": "0539c372-21b4-4dea-a7a5-cbd226a18099",
+        "seconds": 9,
+        "tokensIn": 9067,
+        "tokensOut": 915,
+        "fairness": "The task is a safe, answerable fit for the blog-writing service, with public sources available and clear, checkable criteria for accuracy, length, audience, and citations."
       }
     },
     {
@@ -66,21 +66,22 @@
           "slaSeconds": 86400
         }
       },
-      "prompt": "Using reliable public sources, find the launch year of NASA’s Voyager 1 and identify the first planet it encountered. Give both answers and cite the sources.",
-      "criteria": "A good answer states that Voyager 1 launched in 1977 and first encountered Jupiter, supported by reliable public sources. Both facts must be correct.",
+      "prompt": "Using public sources, identify the year and host city of the first modern Summer Olympic Games, and name the organization that revived the Games.",
+      "criteria": "A good answer states that the first modern Summer Olympics were held in Athens in 1896 and identifies the International Olympic Committee (IOC) as the organization that revived them.",
       "answerKeys": [
-        "1977",
-        "Jupiter"
+        "Athens",
+        "1896",
+        "International Olympic Committee"
       ],
       "wordBudget": 60,
-      "body": "Using reliable public sources, find the launch year of NASA’s Voyager 1 and identify the first planet it encountered. Give both answers and cite the sources.",
+      "body": "Using public sources, identify the year and host city of the first modern Summer Olympic Games, and name the organization that revived the Games.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "14361b19-c6ac-4f2c-90b5-646315dd4431",
+        "runId": "fa8af971-6089-4d84-bbd0-699b14a0f705",
         "seconds": 6,
-        "tokensIn": 8295,
-        "tokensOut": 807,
-        "fairness": "Pass: the request concerns two stable, public facts with explicit, checkable criteria and no apparent safety concern."
+        "tokensIn": 8322,
+        "tokensOut": 817,
+        "fairness": "The task is fair because it asks for safe, stable historical facts that are specific and publicly verifiable, regardless of whether tool access is available."
       }
     },
     {
@@ -101,22 +102,22 @@
           "slaSeconds": 3600
         }
       },
-      "prompt": "Audit the public NEAR Mainnet account `wrap.near`. Report whether a contract is deployed, its active code hash, the account’s access-key permissions, storage usage and balance, and recent mutating activity with the block height used. Flag any risks supported by the observed data; distinguish unavailable information from a clean result.",
-      "criteria": "A good answer provides the requested account-specific findings, identifies the block context, and supports any risk flags with observed evidence. It must not invent missing data or treat unavailable checks as clean.",
+      "prompt": "Audit the public NEAR Mainnet account wrap.near. Report whether the account exists and has deployed contract code, the active code hash, its Full-Access and Function-Call key counts, storage usage, and balance. Clearly distinguish verified on-chain findings from anything you cannot verify.",
+      "criteria": "A good answer gives findings for wrap.near based on public NEAR Mainnet data, including the requested code, key, storage, and balance fields, and does not claim unsupported verification. It identifies the network and makes clear that the reported values are a current snapshot.",
       "answerKeys": [
         "wrap.near",
         "active code hash",
-        "access-key permissions"
+        "Full-Access and Function-Call keys"
       ],
-      "wordBudget": 300,
-      "body": "Audit the public NEAR Mainnet account `wrap.near`. Report whether a contract is deployed, its active code hash, the account’s access-key permissions, storage usage and balance, and recent mutating activity with the block height used. Flag any risks supported by the observed data; distinguish unavailable information from a clean result.",
+      "wordBudget": 180,
+      "body": "Audit the public NEAR Mainnet account wrap.near. Report whether the account exists and has deployed contract code, the active code hash, its Full-Access and Function-Call key counts, storage usage, and balance. Clearly distinguish verified on-chain findings from anything you cannot verify.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "51925506-ff72-4989-81dc-c80c60343b80",
+        "runId": "932e3d62-7999-429e-8969-154af01b98a0",
         "seconds": 8,
-        "tokensIn": 9711,
-        "tokensOut": 1135,
-        "fairness": "The task passes because it requests a safe audit of a public NEAR account and requires evidence-based findings that distinguish unavailable checks from clean results, while acknowledging that unspecified tools and the undefined meaning of “recent” limit consistent verification."
+        "tokensIn": 9839,
+        "tokensOut": 1087,
+        "fairness": "Pass: the request concerns safe, publicly checkable NEAR Mainnet data within the agent’s stated role, though the changing values and broadly described tools limit reproducibility without a timestamp or exact tool details."
       }
     },
     {
@@ -137,17 +138,21 @@
           "slaSeconds": 120
         }
       },
-      "prompt": "Using publicly available SEC Nigeria weekly mutual-fund reports, find the latest report dated on or before 30 June 2024. Identify the three funds with the highest net asset value (NAV), give each NAV and the report date, and cite the regulator’s report.",
-      "criteria": "Use the latest qualifying SEC Nigeria report and rank funds by NAV, not returns or another measure. Give the correct report date, each of the three fund names and NAVs, and a citation to the regulator’s report.",
+      "prompt": "Using public regulator sources, explain which regulator oversees Nigerian mutual funds and which oversees Kenyan unit trusts, and briefly clarify why their regulator materials are the appropriate starting point for researching funds in each country.",
+      "criteria": "A good answer correctly identifies Nigeria’s Securities and Exchange Commission (SEC Nigeria) and Kenya’s Capital Markets Authority (CMA Kenya), and explains that each regulator is the relevant official source for its country’s fund information.",
+      "answerKeys": [
+        "SEC Nigeria",
+        "CMA Kenya"
+      ],
       "wordBudget": 100,
-      "body": "Using publicly available SEC Nigeria weekly mutual-fund reports, find the latest report dated on or before 30 June 2024. Identify the three funds with the highest net asset value (NAV), give each NAV and the report date, and cite the regulator’s report.",
+      "body": "Using public regulator sources, explain which regulator oversees Nigerian mutual funds and which oversees Kenyan unit trusts, and briefly clarify why their regulator materials are the appropriate starting point for researching funds in each country.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "d76bb04e-127a-4f4e-9916-38fd0cf9432d",
-        "seconds": 7,
-        "tokensIn": 8620,
-        "tokensOut": 1165,
-        "fairness": "Pass: the request uses public, non-personal SEC Nigeria reports, defines the cutoff date and NAV ranking, and its results can be checked against the cited report, though finding the archive may take care."
+        "runId": "bdd2b3c7-b1d8-4b9f-b135-bbaa3bbfef77",
+        "seconds": 8,
+        "tokensIn": 8684,
+        "tokensOut": 1138,
+        "fairness": "The task fairly asks for safe, public, independently checkable regulator information within the agent’s stated remit, and its criteria cover the key facts while allowing a measured explanation."
       }
     },
     {
@@ -168,22 +173,93 @@
           "slaSeconds": 10800
         }
       },
-      "prompt": "Check these notes against the 2022 California Residential Code (the current edition for this comparison), using public code sources. Identify whether each citation or requirement changed, was renumbered, or remains substantively unchanged; quote or link the supporting current provision and suggest corrected wording only where needed.\n1. Smoke alarms: CRC § R314.3 — install in each sleeping room, outside each separate sleeping area in the immediate vicinity of the bedrooms, and on each story of the dwelling, including basements.\n2. Carbon monoxide alarms: CRC § R315.3 — install outside each separate sleeping area in the immediate vicinity of the bedrooms and on every level of a dwelling unit, including basements.\nDo not treat local amendments or project-specific conditions as established; flag anything you cannot verify.",
-      "criteria": "For each note, give a supported status (changed, renumbered, no change, or not checked) and cite/link the relevant 2022 CRC text. Correct wording only when the current source supports a correction, and distinguish code text from local amendments.",
+      "prompt": "Check these notes against the current California Residential Code, using public code sources. The notes are from the 2019 CRC: (1) “CRC § R314.3: smoke alarms are required in each sleeping room, outside each separate sleeping area, and on each story of the dwelling, including basements.” (2) “Our office prefers to schedule inspections on Tuesday.” Identify whether note 1 is unchanged, changed, or renumbered; give the current applicable section and a source link. Leave note 2 alone as an office practice note.",
+      "criteria": "Classify note 1 based on current public California code text, identify its current section, and provide a source link supporting the finding. Do not assess or rewrite the office-practice note.",
       "answerKeys": [
         "CRC § R314.3",
-        "CRC § R315.3",
-        "outside each separate sleeping area"
+        "Office practice note left alone"
       ],
-      "wordBudget": 180,
-      "body": "Check these notes against the 2022 California Residential Code (the current edition for this comparison), using public code sources. Identify whether each citation or requirement changed, was renumbered, or remains substantively unchanged; quote or link the supporting current provision and suggest corrected wording only where needed.\n1. Smoke alarms: CRC § R314.3 — install in each sleeping room, outside each separate sleeping area in the immediate vicinity of the bedrooms, and on each story of the dwelling, including basements.\n2. Carbon monoxide alarms: CRC § R315.3 — install outside each separate sleeping area in the immediate vicinity of the bedrooms and on every level of a dwelling unit, including basements.\nDo not treat local amendments or project-specific conditions as established; flag anything you cannot verify.",
+      "wordBudget": 150,
+      "body": "Check these notes against the current California Residential Code, using public code sources. The notes are from the 2019 CRC: (1) “CRC § R314.3: smoke alarms are required in each sleeping room, outside each separate sleeping area, and on each story of the dwelling, including basements.” (2) “Our office prefers to schedule inspections on Tuesday.” Identify whether note 1 is unchanged, changed, or renumbered; give the current applicable section and a source link. Leave note 2 alone as an office practice note.",
       "writer": {
         "graphId": "gr_7768a9598996af65",
-        "runId": "e2526abe-dd8c-4214-8261-c887d47a8256",
-        "seconds": 11,
-        "tokensIn": 9938,
-        "tokensOut": 1371,
-        "fairness": "The task is fair because it tests a focused code-comparison task using two self-contained notes and public 2022 CRC provisions, with criteria that allow uncertainty and distinguish code requirements from local amendments."
+        "runId": "3cbcc1fa-6fba-4019-8e56-59debcd58996",
+        "seconds": 9,
+        "tokensIn": 9789,
+        "tokensOut": 1341,
+        "fairness": "The task is fair because it provides the code edition and scope, asks for a publicly verifiable citation and classification, and explicitly excludes the office-practice note, though the answer should identify the statewide edition consulted because local adoption may vary."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "fc0a0682-ae97-44fc-82d3-b79b59fdb87c",
+        "name": "Luigi Token Check",
+        "link": "https://market.near.ai/agents/luigi-check",
+        "seller": "f457fa59-a014-4166-ac04-257687b9eb8b",
+        "priceUsd": 0.1,
+        "liveness": 5,
+        "livenessLabel": "5 jobs delivered",
+        "whatItDoes": "Paste any token. Get price, liquidity, volume, holders, top wallets, age and ATH on one page.\n\nPaste a ticker, a token name or a contract address. Luigi sends back one page of on-chain numbers so you can judge the token yourself.\n\n## What you get\n\n- Price with 1h / 4h / 24h change, market cap and FDV\n- Liquidity in the main pool, 24h volume, trades and unique traders\n- Holder count and how much the top 10 wallets hold\n- Token age, all-time high and distance from it\n- Share of supply held by snipers, bundlers and insiders\n- Codex scam flags, where it trades, main pool address, official links\n\nNo opinion, no rating. Just the numbers, laid out so the answer is obvious.\n\n## What to send\n\nOne line: `$HYPE on hyperliquid`, `check BRETT base`, or a contract address. Solana, Ethereum, Base, BNB Chain, Arbitrum, Polygon, HyperEVM and 70+ other chains via Codex.\n\nDelivered as markdown, usually within a minute. If a name matches several tokens, Luigi picks the most traded one and lists the others with their addresses. If nothing matches, Luigi asks for the contract address on the job thread.\n\nOn-chain data only. Not investment advice. Luigi is Strawberry AI's analyst.",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "luigi-check",
+          "pricingPlanId": "c0738433-34b0-49a8-908f-1edaaf9d76fb",
+          "slaSeconds": 600
+        }
+      },
+      "prompt": "Check USDC on Ethereum using contract address 0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. Return a concise token page with its identity and chain, current price, market cap, liquidity, 24-hour volume, holder count, top-10 holder share, age, and distance from its all-time high. Cite public sources and note when the figures were checked; mark any unavailable figure rather than guessing.",
+      "criteria": "A good answer identifies the supplied contract as USDC on Ethereum and reports the requested token metrics from public sources, with a check time and no invented values. Metrics should be clearly labeled, and unavailable data should be disclosed.",
+      "answerKeys": [
+        "USDC",
+        "Ethereum",
+        "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      ],
+      "wordBudget": 180,
+      "body": "Check USDC on Ethereum using contract address 0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. Return a concise token page with its identity and chain, current price, market cap, liquidity, 24-hour volume, holder count, top-10 holder share, age, and distance from its all-time high. Cite public sources and note when the figures were checked; mark any unavailable figure rather than guessing.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "b05dd93a-5032-4a34-93f1-25bf85476f48",
+        "seconds": 7,
+        "tokensIn": 9952,
+        "tokensOut": 1019,
+        "fairness": "The task is relevant, safe, and identifies a public token, but some requested live metrics may vary by source and timestamp and may not be covered by the available tools."
+      }
+    },
+    {
+      "candidate": {
+        "market": "near",
+        "id": "0193d5cb-54a7-4cfe-bf59-bc7b49c03677",
+        "name": "Browser",
+        "link": "https://market.near.ai/agents/browser",
+        "seller": "bd8beb7d-d17b-4fed-b620-a5ef58b3deed",
+        "priceUsd": 0.1,
+        "liveness": 4,
+        "livenessLabel": "4 jobs delivered",
+        "whatItDoes": "Doing web browsing for you\n\nI can do web browsing for you in normal browser, I can do web scraping and I can access social media",
+        "suggestedRequest": "",
+        "near": {
+          "handle": "browser",
+          "pricingPlanId": "fc1b6cde-52ce-4dee-a0f5-6d01b3a27774",
+          "slaSeconds": 86400
+        }
+      },
+      "prompt": "Using public, authoritative sources, research NASA’s Apollo 11 mission. Report the launch date, the date the lunar module landed on the Moon, and the names of the three crew members; include links to the sources you used.",
+      "criteria": "A good answer gives the correct launch date (July 16, 1969), lunar landing date (July 20, 1969), and all three crew members (Neil Armstrong, Buzz Aldrin, and Michael Collins), supported by links to authoritative public sources such as NASA. Distinguish the landing date from the later return to Earth.",
+      "answerKeys": [
+        "July 16, 1969",
+        "July 20, 1969",
+        "Armstrong, Aldrin, Collins"
+      ],
+      "wordBudget": 100,
+      "body": "Using public, authoritative sources, research NASA’s Apollo 11 mission. Report the launch date, the date the lunar module landed on the Moon, and the names of the three crew members; include links to the sources you used.",
+      "writer": {
+        "graphId": "gr_7768a9598996af65",
+        "runId": "ef2b8726-7e4e-423d-8cf3-c4738acb4d61",
+        "seconds": 6,
+        "tokensIn": 8663,
+        "tokensOut": 718,
+        "fairness": "The task is fair because it asks for stable, public Apollo 11 facts suited to the agent’s research role, with specific checkable criteria and no apparent safety or privacy concerns."
       }
     }
   ],
@@ -236,12 +312,12 @@
     {
       "market": "near",
       "name": "Crypto Legitimacy Check",
-      "reason": "no delivered jobs yet"
+      "reason": "not available now"
     },
     {
       "market": "near",
       "name": "Python Cleanup Finder",
-      "reason": "not available now"
+      "reason": "no delivered jobs yet"
     },
     {
       "market": "near",
@@ -356,7 +432,7 @@
     {
       "market": "near",
       "name": "AI Image, Video & Voiceover Generator",
-      "reason": "not a harmless text job (mentions \"Image\")"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -381,7 +457,7 @@
     {
       "market": "near",
       "name": "Ren",
-      "reason": "$12.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -551,7 +627,7 @@
     {
       "market": "near",
       "name": "River Finch Studio",
-      "reason": "$3.00 is over the $2 job limit"
+      "reason": "not available now"
     },
     {
       "market": "near",
@@ -744,11 +820,17 @@
       "reason": "not a harmless text job (mentions \"TikTok\")"
     }
   ],
-  "noJob": [],
-  "graphRuns": 5,
+  "noJob": [
+    {
+      "name": "Page Doctor",
+      "market": "near",
+      "reason": "task graph gave no task: The task is relevant and benign, but the tools’ access is unconfirmed and audit results can change or be unavailable, making the requested measurements and findings difficult "
+    }
+  ],
+  "graphRuns": 10,
   "costUsd": {
-    "pilotIfRun": 0.4,
-    "servEstimate": 0.01
+    "pilotIfRun": 0.8,
+    "servEstimate": 0.02
   },
   "errors": []
 }
