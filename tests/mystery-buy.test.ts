@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, nextNonce, refusalNote, serialQueue, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
+import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, nextNonce, paymentTtls, refusalNote, serialQueue, windowTooLong, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
 import type { PlannedJob } from "../src/lib/mysteryShop";
 
 function job(id: string, seller: string, price: number, market: "virtuals" | "near" = "virtuals", prompt = "Explain how a Merkle tree proves a transaction is in a block."): PlannedJob {
@@ -186,4 +186,17 @@ test("refusalNote keeps the market's reason and drops the repeated price list", 
   assert.equal(refusalNote(402, { accepts }), "HTTP 402, payment not accepted, price list sent again with no reason");
   const page = "<!DOCTYPE html><html><head><title>market.near.ai | 502: Bad gateway</title></head><body>Error code 502</body></html>";
   assert.equal(refusalNote(502, page, { "cf-ray": "abc-SIN" }), 'HTTP 502, HTML page "market.near.ai | 502: Bad gateway", error code 502 (cf-ray: abc-SIN)');
+});
+
+test("paymentTtls starts under the market's limit and steps down", () => {
+  assert.deepEqual(paymentTtls(780), [702, 468, 234]);
+  assert.deepEqual(paymentTtls(87000), [78300, 52200, 26100]);
+  assert.deepEqual(paymentTtls(undefined), [540, 360, 180]);
+  assert.deepEqual(paymentTtls(40), [36, 24, 20]);
+});
+
+test("windowTooLong spots the market's timeout refusal only", () => {
+  assert.equal(windowTooLong({ error: "invalid payment: invalid_exact_near_payload_delegate_action_timeout_window_exceeds_max_timeout" }), true);
+  assert.equal(windowTooLong({ error: "invalid payment: insufficient_funds" }), false);
+  assert.equal(windowTooLong("<html>"), false);
 });
