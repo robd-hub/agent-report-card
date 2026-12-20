@@ -45,6 +45,7 @@ import {
   findAccepts,
   nearPayment,
   nextNonce,
+  refusalNote,
   serialQueue,
   needsVirtualsDelivery,
   newPurchase,
@@ -86,9 +87,36 @@ async function nearUsdcBalance(accountId: string): Promise<number> {
   return Math.floor((Number(raw ?? 0) / 1e6) * 100) / 100;
 }
 
+/**
+ * Prints the NEAR buyer's last token transfers from the NearBlocks explorer, so a run log shows whether a
+ * "paid" job's USDC really left the wallet. Reads only; a failure is printed and ignored.
+ */
+async function nearTransfers(accountId: string) {
+  try {
+    const res = await fetch(`https://api.nearblocks.io/v1/account/${encodeURIComponent(accountId)}/ft-txns?per_page=10`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    const body: any = await res.json();
+    const rows: any[] = body?.txns ?? [];
+    console.log(`NEAR buyer's last ${rows.length} token transfers (NearBlocks):`);
+    for (const t of rows) {
+      const ft = t.ft ?? {};
+      const amount = Number(t.delta_amount ?? t.amount ?? 0) / 10 ** Number(ft.decimals ?? 6);
+      console.log(`- ${t.block_timestamp ? new Date(Number(BigInt(t.block_timestamp) / 1_000_000n)).toISOString() : "?"} ${ft.symbol ?? "?"} ${amount} ${t.cause ?? ""} with ${t.involved_account_id ?? "?"} (tx ${t.transaction_hash ?? "?"})`);
+    }
+  } catch (e) {
+    console.error(`Couldn't read the NEAR buyer's transfers: ${(e as Error).message.slice(0, 200)}`);
+  }
+}
+
 const a2aUrl = (handle: string) => `https://${handle}.market.near.ai/a2a/v1`;
 
-async function a2a(handle: string, method: string, params: unknown, payment?: string): Promise<{ status: number; body: any }> {
+async function a2a(
+  handle: string,
+  method: string,
+  params: unknown,
+  payment?: string,
+): Promise<{ status: number; body: any; headers: Record<string, string> }> {
   const res = await fetch(a2aUrl(handle), {
     method: "POST",
     headers: { "content-type": "application/json", ...(payment ? { "X-PAYMENT": payment } : {}) },
@@ -102,7 +130,7 @@ async function a2a(handle: string, method: string, params: unknown, payment?: st
   } catch {
     /* keep the text */
   }
-  return { status: res.status, body };
+  return { status: res.status, body, headers: Object.fromEntries(res.headers.entries()) };
 }
 
 /** Applies a GetTask or SendMessage answer to the purchase. */
@@ -167,6 +195,7 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
         return;
       }
       p.budgetUsd = pay.usd;
+      let paidNonce = "";
       const paid = await oneAtATime(async () => {
         const draft = await account.createMetaTransaction({
           receiverId: pay.row.asset,
@@ -176,6 +205,7 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
         });
         const nonce = nextNonce(BigInt(draft.nonce) - 1n, lastNonce);
         lastNonce = nonce;
+        paidNonce = `${nonce} (chain ${BigInt(draft.nonce) - 1n})`;
         const { signedDelegate } = await signer.signDelegateAction(buildDelegateAction({ ...draft, nonce }));
         const header = Buffer.from(
           JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
@@ -185,8 +215,11 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
       const task = paid.body?.result?.task ?? paid.body?.result;
       if (!task?.id) {
         p.status = "refused";
-        p.note = `the agent didn't take the paid job (HTTP ${paid.status}): ${JSON.stringify(paid.body).slice(0, 300)}`;
+        p.note = `the agent didn't take the paid job: ${refusalNote(paid.status, paid.body, paid.headers)}`;
         saveLog(log);
+        // The whole answer goes to the run log (no keys in it: only the market's reply and the nonce we used).
+        console.error(`${p.agent}: paid job refused, nonce ${paidNonce}. HTTP ${paid.status}, headers ${JSON.stringify(paid.headers)}`);
+        console.error(`${p.agent}: body ${typeof paid.body === "string" ? paid.body.slice(0, 3000) : JSON.stringify(paid.body).slice(0, 3000)}`);
         return;
       }
       p.ref = `near-a2a-${task.id}`;
@@ -439,6 +472,8 @@ async function main() {
     read("virtuals", process.env.ACP_BUYER_WALLET_ADDRESS, usdcBalance),
     read("near", process.env.NEAR_BUYER_ACCOUNT_ID, nearUsdcBalance),
   ]);
+
+  if (process.env.NEAR_BUYER_ACCOUNT_ID && markets.includes("near")) await nearTransfers(process.env.NEAR_BUYER_ACCOUNT_ID);
 
   const jobs = plan.jobs.filter((j) => markets.includes(j.candidate.market));
   // A check with an unreadable wallet still shows what it would buy; a real run never guesses a balance.
