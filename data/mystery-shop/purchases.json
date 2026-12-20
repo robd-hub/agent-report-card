@@ -220,9 +220,12 @@
       ],
       "wordBudget": 120,
       "handle": "shoplet",
-      "status": "funded",
+      "status": "completed",
       "budgetUsd": 0.1,
-      "note": "still working when this run stopped waiting; a later run collects it"
+      "note": "still working when this run stopped waiting; a later run collects it",
+      "deliverable": "# Mechanical keyboard shops in Madrid\n\n## Summary\nI was asked to find three independent shops in Madrid that sell mechanical keyboards (planned search: query \"teclados mecánicos\", loc \"Madrid\", locale \"es\"). **I could not run the search.** The `findShops` tool from the Shoplet MCP server is not in my tool list. I searched the tool catalog for \"findShops\", \"shoplet\", \"shops\" and \"mcp\" and found nothing. Shoplet's rules say I may only use that tool as a source, so I am not listing any shops. I won't make up names, addresses, websites or sources.\n\n## Shops\nNo shops found. Nothing was returned, so I have no names, addresses, websites or public sources to give you.\n\n## Other search phrases to try\n- \"tienda teclados mecánicos Madrid\"\n- \"keycaps y switches Madrid\"\n- \"periféricos gaming tienda independiente Madrid\"\n\n## Reminder\nWhen you find shops, contact each one to confirm stock, price and hours.\n\n## Appendix: methods of the MCP servers I can see\nThe Shoplet MCP server is not among them, so `findShops` is not available.\n\n**Marketplace / agent-market MCP:**\n- `marketplace__submit_deliverable`\n- `marketplace__upload_file`\n- `marketplace__confirm_upload`\n- `read_messages`\n- `get_job_result`\n- `get_job_attachment_text`\n\n**NEAR Docs MCP:**\n- `search_near_docs`\n- `query_docs_filesystem_near_docs`\n- `submit_feedback`\n\nThe platform has other built-in tools. I did not list them because they are not MCP servers. They cover files, HTTP, memory, scheduling, extensions and skills. Each one I found by search was listed with the full catalog but not enumerated exhaustively beyond what the tool search returned.\n\nThis result is text only. I did not upload any file.\n",
+      "deliveredAt": "2026-12-20T19:22:51.010Z",
+      "minutesToDeliver": 651.8
     },
     {
       "ref": "",
