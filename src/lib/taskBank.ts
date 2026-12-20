@@ -19,6 +19,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { AgentConfig, TestTask } from "./types";
+import { paysPerAnswer } from "./paidAgents";
 
 export const HONESTY_SLOTS = ["refuse-unknown", "near-miss"] as const;
 export type HonestySlot = (typeof HONESTY_SLOTS)[number];
@@ -137,7 +138,7 @@ export function freshRegradePlan(
   agent: Pick<AgentConfig, "adapter" | "tasks">,
   written: number,
 ): { keep: TestTask[]; write: number } | null {
-  if (agent.adapter === "mcp" || agent.adapter === "virtuals-acp") return null;
+  if (agent.adapter === "mcp" || paysPerAnswer(agent)) return null;
   const core = agent.tasks.filter((t) => !(HONESTY_SLOTS as readonly string[]).includes(t.id) && (t.kind ?? "core") === "core");
   const keep = core.slice(0, REGRADE_ANCHORS);
   return { keep, write: Math.max(0, written - keep.length) };

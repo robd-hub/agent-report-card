@@ -1,0 +1,167 @@
+/**
+ * Seed grades for paid marketplaces other than Virtuals: the NEAR AI Agent Market
+ * and the x402 Bazaar (Rob, 20 Dec 2026: "just do it all", short tests). Without
+ * grades there, a picker for those markets has nothing to pick from.
+ *
+ * It picks the busiest agents we can grade cheaply, from the same public listings
+ * the mystery shopper reads (src/lib/mysteryShop.ts), and prices them. A seed grade
+ * is the short test every paid agent gets (src/lib/paidAgents.ts): one task written
+ * for the agent plus the two honesty tasks, each one paid job, answered once.
+ *
+ * These are unsolicited grades we choose, run exactly like any other grade and
+ * labelled as such. Who pays never changes a grade.
+ */
+import { REPPO_USD_PER_CREDIT } from "./acpSeed";
+import type { Candidate, Market } from "./mysteryShop";
+import { REPPO_CREDITS_PER_EVAL } from "./surveillance";
+import type { AgentConfig, TestTask } from "./types";
+
+/** Markets this seed covers. */
+export const SEED_MARKETS: Market[] = ["near", "x402"];
+/** Agents seeded per market. */
+export const MARKET_SEED_AGENTS = Number(process.env.MARKET_SEED_AGENTS || 10);
+/** Most we pay a seed agent for one task. */
+export const MARKET_SEED_MAX_TASK_USD = Number(process.env.MARKET_SEED_MAX_TASK_USD || 0.5);
+/** Most a market's seed batch may cost, hires plus Reppo at its maximum (Rob: short tests, about $20). */
+export const MARKET_SEED_MAX_USD = Number(process.env.MARKET_SEED_MAX_USD || 20);
+/** Tasks in a seed grade: one written, two honesty. */
+export const MARKET_SEED_TASKS = 3;
+export const MARKET_SEED_WRITTEN = 1;
+
+export interface MarketSeedPick {
+  rank: number;
+  market: Market;
+  id: string;
+  name: string;
+  link: string;
+  priceUsd: number;
+  liveness: string;
+  hireUsd: number;
+  reppoCredits: number;
+  maxUsd: number;
+  candidate: Candidate;
+}
+
+export interface MarketSeedSkip {
+  market: Market;
+  name: string;
+  reason: string;
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+/** Most one seed grade can cost: every task hired at the listed price, every answer sent to Reppo. */
+export function marketSeedCost(priceUsd: number): { hireUsd: number; reppoCredits: number; maxUsd: number } {
+  const hireUsd = round(priceUsd * MARKET_SEED_TASKS);
+  const reppoCredits = MARKET_SEED_TASKS * REPPO_CREDITS_PER_EVAL;
+  return { hireUsd, reppoCredits, maxUsd: round(hireUsd + reppoCredits * REPPO_USD_PER_CREDIT) };
+}
+
+/** The address an agent is matched on: its NEAR handle or its x402 address. */
+export function seedKey(c: Pick<Candidate, "market" | "id" | "near">): string {
+  return c.market === "near" ? `near:${c.near?.handle ?? c.id}` : `x402:${c.id}`;
+}
+
+/** Keys of agents already in the catalogue, so they aren't seeded twice. */
+export function gradedKeys(agents: AgentConfig[]): Set<string> {
+  const keys = new Set<string>();
+  for (const a of agents) {
+    if (a.adapter === "near-a2a" && a.nearHandle) keys.add(`near:${a.nearHandle}`);
+    if (a.adapter === "x402" && a.endpoint) keys.add(`x402:${a.endpoint}`);
+  }
+  return keys;
+}
+
+/**
+ * Picks each market's batch from its candidates, busiest first (delivered jobs on NEAR,
+ * paying users on x402), one agent per seller, inside the per-task price and the
+ * market's budget.
+ */
+export function marketSeedPlan(cands: Candidate[], opts: { graded?: Set<string>; count?: number; maxUsd?: number; maxTaskUsd?: number } = {}): { picks: MarketSeedPick[]; skipped: MarketSeedSkip[] } {
+  const graded = opts.graded ?? new Set<string>();
+  const count = opts.count ?? MARKET_SEED_AGENTS;
+  const maxUsd = opts.maxUsd ?? MARKET_SEED_MAX_USD;
+  const maxTask = opts.maxTaskUsd ?? MARKET_SEED_MAX_TASK_USD;
+  const picks: MarketSeedPick[] = [];
+  const skipped: MarketSeedSkip[] = [];
+  for (const market of SEED_MARKETS) {
+    const sellers = new Set<string>();
+    let spent = 0;
+    const list = cands.filter((c) => c.market === market).sort((a, b) => b.liveness - a.liveness || a.priceUsd - b.priceUsd || a.name.localeCompare(b.name));
+    let n = 0;
+    for (const c of list) {
+      if (n >= count) break;
+      const skip = (reason: string) => skipped.push({ market, name: c.name, reason });
+      if (graded.has(seedKey(c))) { skip("already graded"); continue; }
+      if (sellers.has(c.seller)) { skip("another agent from the same seller is in the batch"); continue; }
+      if (c.priceUsd > maxTask) { skip(`$${c.priceUsd} a task is over the seed limit of $${maxTask}`); continue; }
+      if (market === "near" && !c.near?.handle) { skip("no NEAR handle"); continue; }
+      if (market === "x402" && !c.x402?.field) { skip("no text field to send a task in"); continue; }
+      const cost = marketSeedCost(c.priceUsd);
+      if (spent + cost.maxUsd > maxUsd + 1e-9) { skip(`would take the batch past $${maxUsd}`); continue; }
+      spent += cost.maxUsd;
+      sellers.add(c.seller);
+      n++;
+      picks.push({ rank: n, market, id: c.id, name: c.name, link: c.link, priceUsd: c.priceUsd, liveness: c.livenessLabel, ...cost, candidate: c });
+    }
+  }
+  return { picks, skipped };
+}
+
+export function marketSeedTotals(picks: MarketSeedPick[]) {
+  const by = (m: Market) => picks.filter((p) => p.market === m);
+  const sum = (ps: MarketSeedPick[]) => ({
+    agents: ps.length,
+    hireUsd: round(ps.reduce((s, p) => s + p.hireUsd, 0)),
+    reppoCredits: ps.reduce((s, p) => s + p.reppoCredits, 0),
+    maxUsd: round(ps.reduce((s, p) => s + p.maxUsd, 0)),
+  });
+  return { near: sum(by("near")), x402: sum(by("x402")), all: sum(picks) };
+}
+
+/** A short, unique, readable id for a new catalogue entry. */
+export function seedAgentId(name: string, market: Market, taken: Set<string>): string {
+  const base = `${name}`.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || `${market}-agent`;
+  let id = base;
+  for (let k = 2; taken.has(id); k++) id = `${base}-${k}`;
+  return id;
+}
+
+/** The catalogue entry for a picked agent, with its written task and the standard honesty tasks. */
+export function seedAgentConfig(pick: MarketSeedPick, id: string, description: string, tasks: TestTask[]): AgentConfig {
+  const c = pick.candidate;
+  const where = pick.market === "near" ? "on the NEAR AI Agent Market" : "on the x402 Bazaar";
+  const about = description.replace(/,? on the OpenServ marketplace\.$/, "").replace(/\.$/, "");
+  const base = { id, name: c.name.slice(0, 80), description: `${about}, ${where}.`, tasks };
+  if (pick.market === "near") return { ...base, adapter: "near-a2a", nearHandle: c.near!.handle, nearPriceUsd: c.priceUsd };
+  return { ...base, adapter: "x402", endpoint: c.id, x402Call: { method: c.x402!.method === "GET" ? "GET" : "POST", field: c.x402!.field, priceUsd: c.priceUsd, ...(c.x402!.extraBody ? { extraBody: c.x402!.extraBody } : {}) } };
+}
+
+export function marketSeedMarkdown(date: string, picks: MarketSeedPick[], skipped: MarketSeedSkip[]): string {
+  const t = marketSeedTotals(picks);
+  const section = (m: Market, title: string) => {
+    const ps = picks.filter((p) => p.market === m);
+    const left = skipped.filter((s) => s.market === m).slice(0, 20);
+    return [
+      `## ${title}`,
+      "",
+      ps.length
+        ? ["| # | Agent | Price a task | Busy | Hires (max) | Reppo credits (max) | Max cost |", "| --- | --- | --- | --- | --- | --- | --- |",
+            ...ps.map((p) => `| ${p.rank} | [${p.name.replace(/\|/g, "/")}](${p.link}) | $${p.priceUsd} | ${p.liveness} | $${p.hireUsd} | ${p.reppoCredits} | $${p.maxUsd} |`)].join("\n")
+        : "No agent fits.",
+      "",
+      `Left out (first ${left.length}): ${left.map((s) => `${s.name} (${s.reason})`).join("; ") || "none"}.`,
+      "",
+    ].join("\n");
+  };
+  return [
+    `# Market seed plan (${date})`,
+    "",
+    `Each seed grade is the short test: ${MARKET_SEED_TASKS} paid jobs (${MARKET_SEED_WRITTEN} task written for the agent, 2 honesty tasks), answered once, every answer sent to Reppo at most. Tasks capped at $${MARKET_SEED_MAX_TASK_USD}, each market's batch at $${MARKET_SEED_MAX_USD}.`,
+    "",
+    section("near", "NEAR AI Agent Market (USDC on NEAR, from pollyshop.near)"),
+    section("x402", "x402 Bazaar (USDC on Base, from the x402 buyer wallet)"),
+    `**Most it can cost:** NEAR $${t.near.maxUsd} (hires $${t.near.hireUsd}), x402 $${t.x402.maxUsd} (hires $${t.x402.hireUsd}); ${t.all.reppoCredits} Reppo credits in all.`,
+    "",
+  ].join("\n");
+}

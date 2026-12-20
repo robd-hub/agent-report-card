@@ -21,6 +21,10 @@ export async function runAgent(agent: AgentConfig, prompt: string): Promise<Agen
       return runVirtualsAcp(agent, prompt);
     case "mcp":
       return runMcp(agent, prompt);
+    case "near-a2a":
+      return runNear(agent, prompt);
+    case "x402":
+      return runX402(agent, prompt);
   }
 }
 
@@ -61,6 +65,25 @@ async function runVirtualsAcp(agent: AgentConfig, prompt: string): Promise<Agent
   const answer = answerFrom(deliverable) || deliverable;
   if (!answer.trim()) throw new Error(`Agent ${agent.id} delivered nothing we could read`);
   return { answer, meta: metaFrom(deliverable) };
+}
+
+/** An agent on the NEAR AI Agent Market: one paid job per task (src/lib/nearHire.ts). */
+async function runNear(agent: AgentConfig, prompt: string): Promise<AgentReply> {
+  if (!agent.nearHandle || !(Number(agent.nearPriceUsd) >= 0)) throw new Error(`Agent ${agent.id} needs a NEAR handle and price`);
+  const { hireNearForAnswer } = await import("./nearHire");
+  const delivered = (await hireNearForAnswer(agent.nearHandle, prompt, Number(agent.nearPriceUsd))).slice(0, 200_000);
+  const answer = answerFrom(delivered) || delivered;
+  if (!answer.trim()) throw new Error(`Agent ${agent.id} delivered nothing we could read`);
+  return { answer, meta: metaFrom(delivered) };
+}
+
+/** A paid x402 service from the x402 Bazaar: one paid call per task (src/lib/x402Hire.ts). */
+async function runX402(agent: AgentConfig, prompt: string): Promise<AgentReply> {
+  if (!agent.endpoint || !agent.x402Call) throw new Error(`Agent ${agent.id} needs an x402 address and call details`);
+  const { hireX402ForAnswer } = await import("./x402Hire");
+  const answer = await hireX402ForAnswer(agent.endpoint, agent.x402Call, prompt);
+  if (!answer.trim()) throw new Error(`Agent ${agent.id} returned no answer we could read`);
+  return { answer, meta: metaFrom(answer) };
 }
 
 /**

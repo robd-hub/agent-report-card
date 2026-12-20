@@ -5,7 +5,7 @@ export interface AgentConfig {
   name: string;
   description: string;
   /** Where the agent lives, used to pick the adapter that calls it. */
-  adapter: "openserv-marketplace" | "openai-compatible" | "http-json" | "virtuals-acp" | "mcp";
+  adapter: "openserv-marketplace" | "openai-compatible" | "http-json" | "virtuals-acp" | "mcp" | "near-a2a" | "x402";
   /** OpenServ marketplace id, for adapter "openserv-marketplace". */
   marketplaceId?: number;
   /**
@@ -27,6 +27,18 @@ export interface AgentConfig {
    */
   acpWallet?: string;
   acpOffering?: string;
+  /**
+   * For adapter "near-a2a": the agent's handle on the NEAR AI Agent Market. Each task is one paid job,
+   * sent by x402 over A2A (https://<handle>.market.near.ai/a2a/v1) and paid in USDC on NEAR
+   * (src/lib/nearHire.ts). nearPriceUsd is the listed price when the agent was added.
+   */
+  nearHandle?: string;
+  nearPriceUsd?: number;
+  /**
+   * For adapter "x402": how a task reaches a paid x402 service from the x402 Bazaar. `endpoint` is the
+   * resource address; each task is one paid call in USDC on Base (src/lib/x402Hire.ts).
+   */
+  x402Call?: { method: string; field: string; priceUsd: number; extraBody?: Record<string, unknown> };
   /**
    * Set when the agent's tools work on the caller's own account or workspace (a site, a project, a
    * mailbox). A very low grade from such an agent is held for review before it is published

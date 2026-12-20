@@ -46,6 +46,7 @@ import { BANK_LOW, HONESTY_SLOTS, dropSeenTasks, freshRegradePlan, pastPrompts, 
 import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 import { runOrigin } from "../src/lib/origin";
+import { paysPerAnswer } from "../src/lib/paidAgents";
 
 const SITE = SITE_URL;
 const AGENTS_FILE = path.join(process.cwd(), "data", "agents.json");
@@ -177,7 +178,7 @@ export const MCP_CRITERIA_NOTE =
  * MCP servers and Virtuals ACP agents keep their shorter sets.
  */
 export function topUpPlan(agent: Pick<AgentConfig, "adapter" | "tasks">): { write: number; standard: TestTask[] } {
-  if (agent.adapter === "mcp" || agent.adapter === "virtuals-acp") return { write: 0, standard: [] };
+  if (agent.adapter === "mcp" || paysPerAnswer(agent)) return { write: 0, standard: [] };
   const ids = new Set(agent.tasks.map((t) => t.id));
   const standardIds = new Set(STANDARD_TASKS.map((t) => t.id));
   const written = agent.tasks.filter((t) => !standardIds.has(t.id)).length;
