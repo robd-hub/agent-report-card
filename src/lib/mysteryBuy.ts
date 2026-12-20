@@ -359,3 +359,20 @@ export function refusalNote(status: number, body: unknown, headers: Record<strin
   const head = NOTE_HEADERS.filter((h) => headers[h]).map((h) => `${h}: ${headers[h].slice(0, 200)}`);
   return `HTTP ${status}, ${detail}${head.length ? ` (${head.join("; ")})` : ""}`;
 }
+
+/**
+ * How long (in blocks) a delegated NEAR payment is signed to stay valid, longest first. The market's guide says
+ * to use the row's `maxTimeoutSeconds`, but on 20 Dec 2026 it refused that as "timeout window exceeds max
+ * timeout", so the shopper starts a little under it and steps down. The window should stay as long as the market
+ * allows, in case the payment settles only when the task is done.
+ */
+export function paymentTtls(maxTimeoutSeconds?: number): number[] {
+  const max = Math.max(30, Math.floor(maxTimeoutSeconds ?? 600));
+  return [...new Set([0.9, 0.6, 0.3].map((f) => Math.max(20, Math.floor(max * f))))];
+}
+
+/** True when the market refused a NEAR payment because its window is longer than the row allows. */
+export function windowTooLong(body: unknown): boolean {
+  const error = body && typeof body === "object" ? (body as { error?: unknown }).error : undefined;
+  return typeof error === "string" && error.includes("timeout_window_exceeds_max_timeout");
+}

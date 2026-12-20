@@ -45,7 +45,9 @@ import {
   findAccepts,
   nearPayment,
   nextNonce,
+  paymentTtls,
   refusalNote,
+  windowTooLong,
   serialQueue,
   needsVirtualsDelivery,
   newPurchase,
@@ -196,22 +198,40 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
       }
       p.budgetUsd = pay.usd;
       let paidNonce = "";
-      const paid = await oneAtATime(async () => {
-        const draft = await account.createMetaTransaction({
-          receiverId: pay.row.asset,
-          actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
-          blockHeightTtl: pay.row.maxTimeoutSeconds ?? 600,
-          publicKey: await signer.getPublicKey(),
+      // The market refuses a delegate valid for longer than it allows ("timeout window exceeds max timeout",
+      // 20 Dec 2026), so a refused window is tried again shorter; an agent whose server is down (HTTP 502 with
+      // retry-after) is tried once more after the wait. A refused payment is never charged.
+      const send = (ttl: number) =>
+        oneAtATime(async () => {
+          const draft = await account.createMetaTransaction({
+            receiverId: pay.row.asset,
+            actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
+            blockHeightTtl: ttl,
+            publicKey: await signer.getPublicKey(),
+          });
+          const nonce = nextNonce(BigInt(draft.nonce) - 1n, lastNonce);
+          lastNonce = nonce;
+          paidNonce = `${nonce} (chain ${BigInt(draft.nonce) - 1n}, ttl ${ttl} blocks)`;
+          const { signedDelegate } = await signer.signDelegateAction(buildDelegateAction({ ...draft, nonce }));
+          const header = Buffer.from(
+            JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
+          ).toString("base64");
+          return a2a(handle, "SendMessage", message, header);
         });
-        const nonce = nextNonce(BigInt(draft.nonce) - 1n, lastNonce);
-        lastNonce = nonce;
-        paidNonce = `${nonce} (chain ${BigInt(draft.nonce) - 1n})`;
-        const { signedDelegate } = await signer.signDelegateAction(buildDelegateAction({ ...draft, nonce }));
-        const header = Buffer.from(
-          JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
-        ).toString("base64");
-        return a2a(handle, "SendMessage", message, header);
-      });
+      let paid!: Awaited<ReturnType<typeof a2a>>;
+      let downRetried = false;
+      for (const ttl of paymentTtls(pay.row.maxTimeoutSeconds)) {
+        paid = await send(ttl);
+        if (paid.status === 502 && !downRetried) {
+          downRetried = true;
+          const wait = Math.min(Number(paid.headers["retry-after"]) || 60, 120);
+          console.log(`${p.agent}: the agent's server answered 502, trying once more in ${wait} seconds.`);
+          await new Promise((r) => setTimeout(r, wait * 1000));
+          paid = await send(ttl);
+        }
+        if (!windowTooLong(paid.body)) break;
+        console.log(`${p.agent}: payment window of ${ttl} blocks refused as too long; trying a shorter one.`);
+      }
       const task = paid.body?.result?.task ?? paid.body?.result;
       if (!task?.id) {
         p.status = "refused";
