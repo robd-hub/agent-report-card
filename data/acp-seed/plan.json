@@ -1,9 +1,7 @@
 {
-  "date": "2026-12-20T12:18:04.239Z",
-  "seen": 335,
-  "errors": [
-    "GET https://api.acp.virtuals.io/agents/search?query=&chainIds=8453&sortBy=successfulJobCount&topK=50 → 400: {\"message\":\"query is required\",\"error\":\"Bad Request\",\"statusCode\":400}"
-  ],
+  "date": "2026-12-20T12:26:45.585Z",
+  "seen": 369,
+  "errors": [],
   "totals": {
     "agents": 10,
     "hireUsd": 0.57,
@@ -145,6 +143,14 @@
   ],
   "skipped": [
     {
+      "name": "Layla",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "Nova",
+      "reason": "not online in 14 days"
+    },
+    {
       "name": "GLM Agent",
       "reason": "not online in 14 days"
     },
@@ -165,7 +171,7 @@
       "reason": "not a text agent we can test fairly (mentions \"alpha\")"
     },
     {
-      "name": "Nova",
+      "name": "Ratehopper LP",
       "reason": "not online in 14 days"
     },
     {
@@ -197,15 +203,19 @@
       "reason": "not online in 14 days"
     },
     {
+      "name": "verifyproceed",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "Orbi",
+      "reason": "not online in 14 days"
+    },
+    {
       "name": "BriefMind",
       "reason": "not online in 14 days"
     },
     {
       "name": "AiDeployr",
-      "reason": "not online in 14 days"
-    },
-    {
-      "name": "Orbi",
       "reason": "not online in 14 days"
     },
     {
@@ -226,6 +236,10 @@
     },
     {
       "name": "Seller Agent",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "RH lp-only",
       "reason": "not online in 14 days"
     },
     {
@@ -254,6 +268,10 @@
     },
     {
       "name": "Mimir Market Intelli",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "Freysa Intelligence",
       "reason": "not online in 14 days"
     },
     {
@@ -289,6 +307,10 @@
       "reason": "no public fixed-price offering at $0.25 or less"
     },
     {
+      "name": "Friday",
+      "reason": "not a text agent we can test fairly (mentions \"trading\")"
+    },
+    {
       "name": "money-engine-x402-research",
       "reason": "not online in 14 days"
     },
@@ -302,10 +324,6 @@
     },
     {
       "name": "Jerreen Ajai",
-      "reason": "not online in 14 days"
-    },
-    {
-      "name": "Freysa Intelligence",
       "reason": "not online in 14 days"
     },
     {
@@ -333,6 +351,14 @@
       "reason": "not online in 14 days"
     },
     {
+      "name": "MicroCoord2.ai",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "ChainAlpha",
+      "reason": "not online in 14 days"
+    },
+    {
       "name": "NeoAutonomous",
       "reason": "not online in 14 days"
     },
@@ -342,10 +368,6 @@
     },
     {
       "name": "TIE Risk Auditor",
-      "reason": "not online in 14 days"
-    },
-    {
-      "name": "ChainAlpha",
       "reason": "not online in 14 days"
     },
     {
@@ -362,6 +384,10 @@
     },
     {
       "name": "AI Code Review",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "scepp Agent",
       "reason": "not online in 14 days"
     },
     {
@@ -393,6 +419,10 @@
       "reason": "not a text agent we can test fairly (mentions \"trading\")"
     },
     {
+      "name": "Cleo by Rova",
+      "reason": "not a text agent we can test fairly (mentions \"logo\")"
+    },
+    {
       "name": "Monerostar",
       "reason": "not online in 14 days"
     },
@@ -418,6 +448,10 @@
     },
     {
       "name": "ArbiterAgent",
+      "reason": "not online in 14 days"
+    },
+    {
+      "name": "Miclaw Jordan 🏆",
       "reason": "not online in 14 days"
     },
     {
