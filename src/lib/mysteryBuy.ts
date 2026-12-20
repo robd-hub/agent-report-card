@@ -316,3 +316,22 @@ export function buyMarkdown(round: number, bought: Purchase[], refused: BuyPlan[
   }
   return lines.join("\n");
 }
+
+/**
+ * The nonce for the next delegated NEAR payment: above the key's nonce on chain and above the last one
+ * this run signed. Gaps are allowed, so a payment the market refused does not block the next one.
+ */
+export function nextNonce(chainNonce: bigint, last?: bigint): bigint {
+  const fromChain = chainNonce + 1n;
+  return last !== undefined && last >= fromChain ? last + 1n : fromChain;
+}
+
+/** Runs the jobs given to it one after another, in the order they arrive. */
+export function serialQueue(): <T>(job: () => Promise<T>) => Promise<T> {
+  let tail: Promise<unknown> = Promise.resolve();
+  return <T>(job: () => Promise<T>) => {
+    const run = tail.then(job, job);
+    tail = run.catch(() => undefined);
+    return run;
+  };
+}

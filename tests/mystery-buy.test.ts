@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
+import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, nextNonce, serialQueue, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
 import type { PlannedJob } from "../src/lib/mysteryShop";
 
 function job(id: string, seller: string, price: number, market: "virtuals" | "near" = "virtuals", prompt = "Explain how a Merkle tree proves a transaction is in a block."): PlannedJob {
@@ -156,4 +156,23 @@ test("needsVirtualsDelivery picks finished Virtuals jobs with no delivery text",
   assert.equal(needsVirtualsDelivery({ ...base, status: "no-reply" }), false);
   assert.equal(needsVirtualsDelivery({ ...base, status: "completed", ref: "" }), false);
   assert.equal(needsVirtualsDelivery({ ...base, status: "completed", market: "near" as const, ref: "near-x" }), false);
+});
+
+test("nextNonce gives each NEAR payment in a run its own nonce", () => {
+  assert.equal(nextNonce(41n), 42n);
+  assert.equal(nextNonce(41n, 42n), 43n);
+  assert.equal(nextNonce(41n, 43n), 44n);
+  // The chain moved past the run's last nonce (a payment landed): follow the chain.
+  assert.equal(nextNonce(50n, 43n), 51n);
+});
+
+test("serialQueue runs jobs one after another, even after a failure", async () => {
+  const queue = serialQueue();
+  const order: string[] = [];
+  const job = (name: string, ms: number, fail = false) => () =>
+    new Promise<string>((resolve, reject) => setTimeout(() => (order.push(name), fail ? reject(new Error(name)) : resolve(name)), ms));
+  const results = await Promise.allSettled([queue(job("a", 30)), queue(job("b", 5, true)), queue(job("c", 1))]);
+  assert.deepEqual(order, ["a", "b", "c"]);
+  assert.equal(results[1].status, "rejected");
+  assert.equal(results[2].status, "fulfilled");
 });
