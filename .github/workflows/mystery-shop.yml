@@ -16,6 +16,13 @@ name: Mystery shopper
 
 on:
   workflow_dispatch:
+    inputs:
+      markets:
+        description: Markets to pick from (near, virtuals, x402; comma separated). Empty = the pilot's markets
+        default: ""
+      agents:
+        description: How many agents to pick (1 to 12). Empty = 5
+        default: ""
   pull_request:
     paths:
       - scripts/mystery-shop.ts
@@ -48,6 +55,8 @@ jobs:
         run: npx tsx scripts/mystery-shop.ts
         env:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          MYSTERY_SHOP_MARKETS: ${{ inputs.markets }}
+          MYSTERY_SHOP_AGENTS: ${{ inputs.agents }}
           SERV_TASK_GRAPH_ID: ${{ vars.SERV_TASK_GRAPH_ID }}
           # Our own Virtuals seller and test buyer, so they are never picked.
           ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}

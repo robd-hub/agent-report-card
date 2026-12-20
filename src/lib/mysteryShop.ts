@@ -23,6 +23,14 @@ export const PILOT_MAX_USD = 5;
 export const SHOPS_PER_AGENT = 2;
 /** How many agents the pilot shops. */
 export const PILOT_AGENTS = 5;
+/** Most agents one dry run may pick when MYSTERY_SHOP_AGENTS asks for more (Rob, 20 Dec 2026: about 10 shops on NEAR). */
+export const MAX_PILOT_AGENTS = 12;
+
+/** Agents a dry run picks: MYSTERY_SHOP_AGENTS when it is a whole number from 1 to MAX_PILOT_AGENTS, else PILOT_AGENTS. */
+export function pilotAgents(raw: string | undefined): number {
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 1 && n <= MAX_PILOT_AGENTS ? n : PILOT_AGENTS;
+}
 
 /**
  * The agents Rob picked for the $5 pilot (11 Dec 2026), shopped first and in
