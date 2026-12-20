@@ -18,7 +18,13 @@
  *
  *   npx tsx scripts/acp-seller.ts          # all three steps
  *   npx tsx scripts/acp-seller.ts submit   # step 3 only (after the site is republished)
- *   npx tsx scripts/acp-seller.ts check    # just count jobs needing steps 1-3 (used by acp-watch.yml)
+ *   npx tsx scripts/acp-seller.ts check    # answer grade lookups, then count grade jobs needing steps 1-3 (used by acp-watch.yml)
+ *
+ * Two offerings, each with its own switch (repository variables):
+ *   - the paid grade (any offering other than the lookup): only while ACP_SELL_GRADES is 1;
+ *   - "check an agent's Polly grade" (LOOKUP_OFFERING, src/lib/acpLookup.ts): only while
+ *     ACP_SELL_LOOKUPS is 1. A lookup is quick, so the watcher answers it itself.
+ * A job for an offering that is switched off gets one message and no budget, so the buyer never pays.
  *
  * Progress per job is kept in data/acp-jobs.json, so a job is never graded
  * twice. The buyer's request text is untrusted: it's only parsed for a link,
@@ -34,6 +40,7 @@ import path from "node:path";
 import { AssetToken } from "@virtuals-protocol/acp-node-v2";
 import type { AcpAgent, JobSession } from "@virtuals-protocol/acp-node-v2";
 import { closeAcp, connectAcp, findAcpWallet, MAX_TASK_USD, pickOffering } from "../src/lib/acp";
+import { hasTarget, jobKind, LOOKUP_PRICE_USD, parseLookup, runLookup, sellingOn } from "../src/lib/acpLookup";
 import { loadReport } from "../src/lib/data";
 import { GRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
 import { loadPayments } from "../src/lib/payment";
@@ -144,9 +151,75 @@ export function asIssueBody(req: GradeRequest): string {
   ].join("\n\n");
 }
 
-function requirementOf(session: JobSession): GradeRequest | null {
+function requirementText(session: JobSession): string | null {
   const msg = session.entries.find((e) => e.kind === "message" && e.contentType === "requirement");
-  return msg && msg.kind === "message" ? parseRequirement(msg.content) : null;
+  return msg && msg.kind === "message" ? msg.content : null;
+}
+
+function requirementOf(session: JobSession): GradeRequest | null {
+  const text = requirementText(session);
+  return text === null ? null : parseRequirement(text);
+}
+
+/** Which offering the job came from. The job's description is its offering's name; unknown counts as a grade order. */
+async function kindOf(session: JobSession): Promise<"lookup" | "grade"> {
+  const job = session.job ?? (await session.fetchJob().catch(() => null));
+  return jobKind(job?.description);
+}
+
+/** True once we've written in this job's room, so a declined job is told only once. */
+async function weSpoke(agent: AcpAgent, session: JobSession): Promise<boolean> {
+  const me = (await agent.getAddress()).toLowerCase();
+  return session.entries.some((e) => e.kind === "message" && e.from.toLowerCase() === me && e.contentType !== "requirement");
+}
+
+const OFF_NOTE = "Sorry, this offering is switched off for now. No budget was set, so nothing was charged.";
+
+/**
+ * Lookups: set the lookup price on a new request, then answer once it's funded.
+ * Kept in no file: the job's own status says what's left to do. Returns how many were answered.
+ */
+export async function handleLookups(agent: AcpAgent, kinds: Map<JobSession, "lookup" | "grade">): Promise<number> {
+  let answered = 0;
+  for (const s of providerJobs(agent)) {
+    if (kinds.get(s) !== "lookup") continue;
+    const ref = jobRef(s.chainId, s.jobId);
+    if (s.status === "open") {
+      if (await weSpoke(agent, s)) continue;
+      if (!sellingOn("lookup")) {
+        await s.sendMessage(OFF_NOTE, "text");
+        console.log(`Lookup ${ref}: lookups are off, told the buyer.`);
+        continue;
+      }
+      const q = parseLookup(requirementText(s) ?? "");
+      if (!hasTarget(q)) {
+        await s.sendMessage(
+          'Sorry, we need one agent to look up: a Virtuals agent wallet address, a web or MCP address, an Official MCP Registry name, or an ERC-8004 id as "<chain id>:<agent id>". No budget was set, so nothing was charged.',
+          "text",
+        );
+        console.log(`Lookup ${ref}: declined, nothing to look up.`);
+        continue;
+      }
+      await s.setBudget(AssetToken.usdc(LOOKUP_PRICE_USD, s.chainId));
+      console.log(`Lookup ${ref}: budget set to ${LOOKUP_PRICE_USD} USDC.`);
+    } else if (s.status === "funded") {
+      const q = parseLookup(requirementText(s) ?? "");
+      try {
+        await s.submit(await runLookup(q));
+        answered++;
+        console.log(`Lookup ${ref}: answered.`);
+      } catch (e) {
+        console.error(`Lookup ${ref}: not answered yet, will try again (${(e as Error).message}).`);
+      }
+    }
+  }
+  return answered;
+}
+
+async function kindsOf(agent: AcpAgent): Promise<Map<JobSession, "lookup" | "grade">> {
+  const kinds = new Map<JobSession, "lookup" | "grade">();
+  for (const s of providerJobs(agent)) if (["open", "funded"].includes(s.status)) kinds.set(s, await kindOf(s));
+  return kinds;
 }
 
 function fundedAmount(session: JobSession): number {
@@ -186,15 +259,16 @@ async function submitGraded(agent: AcpAgent): Promise<void> {
 }
 
 /** Steps 1 and 2. */
-async function handleNew(agent: AcpAgent): Promise<void> {
+async function handleNew(agent: AcpAgent, kinds: Map<JobSession, "lookup" | "grade">): Promise<void> {
   let gradedThisRun = false;
   for (const s of providerJobs(agent)) {
+    if (kinds.get(s) === "lookup") continue;
     const ref = jobRef(s.chainId, s.jobId);
     const rec = loadJobs().find((j) => j.ref === ref);
     const req = requirementOf(s);
 
     if (s.status === "open" && !rec) {
-      const reason = await whyNot(agent, req);
+      const reason = sellingOn("grade") ? await whyNot(agent, req) : "Sorry, paid grades on Virtuals are switched off for now.";
       if (reason) {
         await s.sendMessage(`${reason} No budget was set, so nothing was charged.`, "text");
         saveJob({ ref, chainId: s.chainId, jobId: s.jobId, state: "declined" });
@@ -246,8 +320,13 @@ async function handleNew(agent: AcpAgent): Promise<void> {
  * graded jobs whose report hasn't been submitted. Used by the watcher, which
  * only starts the (heavier) seller workflow when this is above zero.
  */
-export function countActionable(sessions: Pick<JobSession, "chainId" | "jobId" | "status">[], jobs: AcpJobRecord[]): number {
+export function countActionable(
+  sessions: Pick<JobSession, "chainId" | "jobId" | "status">[],
+  jobs: AcpJobRecord[],
+  isLookup: (s: Pick<JobSession, "chainId" | "jobId" | "status">) => boolean = () => false,
+): number {
   return sessions.filter((s) => {
+    if (isLookup(s)) return false;
     const rec = jobs.find((j) => j.ref === jobRef(s.chainId, s.jobId));
     if (s.status === "open") return !rec;
     if (s.status === "funded") return !rec || rec.state === "budget-set" || rec.state === "graded";
@@ -258,15 +337,20 @@ export function countActionable(sessions: Pick<JobSession, "chainId" | "jobId" |
 async function main() {
   const agent = await connectAcp();
   try {
+    const kinds = await kindsOf(agent);
     if (process.argv[2] === "check") {
-      const n = countActionable(providerJobs(agent), loadJobs());
+      await handleLookups(agent, kinds);
+      const n = countActionable(providerJobs(agent), loadJobs(), (s) => kinds.get(s as JobSession) === "lookup");
       console.log(`${n} job(s) need the seller.`);
       if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `actionable=${n}\n`);
       return;
     }
     console.log(`Connected. ${providerJobs(agent).length} active job(s) as provider.`);
     await submitGraded(agent);
-    if (process.argv[2] !== "submit") await handleNew(agent);
+    if (process.argv[2] !== "submit") {
+      await handleLookups(agent, kinds);
+      await handleNew(agent, kinds);
+    }
   } finally {
     await closeAcp();
   }

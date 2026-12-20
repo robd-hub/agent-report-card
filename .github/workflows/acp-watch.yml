@@ -5,6 +5,9 @@
 # grading and delivering. Before it ends, it starts the next watcher run, and
 # an hourly schedule restarts it if the chain ever breaks.
 #
+# Grade lookups ("check an agent's Polly grade", src/lib/acpLookup.ts) are
+# quick, so each check answers them itself while ACP_SELL_LOOKUPS is 1.
+#
 # Free on a public repository. Needs the same settings as acp-seller.yml.
 name: Watch for Virtuals orders
 
@@ -31,6 +34,9 @@ jobs:
       ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
       ACP_WALLET_ID: ${{ vars.ACP_WALLET_ID }}
       ACP_BUILDER_CODE: ${{ vars.ACP_BUILDER_CODE }}
+      # One switch per offering (set to 1 to sell): paid grades, and grade lookups.
+      ACP_SELL_GRADES: ${{ vars.ACP_SELL_GRADES }}
+      ACP_SELL_LOOKUPS: ${{ vars.ACP_SELL_LOOKUPS }}
       ACP_SIGNER_PRIVATE_KEY: ${{ secrets.ACP_SIGNER_PRIVATE_KEY }}
       GH_TOKEN: ${{ github.token }}
       RUN_MINUTES: "330"
