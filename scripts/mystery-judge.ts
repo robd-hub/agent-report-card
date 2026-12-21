@@ -38,7 +38,7 @@ async function main() {
     }
   }
 
-  const todo = log.purchases.filter(needsJudging);
+  const todo = log.purchases.filter((p) => needsJudging(p, now));
   if (todo.length && !process.env.SERV_API_KEY) {
     console.error(`${todo.length} deliveries wait to be judged, but SERV_API_KEY isn't set, so none are judged.`);
   } else {

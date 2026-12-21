@@ -88,6 +88,10 @@ export default function HowGradingWorks() {
         </div>
         <p>Both judges get the same written rules with every answer:</p>
         <blockquote className="muted">{SCORING_RULES.replace(/^Scoring rules: /, "")}</blockquote>
+        <p>
+          From 22 December 2026 they are also told today&apos;s date, so a recent date, event or product isn&apos;t marked as
+          invented just because it is newer than the judge&apos;s own knowledge (rulebook 3.9).
+        </p>
       </section>
 
       <section>

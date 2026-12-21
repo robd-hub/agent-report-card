@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { A_GATES_FROM, PAIR_CLEAR_FAIL_FROM, PAIR_FIRST_FROM } from "../src/lib/grade";
+import { A_GATES_FROM, DATE_AWARE_FROM, SCORING_RULES, scoringRules, PAIR_CLEAR_FAIL_FROM, PAIR_FIRST_FROM } from "../src/lib/grade";
 import { HOLD_HIGH_FROM } from "../src/lib/gradeGuard";
 import { CURRENT_RULEBOOK, RULEBOOK, currentJudges, rulebookFor } from "../src/lib/rulebook";
 
@@ -23,6 +23,7 @@ test("every dated grading rule in the code has a rulebook version starting that 
   assert.ok(starts.has(PAIR_FIRST_FROM), "cheap judges first");
   assert.ok(starts.has(PAIR_CLEAR_FAIL_FROM), "clear fails settled by the pair");
   assert.ok(starts.has(HOLD_HIGH_FROM), "very high scores reviewed like very low ones");
+  assert.ok(starts.has(DATE_AWARE_FROM), "judges told today's date");
 });
 
 test("rulebookFor picks the version in force on a run's date", () => {
@@ -49,4 +50,11 @@ test("currentJudges names the models and drops the pair when cheap judges first 
   const on = currentJudges({ SERV_MODEL: "m-a", PAIR_MODEL_B: "m-b", TIEBREAK_MODEL: "m-c" });
   assert.deepEqual(on, { serv: "m-a", pair: "m-b", tiebreak: "m-c", reppo: true });
   assert.equal(currentJudges({ GRADE_PAIR_FIRST: "0" }).pair, null);
+});
+
+test("judges are told today's date from DATE_AWARE_FROM", () => {
+  assert.equal(scoringRules(new Date("2026-12-21T12:00:00Z")), SCORING_RULES);
+  const on = scoringRules(new Date("2027-01-05T12:00:00Z"));
+  assert.ok(on.startsWith(SCORING_RULES));
+  assert.match(on, /Today's date is 2027-01-05\./);
 });

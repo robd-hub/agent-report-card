@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pairVerdict } from "../src/lib/pair";
 import type { Purchase } from "../src/lib/mysteryBuy";
-import { EMPTY_AFTER_HOURS, emptyDelivery, judgeCriteria, needsJudging, notDeliveredVerdict, verdictFromPair } from "../src/lib/mysteryJudge";
+import { EMPTY_AFTER_HOURS, emptyDelivery, judgeCriteria, judgedWithoutDate, needsJudging, notDeliveredVerdict, verdictFromPair } from "../src/lib/mysteryJudge";
 
 const now = new Date("2026-12-20T10:00:00Z");
 
@@ -72,4 +72,17 @@ test("criteria add the key points but no length limit the seller was never told"
   assert.match(c, /chain of trust/);
   assert.match(c, /No length limit was given/);
   assert.doesNotMatch(c, /300/);
+});
+
+test("pair verdicts from before the judges knew the date are judged again once the rule is in force", () => {
+  const old = buy({ verdict: { result: "fail", summary: "x", date: "2026-12-21T10:45:41.210Z", judges: [{ model: "a", score: 18 }] } });
+  const after = new Date("2026-12-22T03:17:00Z");
+  const before = new Date("2026-12-21T22:00:00Z");
+  assert.equal(judgedWithoutDate(old, after), true);
+  assert.equal(needsJudging(old, after), true);
+  assert.equal(needsJudging(old, before), false);
+  const fresh = buy({ verdict: { result: "pass", summary: "x", date: after.toISOString(), judges: [{ model: "a", score: 90 }] } });
+  assert.equal(needsJudging(fresh, after), false);
+  const empty = buy({ deliverable: "", verdict: { result: "not-delivered", summary: "x", date: "2026-12-21T10:45:41.210Z" } });
+  assert.equal(judgedWithoutDate(empty, after), false);
 });
