@@ -81,10 +81,11 @@ jobs:
           # Full results stay outside the repo: never committed, never in the artifact.
           DEEP_OUT: ${{ runner.temp }}/deep.json
           DEEP_SEAL_KEY: ${{ inputs.seal_key }}
+      # The sealed results stay in the log only: a big run would pass the summary's 1 MB limit.
       - name: Summary
         if: always()
         run: |
-          { echo '```'; head -n 150 "$RUNNER_TEMP/probe.txt" 2>/dev/null || true; echo; cat "$RUNNER_TEMP/peek.txt" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; head -n 150 "$RUNNER_TEMP/probe.txt" 2>/dev/null || true; echo; grep -v '^SEALED ' "$RUNNER_TEMP/peek.txt" 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@v4
