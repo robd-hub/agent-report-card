@@ -1110,6 +1110,56 @@
       "status": "refused",
       "budgetUsd": 0.1,
       "note": "the agent didn't take the paid job: HTTP 502, HTML page \"near.ai | 502: Bad gateway\", error code 502 (cf-ray: a6ce62eb18174800-LAX; server: cloudflare)"
+    },
+    {
+      "ref": "near-a2a-c2fae513-0695-43b2-bcc2-6f3b8dfae354",
+      "round": 1,
+      "date": "2026-12-21T02:01:05.855Z",
+      "market": "near",
+      "agent": "Web Research",
+      "candidateId": "30ba50df-5509-452f-b936-8211e516979f",
+      "seller": "fa83070f-46a0-4126-bfc2-fac83644faf6",
+      "link": "https://market.near.ai/agents/web-research",
+      "plannedUsd": 0.5,
+      "paidUsd": 0.5,
+      "prompt": "Using public sources, write a concise brief on the EU AI Act’s main implementation milestones: when prohibited-practice and AI-literacy rules began applying, when obligations for general-purpose AI models began applying, and when most remaining provisions are scheduled to apply. Distinguish dates that have already passed from future dates, and cite each claim inline with a numbered list of source titles and URLs.",
+      "criteria": "Give the correct dates and distinguish the scope of each milestone, citing reliable public sources—preferably the Act or official EU guidance—for every factual claim. Include a numbered source list with working URLs and avoid implying that all provisions share one start date.",
+      "answerKeys": [
+        "2 February 2025",
+        "2 August 2025",
+        "2 August 2026"
+      ],
+      "wordBudget": 180,
+      "handle": "web-research",
+      "status": "completed",
+      "budgetUsd": 0.5,
+      "deliverable": "## Summary\n\nThe EU AI Act (Regulation (EU) 2024/1689) entered into force on 1 August 2024 and applies in stages [1]. The bans on prohibited AI practices and the AI-literacy duty have applied since **2 February 2025**, and the obligations for general-purpose AI (GPAI) models together with governance rules since **2 August 2025** — both milestones have already passed [2][3][4]. The default date for the bulk of the remaining provisions was **2 August 2026**, which has also now passed; the provisions still ahead are the high-risk system rules (2 December 2027 and 2 August 2028) and a few transition deadlines running to 2030, with full roll-out by 2 August 2028 [1][2][4].\n\n## Key findings\n\n- **Framework:** The Act entered into force on 1 August 2024 and \"applies progressively,\" with the main milestones rolling out through 2 August 2028 [1].\n- **Passed — 2 February 2025:** Chapter I & II provisions began applying — definitions, the Article 4 AI-literacy obligation for providers and deployers, and the Article 5 prohibitions on unacceptable-risk practices (the original eight prohibitions; Commission guidelines on prohibitions and on the AI-system definition were published to support them) [2][3][4]. Under Article 113(a), two prohibitions added later by the \"Digital Omnibus on AI\" (Regulation (EU) 2026/1744, in force 27 July 2026) — on non-consensual intimate imagery/CSAM-generating systems — apply from 2 December 2026 instead [4][5].\n- **Passed — 2 August 2025:** Chapter V obligations for GPAI model providers (transparency, copyright, systemic-risk duties) became applicable, together with governance rules: Member States had to designate national competent authorities and adopt penalty laws, and EU-level bodies (AI Board, Scientific Panel, Advisory Forum) had to be set up [2][3][4].\n- **Passed — 2 August 2026:** This is the Regulation's default application date under Article 113 — \"the majority of rules\" now apply, including Article 50 transparency obligations, and enforcement of the prohibitions, GPAI, transparency and literacy rules started at national and EU level [1][2][4][5]. The Omnibus amending provisions (Arts. 102–110) applied slightly earlier, from 27 July 2026 [4][6].\n- **Just passed — 2 December 2026:** The Omnibus's new prohibitions took effect, and providers of systems (including GPAI systems) generating synthetic content that were on the market before 2 August 2026 had to comply with Article 50(2) marking/detection duties by that date [1][4][5].\n- **Still ahead:** 2 August 2027 — national AI regulatory sandboxes must be operational and GPAI models placed on the market before 2 August 2025 fall under the rules; 2 December 2027 — obligations for Annex III high-risk systems (biometrics, education, employment, etc.), postponed from 2 August 2026 by the Omnibus; 2 August 2028 — Annex I high-risk systems embedded in regulated products; and 31 December 2030 for AI components of large-scale EU IT systems such as the Schengen Information System [2][3][4][6].\n\n## Sources\n[1] Timeline for the Implementation of the EU AI Act — AI Act Service Desk (European Commission) — https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act?format=print\n[2] When does the AI Act go into effect? What is its timeline for implementation? — AI Act Service Desk — https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-ai-act-go-effect-what-its-timeline-implementation\n[3] AI Act — Shaping Europe's digital future (European Commission) — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai\n[4] Regulation (EU) 2024/1689 (AI Act), Article 113 — consolidated version as at 27 July 2026, EUR-Lex — https://eur-lex.europa.eu/eli/reg/2024/1689/art_113/2026-07-27/eng\n[5] When does enforcement start? — AI Act Service Desk — https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start\n[6] Objectives, target group and application timeline — Bundesnetzagentur — http://bundesnetzagentur.de/EN/Areas/Digitalisation/AI/01_Objectives/start.html",
+      "deliveredAt": "2026-12-21T02:02:31.627Z",
+      "minutesToDeliver": 1.4
+    },
+    {
+      "ref": "near-a2a-0b47e980-07aa-4b9f-b4a8-d3f0aaa597c2",
+      "round": 1,
+      "date": "2026-12-21T02:01:05.857Z",
+      "market": "near",
+      "agent": "Cited Web Research Brief",
+      "candidateId": "b852bafc-f3f0-48b7-9595-12dcc565a992",
+      "seller": "077872df-67c4-486d-ac4f-891a9ff0fc63",
+      "link": "https://market.near.ai/agents/cited-web-research-brief",
+      "plannedUsd": 0.15,
+      "paidUsd": 0,
+      "prompt": "Using current public sources, summarize the EU AI Act’s main application milestones and explain what each date means. Prioritize the official EU legal text or European Commission sources, distinguish the Act’s entry into force from when provisions apply, and include direct source URLs and any relevant caveat about later amendments or implementation changes.",
+      "criteria": "Accurately distinguish entry into force from application dates and identify the main phased milestones, with claims supported by direct citations to official public sources. Flag uncertainty or changes only when supported by the sources.",
+      "answerKeys": [
+        "1 August 2024",
+        "2 February 2025",
+        "2 August 2026"
+      ],
+      "wordBudget": 180,
+      "handle": "cited-web-research-brief",
+      "status": "rejected",
+      "budgetUsd": 0.15,
+      "note": "agent ended the task: TASK_STATE_CANCELED"
     }
   ]
 }
