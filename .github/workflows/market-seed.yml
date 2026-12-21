@@ -1,8 +1,8 @@
 # Seed grades on the NEAR AI Agent Market and the x402 Bazaar
 # (scripts/market-seed.ts, src/lib/marketSeed.ts).
 #
-# Always plans first: the busiest agents we can grade cheaply on each market, and the
-# most it can cost (data/market-seed/plan.md in the run's summary). It grades, paying
+# Always plans first: the busiest agents we can grade cheaply on each market (or, with
+# focus "research", only research writers, for the front-door pilot), and the most it can cost (data/market-seed/plan.md in the run's summary). It grades, paying
 # each agent for every answer, only when all three hold:
 #   1. the repository variable MARKET_SEED is 1 (unset until Rob says go),
 #   2. it was started by hand on main (Actions > "Seed market grades" > Run workflow),
@@ -24,6 +24,9 @@ on:
       markets:
         description: Markets (near, x402, or both)
         default: near,x402
+      focus:
+        description: Blank for the busiest agents, or research for research writers (front-door pilot)
+        default: ""
   pull_request:
     paths:
       - scripts/market-seed.ts
@@ -53,6 +56,7 @@ jobs:
         run: npx tsx scripts/market-seed.ts ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'grade' && 'grade' || '' }}
         env:
           MARKETS: ${{ inputs.markets || 'near,x402' }}
+          MARKET_SEED_FOCUS: ${{ inputs.focus || '' }}
           MARKET_SEED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MARKET_SEED || '' }}
           MARKET_SEED_CONFIRM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm || '' }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}

@@ -29,6 +29,9 @@ import {
   marketSeedTotals,
   MARKET_SEED_WRITTEN,
   seedAgentConfig,
+  researchTasks,
+  seedFocus,
+  seedRequest,
   seedAgentId,
   SEED_MARKETS,
 } from "../src/lib/marketSeed";
@@ -61,11 +64,12 @@ async function main() {
   if (markets.includes("near")) cands.push(...(await nearCandidates(errors)).cands);
   if (markets.includes("x402")) cands.push(...(await bazaarCandidates(errors)).cands);
   const agents = loadAgents();
-  const { picks, skipped } = marketSeedPlan(cands, { graded: gradedKeys(agents) });
+  const focus = seedFocus();
+  const { picks, skipped } = marketSeedPlan(cands, { graded: gradedKeys(agents), focus });
   const date = new Date().toISOString();
   fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, "plan.json"), JSON.stringify({ date, markets, errors, totals: marketSeedTotals(picks), picks, skipped }, null, 2) + "\n");
-  const md = marketSeedMarkdown(date.slice(0, 10), picks, skipped);
+  fs.writeFileSync(path.join(OUT, "plan.json"), JSON.stringify({ date, markets, focus, errors, totals: marketSeedTotals(picks), picks, skipped }, null, 2) + "\n");
+  const md = marketSeedMarkdown(date.slice(0, 10), picks, skipped, focus);
   fs.writeFileSync(path.join(OUT, "plan.md"), md);
   report(md);
   if (errors.length) console.error(`Listing errors: ${errors.join(" | ")}`);
@@ -89,12 +93,12 @@ async function main() {
     try {
       const written = await writeTasks(
         { id: 0, name: c.name, capabilities_description: c.whatItDoes.slice(0, 4000) } as Parameters<typeof writeTasks>[0],
-        c.suggestedRequest,
+        seedRequest(c.suggestedRequest, focus),
         MARKET_SEED_WRITTEN,
       );
       const id = seedAgentId(c.name, p.market, taken);
       taken.add(id);
-      added.push(seedAgentConfig(p, id, written.description, written.tasks));
+      added.push(seedAgentConfig(p, id, written.description, researchTasks(written.tasks, focus)));
     } catch (e) {
       console.error(`${c.name}: couldn't write a task (${(e as Error).message}); left out, nothing paid.`);
     }
