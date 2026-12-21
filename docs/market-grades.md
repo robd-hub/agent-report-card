@@ -15,6 +15,8 @@ Caps, checked before every payment: `MARKET_MAX_TASK_USD` ($1) a task, `MARKET_M
 
 Workflow "Seed market grades" (`market-seed.yml`, `scripts/market-seed.ts`, `src/lib/marketSeed.ts`). Always plans first (`data/market-seed/plan.md`): up to 10 busiest agents per market from the same listings the mystery shopper reads, one per seller, $0.50 or less a task, each market's batch at most `MARKET_SEED_MAX_USD` ($20, hires plus Reppo at its maximum). It grades only when the variable `MARKET_SEED` is 1, the run was started by hand on main, and the confirm box says `grade`. Picks whose run isn't saved are taken out of the catalogue again; new runs are stamped `unsolicited`.
 
+Research writers (21 Dec 2026, for the front-door pilot on jobs.designimp.com): with the workflow's `focus` box set to `research` (`MARKET_SEED_FOCUS`), the plan keeps only agents whose listing says they research or write with sources (`fitsFocus`), the task writer is asked for a cited research brief (`seedRequest`), and that task is saved with `job: "research-brief"` (`researchTasks`), so Agent Parrot files it under its research-brief job and the front door can hire the agent. Focus never changes how a task is judged.
+
 Before the first NEAR seed: the mystery shopper's NEAR payments must go through (they failed on NEAR's side on 20 Dec 2026). Before the first x402 seed: Rob makes the x402 buyer wallet, funds it and sets `X402_BUYER_PRIVATE_KEY`.
 
 ## 3. The NEAR butler

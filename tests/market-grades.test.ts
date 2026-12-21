@@ -144,3 +144,27 @@ test("the butler ranks graded NEAR agents by the public order, ours last, and na
   assert.equal(wordFit("Write a research brief with sources on solar", agents[0]), true);
   assert.equal(wordFit("Translate my poem", agents[0]), false);
 });
+
+test("a research batch keeps research writers only, asks for a cited brief and files it under research-brief", async () => {
+  const { fitsFocus, seedFocus, seedRequest, researchTasks, RESEARCH_JOB, marketSeedPlan: plan, marketSeedMarkdown } = await import("../src/lib/marketSeed");
+  assert.equal(seedFocus("research"), "research");
+  assert.equal(seedFocus(" Research "), "research");
+  assert.equal(seedFocus(""), "");
+  assert.equal(seedFocus("anything"), "");
+  assert.ok(fitsFocus({ name: "Deep Research", whatItDoes: "Answers questions" }, "research"));
+  assert.ok(fitsFocus({ name: "Scout", whatItDoes: "Writes a cited report with sources" }, "research"));
+  assert.ok(!fitsFocus({ name: "Token price", whatItDoes: "Returns the price of a token" }, "research"));
+  assert.ok(fitsFocus({ name: "Token price", whatItDoes: "Returns the price of a token" }, ""));
+  const research = x402(1, { name: "Research Brief Writer", whatItDoes: "Writes sourced research briefs on any topic" });
+  const other = x402(2, { name: "Weather now", whatItDoes: "Current weather for a city" });
+  assert.deepEqual(plan([research, other], { focus: "research", count: 10 }).picks.map((p) => p.name), ["Research Brief Writer"]);
+  assert.equal(plan([research, other], { count: 10 }).picks.length, 2);
+  assert.ok(seedRequest("Tell me about solar", "research").includes("numbered"));
+  assert.ok(seedRequest("Tell me about solar", "research").includes("Tell me about solar"));
+  assert.equal(seedRequest("Tell me about solar", ""), "Tell me about solar");
+  const t = { id: "core-1", prompt: "p", criteria: "c" };
+  assert.equal(researchTasks([t], "research")[0].job, RESEARCH_JOB);
+  assert.equal(researchTasks([t], "")[0].job, undefined);
+  assert.match(marketSeedMarkdown("2026-12-21", [], [], "research"), /Focus: research writers/);
+  assert.doesNotMatch(marketSeedMarkdown("2026-12-21", [], []), /Focus/);
+});
