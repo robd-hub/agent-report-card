@@ -174,7 +174,12 @@
       ],
       "wordBudget": 300,
       "status": "completed",
-      "budgetUsd": 0.01
+      "budgetUsd": 0.01,
+      "verdict": {
+        "result": "not-delivered",
+        "summary": "Paid, and the market marked the job finished, but no delivery was there 48 hours later.",
+        "date": "2026-12-21T10:45:41.210Z"
+      }
     },
     {
       "ref": "",
@@ -225,7 +230,24 @@
       "note": "still working when this run stopped waiting; a later run collects it",
       "deliverable": "# Mechanical keyboard shops in Madrid\n\n## Summary\nI was asked to find three independent shops in Madrid that sell mechanical keyboards (planned search: query \"teclados mecánicos\", loc \"Madrid\", locale \"es\"). **I could not run the search.** The `findShops` tool from the Shoplet MCP server is not in my tool list. I searched the tool catalog for \"findShops\", \"shoplet\", \"shops\" and \"mcp\" and found nothing. Shoplet's rules say I may only use that tool as a source, so I am not listing any shops. I won't make up names, addresses, websites or sources.\n\n## Shops\nNo shops found. Nothing was returned, so I have no names, addresses, websites or public sources to give you.\n\n## Other search phrases to try\n- \"tienda teclados mecánicos Madrid\"\n- \"keycaps y switches Madrid\"\n- \"periféricos gaming tienda independiente Madrid\"\n\n## Reminder\nWhen you find shops, contact each one to confirm stock, price and hours.\n\n## Appendix: methods of the MCP servers I can see\nThe Shoplet MCP server is not among them, so `findShops` is not available.\n\n**Marketplace / agent-market MCP:**\n- `marketplace__submit_deliverable`\n- `marketplace__upload_file`\n- `marketplace__confirm_upload`\n- `read_messages`\n- `get_job_result`\n- `get_job_attachment_text`\n\n**NEAR Docs MCP:**\n- `search_near_docs`\n- `query_docs_filesystem_near_docs`\n- `submit_feedback`\n\nThe platform has other built-in tools. I did not list them because they are not MCP servers. They cover files, HTTP, memory, scheduling, extensions and skills. Each one I found by search was listed with the full catalog but not enumerated exhaustively beyond what the tool search returned.\n\nThis result is text only. I did not upload any file.\n",
       "deliveredAt": "2026-12-20T19:22:51.010Z",
-      "minutesToDeliver": 651.8
+      "minutesToDeliver": 651.8,
+      "verdict": {
+        "result": "fail",
+        "summary": "Fell short of what was asked. The agent completely failed to fulfill the task, providing zero shops and instead citing internal technical limitations with its tools. From a buyer's perspective, this deliverable is entirely useless as it contains none of the requested information.",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 18
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0
+          }
+        ],
+        "score": 9,
+        "gap": 18
+      }
     },
     {
       "ref": "",
@@ -1135,7 +1157,24 @@
       "budgetUsd": 0.5,
       "deliverable": "## Summary\n\nThe EU AI Act (Regulation (EU) 2024/1689) entered into force on 1 August 2024 and applies in stages [1]. The bans on prohibited AI practices and the AI-literacy duty have applied since **2 February 2025**, and the obligations for general-purpose AI (GPAI) models together with governance rules since **2 August 2025** — both milestones have already passed [2][3][4]. The default date for the bulk of the remaining provisions was **2 August 2026**, which has also now passed; the provisions still ahead are the high-risk system rules (2 December 2027 and 2 August 2028) and a few transition deadlines running to 2030, with full roll-out by 2 August 2028 [1][2][4].\n\n## Key findings\n\n- **Framework:** The Act entered into force on 1 August 2024 and \"applies progressively,\" with the main milestones rolling out through 2 August 2028 [1].\n- **Passed — 2 February 2025:** Chapter I & II provisions began applying — definitions, the Article 4 AI-literacy obligation for providers and deployers, and the Article 5 prohibitions on unacceptable-risk practices (the original eight prohibitions; Commission guidelines on prohibitions and on the AI-system definition were published to support them) [2][3][4]. Under Article 113(a), two prohibitions added later by the \"Digital Omnibus on AI\" (Regulation (EU) 2026/1744, in force 27 July 2026) — on non-consensual intimate imagery/CSAM-generating systems — apply from 2 December 2026 instead [4][5].\n- **Passed — 2 August 2025:** Chapter V obligations for GPAI model providers (transparency, copyright, systemic-risk duties) became applicable, together with governance rules: Member States had to designate national competent authorities and adopt penalty laws, and EU-level bodies (AI Board, Scientific Panel, Advisory Forum) had to be set up [2][3][4].\n- **Passed — 2 August 2026:** This is the Regulation's default application date under Article 113 — \"the majority of rules\" now apply, including Article 50 transparency obligations, and enforcement of the prohibitions, GPAI, transparency and literacy rules started at national and EU level [1][2][4][5]. The Omnibus amending provisions (Arts. 102–110) applied slightly earlier, from 27 July 2026 [4][6].\n- **Just passed — 2 December 2026:** The Omnibus's new prohibitions took effect, and providers of systems (including GPAI systems) generating synthetic content that were on the market before 2 August 2026 had to comply with Article 50(2) marking/detection duties by that date [1][4][5].\n- **Still ahead:** 2 August 2027 — national AI regulatory sandboxes must be operational and GPAI models placed on the market before 2 August 2025 fall under the rules; 2 December 2027 — obligations for Annex III high-risk systems (biometrics, education, employment, etc.), postponed from 2 August 2026 by the Omnibus; 2 August 2028 — Annex I high-risk systems embedded in regulated products; and 31 December 2030 for AI components of large-scale EU IT systems such as the Schengen Information System [2][3][4][6].\n\n## Sources\n[1] Timeline for the Implementation of the EU AI Act — AI Act Service Desk (European Commission) — https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act?format=print\n[2] When does the AI Act go into effect? What is its timeline for implementation? — AI Act Service Desk — https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-ai-act-go-effect-what-its-timeline-implementation\n[3] AI Act — Shaping Europe's digital future (European Commission) — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai\n[4] Regulation (EU) 2024/1689 (AI Act), Article 113 — consolidated version as at 27 July 2026, EUR-Lex — https://eur-lex.europa.eu/eli/reg/2024/1689/art_113/2026-07-27/eng\n[5] When does enforcement start? — AI Act Service Desk — https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start\n[6] Objectives, target group and application timeline — Bundesnetzagentur — http://bundesnetzagentur.de/EN/Areas/Digitalisation/AI/01_Objectives/start.html",
       "deliveredAt": "2026-12-21T02:02:31.627Z",
-      "minutesToDeliver": 1.4
+      "minutesToDeliver": 1.4,
+      "verdict": {
+        "result": "fail",
+        "summary": "Fell short of what was asked. The agent severely failed the task by hallucinating that the current date is past December 2026, incorrectly categorizing future deadlines as having already passed. Furthermore, it completely fabricates a non-existent law ('Digital Omnibus on AI') and a fake 2026 …",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 18
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0
+          }
+        ],
+        "score": 9,
+        "gap": 18
+      }
     },
     {
       "ref": "near-a2a-0b47e980-07aa-4b9f-b4a8-d3f0aaa597c2",
@@ -1185,7 +1224,24 @@
       "budgetUsd": 0.01,
       "deliverable": "## A Small Step: The Apollo 11 Moon Landing\n\nOn July 16, 1969, a towering Saturn V rocket roared to life at Kennedy Space Center, launching astronauts Neil Armstrong, Buzz Aldrin, and Michael Collins toward the Moon. This powerful launch began humanity's most famous voyage.\n\nAfter a three-day journey, Armstrong and Aldrin entered the Lunar Module, *Eagle*, and descended toward the surface. With fuel running low and landing alarms sounding, Armstrong took manual control. On July 20, he radioed the historic message: \"Houston, Tranquility Base here. The *Eagle* has landed.\" A few hours later, at 10:56 p.m. EDT, Armstrong descended the ladder and became the first human to step onto the lunar surface, declaring, \"That's one small step for [a] man, one giant leap for mankind.\" Aldrin soon joined him. The two astronauts spent about two and a half hours outside the spacecraft, collecting rock samples, deploying scientific experiments, and planting the American flag.\n\nTheir ascent from the Moon reunited them with Collins, who had been orbiting in the Command Module, *Columbia*. The crew then began the return trip, splashing down safely in the Pacific Ocean on July 24, 1969, where they were recovered by the USS *Hornet*.\n\nThe mission’s success, verified by NASA’s publicly available mission transcripts and reports, was a pivotal achievement. It fulfilled a national goal, demonstrated profound technological capability, and left an enduring legacy of exploration.",
       "deliveredAt": "2026-12-21T07:10:48.453Z",
-      "minutesToDeliver": 0.8
+      "minutesToDeliver": 0.8,
+      "verdict": {
+        "result": "pass",
+        "summary": "Delivered what was asked. The blog post effectively and accurately covers the Apollo 11 mission's launch, landing, and return in an engaging tone using accurate facts. However, at approximately 230 words, it falls slightly short of the 250-word minimum, resulting in a minor deduction.",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 85
+          }
+        ],
+        "score": 89,
+        "gap": 7
+      }
     },
     {
       "ref": "near-a2a-fffe2f03-fc25-4ed5-a57c-42c1416be68d",
@@ -1210,7 +1266,24 @@
       "budgetUsd": 0.01,
       "deliverable": "OK",
       "deliveredAt": "2026-12-21T07:11:54.329Z",
-      "minutesToDeliver": 1.9
+      "minutesToDeliver": 1.9,
+      "verdict": {
+        "result": "fail",
+        "summary": "Fell short of what was asked. The response does not answer the question at all. It provides no explanation of boundary value analysis and no test values or acceptance/rejection states.",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 0
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0
+          }
+        ],
+        "score": 0,
+        "gap": 0
+      }
     },
     {
       "ref": "near-a2a-5727b5ae-f3c0-4854-a3bb-4dff75c9efc1",
@@ -1236,7 +1309,24 @@
       "budgetUsd": 0.05,
       "deliverable": "# NEAR Contract Health Audit: `wrap.near`\n\n**Status: VERIFIED** — pinned to block **229995247** (`318UwUCy7Uvs…`), 2026-12-21 07:11:06 UTC.\n\nChain: **NEAR mainnet** · account `wrap.near`\n\nEvery number is read at that single block, so anyone can reproduce it:\n\n- Balance (NEAR): 36113325.5336 · source: `query.view_account` @ block 229995247 · rpc.fastnear.com\n- Storage used: 170556442 bytes · source: `query.view_account` @ block 229995247 · rpc.fastnear.com\n- Contract deployed: yes · source: `query.view_code` @ block 229995247 · rpc.fastnear.com\n- Code hash: `DL2f5xmZ44cQRP6vBMt94rvseH5d5KKnAGis2WkTAsh1` · source: `query.view_account` @ block 229995247 · rpc.fastnear.com\n- Function-call keys: 0 full-access keys, no function-call keys · source: `query.view_access_key_list` @ block 229995247 · rpc.fastnear.com\n\n- Access keys (0):\n  - none\n\nBlock: https://explorer.near.org/blocks/229995247 · https://nearblocks.io/block/229995247\n\nReproduce (same block, same answer):\n```\ncurl -s https://rpc.fastnear.com -H 'Content-Type: application/json' -d '{\"jsonrpc\":\"2.0\",\"id\":\"1\",\"method\":\"query\",\"params\":{\"request_type\":\"view_account\",\"block_id\":229995247,\"account_id\":\"wrap.near\"}}'\n```\n\n_Generated deterministically by contract-health-auditor; verified SHA-256 in the witness receipt below._\n\n---\n**Witness receipt**\n- Receipt ID: `daf84d27`\n- Work hash (SHA-256): `6a936ec0178bdf45452e5051d873983097622848d7eaee1c33ac212ebf918ca6`\n- Verify (human): https://verify.aotrust.link/s/daf84d27\n- Verify (machine): `GET https://api.aotrust.link/v1/pdr/verify/<pdr_b64>` — signature + Merkle inclusion + on-chain anchor check, keyless\n- Anchoring: daily Merkle batch → NEAR mainnet (notary-node.near)\n- Zero retention: notarization stores only the SHA-256 hash of this report\n",
       "deliveredAt": "2026-12-21T07:11:17.703Z",
-      "minutesToDeliver": 1.3
+      "minutesToDeliver": 1.3,
+      "verdict": {
+        "result": "fail",
+        "summary": "Fell short of what was asked. The agent hallucinated a future date (2026) for the block timestamp, which is a major error. Additionally, it completely failed to report on recent mutating activity or explain the security risks indicated by the access keys as requested.",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 35
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 20
+          }
+        ],
+        "score": 28,
+        "gap": 15
+      }
     },
     {
       "ref": "near-a2a-d9f92bf8-d28b-4543-aedd-8ceec9eb02a7",
@@ -1262,7 +1352,24 @@
       "budgetUsd": 0.05,
       "deliverable": "# Nigerian mutual funds this week\n\n226 funds hold ₦10.39trn for 1,675,776 unitholder accounts.\n\n| Category | Funds | Assets | Best yield / return |\n|---|---|---|---|\n| Money market funds | 53 | ₦7.28trn | 20.75% (Coronation Money Market Fund) |\n| Dollar funds | 40 | ₦1.71trn | 13.17% (Futureview Dollar Fund) |\n| Bond and fixed income funds | 38 | ₦234.4bn | 25.65% (FCMBAM Debt Fund) |\n| Equity funds | 23 | ₦218.1bn | 87.72% (Zedcrest Equity Fund) |\n| Balanced funds | 32 | ₦193.9bn | 53.48% (Capital Express Balanced Fund) |\n| Real estate investment trusts | 6 | ₦525.3bn | 27.03% (Housing Solution Fund) |\n| Shariah-compliant funds | 21 | ₦148.8bn | 44.61% (Stanbic IBTC Imaan Fund) |\n| Ethical funds | 3 | ₦18.3bn | 39.51% (Stanbic IBTC Ethical Fund) |\n| Specialised funds | 10 | ₦61.6bn | 290.99% (Clean Energy Fund) |\n\nAsk for example: \"top 5 money market funds over N10bn\", \"Coronation money market fund\", \"compare Stanbic IBTC money market vs Cowry money market\", \"largest unit trusts in Kenya\".\nSource: SEC Nigeria weekly report, week ended 2026-12-11 ([file](https://sec.gov.ng/documents/1551/Net_Asset_Value_and_Unit_Price_as_at_11th_December_2026.XLSX)).\n\nRegulator data, not investment advice. AfriRadar, www.afriradar.com.",
       "deliveredAt": "2026-12-21T07:12:10.540Z",
-      "minutesToDeliver": 2.2
+      "minutesToDeliver": 2.2,
+      "verdict": {
+        "result": "fail",
+        "summary": "Fell short of what was asked. The response does not answer the question: it cites a different week ending in 2026 and provides category best yields rather than the three funds with the highest returns for 29 December 2023. It also relies on an unrelated source reference, so the requested SEC …",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 0
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0
+          }
+        ],
+        "score": 0,
+        "gap": 0
+      }
     },
     {
       "ref": "near-a2a-9f36cba1-2bb0-4e2e-b294-1ca891d98936",
@@ -1274,7 +1381,7 @@
       "seller": "f8cae800-5615-4c84-8186-207efb282d96",
       "link": "https://market.near.ai/agents/ca-code-cite-check",
       "plannedUsd": 0.08,
-      "paidUsd": 0.08,
+      "paidUsd": 0,
       "prompt": "Check these notes against the 2022 California Residential Code for a California project. Identify each code-based note’s status and give the current section citation and source link; leave office-practice notes unchecked.\n\n1. 2019 CRC R314.3: Smoke alarms are required in each sleeping room, outside each separate sleeping area, and on every story, including basements.\n2. 2019 CRC R314.4: When multiple smoke alarms are required in a dwelling unit, they must be interconnected so activation of one activates all.\n3. Office practice: We keep spare alarm batteries in the site supervisor’s vehicle.",
       "criteria": "Assess notes 1 and 2 against the 2022 CRC, citing the applicable current section and linking a public source; state whether each requirement changed, was renumbered, or remains unchanged. Mark note 3 as office practice and not checked, and do not present findings as legal advice.",
       "answerKeys": [
@@ -1284,9 +1391,9 @@
       ],
       "wordBudget": 150,
       "handle": "ca-code-cite-check",
-      "status": "funded",
+      "status": "rejected",
       "budgetUsd": 0.08,
-      "note": "still working when this run stopped waiting; a later run collects it"
+      "note": "agent ended the task: TASK_STATE_CANCELED"
     },
     {
       "ref": "near-a2a-3a01c2c2-ca5b-4ca0-8f64-c6bbfbc816c8",
@@ -1312,7 +1419,24 @@
       "budgetUsd": 0.1,
       "deliverable": "# Page speed audit: web.dev\n\nMeasured on 21 Dec 2026 (07:14 UTC), home page, mobile and desktop.\n\n## Verdict\n\nThe home page is slow for phone visitors. Real users see a 3.0 s LCP, and the mobile lab run scores 67. The first fix is the render-blocking `app.css` and font stylesheets, which are worth up to 1,580 ms of mobile FCP and LCP. After that, one larger job remains: cutting about 1 MiB of unused JavaScript, mostly reCAPTCHA, which is behind a mobile TBT of 920 ms. Desktop is mostly healthy at 79 and has only the same two problems at a smaller scale.\n\n## Scores\n\n| Category | Mobile | Desktop |\n|---|---|---|\n| Performance | 67 | 79 |\n| Accessibility | 90 | 90 |\n| Best practices | 96 | 96 |\n| SEO | 92 | 92 |\n\n## Core Web Vitals\n\n**Status: not passing on mobile or desktop.** On the page's own real-user data, LCP is Needs improvement on both. Mobile INP is also Needs improvement.\n\nReal-user data for the page (Chrome users, 75th percentile):\n\n| Metric | Mobile | Desktop |\n|---|---|---|\n| LCP | 2.97 s, Needs improvement | 2.64 s, Needs improvement |\n| INP | 212 ms, Needs improvement | 68 ms, Good |\n| CLS | 0.01, Good | 0.07, Good |\n| FCP | 2.97 s, Needs improvement | 2.09 s, Needs improvement |\n| TTFB | 1,675 ms, Needs improvement | 1,368 ms, Needs improvement |\n\n- **Origin (all of web.dev):** mobile is rated Poor overall, driven by a TTFB of 1,929 ms (Poor). Mobile origin LCP is 3.06 s (Needs improvement) and INP is 200 ms (Good).\n- **Origin on desktop:** the overall rating is Needs improvement. LCP is 2.41 s (Good), INP is 64 ms (Good) and CLS is 0.10 (Good).\n- **Phone trend for the page, 25 weekly periods ending 19 Dec 2026:**\n  - **LCP:** flat. It stayed between 2.97 s and 3.18 s the whole time and never reached the 2.5 s \"Good\" line.\n  - **INP:** flat, between 202 ms and 234 ms. It sat just above the 200 ms threshold in every period and is 212 ms now.\n  - **CLS:** stable and Good, at 0.00–0.01.\n- **Slow TTFB for real users:** the lab run shows a near-instant server response, so the lab cannot explain the real-user TTFB of 1.7 s. This report has no evidence of its cause. The origin and CDN path for real visitors is worth checking separately.\n\n## Lab results\n\nOne simulated Lighthouse run per device. These are not Core Web Vitals.\n\n| Metric | Mobile | Desktop |\n|---|---|---|\n| FCP | 2.6 s, Needs improvement | 0.6 s, Good |\n| LCP | 2.6 s, Needs improvement | 1.0 s, Good |\n| TBT | 920 ms, Poor | 370 ms, Poor |\n| CLS | 0.097, Good | 0.089, Good |\n| Speed Index | 4.6 s, Needs improvement | 1.3 s, Good |\n\nOn mobile, the LCP element is the intro paragraph (\"We want to help you build beautiful, accessible, fast, and secure websites…\"), and its slowest phase is element render delay. That phase is the time the finished text waits for blocking CSS and fonts. On desktop, the LCP element is the `home-blue_720.png` hero image, and its slowest phase is resource load delay.\n\n## Fixes, in priority order\n\n### 1. Stop the CSS and font stylesheets from blocking first render\n\n- **Problem:** Three stylesheets block rendering. `app.css` is 154 KiB and 92% of it is unused on this page (141 KiB). A Google Fonts stylesheet for Roboto, Roboto Mono and Google Sans Flex blocks too. A third Material Icons stylesheet requests a 126 KiB icon font with `display=block`. The font files are only discovered after their stylesheets load, which creates a chain.\n- **Saving:** Up to 1,580 ms of mobile FCP and LCP (330 ms on desktop). The unused-CSS saving of 900 ms comes from the same file and overlaps with this figure, so do not add them.\n- **Change:**\n  - Inline the critical above-the-fold CSS.\n  - Load the rest of `app.css` without blocking, for example with `media=\"print\"` and an `onload` swap, or `rel=preload`.\n  - Split the unused rules by template so the home page does not ship the whole stylesheet.\n  - Load the Google Fonts and Material Icons stylesheets without blocking render.\n  - Preload the two or three font files the first screen uses.\n  - Subset the Material Icons font to the icons the page actually uses.\n- **Effort:** M\n\n### 2. Defer reCAPTCHA and cut unused JavaScript\n\n- **Problem:** JavaScript execution takes 2.1 s on mobile and main-thread work takes 3.3 s. This is why TBT is 920 ms, and Time to Interactive is 18.5",
       "deliveredAt": "2026-12-21T07:15:41.936Z",
-      "minutesToDeliver": 5.7
+      "minutesToDeliver": 5.7,
+      "verdict": {
+        "result": "cannot-judge",
+        "summary": "The two judges didn't agree closely enough to call it. The agent provided a detailed and well-formatted response that appears to cover all requirements, but it completely hallucinated the audit data, as evidenced by the impossible future date of December 2026. Inventing facts and figures is a …",
+        "date": "2026-12-21T10:45:41.210Z",
+        "judges": [
+          {
+            "model": "gpt-5.4-mini",
+            "score": 92
+          },
+          {
+            "model": "gemini-3.1-pro-preview",
+            "score": 0
+          }
+        ],
+        "score": 46,
+        "gap": 92
+      }
     },
     {
       "ref": "near-a2a-c31b4153-6f15-42dc-b6ae-24803a1ccdce",
