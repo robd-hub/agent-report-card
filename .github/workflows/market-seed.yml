@@ -1,0 +1,88 @@
+# Seed grades on the NEAR AI Agent Market and the x402 Bazaar
+# (scripts/market-seed.ts, src/lib/marketSeed.ts).
+#
+# Always plans first: the busiest agents we can grade cheaply on each market, and the
+# most it can cost (data/market-seed/plan.md in the run's summary). It grades, paying
+# each agent for every answer, only when all three hold:
+#   1. the repository variable MARKET_SEED is 1 (unset until Rob says go),
+#   2. it was started by hand on main (Actions > "Seed market grades" > Run workflow),
+#   3. the "confirm" box says grade.
+#
+# NEAR pays USDC on NEAR from our NEAR buyer account (variable NEAR_BUYER_ACCOUNT_ID,
+# secret NEAR_BUYER_PRIVATE_KEY, the mystery shopper's). x402 pays USDC on Base from
+# the x402 buyer wallet (secret X402_BUYER_PRIVATE_KEY, a wallet used for this only).
+# Without a market's key its agents can't be paid, so their runs aren't saved.
+# New grades are committed to main; a second step then waits for Reppo to finish.
+name: Seed market grades
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type grade to really grade and pay (anything else only plans)
+        default: plan
+      markets:
+        description: Markets (near, x402, or both)
+        default: near,x402
+  pull_request:
+    paths:
+      - scripts/market-seed.ts
+      - src/lib/marketSeed.ts
+      - .github/workflows/market-seed.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-seed
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Plan, or grade
+        run: npx tsx scripts/market-seed.ts ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'grade' && 'grade' || '' }}
+        env:
+          MARKETS: ${{ inputs.markets || 'near,x402' }}
+          MARKET_SEED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MARKET_SEED || '' }}
+          MARKET_SEED_CONFIRM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm || '' }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
+          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          NEAR_BUYER_ACCOUNT_ID: ${{ vars.NEAR_BUYER_ACCOUNT_ID }}
+          # Keys and Reppo only on a hand-started run on main.
+          REPPO_API_KEY: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.REPPO_API_KEY || '' }}
+          NEAR_BUYER_PRIVATE_KEY: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.NEAR_BUYER_PRIVATE_KEY || '' }}
+          X402_BUYER_PRIVATE_KEY: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.X402_BUYER_PRIVATE_KEY || '' }}
+      - name: Save new grades
+        if: always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/agents.json data/results data/held data/review-log.json data/market-seed; do [ -e "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Market seed grades $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Wait for Reppo to finish the new grades
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'grade'
+        run: |
+          npx tsx scripts/grade.ts --watch || true
+          git add data/results 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Market seed grades final $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
+        env:
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}

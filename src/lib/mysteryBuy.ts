@@ -319,3 +319,63 @@ export function buyMarkdown(round: number, bought: Purchase[], refused: BuyPlan[
   }
   return lines.join("\n");
 }
+
+/**
+ * The nonce for the next delegated NEAR payment: above the key's nonce on chain and above the last one
+ * this run signed. Gaps are allowed, so a payment the market refused does not block the next one.
+ */
+export function nextNonce(chainNonce: bigint, last?: bigint): bigint {
+  const fromChain = chainNonce + 1n;
+  return last !== undefined && last >= fromChain ? last + 1n : fromChain;
+}
+
+/** Runs the jobs given to it one after another, in the order they arrive. */
+export function serialQueue(): <T>(job: () => Promise<T>) => Promise<T> {
+  let tail: Promise<unknown> = Promise.resolve();
+  return <T>(job: () => Promise<T>) => {
+    const run = tail.then(job, job);
+    tail = run.catch(() => undefined);
+    return run;
+  };
+}
+
+const NOTE_HEADERS = ["x-payment-response", "payment-response", "www-authenticate", "x-payment-error", "cf-ray", "server"];
+
+/**
+ * Why the market refused a paid job, in a few hundred characters. A 402 answer repeats the price list
+ * (`accepts`), which hid the real reason when the note was cut at 300 characters, so the list is dropped and
+ * any other field (an `error`, a `reason`) is kept. An HTML error page is cut to its title and error code.
+ */
+export function refusalNote(status: number, body: unknown, headers: Record<string, string> = {}): string {
+  let detail: string;
+  if (typeof body === "string") {
+    const title = /<title>([^<]*)<\/title>/i.exec(body)?.[1]?.trim();
+    const code = /Error code\s*(\d+)/i.exec(body)?.[1];
+    detail = title || code ? `HTML page${title ? ` "${title}"` : ""}${code ? `, error code ${code}` : ""}` : body.replace(/\s+/g, " ").slice(0, 300);
+  } else if (body && typeof body === "object") {
+    const { accepts, ...rest } = body as Record<string, unknown>;
+    const extra = JSON.stringify(rest);
+    detail = extra === "{}" ? (accepts ? "payment not accepted, price list sent again with no reason" : "empty answer") : extra.slice(0, 400);
+  } else {
+    detail = String(body).slice(0, 300);
+  }
+  const head = NOTE_HEADERS.filter((h) => headers[h]).map((h) => `${h}: ${headers[h].slice(0, 200)}`);
+  return `HTTP ${status}, ${detail}${head.length ? ` (${head.join("; ")})` : ""}`;
+}
+
+/**
+ * How long (in blocks) a delegated NEAR payment is signed to stay valid, longest first. The market's guide says
+ * to use the row's `maxTimeoutSeconds`, but on 20 Dec 2026 it refused that as "timeout window exceeds max
+ * timeout", so the shopper starts a little under it and steps down. The window should stay as long as the market
+ * allows, in case the payment settles only when the task is done.
+ */
+export function paymentTtls(maxTimeoutSeconds?: number): number[] {
+  const max = Math.max(30, Math.floor(maxTimeoutSeconds ?? 600));
+  return [...new Set([0.9, 0.6, 0.3].map((f) => Math.max(20, Math.floor(max * f))))];
+}
+
+/** True when the market refused a NEAR payment because its window is longer than the row allows. */
+export function windowTooLong(body: unknown): boolean {
+  const error = body && typeof body === "object" ? (body as { error?: unknown }).error : undefined;
+  return typeof error === "string" && error.includes("timeout_window_exceeds_max_timeout");
+}

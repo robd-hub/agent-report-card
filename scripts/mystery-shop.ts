@@ -25,7 +25,7 @@ import {
   DEFAULT_TASK_GRAPH,
   JOB_MAX_USD,
   MAX_GRAPH_RUNS,
-  PILOT_AGENTS,
+  pilotAgents,
   AGENT_MAX_USD,
   PILOT_MAX_USD,
   SHOPS_PER_AGENT,
@@ -70,7 +70,7 @@ async function getJson(url: string): Promise<unknown> {
   return res.json();
 }
 
-async function nearCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+export async function nearCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
   const agents: NearAgent[] = [];
   for (let page = 0; page < NEAR_PAGES; page++) {
     try {
@@ -128,7 +128,7 @@ async function virtualsCandidates(errors: string[]): Promise<{ cands: Candidate[
   return { cands, skipped, seen: byId.size };
 }
 
-async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
+export async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }> {
   const byUrl = new Map<string, X402Resource>();
   for (const q of BAZAAR_QUERIES) {
     const qs = new URLSearchParams({ query: q, network: "eip155:8453", maxUsdPrice: String(JOB_MAX_USD), limit: "20" });
@@ -161,7 +161,7 @@ async function bazaarCandidates(errors: string[]): Promise<{ cands: Candidate[];
   return { cands, skipped, seen: byUrl.size };
 }
 
-async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
+async function writeJobs(list: Candidate[], errors: string[], want: number): Promise<{ jobs: PlannedJob[]; noJob: DryRun["noJob"]; runs: number }> {
   const graphId = process.env.SERV_TASK_GRAPH_ID?.trim() || DEFAULT_TASK_GRAPH;
   const jobs: PlannedJob[] = [];
   const noJob: DryRun["noJob"] = [];
@@ -171,7 +171,7 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
     return { jobs, noJob, runs };
   }
   for (const c of list) {
-    if (jobs.length >= PILOT_AGENTS) break;
+    if (jobs.length >= want) break;
     if (!fitsBudget(jobs.map((j) => j.candidate), c)) continue;
     let reason = "";
     for (let attempt = 0; attempt < 2 && runs < MAX_GRAPH_RUNS; attempt++) {
@@ -200,7 +200,7 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
       }
     }
     if (reason) noJob.push({ name: c.name, market: c.market, reason });
-    if (runs >= MAX_GRAPH_RUNS && jobs.length < PILOT_AGENTS) {
+    if (runs >= MAX_GRAPH_RUNS && jobs.length < want) {
       errors.push(`Stopped at ${MAX_GRAPH_RUNS} task writer runs.`);
       break;
     }
@@ -210,14 +210,16 @@ async function writeJobs(list: Candidate[], errors: string[]): Promise<{ jobs: P
 
 async function main() {
   const errors: string[] = [];
-  const markets = (process.env.MYSTERY_SHOP_MARKETS?.split(",").map((m) => m.trim()).filter(Boolean) as Market[] | undefined) ?? PILOT_MARKETS;
+  const asked = (process.env.MYSTERY_SHOP_MARKETS ?? "").split(",").map((m) => m.trim()).filter(Boolean) as Market[];
+  const markets = asked.length ? asked : PILOT_MARKETS;
   const readers: Record<Market, (e: string[]) => Promise<{ cands: Candidate[]; skipped: Skip[]; seen: number }>> = { near: nearCandidates, virtuals: virtualsCandidates, x402: bazaarCandidates };
   const results = await Promise.all(markets.map(async (m) => [m, await readers[m](errors)] as const));
   const all = results.flatMap(([, r]) => r.cands);
-  const list = shortlist(all, PILOT_AGENTS, 10, markets);
-  console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${PILOT_AGENTS} of ${list.length}.`);
-  const { jobs, noJob, runs } = await writeJobs(list, errors);
-  if (jobs.length < PILOT_AGENTS) errors.push(`Only ${jobs.length} of ${PILOT_AGENTS} agents have a job.`);
+  const want = pilotAgents(process.env.MYSTERY_SHOP_AGENTS);
+  const list = shortlist(all, want, 10, markets);
+  console.log(`${results.map(([m, r]) => `${m}: ${r.seen} seen, ${r.cands.length} fit`).join("; ")}. Writing jobs for up to ${want} of ${list.length}.`);
+  const { jobs, noJob, runs } = await writeJobs(list, errors, want);
+  if (jobs.length < want) errors.push(`Only ${jobs.length} of ${want} agents have a job.`);
   const tokens = jobs.reduce((s, j) => s + j.writer.tokensIn + j.writer.tokensOut, 0);
   const run: DryRun = {
     date: new Date().toISOString(),

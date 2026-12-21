@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
+import { NEAR_USDC, a2aStatus, a2aText, budgetProblem, buyMarkdown, committedUsd, deliveryText, findAccepts, nearPayment, needsVirtualsDelivery, newPurchase, nextNonce, paymentTtls, refusalNote, serialQueue, windowTooLong, planBuys, spentTotal, waitMinutes, type PurchaseLog } from "../src/lib/mysteryBuy";
 import type { PlannedJob } from "../src/lib/mysteryShop";
 
 function job(id: string, seller: string, price: number, market: "virtuals" | "near" = "virtuals", prompt = "Explain how a Merkle tree proves a transaction is in a block."): PlannedJob {
@@ -156,4 +156,47 @@ test("needsVirtualsDelivery picks finished Virtuals jobs with no delivery text",
   assert.equal(needsVirtualsDelivery({ ...base, status: "no-reply" }), false);
   assert.equal(needsVirtualsDelivery({ ...base, status: "completed", ref: "" }), false);
   assert.equal(needsVirtualsDelivery({ ...base, status: "completed", market: "near" as const, ref: "near-x" }), false);
+});
+
+test("nextNonce gives each NEAR payment in a run its own nonce", () => {
+  assert.equal(nextNonce(41n), 42n);
+  assert.equal(nextNonce(41n, 42n), 43n);
+  assert.equal(nextNonce(41n, 43n), 44n);
+  // The chain moved past the run's last nonce (a payment landed): follow the chain.
+  assert.equal(nextNonce(50n, 43n), 51n);
+});
+
+test("serialQueue runs jobs one after another, even after a failure", async () => {
+  const queue = serialQueue();
+  const order: string[] = [];
+  const job = (name: string, ms: number, fail = false) => () =>
+    new Promise<string>((resolve, reject) => setTimeout(() => (order.push(name), fail ? reject(new Error(name)) : resolve(name)), ms));
+  const results = await Promise.allSettled([queue(job("a", 30)), queue(job("b", 5, true)), queue(job("c", 1))]);
+  assert.deepEqual(order, ["a", "b", "c"]);
+  assert.equal(results[1].status, "rejected");
+  assert.equal(results[2].status, "fulfilled");
+});
+
+test("refusalNote keeps the market's reason and drops the repeated price list", () => {
+  const accepts = [{ amount: "10000", network: "near:mainnet" }];
+  assert.equal(
+    refusalNote(402, { x402Version: 2, error: "invalid_signature", accepts }),
+    'HTTP 402, {"x402Version":2,"error":"invalid_signature"}',
+  );
+  assert.equal(refusalNote(402, { accepts }), "HTTP 402, payment not accepted, price list sent again with no reason");
+  const page = "<!DOCTYPE html><html><head><title>market.near.ai | 502: Bad gateway</title></head><body>Error code 502</body></html>";
+  assert.equal(refusalNote(502, page, { "cf-ray": "abc-SIN" }), 'HTTP 502, HTML page "market.near.ai | 502: Bad gateway", error code 502 (cf-ray: abc-SIN)');
+});
+
+test("paymentTtls starts under the market's limit and steps down", () => {
+  assert.deepEqual(paymentTtls(780), [702, 468, 234]);
+  assert.deepEqual(paymentTtls(87000), [78300, 52200, 26100]);
+  assert.deepEqual(paymentTtls(undefined), [540, 360, 180]);
+  assert.deepEqual(paymentTtls(40), [36, 24, 20]);
+});
+
+test("windowTooLong spots the market's timeout refusal only", () => {
+  assert.equal(windowTooLong({ error: "invalid payment: invalid_exact_near_payload_delegate_action_timeout_window_exceeds_max_timeout" }), true);
+  assert.equal(windowTooLong({ error: "invalid payment: insufficient_funds" }), false);
+  assert.equal(windowTooLong("<html>"), false);
 });

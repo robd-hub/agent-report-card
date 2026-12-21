@@ -44,6 +44,11 @@ import {
   deliveryText,
   findAccepts,
   nearPayment,
+  nextNonce,
+  paymentTtls,
+  refusalNote,
+  windowTooLong,
+  serialQueue,
   needsVirtualsDelivery,
   newPurchase,
   planBuys,
@@ -84,9 +89,36 @@ async function nearUsdcBalance(accountId: string): Promise<number> {
   return Math.floor((Number(raw ?? 0) / 1e6) * 100) / 100;
 }
 
+/**
+ * Prints the NEAR buyer's last token transfers from the NearBlocks explorer, so a run log shows whether a
+ * "paid" job's USDC really left the wallet. Reads only; a failure is printed and ignored.
+ */
+async function nearTransfers(accountId: string) {
+  try {
+    const res = await fetch(`https://api.nearblocks.io/v1/account/${encodeURIComponent(accountId)}/ft-txns?per_page=10`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    const body: any = await res.json();
+    const rows: any[] = body?.txns ?? [];
+    console.log(`NEAR buyer's last ${rows.length} token transfers (NearBlocks):`);
+    for (const t of rows) {
+      const ft = t.ft ?? {};
+      const amount = Number(t.delta_amount ?? t.amount ?? 0) / 10 ** Number(ft.decimals ?? 6);
+      console.log(`- ${t.block_timestamp ? new Date(Number(BigInt(t.block_timestamp) / 1_000_000n)).toISOString() : "?"} ${ft.symbol ?? "?"} ${amount} ${t.cause ?? ""} with ${t.involved_account_id ?? "?"} (tx ${t.transaction_hash ?? "?"})`);
+    }
+  } catch (e) {
+    console.error(`Couldn't read the NEAR buyer's transfers: ${(e as Error).message.slice(0, 200)}`);
+  }
+}
+
 const a2aUrl = (handle: string) => `https://${handle}.market.near.ai/a2a/v1`;
 
-async function a2a(handle: string, method: string, params: unknown, payment?: string): Promise<{ status: number; body: any }> {
+async function a2a(
+  handle: string,
+  method: string,
+  params: unknown,
+  payment?: string,
+): Promise<{ status: number; body: any; headers: Record<string, string> }> {
   const res = await fetch(a2aUrl(handle), {
     method: "POST",
     headers: { "content-type": "application/json", ...(payment ? { "X-PAYMENT": payment } : {}) },
@@ -100,7 +132,7 @@ async function a2a(handle: string, method: string, params: unknown, payment?: st
   } catch {
     /* keep the text */
   }
-  return { status: res.status, body };
+  return { status: res.status, body, headers: Object.fromEntries(res.headers.entries()) };
 }
 
 /** Applies a GetTask or SendMessage answer to the purchase. */
@@ -139,8 +171,13 @@ async function collectNear(log: PurchaseLog): Promise<Purchase[]> {
 async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): Promise<Purchase[]> {
   const { NEAR_BUYER_ACCOUNT_ID, NEAR_BUYER_PRIVATE_KEY } = process.env;
   if (!NEAR_BUYER_ACCOUNT_ID || !NEAR_BUYER_PRIVATE_KEY) throw new Error("Set NEAR_BUYER_ACCOUNT_ID and NEAR_BUYER_PRIVATE_KEY");
-  const { Account, actions, encodeSignedDelegate, teraToGas } = await import("near-api-js");
+  const { Account, KeyPairSigner, actions, buildDelegateAction, encodeSignedDelegate, teraToGas } = await import("near-api-js");
   const account = new Account(NEAR_BUYER_ACCOUNT_ID, NEAR_RPC, NEAR_BUYER_PRIVATE_KEY as `ed25519:${string}`);
+  const signer = KeyPairSigner.fromSecretKey(NEAR_BUYER_PRIVATE_KEY as `ed25519:${string}`);
+  // Payments go one at a time, each with its own nonce. On 20 Dec 2026 nine jobs paid side by side all
+  // signed the same nonce (chain nonce + 1), so the market refused every payment (HTTP 402).
+  const oneAtATime = serialQueue();
+  let lastNonce: bigint | undefined;
   const bought: Purchase[] = [];
   const waits = jobs.map(async (j) => {
     const handle = j.candidate.near!.handle;
@@ -160,20 +197,49 @@ async function buyNear(jobs: DryRun["jobs"], round: number, log: PurchaseLog): P
         return;
       }
       p.budgetUsd = pay.usd;
-      const { signedDelegate } = await account.createSignedMetaTransaction({
-        receiverId: pay.row.asset,
-        actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
-        blockHeightTtl: pay.row.maxTimeoutSeconds ?? 600,
-      });
-      const header = Buffer.from(
-        JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
-      ).toString("base64");
-      const sent = await a2a(handle, "SendMessage", message, header);
-      const task = sent.body?.result?.task ?? sent.body?.result;
+      let paidNonce = "";
+      // The market refuses a delegate valid for longer than it allows ("timeout window exceeds max timeout",
+      // 20 Dec 2026), so a refused window is tried again shorter; an agent whose server is down (HTTP 502 with
+      // retry-after) is tried once more after the wait. A refused payment is never charged.
+      const send = (ttl: number) =>
+        oneAtATime(async () => {
+          const draft = await account.createMetaTransaction({
+            receiverId: pay.row.asset,
+            actions: [actions.functionCall("ft_transfer", { receiver_id: pay.row.payTo, amount: pay.row.amount }, teraToGas(30), 1n)],
+            blockHeightTtl: ttl,
+            publicKey: await signer.getPublicKey(),
+          });
+          const nonce = nextNonce(BigInt(draft.nonce) - 1n, lastNonce);
+          lastNonce = nonce;
+          paidNonce = `${nonce} (chain ${BigInt(draft.nonce) - 1n}, ttl ${ttl} blocks)`;
+          const { signedDelegate } = await signer.signDelegateAction(buildDelegateAction({ ...draft, nonce }));
+          const header = Buffer.from(
+            JSON.stringify({ x402Version: 2, accepted: pay.row, payload: { signedDelegateAction: Buffer.from(encodeSignedDelegate(signedDelegate)).toString("base64") } }),
+          ).toString("base64");
+          return a2a(handle, "SendMessage", message, header);
+        });
+      let paid!: Awaited<ReturnType<typeof a2a>>;
+      let downRetried = false;
+      for (const ttl of paymentTtls(pay.row.maxTimeoutSeconds)) {
+        paid = await send(ttl);
+        if (paid.status === 502 && !downRetried) {
+          downRetried = true;
+          const wait = Math.min(Number(paid.headers["retry-after"]) || 60, 120);
+          console.log(`${p.agent}: the agent's server answered 502, trying once more in ${wait} seconds.`);
+          await new Promise((r) => setTimeout(r, wait * 1000));
+          paid = await send(ttl);
+        }
+        if (!windowTooLong(paid.body)) break;
+        console.log(`${p.agent}: payment window of ${ttl} blocks refused as too long; trying a shorter one.`);
+      }
+      const task = paid.body?.result?.task ?? paid.body?.result;
       if (!task?.id) {
         p.status = "refused";
-        p.note = `the agent didn't take the paid job (HTTP ${sent.status}): ${JSON.stringify(sent.body).slice(0, 300)}`;
+        p.note = `the agent didn't take the paid job: ${refusalNote(paid.status, paid.body, paid.headers)}`;
         saveLog(log);
+        // The whole answer goes to the run log (no keys in it: only the market's reply and the nonce we used).
+        console.error(`${p.agent}: paid job refused, nonce ${paidNonce}. HTTP ${paid.status}, headers ${JSON.stringify(paid.headers)}`);
+        console.error(`${p.agent}: body ${typeof paid.body === "string" ? paid.body.slice(0, 3000) : JSON.stringify(paid.body).slice(0, 3000)}`);
         return;
       }
       p.ref = `near-a2a-${task.id}`;
@@ -426,6 +492,8 @@ async function main() {
     read("virtuals", process.env.ACP_BUYER_WALLET_ADDRESS, usdcBalance),
     read("near", process.env.NEAR_BUYER_ACCOUNT_ID, nearUsdcBalance),
   ]);
+
+  if (process.env.NEAR_BUYER_ACCOUNT_ID && markets.includes("near")) await nearTransfers(process.env.NEAR_BUYER_ACCOUNT_ID);
 
   const jobs = plan.jobs.filter((j) => markets.includes(j.candidate.market));
   // A check with an unreadable wallet still shows what it would buy; a real run never guesses a balance.

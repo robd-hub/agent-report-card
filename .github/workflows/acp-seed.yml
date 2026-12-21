@@ -1,0 +1,49 @@
+# Plans the Virtuals seed batch: which busy Virtuals ACP agents to grade first,
+# and the most it can cost (scripts/acp-seed-plan.ts, src/lib/acpSeed.ts).
+# Reads Virtuals' public agent search only: it hires nobody and spends nothing.
+# On a branch, the plan is saved to data/acp-seed/ on that branch.
+name: Plan the Virtuals seed batch
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/acp-seed-plan.ts
+      - src/lib/acpSeed.ts
+      - .github/workflows/acp-seed.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acp-seed-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Plan (spends nothing)
+        run: npx tsx scripts/acp-seed-plan.ts
+        env:
+          ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
+          ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}
+      - name: Save the plan to the branch
+        if: (github.head_ref || github.ref_name) != 'main'
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/acp-seed
+          git diff --cached --quiet || { git commit -m "Virtuals seed plan $(date -u +%Y-%m-%d)"; git push origin "HEAD:$BRANCH"; }

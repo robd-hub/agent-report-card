@@ -198,3 +198,13 @@ test("Rob's picks come first, in his order, then the cheapest others", () => {
   const list = shortlist([near("cheap", 0.01), near("shoplet", 0.1), near("web-research", 0.5)], 5, 10, ["near"], ["web-research", "shoplet"]);
   assert.deepEqual(list.map((c) => c.near?.handle), ["web-research", "shoplet", "cheap"]);
 });
+
+test("a dry run picks 5 agents unless asked for 1 to 12", async () => {
+  const { pilotAgents, PILOT_AGENTS, MAX_PILOT_AGENTS } = await import("../src/lib/mysteryShop");
+  assert.equal(pilotAgents(undefined), PILOT_AGENTS);
+  assert.equal(pilotAgents(""), PILOT_AGENTS);
+  assert.equal(pilotAgents("10"), 10);
+  assert.equal(pilotAgents(String(MAX_PILOT_AGENTS + 1)), PILOT_AGENTS);
+  assert.equal(pilotAgents("0"), PILOT_AGENTS);
+  assert.equal(pilotAgents("2.5"), PILOT_AGENTS);
+});

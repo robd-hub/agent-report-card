@@ -12,6 +12,7 @@
  * Virtuals ACP agents always run once, because each answer there is a paid job.
  */
 import type { AgentConfig, Consistency, RepeatRuns, TaskResult } from "./types";
+import { paysPerAnswer } from "./paidAgents";
 
 /** The most answers per task we allow, whatever the setting says. */
 export const MAX_REPEATS = 5;
@@ -29,7 +30,7 @@ export function repeatRuns(env: Record<string, string | undefined> = process.env
 
 /** Answers per task for this agent: always 1 for Virtuals ACP (each answer is a paid job). */
 export function repeatsFor(agent: Pick<AgentConfig, "adapter">, env: Record<string, string | undefined> = process.env): number {
-  return agent.adapter === "virtuals-acp" ? 1 : repeatRuns(env);
+  return paysPerAnswer(agent) ? 1 : repeatRuns(env);
 }
 
 /**
