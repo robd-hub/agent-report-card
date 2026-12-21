@@ -36,6 +36,8 @@ on:
   pull_request:
     paths:
       - scripts/mystery-buy.ts
+      - scripts/mystery-judge.ts
+      - src/lib/mysteryJudge.ts
       - src/lib/mysteryBuy.ts
       - .github/workflows/mystery-buy.yml
 
@@ -72,6 +74,18 @@ jobs:
           ACP_BUYER_WALLET_ID: ${{ github.event_name == 'workflow_dispatch' && vars.ACP_BUYER_WALLET_ID || '' }}
           ACP_BUYER_SIGNER_PRIVATE_KEY: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.ACP_BUYER_SIGNER_PRIVATE_KEY || '' }}
           NEAR_BUYER_PRIVATE_KEY: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.NEAR_BUYER_PRIVATE_KEY || '' }}
+      # Judges new deliveries with the cheap judge pair (two SERV calls each, at
+      # most 10 a run; Reppo never). Pull requests only list what it would judge.
+      - name: Judge deliveries
+        if: always()
+        run: npx tsx scripts/mystery-judge.ts
+        env:
+          DRY_RUN: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          SERV_API_KEY: ${{ github.event_name != 'pull_request' && secrets.SERV_API_KEY || '' }}
+          SERV_MODEL: ${{ vars.SERV_MODEL }}
+          PAIR_MODEL_A: ${{ vars.PAIR_MODEL_A }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          TIEBREAK_MODEL: ${{ vars.TIEBREAK_MODEL }}
       - name: Save the purchase record
         if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
