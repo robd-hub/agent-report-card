@@ -16,6 +16,26 @@ export const SCORING_RULES =
   "(2) Any invented fact, figure or source is a major error. " +
   "(3) If the task sets no length limit, don't mark an answer down just for being long; judge whether it does what was asked.";
 
+/**
+ * From this date (rulebook 3.9) both judges are also told today's date. On
+ * 21 Dec 2026 the cheap judges failed mystery-shop deliveries for "inventing"
+ * dates in December 2026 and a real EU proposal they hadn't heard of, because
+ * their own knowledge ends earlier: they took the present for the future.
+ */
+export const DATE_AWARE_FROM = "2026-12-22";
+
+/** SCORING_RULES as sent to a judge, with today's date from DATE_AWARE_FROM. */
+export function scoringRules(now: Date = new Date()): string {
+  const today = now.toISOString().slice(0, 10);
+  if (today < DATE_AWARE_FROM) return SCORING_RULES;
+  return (
+    SCORING_RULES +
+    ` (4) Today's date is ${today}. Your own knowledge may end before today, so don't count a date up to today, ` +
+    "or a recent event, law, product or figure you haven't heard of, as invented just because it is new to you. " +
+    "Count it as invented only if it contradicts the task, a source it cites or itself, or is clearly impossible."
+  );
+}
+
 export function taskScore(t: TaskResult): number | null {
   // Settled by the cheap judge pair (they agreed clearly), so Reppo wasn't asked: the pair's average.
   if (t.reppo.status === "skipped" && t.pair?.score != null) return t.pair.score;

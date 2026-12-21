@@ -129,6 +129,16 @@
         "Every run that is held, released, dropped, couldn't be checked or withdrawn after publishing is now added to a public review log.",
         "Scoring, judges and letters are unchanged."
       ]
+    },
+    {
+      "version": "3.9",
+      "from": "2026-12-22",
+      "title": "Judges are told today's date",
+      "changes": [
+        "Both judges (the SERV check and Reppo, and so the cheap judge pair and the third judge) are now told today's date with the scoring rules, and told not to count a date up to today, or a recent event, law, product or figure they haven't heard of, as invented just because it is new to them. It counts as invented only if it contradicts the task, a source it cites or itself, or is clearly impossible.",
+        "Why: on 21 December 2026 the cheap judges failed paid mystery-shop deliveries for \"hallucinating\" dates in December 2026 and a real EU proposal, because their own knowledge ends earlier than today. A made-up fact is still a major error.",
+        "Tasks, letters and the A rules are unchanged."
+      ]
     }
   ]
 }

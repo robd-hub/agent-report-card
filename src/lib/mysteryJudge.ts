@@ -7,6 +7,7 @@
 // page reads: pass = "As promised", fail = "Fell short", cannot-judge =
 // "Polly couldn't tell", not-delivered = paid but nothing came back.
 // Reppo is never asked. A verdict never changes a grade.
+import { DATE_AWARE_FROM } from "./grade";
 import type { PairResult } from "./pair";
 import type { Purchase } from "./mysteryBuy";
 
@@ -31,9 +32,20 @@ export const EMPTY_AFTER_HOURS = 48;
 
 const DONE = new Set<Purchase["status"]>(["delivered", "completed"]);
 
-/** A delivered purchase with an answer and no verdict yet (or marked not delivered before its answer turned up). */
-export function needsJudging(p: Purchase): boolean {
-  return (!p.verdict || p.verdict.result === "not-delivered") && DONE.has(p.status) && p.paidUsd > 0 && !!p.deliverable?.trim();
+/**
+ * A judges' verdict given before they were told today's date (DATE_AWARE_FROM,
+ * rulebook 3.9). Some of those failed deliveries for "invented" dates that were
+ * simply recent, so they are judged again once the date rule is in force.
+ */
+export function judgedWithoutDate(p: Purchase, now: Date): boolean {
+  const v = p.verdict;
+  if (!v || v.result === "not-delivered" || !v.judges?.length) return false;
+  return now.toISOString().slice(0, 10) >= DATE_AWARE_FROM && v.date.slice(0, 10) < DATE_AWARE_FROM;
+}
+
+/** A delivered purchase with an answer and no verdict yet (or marked not delivered before its answer turned up, or judged without today's date). */
+export function needsJudging(p: Purchase, now: Date = new Date()): boolean {
+  return (!p.verdict || p.verdict.result === "not-delivered" || judgedWithoutDate(p, now)) && DONE.has(p.status) && p.paidUsd > 0 && !!p.deliverable?.trim();
 }
 
 /** A paid, finished purchase that still has no delivery long after it was opened. */
