@@ -1116,5 +1116,106 @@
         "wordBudget": 70
       }
     ]
+  },
+  {
+    "id": "thinkpattern-news",
+    "name": "ThinkPattern News",
+    "description": "ThinkPattern News.",
+    "adapter": "mcp",
+    "endpoint": "https://thinkpattern.ai/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find a recent story about a major company or product announcement and report the headline, the outlets that covered it, and how many sources covered it.",
+        "criteria": "The tool output must contain a story card with a clear headline, at least one outlet name, and a source-count field for the same story. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "outlets",
+          "source count"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, identify a story about a government policy or political event and report when it was first reported plus the headline.",
+        "criteria": "The tool output must contain a story card for a government or political topic and include both the first-reported time/date and the headline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "first reported",
+          "headline"
+        ],
+        "wordBudget": 55
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find a story involving a major technology company and report the short summary and the full-story link.",
+        "criteria": "The tool output must contain a story card with a short summary and a link to the full story on thinkpattern.ai for the same story. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "summary",
+          "thinkpattern.ai"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find the latest story about the economy or markets and report the headline, the outlets reporting it, and when it broke.",
+        "criteria": "The tool output must contain a story card about economy or markets with a headline, outlet names, and a first-reported time/date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "outlets",
+          "when it broke"
+        ],
+        "wordBudget": 65
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, identify a widely covered international news story and report how many sources covered it and the headline.",
+        "criteria": "The tool output must contain a story card for an international news topic with a numeric source-count field and a headline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "sources covered",
+          "headline"
+        ],
+        "wordBudget": 45
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, search for a recent sports story and report the headline, short summary, and which outlets reported it.",
+        "criteria": "The tool output must contain a sports story card with a headline, a short summary, and outlet names. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "summary",
+          "outlets"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find a recent story about health, science, or climate and report the headline plus the story URL.",
+        "criteria": "The tool output must contain a story card on health, science, or climate with a headline and a link to the full story. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "url"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, compare two currently tracked stories on different topics and report each story's headline and source count.",
+        "criteria": "The tool output must contain two distinct story cards on different topics, each with its own headline and source-count field. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline 1",
+          "headline 2",
+          "source count"
+        ],
+        "wordBudget": 80
+      }
+    ]
   }
 ]
