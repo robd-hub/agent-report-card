@@ -1,0 +1,47 @@
+{
+  "microsoft-learn-mcp": {
+    "testedAt": "2026-12-07T19:12:47.796Z",
+    "baseline": "first-reading",
+    "tools": {
+      "0b178bf7d21bb3ce": "90ce0f51299775ce",
+      "69f8206524783920": "ce2c83b9c46e4701",
+      "9eda69db084fe3d0": "f359cd82fa7dc442"
+    }
+  },
+  "cloudflare-docs-mcp": {
+    "testedAt": "2026-12-07T20:23:53.533Z",
+    "baseline": "first-reading",
+    "tools": {
+      "37869bd1cc0b5968": "b8a0361b0ae9d43a",
+      "c267ddf9c5354bd6": "760930cd9a0c68a2"
+    }
+  },
+  "svelte-mcp": {
+    "testedAt": "2026-12-07T20:34:44.778Z",
+    "baseline": "first-reading",
+    "tools": {
+      "5c13dffa5a5972ef": "1e11113fe52f8f5f",
+      "7807a806f3ecad66": "bc6acdb752fc5a6c",
+      "860aae2a1d6356ab": "e59d9e425ff7fe89",
+      "dff781ec8228a3ed": "603cb0bb2c310b95"
+    }
+  },
+  "wikipedia-mcp-faceabot": {
+    "testedAt": "2026-12-07T20:43:06.895Z",
+    "baseline": "first-reading",
+    "tools": {
+      "0542d2245de5b653": "e5267dbf7ca27b9c",
+      "4c19993cb3229536": "b25bddfd07fe89ca",
+      "c95fd42385562069": "4388e14facb75f11"
+    }
+  },
+  "deepwiki-mcp": {
+    "testedAt": "2026-12-07T20:54:45.668Z",
+    "baseline": "first-reading",
+    "tools": {
+      "073cec475d9ad62e": "102caed179eef0e4",
+      "58c9dc137ed601ba": "13e09e0935841880",
+      "d6ff61921c357a82": "32162f37700d0299"
+    }
+  }
+}
