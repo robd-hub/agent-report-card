@@ -28,6 +28,20 @@ export function jobKind(description: string | null | undefined, offering = LOOKU
   return d && d === offering.toLowerCase() ? "lookup" : "grade";
 }
 
+/**
+ * The lookup's delivery window (its offering's SLA, 10 minutes) is far shorter than a grade order's (24 hours).
+ * Used when the job's description comes back empty (22 Dec 2026: the market's copy of a lookup had no offering
+ * name). `expiredAtSec` is the job's expiry in seconds, `openedAt` the time of its first entry (seconds or ms).
+ */
+export const LOOKUP_MAX_WINDOW_MIN = 120;
+export function shortWindow(expiredAtSec: number | bigint | null | undefined, openedAt: number | null | undefined): boolean {
+  if (expiredAtSec == null || !openedAt) return false;
+  const exp = Number(expiredAtSec);
+  const opened = openedAt > 1e12 ? openedAt / 1000 : openedAt;
+  const minutes = (exp - opened) / 60;
+  return minutes > 0 && minutes <= LOOKUP_MAX_WINDOW_MIN;
+}
+
 export interface LookupQuery {
   acp?: string;
   url?: string;
