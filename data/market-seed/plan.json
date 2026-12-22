@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-22T09:11:13.937Z",
+  "markets": [
+    "x402"
+  ],
+  "focus": "research",
+  "errors": [],
+  "totals": {
+    "near": {
+      "agents": 0,
+      "hireUsd": 0,
+      "reppoCredits": 0,
+      "maxUsd": 0
+    },
+    "x402": {
+      "agents": 2,
+      "hireUsd": 0.18,
+      "reppoCredits": 2640,
+      "maxUsd": 1.5
+    },
+    "all": {
+      "agents": 2,
+      "hireUsd": 0.18,
+      "reppoCredits": 2640,
+      "maxUsd": 1.5
+    }
+  },
+  "picks": [
+    {
+      "rank": 1,
+      "market": "x402",
+      "id": "https://api.kadec0.xyz/v1/serp",
+      "name": "Web Search (SERP)",
+      "link": "https://api.kadec0.xyz/v1/serp",
+      "priceUsd": 0.05,
+      "liveness": "12 paying users in 30 days",
+      "hireUsd": 0.15,
+      "reppoCredits": 1320,
+      "maxUsd": 0.81,
+      "candidate": {
+        "market": "x402",
+        "id": "https://api.kadec0.xyz/v1/serp",
+        "name": "Web Search (SERP)",
+        "link": "https://api.kadec0.xyz/v1/serp",
+        "seller": "0x4df66b6c140778fe0717880a7c6dde5ea53acdea",
+        "priceUsd": 0.05,
+        "liveness": 12,
+        "livenessLabel": "12 paying users in 30 days",
+        "whatItDoes": "Web search results (SERP). Keyless web search returning ranked title, URL, and snippet for a query — with locale/region targeting, freshness filters (past day, week, month, year), pagination, a news mode that adds publish date and source, and selectable backend engine (auto rotation, or pin Brave, Yahoo, or Yandex).",
+        "suggestedRequest": "best python web scraping library",
+        "x402": {
+          "method": "GET",
+          "field": "q",
+          "network": "eip155:8453",
+          "payTo": "0x4df66B6c140778fe0717880A7c6dDE5Ea53AcDeA",
+          "amount": "50000"
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "market": "x402",
+      "id": "https://win.oneshotagent.com/v1/tools/research",
+      "name": "OneShot",
+      "link": "https://win.oneshotagent.com/v1/tools/research",
+      "priceUsd": 0.01,
+      "liveness": "5 paying users in 30 days",
+      "hireUsd": 0.03,
+      "reppoCredits": 1320,
+      "maxUsd": 0.69,
+      "candidate": {
+        "market": "x402",
+        "id": "https://win.oneshotagent.com/v1/tools/research",
+        "name": "OneShot",
+        "link": "https://win.oneshotagent.com/v1/tools/research",
+        "seller": "0x9fb365e4e9385e2a39febad70368267e6f571d9a",
+        "priceUsd": 0.01,
+        "liveness": 5,
+        "livenessLabel": "5 paying users in 30 days",
+        "whatItDoes": "Deep web research on any topic",
+        "suggestedRequest": "AI agent frameworks",
+        "x402": {
+          "method": "POST",
+          "field": "topic",
+          "network": "eip155:8453",
+          "payTo": "0x9fb365E4E9385E2a39FeBAd70368267e6f571d9A",
+          "amount": "10000"
+        }
+      }
+    }
+  ],
+  "skipped": []
+}
