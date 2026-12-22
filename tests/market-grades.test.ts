@@ -4,7 +4,7 @@ import { SpendLedger, paysPerAnswer } from "../src/lib/paidAgents";
 import { gradedKeys, marketSeedCost, marketSeedPlan, seedAgentConfig, seedAgentId, MARKET_SEED_TASKS } from "../src/lib/marketSeed";
 import { basePayment, paymentHeader, readPaymentRequired, transferAuthorization, x402Request } from "../src/lib/x402Hire";
 import { a2aUrl } from "../src/lib/nearHire";
-import { butlerDeliverable, butlerJob, butlerPicks, butlerRank, nearGraded, wordFit } from "../src/lib/butler";
+import { BUTLER_MIN_SCORE, butlerDeliverable, butlerJob, butlerPicks, butlerRank, nearGraded, wordFit } from "../src/lib/butler";
 import { repeatsFor } from "../src/lib/repeats";
 import { skipReason } from "../src/lib/surveillance";
 import { freshRegradePlan } from "../src/lib/taskBank";
@@ -196,4 +196,14 @@ test("the x402 buyer key is accepted with or without 0x, and a bad one is descri
   assert.equal(buyerKey(hex), `0x${hex}`);
   assert.equal(buyerKey(` "0x${hex.toUpperCase()}"\n`), `0x${hex}`);
   assert.throws(() => buyerKey("not-a-key-zz"), (e: Error) => /12 characters, no 0x, not all hex/.test(e.message) && !e.message.includes("not-a-key-zz"));
+});
+
+test("the butler never suggests a NEAR agent graded below C", () => {
+  const agents = [nearAgent("pass"), nearAgent("fail"), nearAgent("edge")];
+  const reports: Record<string, AgentReport> = {
+    pass: { agentId: "pass", runs: [run(75, "C", "2026-12-22")] },
+    fail: { agentId: "fail", runs: [run(59, "F", "2026-12-22")] },
+    edge: { agentId: "edge", runs: [run(BUTLER_MIN_SCORE, "C", "2026-12-22")] },
+  };
+  assert.deepEqual(nearGraded(agents, (id) => reports[id]).map((e) => e.agent.id).sort(), ["edge", "pass"]);
 });

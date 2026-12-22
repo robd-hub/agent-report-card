@@ -5,7 +5,8 @@
  * money for the job itself (Rob's v1 rule) and never hire anyone on their behalf.
  *
  * Rules, the same as every other ranking we publish:
- * - only agents with a grade, and only NEAR market agents (adapter "near-a2a");
+ * - only agents with a grade of C or better (BUTLER_MIN_SCORE), and only NEAR market
+ *   agents (adapter "near-a2a"): a butler never suggests an agent that failed its test;
  * - an AI model only decides which graded agents can do the job (fit); it never
  *   ranks them. The order is the public one: score, then the newer test, then name;
  * - our own agents always come after independent ones and are marked as ours;
@@ -19,6 +20,8 @@ import type { AgentConfig, AgentReport, GradingRun } from "./types";
 
 /** Picks in one answer. */
 export const BUTLER_PICKS = 3;
+/** Lowest score the butler suggests: 70, a C (Rob, 22 Dec 2026: no D or F picks). */
+export const BUTLER_MIN_SCORE = 70;
 /** Longest job text read from a brief. */
 export const BUTLER_JOB_CHARS = 1500;
 
@@ -49,13 +52,13 @@ export function butlerJob(brief: string): string {
   return brief.replace(/```[\s\S]*?```/g, " ").replace(/[#*_>`]/g, " ").replace(/\s+/g, " ").trim().slice(0, BUTLER_JOB_CHARS);
 }
 
-/** Graded NEAR market agents with their latest scored run. */
+/** Graded NEAR market agents with their latest scored run, C or better. */
 export function nearGraded(agents: AgentConfig[], reportOf: (id: string) => AgentReport): ButlerEntry[] {
   const out: ButlerEntry[] = [];
   for (const agent of agents) {
     if (agent.adapter !== "near-a2a" || !agent.nearHandle) continue;
     const run = reportOf(agent.id).runs.filter((r) => r.score !== null && r.grade).at(-1);
-    if (run) out.push({ agent, run });
+    if (run && Number(run.score) >= BUTLER_MIN_SCORE) out.push({ agent, run });
   }
   return out;
 }
