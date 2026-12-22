@@ -20,5 +20,12 @@
     "state": "submitted",
     "agentId": "coder",
     "updated": "2026-11-19T09:57:09.472Z"
+  },
+  {
+    "ref": "acp-8453-83444",
+    "chainId": 8453,
+    "jobId": "83444",
+    "state": "declined",
+    "updated": "2026-12-22T09:52:59.745Z"
   }
 ]
