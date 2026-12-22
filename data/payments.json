@@ -243,5 +243,14 @@
     "from": "",
     "date": "2026-12-22T17:24:18.387Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-188",
+    "issue": 188,
+    "agentId": "ithy-research-library",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-22T17:28:50.126Z",
+    "requester": "robd-hub"
   }
 ]

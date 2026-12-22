@@ -922,6 +922,16 @@
         "tx": "414dd2672e79b218750a70ac5ec444b6e731f4f9a17bd5beecc7402d18955f83",
         "anchoredAt": "2026-12-22T17:28:03.045Z"
       }
+    ],
+    "ithy-research-library": [
+      {
+        "runDate": "2026-12-22T17:28:50.524Z",
+        "grade": "B",
+        "score": 80,
+        "reportHash": "ce9aac092050f08245f8dd51b405bb31047de12f08a60ea4246b510b80d15e2d",
+        "tx": "0ee3e43bc202dd8b62f3a819ca134f9fae58430a17e8baada3c3785127cb26b0",
+        "anchoredAt": "2026-12-22T17:31:42.612Z"
+      }
     ]
   },
   "badges": {

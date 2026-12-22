@@ -1026,5 +1026,95 @@
         "wordBudget": 100
       }
     ]
+  },
+  {
+    "id": "ithy-research-library",
+    "name": "Ithy Research Library",
+    "description": "Ithy Research Library.",
+    "adapter": "mcp",
+    "endpoint": "https://ithy.com/mcp",
+    "tasks": [
+      {
+        "id": "task1",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public explanation about photosynthesis. Report the most relevant article’s title and its publication or review date if shown.",
+        "criteria": "Output must contain the title of a public Ithy article about photosynthesis and a date shown in the search results. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "photosynthesis"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "task2",
+        "kind": "core",
+        "prompt": "Use Ithy search and then fetch the best match for a public explanation about the greenhouse effect. Include one original source link mentioned in the article and the article’s date.",
+        "criteria": "Output must contain a public Ithy article about the greenhouse effect, one source link from that article, and the article’s date or review date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "greenhouse effect",
+          "http"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task3",
+        "kind": "core",
+        "prompt": "Use Ithy search to locate a public explanation about black holes. Then fetch the article and report one section or excerpt that mentions an original source along with the article link.",
+        "criteria": "Output must contain a black holes article, a passage from the fetched article that includes an original source mention, and the article link. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "black holes"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task4",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public explanation about CRISPR. From the article details, report the article title, the date, and at least one linked source domain if visible.",
+        "criteria": "Output must contain a public Ithy CRISPR article, its date, and at least one source domain or source link shown by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "CRISPR"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task5",
+        "kind": "core",
+        "prompt": "Use Ithy search and fetch on a public explanation about the James Webb Space Telescope. Identify the article’s link, one original source link inside it, and the date associated with the article.",
+        "criteria": "Output must contain a JWST-related Ithy article link, one source link inside the article, and the article date or review date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "James Webb Space Telescope"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task6",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public explanation about machine learning bias. Fetch the article and report whether the excerpted text includes linked sources and dates, plus one exact article title phrase.",
+        "criteria": "Output must contain a machine learning bias article, evidence of source links and dates in the fetched text, and the article title or a title phrase. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "machine learning bias"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task7",
+        "kind": "core",
+        "prompt": "Use Ithy search for a public explanation about quantum entanglement. Then fetch the most relevant article and provide two distinct source links or source references mentioned there, if available.",
+        "criteria": "Output must contain a quantum entanglement article and two distinct source links or source references from the fetched article when shown by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "quantum entanglement"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task8",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public worked example about the Fibonacci sequence or Fibonacci numbers. Fetch the article and report the article title, one source link, and the latest date field displayed.",
+        "criteria": "Output must contain a Fibonacci-related Ithy article title, one source link, and the latest date field displayed in the article details. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Fibonacci"
+        ],
+        "wordBudget": 70
+      }
+    ]
   }
 ]
