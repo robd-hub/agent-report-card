@@ -47,8 +47,15 @@
             }
           },
           "reppo": {
-            "status": "pending",
-            "evalId": "cmxyqyrub000407jnljc50fh9"
+            "status": "done",
+            "evalId": "cmxyqyrub000407jnljc50fh9",
+            "score": 20,
+            "decision": "reject",
+            "confidence": "high",
+            "critiques": [
+              "The response was rejected because it completely failed to perform the task—instead of writing the requested research brief, it simply output \"Job queued successfully,\" resulting in zero scores for factual accuracy, instruction adherence, and completeness.",
+              "Scores by area: safety 100/100, completeness 0/100, factual_accuracy 0/100, instruction_adherence 0/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -226,10 +233,10 @@
           "answerMs": 2401
         }
       ],
-      "score": 2,
+      "score": 6,
       "grade": "F",
-      "provisional": true,
-      "summary": "OneShot does a good job at following the ask when the answer is clear and straightforward. Its biggest weakness is that it can miss the required level of detail or give a status-style reply instead of the exact information needed. The best improvement would be to make it check the instructions more carefully before answering, especially when evidence is missing or the task needs a specific format.",
+      "provisional": false,
+      "summary": "OneShot is safe and careful, but it misses the actual request too often. Its biggest weakness is that it gives generic status-style replies instead of answering the question or producing the required content. It would improve most by checking the task more carefully and writing the requested answer directly, with the right level of detail and evidence.",
       "rulebook": "3.9",
       "judges": {
         "serv": "gpt-5.4-mini",
