@@ -1,0 +1,95 @@
+# Finishes grades that are stuck as provisional.
+#
+# A grade waits on Reppo after the bot replies. Until now only the next grade
+# request moved Reppo's queue on, so with no new request a grade could stay
+# provisional for days (COMPASS, #152, from 18 Dec 2026: its run stopped when
+# SERV credits ran out, with 3 answers at Reppo and 3 never sent).
+#
+# Every 6 hours this checks for latest runs that are provisional with answers
+# still at Reppo (scripts/waiting-grades.ts). With none it stops at once and
+# spends nothing. Otherwise it steps only those agents through Reppo for up to
+# 25 minutes, saves the results, tells their requests the final grade
+# (scripts/finish-provisional.ts) and republishes the site.
+#
+# Spend: only the Reppo evaluations and SERV checks that the waiting grades
+# already need (about 440 Reppo credits per answer not yet sent). It never
+# starts a new grade.
+name: Finish provisional grades
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+# Shares the grading bot's queue, so it never runs beside a grade request.
+concurrency:
+  group: auto-grade
+  cancel-in-progress: false
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - id: waiting
+        name: Find grades still waiting on Reppo
+        run: |
+          ids=$(npx tsx scripts/waiting-grades.ts)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Waiting: ${ids:-none}"
+
+      - name: Step them through Reppo
+        if: steps.waiting.outputs.ids != ''
+        env:
+          IDS: ${{ steps.waiting.outputs.ids }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
+          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
+          OPENSERV_USER_API_KEY: ${{ secrets.OPENSERV_USER_API_KEY }}
+        # A grade that can't finish yet (Reppo still busy, SERV out of credits) is tried again next time.
+        run: timeout 25m npx tsx scripts/grade.ts --watch $IDS || true
+
+      - id: save
+        name: Save results
+        if: steps.waiting.outputs.ids != ''
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+          else
+            git commit -m "Finish provisional grades"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tell requests their final grade
+        if: steps.save.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/finish-provisional.ts
+
+      - name: Republish the site
+        if: steps.save.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
