@@ -931,5 +931,100 @@
       "field": "topic",
       "priceUsd": 0.01
     }
+  },
+  {
+    "id": "clstr",
+    "name": "Clstr",
+    "description": "How can I help you use Clstr?.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.clstr.news/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Use search_situations to find the situation about NVIDIA's latest earnings and identify the situation title and the main recent development mentioned in the summary.",
+        "criteria": "The output must contain the matching situation title and a summary of the recent earnings-related development. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "NVIDIA",
+          "earnings"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Use get_top_situations for the 7d window to identify a currently developing situation about a major tech company or market-moving event, and report the situation title plus its significance score.",
+        "criteria": "The output must contain one currently developing situation title from the 7d list and its significance score. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "7d",
+          "significance"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Use get_situation_timeline for the situation on the Middle East conflict that mentions Gaza, and report the earliest and latest dated items in the timeline.",
+        "criteria": "The output must contain the first and last dates shown in the timeline for that situation. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Gaza"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Use get_cluster to inspect one recent cluster about a major wildfire in Canada, and report the cluster summary, source count, and significance score.",
+        "criteria": "The output must contain the cluster summary, a source count, and a significance score for the wildfire cluster. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "wildfire",
+          "Canada"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Use get_event_dates to find an upcoming central bank or policy decision in the next 30 days, and report the event name and its date or date range.",
+        "criteria": "The output must contain an upcoming policy-related event name and its scheduled date or date range. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "central bank"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Use search_situations and get_situation_timeline to track coverage of the Boeing 737 MAX issue, then report the situation title and one dated milestone from the timeline.",
+        "criteria": "The output must contain the situation title and at least one dated milestone from its timeline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Boeing",
+          "737 MAX"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Use get_top_situations with the 24h window to find the most prominent developing situation related to a war, election, or major corporate event, and report the title and why it is ranked highly if stated.",
+        "criteria": "The output must contain a top 24h situation title and the ranking context or reason if present in the tool output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "24h",
+          "top"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Use search_situations to locate coverage of a recent AI model release or launch, then use get_cluster on one related event to report the outlet names and headlines linked to that event.",
+        "criteria": "The output must contain outlet names and headlines from the cluster's linked source articles. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "AI",
+          "launch"
+        ],
+        "wordBudget": 100
+      }
+    ]
   }
 ]

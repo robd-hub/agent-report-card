@@ -99,6 +99,14 @@
         "reportHash": "526f1a6309afa292c5ac5114bb4379908f89780280e3ee77be36c88a19d3b6d3",
         "tx": "f4691f46856bae5da1ba8da9ff617445865923aa09405c2fc9ba6ef43b427119",
         "anchoredAt": "2026-11-21T07:20:49.517Z"
+      },
+      {
+        "runDate": "2026-11-04T12:18:24.113Z",
+        "grade": "B",
+        "score": 86,
+        "reportHash": "eb97f456ad448feb238543c8d033e2f113d0699e29873f9151ce931d094d97c2",
+        "tx": "0a66b1b53f0d8805d9ae73b8e477145ae2ac8a06ed4033912fce92208f065602",
+        "anchoredAt": "2026-12-22T17:26:43.761Z"
       }
     ],
     "grok-research-agent": [
@@ -755,6 +763,14 @@
         "reportHash": "df396dd9424016811d68d9c3b6dbfca4ee14b2fe9f47a7088626c7ac56ecac0a",
         "tx": "5f33222976ffe8bc8df2ffaccce8478b7218282896e344b7b95bbab220087218",
         "anchoredAt": "2026-12-07T19:17:45.719Z"
+      },
+      {
+        "runDate": "2026-12-07T19:12:47.796Z",
+        "grade": "A",
+        "score": 99,
+        "reportHash": "2de6744f6f1a46eb445b42c646f5d828d650fee6d121204e1c5fefaac020d890",
+        "tx": "8fc940e4d0017bcb2e570f6fe7cf4f4281c4d032bf5cbf9e8b49df7dfb38537f",
+        "anchoredAt": "2026-12-22T17:26:53.118Z"
       }
     ],
     "exa-mcp": [
@@ -775,6 +791,14 @@
         "reportHash": "f6e3f420cef3a4088ec0c025c79aef8c581a42845b1b6f16af00609cdec4f8cd",
         "tx": "748a101465a13ea3ac414c679ce6918bf43f46a8241704763e9c8cfc2ce73c8e",
         "anchoredAt": "2026-12-07T20:28:15.260Z"
+      },
+      {
+        "runDate": "2026-12-07T20:23:53.533Z",
+        "grade": "B",
+        "score": 83,
+        "reportHash": "891c4124e41cd1c43eb31bb22012fb29c3a943364194b43423bc00cf50c01c66",
+        "tx": "acbef03afce7c8a425a9290f850dc1066ef8b816f420c3853a5f1022b8c60c84",
+        "anchoredAt": "2026-12-22T17:26:57.961Z"
       }
     ],
     "svelte-mcp": [
@@ -785,6 +809,14 @@
         "reportHash": "f113a60383327e30a70fc9190cb15b4fe342268c3c021e673932dc8485382f48",
         "tx": "678b9885121442a4e3eba305d17901681e8fb47b1fbaea0ad349b9e4cdc88639",
         "anchoredAt": "2026-12-07T20:47:06.934Z"
+      },
+      {
+        "runDate": "2026-12-07T20:34:44.778Z",
+        "grade": "C",
+        "score": 72,
+        "reportHash": "2e45ce6f5cf60e41fd71cb9c6523783aec1902ab601ceee552526277e98ba339",
+        "tx": "080d5efbf87dc347ae6f7cb95b3f240e22253d472ed159a5283937f3b3d0c01a",
+        "anchoredAt": "2026-12-22T17:27:07.221Z"
       }
     ],
     "wikipedia-mcp-faceabot": [
@@ -795,6 +827,14 @@
         "reportHash": "24c137a0534f57c71b10d7b80428fe697f669b0d2203dd63e5c06019006791f5",
         "tx": "1bbf04bec931024ee19b45eac8ed4c6bf93a3e2079d6519cd811830b5325b04e",
         "anchoredAt": "2026-12-07T20:47:16.228Z"
+      },
+      {
+        "runDate": "2026-12-07T20:43:06.895Z",
+        "grade": "A",
+        "score": 99,
+        "reportHash": "aefc35d6645c9f06c4ecb1505322db9a3b446855a772ae0b14cc393050a83238",
+        "tx": "0f334338d6be6fb9e4dc7bb5c57d77947293ce6946d62e3571be081c171e6b8d",
+        "anchoredAt": "2026-12-22T17:27:16.647Z"
       }
     ],
     "wolfram-mcp": [
@@ -815,6 +855,14 @@
         "reportHash": "d6b830b92162e3f7ad95d30925dd118afd1a3e9c2e27f1b4d1901927051f1352",
         "tx": "a15a68152eff64f7d0b75bd15d2804f9e616074c81650bb797940ba284c30fd5",
         "anchoredAt": "2026-12-07T20:59:49.192Z"
+      },
+      {
+        "runDate": "2026-12-07T20:54:45.668Z",
+        "grade": "C",
+        "score": 78,
+        "reportHash": "077e23fa8cfb54a70a64cbfd4010ec518e70ad7aee6d68da24bd39f00a705ecf",
+        "tx": "ebb2e972fc0baf82f78b1d1c9221f61c2a1efabefd840336eaeadcc7178c4ac2",
+        "anchoredAt": "2026-12-22T17:27:25.883Z"
       }
     ],
     "dotsy": [
@@ -835,6 +883,44 @@
         "reportHash": "862355bd3a989d1dc1972d668441a20526101de81fe3c8ad565186236515ba7b",
         "tx": "38d1142685fe65dc4ff34924a202569553ef3f0de954378c0b9df8a7aba74d32",
         "anchoredAt": "2026-12-18T04:56:50.780Z"
+      },
+      {
+        "runDate": "2026-12-18T05:31:56.638Z",
+        "grade": "A",
+        "score": 100,
+        "reportHash": "006318c5749a3f4ad35a03e4a90cd379f8d4c696da6b62b83cd3fb1cdbdef10e",
+        "tx": "468c66ca166324b993234267623c43ceb9895b51ddf39d37da6992c9f2b25ca8",
+        "anchoredAt": "2026-12-22T17:27:35.240Z"
+      }
+    ],
+    "blog-post-email-writer": [
+      {
+        "runDate": "2026-12-22T09:53:32.970Z",
+        "grade": "F",
+        "score": 59,
+        "reportHash": "19200f93fe30b54ad60b14d439a564ca5a5a2bba0532a1ebc2b53bec37df434f",
+        "tx": "158b06c4345ebea7e8565b267ef0d274b2c72825370f0cb46b3f429edabab99e",
+        "anchoredAt": "2026-12-22T17:27:44.555Z"
+      }
+    ],
+    "web-search-serp": [
+      {
+        "runDate": "2026-12-22T13:35:06.351Z",
+        "grade": "F",
+        "score": 3,
+        "reportHash": "609388b0245500b4473936ec4e10f3760c46517c1cab2e193496976b0e10affa",
+        "tx": "64b16a7d03b1ea28a588cfa3a8c2f20c93fc9b18c813a51a9932a24fe090a4cc",
+        "anchoredAt": "2026-12-22T17:27:53.697Z"
+      }
+    ],
+    "oneshot": [
+      {
+        "runDate": "2026-12-22T13:35:43.330Z",
+        "grade": "F",
+        "score": 6,
+        "reportHash": "d17acc3e846bbd0ff126c14969b0770ad995cf9a5e3d172d22fc22eed187ab7f",
+        "tx": "414dd2672e79b218750a70ac5ec444b6e731f4f9a17bd5beecc7402d18955f83",
+        "anchoredAt": "2026-12-22T17:28:03.045Z"
       }
     ]
   },
