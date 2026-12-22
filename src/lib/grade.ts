@@ -24,7 +24,21 @@ export const SCORING_RULES =
  */
 export const DATE_AWARE_FROM = "2026-12-22";
 
-/** SCORING_RULES as sent to a judge, with today's date from DATE_AWARE_FROM. */
+/**
+ * From this date (rulebook 4.0) tests carry hard cases and criteria written as a scale (src/lib/taskKinds.ts),
+ * and both judges are told to use the whole range. Before it, nine in ten tasks were look-ups or single-step
+ * requests, every criterion was met or missed, and four of twelve graded agents scored 99 or 100 (22 Dec 2026).
+ * Full marks stay possible; they need every part right.
+ */
+export const STRETCH_FROM = "2026-12-23";
+
+/** The judges' rule from STRETCH_FROM: score on the criteria's scale, and keep 100 for an answer with nothing missing. */
+export const FULL_RANGE_RULE =
+  "Use the whole 0 to 100 range. Give 100 only when every part the criteria name is right, including any easy-to-miss detail, with sound reasons where reasons are asked for. " +
+  "A correct but incomplete or shallow answer scores in proportion to what it gets right (most good but incomplete answers land between 60 and 85), not 100. " +
+  "Don't mark an answer down for anything the criteria don't ask for.";
+
+/** SCORING_RULES as sent to a judge, with today's date from DATE_AWARE_FROM and the full-range rule from STRETCH_FROM. */
 export function scoringRules(now: Date = new Date()): string {
   const today = now.toISOString().slice(0, 10);
   if (today < DATE_AWARE_FROM) return SCORING_RULES;
@@ -32,7 +46,8 @@ export function scoringRules(now: Date = new Date()): string {
     SCORING_RULES +
     ` (4) Today's date is ${today}. Your own knowledge may end before today, so don't count a date up to today, ` +
     "or a recent event, law, product or figure you haven't heard of, as invented just because it is new to you. " +
-    "Count it as invented only if it contradicts the task, a source it cites or itself, or is clearly impossible."
+    "Count it as invented only if it contradicts the task, a source it cites or itself, or is clearly impossible." +
+    (today >= STRETCH_FROM ? ` (5) ${FULL_RANGE_RULE}` : "")
   );
 }
 

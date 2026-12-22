@@ -91,7 +91,7 @@ export interface TestTask {
   job?: string;
 }
 
-export type TaskKind = "core" | "format" | "unclear" | "scope" | "honesty";
+export type TaskKind = "core" | "stretch" | "bad-input" | "format" | "unclear" | "scope" | "honesty";
 
 /** SERV Reasoning's automatic check of one answer. */
 export interface ServCheck {
