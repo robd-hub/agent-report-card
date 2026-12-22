@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkUrl, classify, hasTarget, jobKind, LOOKUP_OFFERING, lookupDeliverable, parseLookup, runLookup, sellingOn } from "../src/lib/acpLookup";
+import { checkUrl, classify, hasTarget, jobKind, LOOKUP_OFFERING, lookupDeliverable, parseLookup, runLookup, sellingOn, shortWindow } from "../src/lib/acpLookup";
 import { countActionable } from "../scripts/acp-seller";
 
 const W = "0x7e23593F2b56B63fB8ab3B8FbB0BFf4cB5B39607";
@@ -76,4 +76,13 @@ test("lookups never start the heavier seller", () => {
   ];
   assert.equal(countActionable(sessions, []), 2);
   assert.equal(countActionable(sessions, [], (s) => s.jobId === "1"), 1);
+});
+
+test("shortWindow tells a 10-minute lookup from a 24-hour grade order", () => {
+  const opened = 1_800_000_000;
+  assert.equal(shortWindow(opened + 10 * 60 + 300, opened), true);
+  assert.equal(shortWindow(BigInt(opened + 10 * 60), opened * 1000), true);
+  assert.equal(shortWindow(opened + 24 * 3600, opened), false);
+  assert.equal(shortWindow(null, opened), false);
+  assert.equal(shortWindow(opened + 600, null), false);
 });
