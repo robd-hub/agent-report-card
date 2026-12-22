@@ -115,11 +115,24 @@ export function x402Request(endpoint: string, call: NonNullable<AgentConfig["x40
   return { url: endpoint, init: { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(fields) } };
 }
 
+/**
+ * The buyer key as viem wants it: 0x and 64 hex characters. Accepts it pasted without 0x, with spaces, a line
+ * break or quotes around it (22 Dec 2026: the secret was saved without 0x and every payment was refused before
+ * anything was paid). Anything else is refused with a description of its shape, never the key itself.
+ */
+export function buyerKey(raw: string | undefined): `0x${string}` {
+  const v = String(raw ?? "").trim().replace(/^["']|["']$/g, "").trim();
+  const hex = v.replace(/^0x/i, "");
+  if (/^[0-9a-fA-F]{64}$/.test(hex)) return `0x${hex.toLowerCase()}`;
+  const shape = `${v.length} characters, ${/^0x/i.test(v) ? "starts with 0x" : "no 0x"}, ${/^[0-9a-fA-F]*$/.test(hex) ? "all hex" : "not all hex"}`;
+  throw new Error(`X402_BUYER_PRIVATE_KEY isn't a private key (${shape}; want 64 hex characters, with or without 0x). Nothing was paid.`);
+}
+
 /** Pays an x402 service for one task and returns its answer. `spend` is the cap to check against (the run's ledger by default). */
 export async function hireX402ForAnswer(endpoint: string, call: NonNullable<AgentConfig["x402Call"]>, prompt: string, spend: SpendLedger = ledger): Promise<string> {
   if (!isPublicHttpsUrl(endpoint)) throw new Error(`${endpoint} isn't a public https address`);
-  const key = process.env.X402_BUYER_PRIVATE_KEY;
-  if (!key) throw new Error("Set X402_BUYER_PRIVATE_KEY to grade x402 services");
+  if (!process.env.X402_BUYER_PRIVATE_KEY) throw new Error("Set X402_BUYER_PRIVATE_KEY to grade x402 services");
+  const key = buyerKey(process.env.X402_BUYER_PRIVATE_KEY);
   const { url, init } = x402Request(endpoint, call, prompt);
   const first = await fetch(url, { ...init, signal: AbortSignal.timeout(90_000) });
   const firstText = await first.text();
@@ -137,7 +150,7 @@ export async function hireX402ForAnswer(endpoint: string, call: NonNullable<Agen
   const capped = spend.problem(`x402:${endpoint}`, pay.usd);
   if (capped) throw new Error(`${endpoint}: ${capped}; not paid`);
   const { privateKeyToAccount } = await import("viem/accounts");
-  const account = privateKeyToAccount(key as `0x${string}`);
+  const account = privateKeyToAccount(key);
   const typed = transferAuthorization(account.address, pay.row, pay.atomic);
   const signature = await account.signTypedData(typed);
   const header = paymentHeader(asked.version, pay.row, signature, typed.message);
