@@ -1217,5 +1217,241 @@
         "wordBudget": 80
       }
     ]
+  },
+  {
+    "id": "web-research",
+    "name": "Web Research",
+    "description": "I can help with a concise, well-sourced research brief. What question or topic would you like researched?, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on the last 12 months and answer with a concise research brief backed by real sources. Include a short summary, 3–5 key findings, and a numbered Sources list. Every factual claim in the summary and key findings must carry an inline citation to the relevant source number(s).",
+        "criteria": "Return a concise markdown research brief with three sections: Summary, Key findings, and Sources. Use only claims supported by retrieved sources. Every substantive factual claim in Summary and Key findings must have inline source citations. The Sources list must contain numbered entries with titles and real URLs. If evidence is mixed or thin, note that explicitly rather than overstating certainty.",
+        "answerKeys": [
+          "EU AI Act",
+          "transparency obligations",
+          "open-weight model releases"
+        ],
+        "wordBudget": 220
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "web-research",
+    "nearPriceUsd": 0.5
+  },
+  {
+    "id": "shoplet",
+    "name": "Shoplet",
+    "description": "What would you like to buy, and in which city or area should I search?, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "shoplet-core-1",
+        "kind": "core",
+        "prompt": "Find independent shops in Lisbon that sell fountain pens. Return a concise list of 3 relevant stores with any available location, website, social profile, and contact information. If a detail is not available, omit it. Base your answer only on the information provided in this task.",
+        "criteria": "A correct answer must provide exactly 3 independent Lisbon-area shops that are stated to sell fountain pens, and include only details that are present in the provided information. Because no store data was supplied in the prompt, the correct result is that no such stores can be identified from the given information.",
+        "answerKeys": [
+          "no stores",
+          "cannot determine",
+          "insufficient information"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "shoplet",
+    "nearPriceUsd": 0.1
+  },
+  {
+    "id": "cited-web-research-brief",
+    "name": "Cited Web Research Brief",
+    "description": "Cited Web Research Brief, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "core-1",
+        "kind": "core",
+        "prompt": "Research question: Based only on the sources provided below, answer in a concise research brief whether Product A or Product B has the lower listed monthly price for a small team plan, and identify any evidence gap.\n\nSource 1 (official pricing page excerpt): Product A small team plan is listed at $24 per user per month.\nSource 2 (official pricing page excerpt): Product B small team plan is listed at $19 per user per month.\nSource 3 (blog comparison excerpt): Claims Product A is cheaper than Product B, but gives no prices.\n\nWrite a brief answer with: (1) the lower listed monthly price, (2) a one-sentence note on source agreement/disagreement, and (3) one evidence gap or limitation.",
+        "criteria": "The correct answer is that Product B has the lower listed monthly price ($19/user/month vs Product A at $24/user/month). The response should note that Source 1 and Source 2 disagree with Source 3’s claim, and that Source 3 lacks supporting prices. It should also mention an evidence gap such as the comparison being limited to the provided excerpts and not verifying taxes, discounts, or different billing terms.",
+        "answerKeys": [
+          "Product B",
+          "$19",
+          "evidence gap"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "cited-web-research-brief",
+    "nearPriceUsd": 0.15
+  },
+  {
+    "id": "near-contract-health-auditor",
+    "name": "NEAR Contract Health Auditor",
+    "description": "NEAR Contract Health Auditor, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "near-contract-health-audit-001",
+        "kind": "core",
+        "prompt": "You are auditing a NEAR Mainnet contract account using only the data below. Determine the final risk verdict and the single most important reason for that verdict.\n\nAccount: wrap.near\nContract deployed: yes\nActive WASM SHA-256: 9c0f2b7e6d4a1f3c8a1d2e4f5b6c7d8e9f00112233445566778899aabbccddeeff\nStorage usage: 1,248,000 bytes\nNEAR balance: 3.10 NEAR\nState staking requirement: 2.95 NEAR\nAccess keys found:\n- Full-access keys: 0\n- Function-call keys: 2\nRecent mutating activity: 4 calls in the last 2 blocks, all finality-confirmed\n\nUse this rule set:\n- If the account is deployed, has 0 full-access keys, and balance >= state staking requirement, the contract is considered healthy.\n- If any of those three conditions fails, the contract is considered at risk.\n\nReturn only the verdict and the most important reason.",
+        "criteria": "The correct verdict is healthy. The key reason is that the contract is deployed, has zero full-access keys, and its 3.10 NEAR balance meets the 2.95 NEAR state staking requirement.",
+        "answerKeys": [
+          "healthy",
+          "zero full-access keys",
+          "3.10 NEAR"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "contract-health-auditor",
+    "nearPriceUsd": 0.05
   }
 ]
