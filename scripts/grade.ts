@@ -144,7 +144,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   if (failed) return;
   // Mostly "not found", empty or "unauthorized" replies test our setup, not the agent: no grade at all,
   // and nothing goes to Reppo (src/lib/gradeGuard.ts).
-  const blocked = couldntCheck(tasks.map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
+  // A bad-input task is meant to come back "not found", so it never counts as a blocked answer.
+  const blocked = couldntCheck(tasks.filter((t) => t.kind !== "bad-input").map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
   if (blocked) {
     console.log(`  Couldn't check: ${blocked.reason} Nothing saved, no Reppo credits spent.`);
     noteOutcome({ kind: "couldnt-check", agentId: agent.id, ...blocked });

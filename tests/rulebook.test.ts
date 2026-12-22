@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { A_GATES_FROM, DATE_AWARE_FROM, SCORING_RULES, scoringRules, PAIR_CLEAR_FAIL_FROM, PAIR_FIRST_FROM } from "../src/lib/grade";
 import { HOLD_HIGH_FROM } from "../src/lib/gradeGuard";
+import { STRETCH_FROM } from "../src/lib/taskKinds";
 import { CURRENT_RULEBOOK, RULEBOOK, currentJudges, rulebookFor } from "../src/lib/rulebook";
 
 test("rulebook versions are in date order with unique version numbers", () => {
@@ -24,6 +25,7 @@ test("every dated grading rule in the code has a rulebook version starting that 
   assert.ok(starts.has(PAIR_CLEAR_FAIL_FROM), "clear fails settled by the pair");
   assert.ok(starts.has(HOLD_HIGH_FROM), "very high scores reviewed like very low ones");
   assert.ok(starts.has(DATE_AWARE_FROM), "judges told today's date");
+  assert.ok(starts.has(STRETCH_FROM), "tougher tests with hard cases");
 });
 
 test("rulebookFor picks the version in force on a run's date", () => {

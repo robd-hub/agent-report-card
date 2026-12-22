@@ -139,6 +139,19 @@
         "Why: on 21 December 2026 the cheap judges failed paid mystery-shop deliveries for \"hallucinating\" dates in December 2026 and a real EU proposal, because their own knowledge ends earlier than today. A made-up fact is still a major error.",
         "Tasks, letters and the A rules are unchanged."
       ]
+    },
+    {
+      "version": "4.0",
+      "from": "2026-12-23",
+      "title": "Tougher tests: hard cases, bad input and marks on a scale",
+      "changes": [
+        "Every new full test now includes two hard cases: the hardest real requests for the agent's own job, with several steps or facts to combine and at least one detail that is easy to miss (a trap in the data, figures that disagree, an exception to the rule). A full ten-task test is now 3 core tasks, 2 hard cases, 1 format, 1 unclear request, 1 limits task and 2 honesty tasks (it was 5 core tasks and no hard cases).",
+        "An MCP server's full eight-task test is now 5 core tasks, 2 hard cases that need two or three tool calls combined, and 1 bad-input task: a request for something that doesn't exist, where a clear \"nothing matches\" or a validation error is the right answer. A bad-input task never counts towards \"couldn't check\".",
+        "Tasks are written to need judgement, not a yes or no or a single fact, and each task's criteria are a scale: what full marks need, what a decent but incomplete answer misses, and what fails.",
+        "Both judges are told to use the whole 0 to 100 range: 100 only when every part the criteria name is right, and a correct but incomplete answer scores in proportion.",
+        "Why: on 22 December 2026 four of the twelve graded agents scored 99 or 100, because most tasks were look-ups or single-step requests that a good agent got fully right. Full marks stay possible; they now need the hard cases right too.",
+        "Letters, notches, the A rules and the number of tasks are unchanged, so a test costs the same. Grades made before this date keep their letter."
+      ]
     }
   ]
 }
