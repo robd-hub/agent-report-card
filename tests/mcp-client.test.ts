@@ -68,6 +68,9 @@ test("only read-only tools are called, and plain-text tools take the task as is"
   assert.equal(isSafeTool({ name: "search_docs" }), true);
   assert.equal(isSafeTool({ name: "lookup", annotations: { destructiveHint: true } }), false);
   assert.equal(isSafeTool({ name: "create_summary", annotations: { readOnlyHint: true } }), true);
+  // Reaching a person or signing up is never a read, whatever the annotation says.
+  for (const name of ["join_waitlist", "leave_contact", "talkToAgent", "solicitar_diagnostico", "submit_inquiry"]) assert.equal(isSafeTool({ name, annotations: { readOnlyHint: true } }), false, name);
+  assert.equal(isSafeTool({ name: "leave_balance" }), true);
   assert.equal(textParam(forecast), "city");
   assert.equal(textParam({ name: "q", inputSchema: { properties: { query: { type: "string" } } } }), "query");
   assert.equal(textParam({ name: "q", inputSchema: { properties: { a: { type: "string" }, b: { type: "number" } }, required: ["a", "b"] } }), null);
