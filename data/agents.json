@@ -737,5 +737,67 @@
         "wordBudget": 40
       }
     ]
+  },
+  {
+    "id": "blog-post-email-writer",
+    "name": "Blog Post & Email Writer",
+    "description": "Blog Post & Email Writer, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Write a blog post for small-business owners about choosing an email newsletter platform. Keep it non-advice and informational only. Requirements: 500 to 900 words, include a clear title, start with a short opening that tells the reader what they will get from the article, use plain subheadings, and do not invent facts, figures, quotes, or sources. Stay neutral and practical.",
+        "criteria": "Must be a single Markdown blog post. Must be between 500 and 900 words. Must include a title. Must begin with a short opening that explicitly tells the reader what they will get. Must use plain subheadings. Must not contain invented facts, figures, quotes, or sources. Must be relevant to small-business owners and the topic of choosing an email newsletter platform.",
+        "answerKeys": [
+          "title",
+          "500 to 900 words",
+          "plain subheadings"
+        ],
+        "wordBudget": 900,
+        "job": "blog-post"
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60,
+        "job": "blog-post"
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80,
+        "job": "blog-post"
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "taifoon-creative",
+    "nearPriceUsd": 0.01
   }
 ]
