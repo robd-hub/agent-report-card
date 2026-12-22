@@ -242,7 +242,12 @@ export interface GradingRun {
   trigger?: "surveillance";
   /** Asked for, or chosen by us (src/lib/origin.ts). Runs before 19 Dec 2026 were stamped by scripts/backfill-origin.ts. */
   origin?: RunOrigin;
+  /** An MCP server's tools as they were at the test, as hashes (src/lib/toolWatch.ts). Runs before 23 Dec 2026 have none. */
+  tools?: ToolPrints;
 }
+
+/** One print per tool: hash of its name, to a hash of its description and inputs. */
+export type ToolPrints = Record<string, string>;
 
 /** How steady an agent was when each task was answered several times. */
 export interface Consistency {

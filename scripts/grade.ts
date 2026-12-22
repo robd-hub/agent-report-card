@@ -31,6 +31,7 @@ import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
 import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
 import { logReview } from "../src/lib/reviewLog";
+import { toolsAtTest } from "../src/lib/toolWatch";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
@@ -103,6 +104,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   if (testRun) console.log("  Test run: cheap judges only, nothing goes to Reppo.");
   const pairFirst = pairFirstOn() && servConfigured() && (reppoConfigured() || testRun);
   const runs = repeatsFor(agent);
+  // An MCP server's tools as they are now, so a later change can be noticed (display only).
+  const tools = testRun ? undefined : await toolsAtTest(agent);
   if (runs > 1) console.log(`  Answering each task ${runs} times; the middle answer is kept (repeat runs).`);
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
@@ -155,7 +158,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
     const reason = holdReason(agent.name, early, tail);
     console.log(`  Held for review: ${reason} Saved to data/held/${agent.id}.json; nothing sent to Reppo.`);
     const issue = Number(process.env.ISSUE_NUMBER) || undefined;
-    saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: await buildRun(agent, tasks, runDate) });
+    saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: { ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}) } });
     noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
     logReview({ agentId: agent.id, action: "held", ...issueRef(), score: early, reason });
     return;
@@ -165,7 +168,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
     if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);
   }
   const report = loadReport(agent.id);
-  report.runs.push(await buildRun(agent, tasks, runDate));
+  report.runs.push({ ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}) });
   saveReport(report);
 }
 
@@ -261,7 +264,9 @@ async function finish(item: { agent: AgentConfig; report: ReturnType<typeof load
   const trigger = item.report.runs[idx]?.trigger ?? item.run.trigger;
   // And whether it was asked for (src/lib/origin.ts).
   const origin = item.report.runs[idx]?.origin ?? item.run.origin;
-  item.report.runs[idx] = { ...rebuilt, ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}) };
+  // And the MCP server's tools at the test (src/lib/toolWatch.ts).
+  const tools = item.report.runs[idx]?.tools ?? item.run.tools;
+  item.report.runs[idx] = { ...rebuilt, ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}), ...(tools ? { tools } : {}) };
   saveReport(item.report);
 }
 
