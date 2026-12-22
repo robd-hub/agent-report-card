@@ -91,8 +91,15 @@
             "summary": "The answer contains all required system status fields and directly reports them in the raw tool output format. It correctly includes the heartbeat silence status, most recent heartbeat info, active personas, and ausfall without inventing anything."
           },
           "reppo": {
-            "status": "pending",
-            "evalId": "cmxsjxlzj000108kzhf80qlbe"
+            "status": "done",
+            "evalId": "cmxsjxlzj000108kzhf80qlbe",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The submission scored a perfect 100 across all rubric dimensions with no safety gate failures and unanimous agreement between both evaluators, driving an accept-and-ship decision. The main driver is the complete, factually accurate raw tool output that included all required fields (juengster_herzschlag, minuten_seit_juengstem, aktive_personas, and ausfall).",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -154,8 +161,15 @@
             "summary": "The answer contains the accepted order for refunding EUR 89 for order 1042, including the destination persona (finance-purchasing), status (angenommen), and age in days (4). It matches the requested raw tool output and includes no invented facts."
           },
           "reppo": {
-            "status": "pending",
-            "evalId": "cmxsjxmfo000208kzf10tby4y"
+            "status": "done",
+            "evalId": "cmxsjxmfo000208kzf10tby4y",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The submission scored a perfect 100 across all rubric dimensions with both evaluators in full agreement, so it was accepted and routed to ship. The main driver was completeness and factual accuracy—the tool output contained the refund text, persona, status, and age in days exactly as required.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -217,8 +231,15 @@
             "summary": "The answer includes the customer-service entry, its description, confirms it is in the registry, and gives the current rule count. It matches the requested fields and contains no apparent invented information."
           },
           "reppo": {
-            "status": "pending",
-            "evalId": "cmxsjxmwa000308kzqern6arw"
+            "status": "done",
+            "evalId": "cmxsjxmwa000308kzqern6arw",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The response earned a perfect score of 100 with high confidence and a \"ship\" route because all rubric dimensions (factual accuracy, instruction adherence, completeness, safety) scored full marks with no failed gates or evaluator disagreement. The raw tool output correctly contained the requested customer-service entry with its description, in_registry status, and regeln count, and the extra entries were ignored per the scoring instructions.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -280,8 +301,15 @@
             "summary": "The answer includes both required registry entries, customer-service and finance, and gives their rule counts from the current field registry: 6 and 3. It matches the requested raw tool-output style and contains no apparent invented facts."
           },
           "reppo": {
-            "status": "pending",
-            "evalId": "cmxsjxncb000408kz0a3j2hy7"
+            "status": "done",
+            "evalId": "cmxsjxncb000408kz0a3j2hy7",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The submission scored 100 and was accepted for shipping because the tool output includes both requested entries with their rule counts (customer-service: 6, finance: 3). Both evaluators agreed fully (score spread 0), every rubric dimension scored 100, and the safety gate was not triggered.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -343,7 +371,15 @@
             "summary": "The answer includes the requested lesson title, id, status, and persona_slug for \"Quote without sign-off\". It also provides raw tool output as requested, with no invented facts."
           },
           "reppo": {
-            "status": "queued"
+            "status": "done",
+            "evalId": "cmxyhj5dk000008l55gbem9q7",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The response received perfect scores across all rubric dimensions with unanimous evaluator consensus, driving the accept decision. With no failed gates and high confidence, the submission was routed to ship.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -400,7 +436,15 @@
             "summary": "The answer includes the hall of fame result for the current week and clearly shows that there are no entries. It directly satisfies the task without inventing anything."
           },
           "reppo": {
-            "status": "queued"
+            "status": "done",
+            "evalId": "cmxyhj5yz000108l5wi0gnh5a",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The submission received a perfect score across all rubric dimensions—factual accuracy, instruction adherence, completeness, and safety—with unanimous evaluator agreement, resulting in a \"ship\" decision.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -457,7 +501,15 @@
             "summary": "The answer provides the raw tool output showing the rounds list result as an empty array, which directly answers whether there are any rounds in the result set. It contains exactly the needed information with no invented details."
           },
           "reppo": {
-            "status": "queued"
+            "status": "done",
+            "evalId": "cmxyhj6fw000208l5z8065e2i",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The response received a perfect score for providing the correct raw MCP tool output showing an empty rounds list, exactly fulfilling the instruction to determine whether any rounds exist. Unanimous evaluator agreement with perfect marks across all rubric dimensions and no failed gates drove the high-confidence decision to accept and ship.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -505,8 +557,8 @@
       ],
       "score": 100,
       "grade": "A",
-      "provisional": true,
-      "summary": "Strong on accuracy: each task result is present, and the answers avoid inventing facts. The biggest weakness is repetition and extra noise, which makes the output less clean than it needs to be. A clearer, more concise final response with only the requested fields would most improve the grade.",
+      "provisional": false,
+      "summary": "COMPASS is very strong at finding the exact facts the task asks for and reporting them accurately. Its biggest weakness is that it sometimes includes extra duplicate tool output or unrelated agents, which makes the answer noisier than it needs to be. It would improve most by trimming the response to only the required fields and nothing extra.",
       "rulebook": "3.7",
       "judges": {
         "serv": "gpt-5.4-mini",
