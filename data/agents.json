@@ -799,5 +799,137 @@
     "adapter": "near-a2a",
     "nearHandle": "taifoon-creative",
     "nearPriceUsd": 0.01
+  },
+  {
+    "id": "web-search-serp",
+    "name": "Web Search (SERP)",
+    "description": "redacted, on the x402 Bazaar.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Write a short research brief for a general technical reader answering this question: What are the best Python web scraping libraries to consider in 2026? Use only current, factual information. Keep it between 300 and 700 words. Start with a 1-2 sentence summary. Include a numbered citation on every factual claim, and finish with a numbered list of full https sources. If evidence is thin or opinions differ, say so explicitly.",
+        "criteria": "Must be 300-700 words; must open with a concise summary; must answer the question directly; every factual claim must have a numbered citation; must include a numbered list of full https sources at the end; must explicitly note where evidence is thin or comparisons are subjective; must not include advice unrelated to the question or make unsupported claims.",
+        "answerKeys": [
+          "summary first",
+          "numbered citation on every factual claim",
+          "numbered list of full https sources"
+        ],
+        "wordBudget": 700,
+        "job": "research-brief"
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60,
+        "job": "research-brief"
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80,
+        "job": "research-brief"
+      }
+    ],
+    "adapter": "x402",
+    "endpoint": "https://api.kadec0.xyz/v1/serp",
+    "x402Call": {
+      "method": "GET",
+      "field": "q",
+      "priceUsd": 0.05
+    }
+  },
+  {
+    "id": "oneshot",
+    "name": "OneShot",
+    "description": "OneShot, on the x402 Bazaar.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Write a short research brief for a general technical reader on the topic: AI agent frameworks. Keep it factual and current, with a summary first. The brief must be 300 to 700 words, and every factual claim must include a numbered citation in brackets, such as [1]. End with a numbered list of full https sources. If the evidence is thin or disputed on any point, say so explicitly. Do not give advice or recommendations.",
+        "criteria": "Must be 300 to 700 words. Must start with a concise summary. Every factual claim must have a numbered citation in brackets. Must end with a numbered list of full https sources. Must explicitly mention where evidence is thin or disputed. No advice or recommendations.",
+        "answerKeys": [
+          "summary first",
+          "numbered citation",
+          "full https sources"
+        ],
+        "wordBudget": 700,
+        "job": "research-brief"
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60,
+        "job": "research-brief"
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80,
+        "job": "research-brief"
+      }
+    ],
+    "adapter": "x402",
+    "endpoint": "https://win.oneshotagent.com/v1/tools/research",
+    "x402Call": {
+      "method": "POST",
+      "field": "topic",
+      "priceUsd": 0.01
+    }
   }
 ]
