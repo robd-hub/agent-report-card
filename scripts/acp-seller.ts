@@ -161,10 +161,17 @@ function requirementOf(session: JobSession): GradeRequest | null {
   return text === null ? null : parseRequirement(text);
 }
 
-/** Which offering the job came from. The job's description is its offering's name; unknown counts as a grade order. */
+/**
+ * Which offering the job came from. The job's description is its offering's name; unknown counts as a grade order.
+ * The session's own copy can come from the chain without the name (22 Dec 2026: a lookup was taken for a grade
+ * order), so the market's copy is read too, and either naming the lookup offering is enough.
+ */
 async function kindOf(session: JobSession): Promise<"lookup" | "grade"> {
-  const job = session.job ?? (await session.fetchJob().catch(() => null));
-  return jobKind(job?.description);
+  const fetched = await session.fetchJob().catch(() => null);
+  const names = [fetched?.description, session.job?.description];
+  if (names.some((d) => jobKind(d) === "lookup")) return "lookup";
+  console.log(`Job ${jobRef(session.chainId, session.jobId)}: offering ${JSON.stringify(names.find((d) => d) ?? "unknown")}.`);
+  return "grade";
 }
 
 /** True once we've written in this job's room, so a declined job is told only once. */
