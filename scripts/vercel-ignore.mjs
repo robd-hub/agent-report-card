@@ -13,6 +13,7 @@ export const SKIP = [
   /^data\/judge-check\//,
   /^data\/surveillance\.json$/,
   /^data\/review-log\.json$/,
+  /^data\/tool-watch\.json$/,
   /^data\/withdrawn\//,
   /^data\/(graph|pair)-replay[^/]*\.json$/,
   // Bot and maintenance scripts; the build runs only prepare-server.ts and badges.ts, and this file decides.
