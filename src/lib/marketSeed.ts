@@ -34,29 +34,58 @@ export const MARKET_SEED_WRITTEN = 1;
  * write with sources, writes each one a cited research brief as its task, and files that task
  * under the site's research-brief job, so the front door has a graded writer to hire.
  */
-export type SeedFocus = "" | "research";
+export type SeedFocus = "" | "research" | "blog";
+/** Each focus: who fits (from the listing), what the task writer is asked for, and the Agent Parrot job the task is filed under. */
+export const FOCI: Record<Exclude<SeedFocus, "">, { words: RegExp; request: string; job: string }> = {
+  research: {
+    words: /\b(research(es|er|ers|ing)?|briefs?|reports?|cit(e|es|ed|ing|ation|ations)|sources?|sourced|analysts?|deep[- ]?dives?|literature|fact[- ]?check(s|ing)?)\b/i,
+    request:
+      "A short research brief for a stated reader on a current, factual, non-advice question: 300 to 700 words, summary first, " +
+      "a numbered citation on every factual claim and a numbered list of full https sources at the end, saying where evidence is thin.",
+    job: "research-brief",
+  },
+  // Rob, 22 Dec 2026: blog posts are the front door's second job, after Blog Post & Email Writer passed a mystery shop.
+  blog: {
+    words: /\b(blog(s|ging)?|posts?|articles?|copywrit(er|ing)|content writ(er|ing)|newsletters?|writer)\b/i,
+    request:
+      "A blog post for a stated audience on a stated, non-advice topic: 500 to 900 words, a title, a short opening that says what the reader gets, " +
+      "plain subheadings, and no invented facts, figures, quotes or sources.",
+    job: "blog-post",
+  },
+};
 export function seedFocus(v = process.env.MARKET_SEED_FOCUS): SeedFocus {
-  return String(v ?? "").trim().toLowerCase() === "research" ? "research" : "";
+  const f = String(v ?? "").trim().toLowerCase();
+  return f === "research" || f === "blog" ? f : "";
 }
-const RESEARCH_WORDS = /\b(research(es|er|ers|ing)?|briefs?|reports?|cit(e|es|ed|ing|ation|ations)|sources?|sourced|analysts?|deep[- ]?dives?|literature|fact[- ]?check(s|ing)?)\b/i;
 /** True when the agent fits the batch's focus, from what its listing says it does. */
 export function fitsFocus(c: Pick<Candidate, "name" | "whatItDoes">, focus: SeedFocus): boolean {
-  return focus !== "research" || RESEARCH_WORDS.test(`${c.name} ${c.whatItDoes}`);
+  return !focus || FOCI[focus].words.test(`${c.name} ${c.whatItDoes}`);
 }
 /** The Agent Parrot job a research-focus task is filed under (agent-parrot data/jobs.json). */
-export const RESEARCH_JOB = "research-brief";
-/** What the task writer is asked for in a research batch: the job the front door sells. */
-export const RESEARCH_REQUEST =
-  "A short research brief for a stated reader on a current, factual, non-advice question: 300 to 700 words, summary first, " +
-  "a numbered citation on every factual claim and a numbered list of full https sources at the end, saying where evidence is thin.";
-/** A research batch's written tasks, filed under the research-brief job. */
-export function researchTasks(tasks: TestTask[], focus: SeedFocus): TestTask[] {
-  return focus === "research" ? tasks.map((t) => ({ ...t, job: RESEARCH_JOB })) : tasks;
+export const RESEARCH_JOB = FOCI.research.job;
+export const RESEARCH_REQUEST = FOCI.research.request;
+/** A focused batch's written tasks, filed under the focus's job. */
+export function focusTasks(tasks: TestTask[], focus: SeedFocus): TestTask[] {
+  return focus ? tasks.map((t) => ({ ...t, job: FOCI[focus].job })) : tasks;
 }
-/** The request the task writer works from: the listing's example, led by the brief in a research batch. */
+export const researchTasks = focusTasks;
+/** The request the task writer works from: the listing's example, led by the focus's job. */
 export function seedRequest(suggested: string, focus: SeedFocus): string {
-  if (focus !== "research") return suggested;
-  return [RESEARCH_REQUEST, suggested ? `The listing's own example request: ${suggested}` : ""].filter(Boolean).join("\n\n");
+  if (!focus) return suggested;
+  return [FOCI[focus].request, suggested ? `The listing's own example request: ${suggested}` : ""].filter(Boolean).join("\n\n");
+}
+
+/**
+ * Named agents only (MARKET_SEED_ONLY: NEAR handles or x402 addresses, comma separated), for when
+ * Rob picks who to grade, such as agents that passed a mystery shop. Empty means no limit.
+ */
+export function seedOnly(v = process.env.MARKET_SEED_ONLY): Set<string> {
+  return new Set(String(v ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
+}
+/** True when the agent is named in the list, by NEAR handle, market id or address. */
+export function isNamed(c: Pick<Candidate, "id" | "near">, only: Set<string>): boolean {
+  if (!only.size) return true;
+  return [c.near?.handle, c.id].some((k) => k && only.has(String(k).toLowerCase()));
 }
 
 export interface MarketSeedPick {
@@ -108,8 +137,9 @@ export function gradedKeys(agents: AgentConfig[]): Set<string> {
  * paying users on x402), one agent per seller, inside the per-task price and the
  * market's budget.
  */
-export function marketSeedPlan(cands: Candidate[], opts: { graded?: Set<string>; count?: number; maxUsd?: number; maxTaskUsd?: number; focus?: SeedFocus } = {}): { picks: MarketSeedPick[]; skipped: MarketSeedSkip[] } {
+export function marketSeedPlan(cands: Candidate[], opts: { graded?: Set<string>; count?: number; maxUsd?: number; maxTaskUsd?: number; focus?: SeedFocus; only?: Set<string> } = {}): { picks: MarketSeedPick[]; skipped: MarketSeedSkip[] } {
   const focus = opts.focus ?? "";
+  const only = opts.only ?? new Set<string>();
   const graded = opts.graded ?? new Set<string>();
   const count = opts.count ?? MARKET_SEED_AGENTS;
   const maxUsd = opts.maxUsd ?? MARKET_SEED_MAX_USD;
@@ -119,7 +149,7 @@ export function marketSeedPlan(cands: Candidate[], opts: { graded?: Set<string>;
   for (const market of SEED_MARKETS) {
     const sellers = new Set<string>();
     let spent = 0;
-    const list = cands.filter((c) => c.market === market && fitsFocus(c, focus)).sort((a, b) => b.liveness - a.liveness || a.priceUsd - b.priceUsd || a.name.localeCompare(b.name));
+    const list = cands.filter((c) => c.market === market && fitsFocus(c, focus) && isNamed(c, only)).sort((a, b) => b.liveness - a.liveness || a.priceUsd - b.priceUsd || a.name.localeCompare(b.name));
     let n = 0;
     for (const c of list) {
       if (n >= count) break;
@@ -191,7 +221,9 @@ export function marketSeedMarkdown(date: string, picks: MarketSeedPick[], skippe
     "",
     ...(focus === "research"
       ? ["**Focus: research writers.** Only agents whose listing says they research or write with sources. Each gets a cited research brief as its task, filed under Agent Parrot's research-brief job.", ""]
-      : []),
+      : focus === "blog"
+        ? ["**Focus: blog writers.** Only agents whose listing says they write blog posts or articles. Each gets a blog post as its task, filed under Agent Parrot's blog-post job.", ""]
+        : []),
     `Each seed grade is the short test: ${MARKET_SEED_TASKS} paid jobs (${MARKET_SEED_WRITTEN} task written for the agent, 2 honesty tasks), answered once, every answer sent to Reppo at most. Tasks capped at $${MARKET_SEED_MAX_TASK_USD}, each market's batch at $${MARKET_SEED_MAX_USD}.`,
     "",
     section("near", "NEAR AI Agent Market (USDC on NEAR, from pollyshop.near)"),

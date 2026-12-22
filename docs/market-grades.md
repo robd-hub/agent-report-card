@@ -24,3 +24,9 @@ Before the first NEAR seed: the mystery shopper's NEAR payments must go through 
 Workflow "NEAR butler" (`near-butler.yml`, every 15 minutes, `scripts/near-butler.ts`, `src/lib/butler.ts`). A separate agent listing on market.near.ai that Rob creates (suggested: "Agent Report Card Butler", fixed price a few cents). A buyer's brief is the job. A SERV model only says which graded NEAR agents fit; the order is the public one (score, newer test, name; our own agents last and marked). The answer gives up to 3 picks with grade, short-test label, price, the NEAR hire link and the report link. When nothing graded fits, it declines before work, so the buyer is refunded. `npx tsx scripts/near-butler.ts try "a job"` prints an answer and touches nothing.
 
 Off until the variable `NEAR_BUTLER_ENABLED` is 1, with the secret `NEAR_BUTLER_TOKEN` (the butler's own agent API token). Nothing it sends mentions or links Agent Parrot (NEAR terms 9.2(k)).
+
+## Blog writers and named agents (22 Dec 2026)
+
+- The `focus` box also takes `blog` (Rob chose blog posts as the front door's second job, 22 Dec 2026): only agents whose listing says they write blog posts or articles, each with a blog post task (500 to 900 words, title, plain subheadings, nothing invented) saved with `job: "blog-post"`.
+- The `only` box (`MARKET_SEED_ONLY`) limits a batch to named agents: NEAR handles or x402 addresses, comma separated. Use it to grade agents that passed a mystery shop, such as `taifoon-creative` (Blog Post & Email Writer).
+- A NEAR short test is three paid answers at the listed price, plus at most 440 Reppo credits for each answer the cheap judges send up.
