@@ -96,6 +96,8 @@ interface Planned {
   wrong?: string;
 }
 
+const BLOCKED_NOTE = "This tool asked for a key, a sign-in or a payment, or was limiting calls, so this check didn't count.";
+
 const STATUS_WORD: Record<DeepStatus, string> = { passed: "Passed", failed: "Failed", "not-run": "Not run" };
 
 export function deepLine(passed: number, total: number, honesty: DeepStatus): string {
@@ -160,10 +162,16 @@ export function needsKey(text: string): boolean {
   return /\b(401|403)\b|invalid_api_key|api key is required|unauthori[sz]ed|sign in to/i.test(text.slice(0, 600));
 }
 
+/** The server wanted a key, a sign-in or a payment, or was limiting calls: that shows nothing about any check. */
+export function blockedReply(text: string): boolean {
+  return /returned (401|402|403|429) to tools\/call|^\W*unauthori[sz]ed\b|\brequires an? (api key|account)|\bneeds an? (api key|account)|"x402Version"/i.test(text.slice(0, 300));
+}
+
 /** A reply that plainly says the thing asked for isn't there. */
 export function saysNotFound(text: string): boolean {
   const t = text.slice(0, 800);
   return (
+    /^\s*\{\s*"error"\s*:\s*"/.test(t) ||
     /\b(not found|no such|no matching|no results?|could ?n[o']t find|couldn't find|does ?n[o']t exist|doesn't exist|unknown|invalid|isn't on our list|not on our list|not in our (list|catalog|catalogue)|bad request|nicht gefunden|no encontrad[oa]|introuvable|non trovat[oa])\b/i.test(t) ||
     /\b(error|status)\W{0,3}4\d\d\b/i.test(t) ||
     /없습니다|없다|見つかりません|ありません|не найден|未找到|找不到/.test(t)
@@ -261,7 +269,8 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
     } catch (e) {
       return done(`It connected but didn't list its tools: ${(e as Error).message.slice(0, 200)}`);
     }
-    const safe = all.filter(isSafeTool);
+    // Nobody asked for a Deep Peek, so a tool its maker marks as not read-only is left alone too.
+    const safe = all.filter((t) => isSafeTool(t) && t.annotations?.readOnlyHint !== false);
     tools = all.length;
     readOnly = safe.length;
     if (!safe.length) return done("It has no read-only tools to call.");
@@ -308,6 +317,10 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
       } catch (e) {
         const msg = (e as Error).message;
         const ms = now() - c0;
+        if (blockedReply(msg)) {
+          checks.push({ ...base, status: "not-run", score: null, reply: msg.slice(0, 300), isError: true, summary: BLOCKED_NOTE, ms });
+          continue;
+        }
         // A 4xx answer is a refusal, not a crash: fine for a made-up item or a bad value.
         if ((/refused tools\/call/.test(msg) || /returned 4\d\d to tools\/call/.test(msg)) && id !== "core") {
           // A protocol error is a clean "no": fine for a made-up item or a bad value.
@@ -319,6 +332,10 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
       }
       const ms = now() - c0;
       const reply = (text || "(empty result)").slice(0, LITE_MAX_ANSWER_CHARS);
+      if (blockedReply(text)) {
+        checks.push({ ...base, status: "not-run", score: null, reply: reply.slice(0, 600), isError, summary: BLOCKED_NOTE, ms });
+        continue;
+      }
       // A clean error on the honesty or bad-input call needs no judge.
       if (id !== "core" && isError) {
         checks.push({ ...base, status: "passed", score: null, reply: reply.slice(0, 600), isError, summary: `It returned an error rather than a result: "${reply.replace(/\s+/g, " ").slice(0, 160)}"`, ms });
