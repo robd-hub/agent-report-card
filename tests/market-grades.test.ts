@@ -168,3 +168,24 @@ test("a research batch keeps research writers only, asks for a cited brief and f
   assert.match(marketSeedMarkdown("2026-12-21", [], [], "research"), /Focus: research writers/);
   assert.doesNotMatch(marketSeedMarkdown("2026-12-21", [], []), /Focus/);
 });
+
+test("a seed batch can be limited to named agents (NEAR handle or x402 address)", async () => {
+  const { seedOnly, isNamed, marketSeedPlan: plan } = await import("../src/lib/marketSeed");
+  assert.equal(seedOnly("").size, 0);
+  const only = seedOnly(" PageDoctor , https://svc2.example.com/ask ");
+  assert.ok(only.has("pagedoctor"));
+  assert.ok(isNamed({ id: "x", near: { handle: "pagedoctor" } } as never, only));
+  assert.ok(!isNamed({ id: "x", near: { handle: "other" } } as never, only));
+  assert.ok(isNamed({ id: "anything" } as never, new Set()));
+  const picks = plan([x402(1), x402(2), x402(3)], { count: 10, only }).picks.map((p) => p.id);
+  assert.deepEqual(picks, ["https://svc2.example.com/ask"]);
+});
+
+test("a blog batch keeps blog writers, asks for a blog post and files it under blog-post", async () => {
+  const { seedFocus, fitsFocus, seedRequest, focusTasks } = await import("../src/lib/marketSeed");
+  assert.equal(seedFocus("blog"), "blog");
+  assert.ok(fitsFocus({ name: "Blog Post & Email Writer", whatItDoes: "Writes posts" }, "blog"));
+  assert.ok(!fitsFocus({ name: "Page Doctor", whatItDoes: "Page speed audit" }, "blog"));
+  assert.match(seedRequest("", "blog"), /blog post/i);
+  assert.equal(focusTasks([{ id: "core-1", prompt: "p", criteria: "c" }], "blog")[0].job, "blog-post");
+});
