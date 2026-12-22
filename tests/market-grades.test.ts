@@ -189,3 +189,11 @@ test("a blog batch keeps blog writers, asks for a blog post and files it under b
   assert.match(seedRequest("", "blog"), /blog post/i);
   assert.equal(focusTasks([{ id: "core-1", prompt: "p", criteria: "c" }], "blog")[0].job, "blog-post");
 });
+
+test("the x402 buyer key is accepted with or without 0x, and a bad one is described, never shown", async () => {
+  const { buyerKey } = await import("../src/lib/x402Hire");
+  const hex = "ab".repeat(32);
+  assert.equal(buyerKey(hex), `0x${hex}`);
+  assert.equal(buyerKey(` "0x${hex.toUpperCase()}"\n`), `0x${hex}`);
+  assert.throws(() => buyerKey("not-a-key-zz"), (e: Error) => /12 characters, no 0x, not all hex/.test(e.message) && !e.message.includes("not-a-key-zz"));
+});
