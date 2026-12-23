@@ -47,8 +47,7 @@
             }
           },
           "reppo": {
-            "status": "error",
-            "message": "Out of Reppo credits (402). Top up at eval.reppo.xyz."
+            "status": "queued"
           },
           "pair": {
             "judges": [
@@ -122,8 +121,7 @@
             }
           },
           "reppo": {
-            "status": "error",
-            "message": "Out of Reppo credits (402). Top up at eval.reppo.xyz."
+            "status": "queued"
           },
           "pair": {
             "judges": [
@@ -200,8 +198,7 @@
             }
           },
           "reppo": {
-            "status": "error",
-            "message": "Out of Reppo credits (402). Top up at eval.reppo.xyz."
+            "status": "queued"
           },
           "pair": {
             "judges": [
