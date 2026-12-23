@@ -1,6 +1,6 @@
 // Vercel "Ignored Build Step" (vercel.json ignoreCommand). Exit 0 skips the deploy, exit 1 builds.
 // The grading bots commit to main many times a day; most of those commits only touch files the website never
-// reads (job logs, replay files, docs, tests, the Rovo app). Those skip the deploy. Anything else builds,
+// reads (job logs, seed plans, Peek batch lists, replay files, docs, tests, the Rovo app). Those skip the deploy. Anything else builds,
 // including every grade result, agents.json, payments.json (the server checks it to refuse a reused payment),
 // replies, the rulebook and the held runs. When unsure (no previous deploy, a missing commit), it builds.
 import { execFileSync } from "node:child_process";
@@ -11,6 +11,9 @@ export const SKIP = [
   /^data\/openserv-workflows\.json$/,
   /^data\/mystery-shop\//,
   /^data\/judge-check\//,
+  /^data\/market-seed\//,
+  /^data\/acp-seed\//,
+  /^data\/peek-batch\//,
   /^data\/surveillance\.json$/,
   /^data\/review-log\.json$/,
   /^data\/tool-watch\.json$/,
