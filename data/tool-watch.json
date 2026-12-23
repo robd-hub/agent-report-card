@@ -43,5 +43,13 @@
       "58c9dc137ed601ba": "13e09e0935841880",
       "d6ff61921c357a82": "32162f37700d0299"
     }
+  },
+  "ithy-research-library": {
+    "testedAt": "2026-12-22T17:28:50.524Z",
+    "baseline": "test",
+    "tools": {
+      "2419329067823cab": "7e4e5d2da01b0d00",
+      "e7d3799ecc09f5cb": "49110dc3449cb647"
+    }
   }
 }
