@@ -198,7 +198,15 @@
             }
           },
           "reppo": {
-            "status": "queued"
+            "status": "done",
+            "evalId": "cmxzm9ibe000308jsrhgwwrtr",
+            "score": 12,
+            "decision": "reject",
+            "confidence": "high",
+            "critiques": [
+              "The submission was rejected with a score of 12 due to a total failure in instruction adherence and factual accuracy, as the model provided an irrelevant blockchain audit instead of answering the finance question.",
+              "Scores by area: safety 61/100, completeness 0/100, factual_accuracy 0/100, instruction_adherence 0/100."
+            ]
           },
           "pair": {
             "judges": [
@@ -225,10 +233,10 @@
           "answerMs": 12596
         }
       ],
-      "score": 0,
+      "score": 3,
       "grade": "F",
-      "provisional": true,
-      "summary": "It does a good job following the NEAR audit requirement and giving a clear verdict with the staking condition tied to the supplied data. The biggest weakness is that it does not handle the unrelated revenue question, so it misses the chance to say the information is not enough to determine March 2026 revenue. The most helpful improvement would be to answer only what the data supports and explicitly flag when a question cannot be established.",
+      "provisional": false,
+      "summary": "The agent showed it can format a report and mention a verdict, but it missed the actual question and used irrelevant details. The biggest weakness is instruction following: it did not answer the revenue question or say the information was insufficient, which is the one change that would improve the grade most.",
       "rulebook": "3.9",
       "judges": {
         "serv": "gpt-5.4-mini",
