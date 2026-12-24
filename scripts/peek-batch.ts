@@ -69,7 +69,13 @@ async function probeOne(c: Candidate): Promise<Probe> {
     if (!tools.length) return { ...c, open: false, why: "lists no tools" };
     const readOnly = tools.filter(isSafeTool).length;
     if (!readOnly) return { ...c, open: false, why: "every tool changes things", tools: tools.length, readOnly };
-    return { ...c, open: true, tools: tools.length, readOnly, ms: Date.now() - t0 };
+    const call = (c as { call?: { tool: string; arguments: Record<string, unknown> } }).call;
+    let reply: unknown;
+    if (call) {
+      try { reply = JSON.stringify(await conn.request("tools/call", { name: call.tool, arguments: call.arguments })).slice(0, 700); } catch (e) { reply = "ERROR " + (e as Error).message.slice(0, 300); }
+    }
+    const list = call ? undefined : tools.map((t) => ({ n: t.name, p: Object.keys(t.inputSchema?.properties ?? {}), r: t.inputSchema?.required }));
+    return { ...c, open: true, tools: tools.length, readOnly, ms: Date.now() - t0, list, reply } as Probe;
   } catch (e) {
     const msg = (e as Error).message;
     return { ...c, open: false, why: /\b(401|403)\b/.test(msg) ? "needs a key or sign-in" : msg.slice(0, 120) };
