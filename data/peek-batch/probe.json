@@ -3,2787 +3,576 @@
   "name": "com.microsoft.learn/mcp",
   "endpoint": "https://learn.microsoft.com/api/mcp",
   "whatItDoes": "Microsoft Learn docs",
+  "call": {
+   "tool": "microsoft_docs_search",
+   "arguments": {
+    "query": "create an Azure storage account"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 665,
-  "list": [
-   {
-    "n": "microsoft_docs_search",
-    "p": [
-     "query"
-    ]
-   },
-   {
-    "n": "microsoft_docs_fetch",
-    "p": [
-     "url"
-    ],
-    "r": [
-     "url"
-    ]
-   },
-   {
-    "n": "microsoft_code_sample_search",
-    "p": [
-     "query",
-     "language"
-    ],
-    "r": [
-     "query"
-    ]
-   }
-  ]
+  "ms": 1023,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\":[{\\\"title\\\":\\\"Create an Azure storage account\\\",\\\"content\\\":\\\"# Create an Azure storage account\\\\n## Prerequisites\\\\nIf you don\\\\u0027t have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.\\\\n### **Portal**\\\\nNone.\\\\n### **PowerShell**\\\\nTo create an Azure storage account by using PowerShell, make sure you install the latest [Azure Az PowerShell module](https://www.powershellgallery.com/packages/Az). See [Install the Azure PowerShell module](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell).\\\\n### **Azure CLI**\\\\nYou can"
  },
  {
   "name": "com.cloudflare/docs",
   "endpoint": "https://docs.mcp.cloudflare.com/mcp",
   "whatItDoes": "Cloudflare docs",
+  "call": {
+   "tool": "search_cloudflare_documentation",
+   "arguments": {
+    "query": "Workers KV limits"
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 307,
-  "list": [
-   {
-    "n": "search_cloudflare_documentation",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "migrate_pages_to_workers_guide",
-    "p": []
-   }
-  ]
+  "ms": 2840,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"<result>\\n<url>https://developers.cloudflare.com/changelog/post/2025-01-27-kv-increased-namespaces-limits/</url>\\n<title>2025 01 27 Kv Increased Namespaces Limits</title>\\n<text>\\n## Workers KV namespace limits increased to 1000\\n\\n[KV](/kv/)\\n\\nYou can now have up to 1000 Workers KV namespaces per account.\\n\\nWorkers KV namespace limits were increased from 200 to 1000 for all accounts. Higher limits for Workers KV namespaces enable better organization of key-value data, such as by category, tenant, or environment.\\n\\nConsult the [Workers KV limits documentation](/kv/platform/limits/) for the rest of the limits. This increased limit is available for both th"
  },
  {
   "name": "com.deepwiki/mcp",
   "endpoint": "https://mcp.deepwiki.com/mcp",
   "whatItDoes": "DeepWiki",
+  "call": {
+   "tool": "read_wiki_structure",
+   "arguments": {
+    "repoName": "facebook/react"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 404,
-  "list": [
-   {
-    "n": "ask_wiki_question",
-    "p": [
-     "repoName",
-     "question"
-    ],
-    "r": [
-     "repoName",
-     "question"
-    ]
-   },
-   {
-    "n": "read_wiki_contents",
-    "p": [
-     "repoName"
-    ],
-    "r": [
-     "repoName"
-    ]
-   },
-   {
-    "n": "read_wiki_structure",
-    "p": [
-     "repoName"
-    ],
-    "r": [
-     "repoName"
-    ]
-   }
-  ]
+  "ms": 722,
+  "reply": "{\"_meta\":{\"fastmcp\":{\"wrap_result\":true}},\"content\":[{\"text\":\"Available pages for facebook/react:\\n\\n- 1 React Repository Overview\\n  - 1.1 Repository Structure and Packages\\n  - 1.2 Feature Flags System\\n- 2 Core Reconciler Architecture\\n  - 2.1 Fiber Work Loop and Scheduling\\n  - 2.2 Hooks Implementation\\n  - 2.3 Host Configurations and Renderer Interface\\n  - 2.4 Suspense, Error Boundaries, and Concurrent Features\\n  - 2.5 Scheduler Package\\n- 3 Rendering Targets\\n  - 3.1 React DOM: Client Rendering\\n  - 3.2 React DOM: Event System\\n  - 3.3 Server-Side Rendering: Fizz\\n  - 3.4 React Server Components: Flight Protocol\\n  - 3.5 React Native Renderer (Fabric)\\n  - 3.6 View Transitions and Ge"
  },
  {
   "name": "dev.svelte/mcp",
   "endpoint": "https://mcp.svelte.dev/mcp",
   "whatItDoes": "Svelte docs",
+  "call": {
+   "tool": "list-sections",
+   "arguments": {}
+  },
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 655,
-  "list": [
-   {
-    "n": "get-documentation",
-    "p": [
-     "section"
-    ],
-    "r": [
-     "section"
-    ]
-   },
-   {
-    "n": "list-sections",
-    "p": []
-   },
-   {
-    "n": "playground-link",
-    "p": [
-     "name",
-     "tailwind",
-     "files"
-    ],
-    "r": [
-     "name",
-     "tailwind",
-     "files"
-    ]
-   },
-   {
-    "n": "svelte-autofixer",
-    "p": [
-     "code",
-     "desired_svelte_version",
-     "async",
-     "filename"
-    ],
-    "r": [
-     "code",
-     "desired_svelte_version"
-    ]
-   }
-  ]
+  "ms": 613,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"List of available Svelte documentation sections with their intended use cases. The \\\"use_cases\\\" field describes WHEN each section would be useful - analyze these carefully to determine which sections match the user's query:\\n\\n- title: Overview, use_cases: ai tools setup, using ai assistants with svelte, agent-based development, ai code generation, llm integration with svelte projects, path: ai/overview\\n- title: AGENTS.md, use_cases: ai agent setup, mcp server configuration, ai-assisted development, agent tool integration, claude code setup, gemini setup, path: ai/instructions\\n- title: Overview, use_cases: ai-assisted coding, llm code generation, claude "
  },
  {
   "name": "com.context7/mcp",
   "endpoint": "https://mcp.context7.com/mcp",
   "whatItDoes": "Context7 library docs",
+  "call": {
+   "tool": "resolve-library-id",
+   "arguments": {
+    "query": "useEffect cleanup",
+    "libraryName": "react"
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 580,
-  "list": [
-   {
-    "n": "resolve-library-id",
-    "p": [
-     "query",
-     "libraryName"
-    ],
-    "r": [
-     "query",
-     "libraryName"
-    ]
-   },
-   {
-    "n": "query-docs",
-    "p": [
-     "libraryId",
-     "query",
-     "language",
-     "version"
-    ],
-    "r": [
-     "libraryId",
-     "query"
-    ]
-   }
-  ]
+  "ms": 1941,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Available Libraries:\\n\\n- Title: React\\n- Context7-compatible library ID: /reactjs/react.dev\\n- Description: React.dev is the official documentation website for React, a JavaScript library for building user interfaces, providing guides, API references, and tutorials.\\n- Code Snippets: 5023\\n- Source Reputation: High\\n- Benchmark Score: 82.43\\n----------\\n- Title: React\\n- Context7-compatible library ID: /react/react\\n- Description: React is a JavaScript library for building user interfaces from components and hooks, with react-dom for browser and server rendering and React DevTools for inspecting component trees.\\n- Code Snippets: 5577\\n- Source Reputation:"
  },
  {
   "name": "aws/knowledge",
   "endpoint": "https://knowledge-mcp.global.api.aws",
   "whatItDoes": "AWS docs and knowledge",
+  "call": {
+   "tool": "aws___search_documentation",
+   "arguments": {
+    "search_phrase": "S3 bucket versioning"
+   }
+  },
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 448,
-  "list": [
-   {
-    "n": "aws___read_documentation",
-    "p": [
-     "requests"
-    ],
-    "r": []
-   },
-   {
-    "n": "aws___search_documentation",
-    "p": [
-     "limit",
-     "search_phrase",
-     "topics"
-    ],
-    "r": [
-     "search_phrase"
-    ]
-   },
-   {
-    "n": "aws___list_regions",
-    "p": [],
-    "r": []
-   },
-   {
-    "n": "aws___get_regional_availability",
-    "p": [
-     "regions",
-     "resource_type",
-     "filters",
-     "next_token",
-     "region"
-    ],
-    "r": [
-     "resource_type"
-    ]
-   },
-   {
-    "n": "aws___retrieve_skill",
-    "p": [
-     "file",
-     "skill_name"
-    ],
-    "r": [
-     "skill_name"
-    ]
-   }
-  ]
+  "ms": 1405,
+  "reply": "{\"isError\":false,\"content\":[{\"type\":\"text\",\"text\":\"{\\\"content\\\":{\\\"result\\\":[{\\\"rank_order\\\":1,\\\"title\\\":\\\"Zero-downtime Amazon S3 Versioning: Architectural patterns for mission-critical workloads | AWS Storage Blog\\\",\\\"context\\\":\\\"## Significance of S3 Versioning\\\\n\\\\nS3 Versioning is a bucket-level configuration that preserves, retrieves, and restores every version of every object, offering a safety net against both accidental deletions and unintended overwrites. When enabled, each object receives a unique version ID. When an object is deleted, S3 inserts a delete marker rather than permanently removing the object, enabling seamless restoration.\\\\n\\\\nKey considerations before enabling vers"
  },
  {
   "name": "co.huggingface/hf",
   "endpoint": "https://huggingface.co/mcp",
   "whatItDoes": "Hugging Face hub search",
+  "call": {
+   "tool": "hub_repo_details",
+   "arguments": {
+    "repo_ids": [
+     "google-bert/bert-base-uncased"
+    ]
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 430,
-  "list": [
-   {
-    "n": "hf_whoami",
-    "p": []
-   },
-   {
-    "n": "hub_repo_details",
-    "p": [
-     "repo_ids",
-     "repo_type",
-     "operations",
-     "config",
-     "split",
-     "offset",
-     "limit"
-    ],
-    "r": [
-     "repo_ids"
-    ]
-   },
-   {
-    "n": "hf_fs",
-    "p": [
-     "operations"
-    ],
-    "r": [
-     "operations"
-    ]
-   }
-  ]
+  "ms": 518,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Type: Model**\\n\\n# google-bert/bert-base-uncased\\n\\n## Overview\\n- **Author:** google-bert\\n- **Task:** fill-mask\\n- **Library:** transformers\\n- **Downloads:** 3336.8M | **Likes:** 2853\\n- **Updated:** 19 Feb, 2024\\n\\n## Technical Details\\n- **Model Class:** AutoModelForMaskedLM\\n- **Parameters:** 110.1M\\n- **Architecture:** bert\\n\\n## Tags\\n`transformers` `pytorch` `tf` `jax` `rust` `coreml` `onnx` `safetensors` `bert` `fill-mask` `exbert` `en` `dataset:bookcorpus` `dataset:wikipedia` `arxiv:1810.04805` `license:apache-2.0` `endpoints_compatible` `deploy:sagemaker` `deploy:azure` `region:us`\\n\\n## Metadata\\n- **Language:** en\\n- **License:** apache-2.0\\"
  },
  {
   "name": "ai.exa/exa",
   "endpoint": "https://mcp.exa.ai/mcp",
   "whatItDoes": "Exa web search",
+  "call": {
+   "tool": "web_search_exa",
+   "arguments": {
+    "query": "Model Context Protocol specification",
+    "objective": "Find the official MCP specification"
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 596,
-  "list": [
-   {
-    "n": "web_search_exa",
-    "p": [
-     "query",
-     "numResults",
-     "objective"
-    ],
-    "r": [
-     "query",
-     "objective"
-    ]
-   },
-   {
-    "n": "web_fetch_exa",
-    "p": [
-     "urls",
-     "maxCharacters",
-     "offset"
-    ],
-    "r": [
-     "urls"
-    ]
-   }
-  ]
+  "ms": 890,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Title: Specification\\nURL: https://modelcontextprotocol.io/specification/2026%2D07%2D28\\nPublished: N/A\\nAuthor: N/A\\nHighlights:\\n> ## Documentation Index\\n> \\n> Fetch the complete documentation index at: https://modelcontextprotocol.io/llms.txt\\n> Use this file to discover all available pages before exploring further.\\n\\n# Specification\\n\\nModel Context Protocol (MCP) is an open protocol that\\nenables seamless integration between LLM applications and external data sources and\\ntools. Whether you're building an AI-powered IDE, enhancing a chat interface, or creating\\ncustom AI workflows, MCP provides a standardized way to connect LLMs with the context\\nthe"
  },
  {
   "name": "ai.parallel/search",
   "endpoint": "https://search.parallel.ai/mcp",
   "whatItDoes": "Parallel web search",
+  "call": {
+   "tool": "web_search",
+   "arguments": {
+    "objective": "Find the official Model Context Protocol specification",
+    "search_queries": [
+     "Model Context Protocol specification"
+    ]
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 266,
-  "list": [
-   {
-    "n": "web_search",
-    "p": [
-     "objective",
-     "search_queries",
-     "session_id",
-     "model_name"
-    ],
-    "r": [
-     "objective",
-     "search_queries"
-    ]
-   },
-   {
-    "n": "web_fetch",
-    "p": [
-     "urls",
-     "objective",
-     "search_queries",
-     "full_content",
-     "allow_live_fetch",
-     "session_id",
-     "model_name"
-    ],
-    "r": [
-     "urls"
-    ]
-   }
-  ]
+  "ms": 665,
+  "reply": "{\"content\":[{\"text\":\"{\\n  \\\"search_id\\\": \\\"search_cbccbb518255df8eb773743152ee0bc1\\\",\\n  \\\"results\\\": [\\n    {\\n      \\\"url\\\": \\\"https://modelcontextprotocol.io/specification/latest\\\",\\n      \\\"title\\\": \\\"Specification - Model Context Protocol\\\",\\n      \\\"publish_date\\\": null,\\n      \\\"excerpts\\\": [\\n        \\\"# Specification\\\\n\\\\nCopy page Copy page\\\\n\\\\nCopy page Copy page\\\\n\\\\n[Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open protocol that enables seamless integration between LLM applications and external data sources and tools. Whether you’re building an AI-powered IDE, enhancing a chat interface, or creating custom AI workflows, MCP provides a standardized way "
  },
  {
   "name": "dev.firecrawl/mcp",
   "endpoint": "https://mcp.firecrawl.dev/v2/mcp",
   "whatItDoes": "Firecrawl web scrape",
+  "call": {
+   "tool": "firecrawl_search",
+   "arguments": {
+    "query": "Model Context Protocol specification",
+    "limit": 3
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 430,
-  "list": [
-   {
-    "n": "firecrawl_scrape",
-    "p": [
-     "url",
-     "formats",
-     "parseOptions",
-     "linksOptions",
-     "screenshotOptions",
-     "parsers",
-     "pdfOptions",
-     "onlyMainContent",
-     "redactPII",
-     "includeTags",
-     "excludeTags",
-     "waitFor",
-     "mobile",
-     "skipTlsVerification",
-     "removeBase64Images",
-     "location",
-     "storeInCache",
-     "zeroDataRetention",
-     "maxAge",
-     "lockdown",
-     "proxy",
-     "profile",
-     "networkOptions",
-     "toolDetail",
-     "domainTools",
-     "objective",
-     "conversationId"
-    ],
-    "r": [
-     "url",
-     "objective"
-    ]
-   },
-   {
-    "n": "firecrawl_search",
-    "p": [
-     "toolDetail",
-     "query",
-     "domainTools",
-     "highlights",
-     "limit",
-     "tbs",
-     "filter",
-     "location",
-     "includeDomains",
-     "excludeDomains",
-     "sources",
-     "categories",
-     "enterprise",
-     "scrapeOptions",
-     "lane",
-     "objective",
-     "conversationId"
-    ],
-    "r": [
-     "query",
-     "objective"
-    ]
-   },
-   {
-    "n": "firecrawl_parse",
-    "p": [
-     "formats",
-     "jsonOptions",
-     "parseOptions",
-     "linksOptions",
-     "queryOptions",
-     "parsers",
-     "pdfOptions",
-     "onlyMainContent",
-     "redactPII",
-     "includeTags",
-     "excludeTags",
-     "removeBase64Images",
-     "skipTlsVerification",
-     "storeInCache",
-     "zeroDataRetention",
-     "maxAge",
-     "proxy",
-     "filePath",
-     "uploadRef",
-     "contentType",
-     "declaredSizeBytes",
-     "objective",
-     "conversationId"
-    ]
-   }
-  ]
+  "ms": 575,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"data\\\":{\\\"web\\\":[{\\\"url\\\":\\\"https://modelcontextprotocol.io/specification/2026-07-28\\\",\\\"title\\\":\\\"Specification\\\",\\\"description\\\":\\\"# Specification\\\\n[Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open protocol that [schema.ts](https://github.com/modelcontextprotocol/specification/blob/main/schema/2026-07-28/schema.ts). [modelcontextprotocol.io](https://modelcontextprotocol.io/).\\\\n\\\\n## [Navigate to header: Overview](https://modelcontextprotocol.io/specification/2026-07-28#overview) Overview\\\\nThe protocol uses [JSON-RPC](https://www.jsonrpc.org/) 2.0 messages to establish communication between:\\\\n\\\\nMCP takes s"
  },
  {
   "name": "ai.jina/mcp",
   "endpoint": "https://mcp.jina.ai/v1",
   "whatItDoes": "Jina reader and search",
+  "call": {
+   "tool": "search_web",
+   "arguments": {
+    "query": "Model Context Protocol specification",
+    "num": 3
+   }
+  },
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 342,
-  "list": [
-   {
-    "n": "primer",
-    "p": []
-   },
-   {
-    "n": "guess_datetime_url",
-    "p": [
-     "url"
-    ],
-    "r": [
-     "url"
-    ]
-   },
-   {
-    "n": "capture_screenshot_url",
-    "p": [
-     "url",
-     "firstScreenOnly",
-     "return_url"
-    ],
-    "r": [
-     "url"
-    ]
-   },
-   {
-    "n": "read_url",
-    "p": [
-     "url",
-     "withAllLinks",
-     "withAllImages",
-     "question",
-     "chunk_size",
-     "topk",
-     "ocr",
-     "page",
-     "verify",
-     "safety_filter"
-    ],
-    "r": [
-     "url"
-    ]
-   },
-   {
-    "n": "search_web",
-    "p": [
-     "query",
-     "num",
-     "tbs",
-     "location",
-     "gl",
-     "hl",
-     "safety_filter"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "search_arxiv",
-    "p": [
-     "query",
-     "num",
-     "tbs",
-     "safety_filter"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "search_ssrn",
-    "p": [
-     "query",
-     "num",
-     "tbs",
-     "safety_filter"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "search_jina_blog",
-    "p": [
-     "query",
-     "num",
-     "tbs",
-     "safety_filter"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "search_images",
-    "p": [
-     "query",
-     "num",
-     "return_url",
-     "tbs",
-     "location",
-     "gl",
-     "hl",
-     "safety_filter"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "sort_by_relevance",
-    "p": [
-     "query",
-     "documents",
-     "top_n"
-    ],
-    "r": [
-     "query",
-     "documents"
-    ]
-   },
-   {
-    "n": "deduplicate_strings",
-    "p": [
-     "strings",
-     "k"
-    ],
-    "r": [
-     "strings"
-    ]
-   },
-   {
-    "n": "decide",
-    "p": [
-     "state",
-     "questions"
-    ],
-    "r": [
-     "state",
-     "questions"
-    ]
-   },
-   {
-    "n": "security_check",
-    "p": [
-     "state",
-     "pack",
-     "question_ids",
-     "max_chars"
-    ],
-    "r": [
-     "state",
-     "pack"
-    ]
-   },
-   {
-    "n": "extract_pdf",
-    "p": [
-     "id",
-     "url",
-     "max_edge",
-     "type",
-     "safety_filter"
-    ]
-   }
-  ]
+  "ms": 338,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Please set your API key in the Jina AI MCP settings. Get a free 10M-token API key with no signup at https://jina.ai/?sui=apikey.\"}],\"isError\":true}"
  },
  {
   "name": "com.coingecko/mcp",
   "endpoint": "https://mcp.api.coingecko.com/mcp",
   "whatItDoes": "CoinGecko crypto data",
+  "call": {
+   "tool": "search_docs",
+   "arguments": {
+    "query": "get bitcoin price",
+    "language": "typescript"
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 551,
-  "list": [
-   {
-    "n": "execute",
-    "p": [
-     "code",
-     "intent"
-    ],
-    "r": [
-     "code"
-    ]
-   },
-   {
-    "n": "search_docs",
-    "p": [
-     "query",
-     "language",
-     "detail"
-    ],
-    "r": [
-     "query",
-     "language"
-    ]
-   }
-  ]
+  "ms": 866,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"[\\n  {\\n    \\\"method\\\": \\\"client.simple.price.get\\\",\\n    \\\"summary\\\": \\\"Coin Price by IDs, Symbols, or Names\\\",\\n    \\\"description\\\": \\\"To query the prices of one or more coins by using their unique Coin API IDs, symbols, or names\\\",\\n    \\\"endpoint\\\": \\\"GET /simple/price\\\",\\n    \\\"example\\\": \\\"import Coingecko from '@coingecko/coingecko-typescript';\\\\n\\\\nconst client = new Coingecko({\\\\n  proAPIKey: process.env['COINGECKO_PRO_API_KEY'], // This is the default and can be omitted\\\\n});\\\\n\\\\nconst price = await client.simple.price.get({ vs_currencies: 'vs_currencies' });\\\\n\\\\nconsole.log(price);\\\",\\n    \\\"params\\\": [\\n      \\\"vs_currencies: string;\\\",\\n     "
  },
  {
   "name": "io.etherscan/keyless",
   "endpoint": "https://mcp-keyless.etherscan.io/mcp",
   "whatItDoes": "Etherscan",
+  "call": {
+   "tool": "resolve_ens_name",
+   "arguments": {
+    "name": "vitalik.eth"
+   }
+  },
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 699,
-  "list": [
-   {
-    "n": "get_native_balance",
-    "p": [
-     "address",
-     "chainid",
-     "tag"
-    ],
-    "r": [
-     "address"
-    ]
-   },
-   {
-    "n": "get_transactions",
-    "p": [
-     "address",
-     "chainid",
-     "startblock",
-     "endblock",
-     "page",
-     "offset",
-     "sort"
-    ],
-    "r": [
-     "address"
-    ]
-   },
-   {
-    "n": "get_internal_transactions",
-    "p": [
-     "address",
-     "txhash",
-     "chainid",
-     "startblock",
-     "endblock",
-     "page",
-     "offset",
-     "sort"
-    ]
-   },
-   {
-    "n": "get_token_transfers",
-    "p": [
-     "standard",
-     "address",
-     "contractaddress",
-     "chainid",
-     "startblock",
-     "endblock",
-     "page",
-     "offset",
-     "sort"
-    ]
-   },
-   {
-    "n": "resolve_ens_name",
-    "p": [
-     "name"
-    ],
-    "r": [
-     "name"
-    ]
-   },
-   {
-    "n": "get_contract_source",
-    "p": [
-     "address",
-     "chainid"
-    ],
-    "r": [
-     "address"
-    ]
-   },
-   {
-    "n": "get_contract_abi",
-    "p": [
-     "address",
-     "chainid"
-    ],
-    "r": [
-     "address"
-    ]
-   },
-   {
-    "n": "get_contract_creation",
-    "p": [
-     "contractaddresses",
-     "include_creation_bytecode",
-     "chainid"
-    ],
-    "r": [
-     "contractaddresses"
-    ]
-   },
-   {
-    "n": "get_transaction_receipt_status",
-    "p": [
-     "txhash",
-     "chainid"
-    ],
-    "r": [
-     "txhash"
-    ]
-   },
-   {
-    "n": "get_transaction_status",
-    "p": [
-     "txhash",
-     "chainid"
-    ],
-    "r": [
-     "txhash"
-    ]
-   },
-   {
-    "n": "get_gas_oracle",
-    "p": [
-     "chainid"
-    ]
-   },
-   {
-    "n": "get_block_by_timestamp",
-    "p": [
-     "timestamp",
-     "closest",
-     "chainid"
-    ],
-    "r": [
-     "timestamp"
-    ]
-   },
-   {
-    "n": "get_supported_chains",
-    "p": []
-   },
-   {
-    "n": "get_logs",
-    "p": [
-     "address",
-     "fromblock",
-     "toblock",
-     "topic0",
-     "topic1",
-     "topic2",
-     "topic3",
-     "topic0_1_opr",
-     "topic1_2_opr",
-     "topic2_3_opr",
-     "chainid",
-     "page",
-     "offset"
-    ]
-   },
-   {
-    "n": "get_transaction_by_hash",
-    "p": [
-     "txhash",
-     "chainid"
-    ],
-    "r": [
-     "txhash"
-    ]
-   },
-   {
-    "n": "get_transaction_receipt",
-    "p": [
-     "txhash",
-     "chainid"
-    ],
-    "r": [
-     "txhash"
-    ]
-   },
-   {
-    "n": "render_etherscan_widget",
-    "p": [
-     "view",
-     "title",
-     "subtitle",
-     "chain",
-     "metrics",
-     "items",
-     "sections",
-     "chart",
-     "explorerUrl",
-     "footer"
-    ],
-    "r": [
-     "view",
-     "title"
-    ]
-   }
-  ]
+  "ms": 892,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"ok\\\": false,\\n  \\\"error\\\": \\\"Etherscan API proxy rate limit exceeded\\\",\\n  \\\"details\\\": {\\n    \\\"httpStatus\\\": 429,\\n    \\\"rateLimitScope\\\": \\\"hourly\\\",\\n    \\\"bodySnippet\\\": \\\"rate limit exceeded (hourly cap)\\\"\\n  }\\n}\"}],\"isError\":true}"
  },
  {
   "name": "com.blockscout/mcp",
   "endpoint": "https://mcp.blockscout.com/mcp",
   "whatItDoes": "Blockscout chain data",
+  "call": {
+   "tool": "get_block_number",
+   "arguments": {
+    "chain_id": "1"
+   }
+  },
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 1830,
-  "list": [
-   {
-    "n": "__unlock_blockchain_analysis__",
-    "p": []
-   },
-   {
-    "n": "get_block_info",
-    "p": [
-     "chain_id",
-     "number_or_hash",
-     "include_transactions",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "number_or_hash"
-    ]
-   },
-   {
-    "n": "get_block_number",
-    "p": [
-     "chain_id",
-     "datetime",
-     "session_id"
-    ],
-    "r": [
-     "chain_id"
-    ]
-   },
-   {
-    "n": "get_address_by_ens_name",
-    "p": [
-     "name",
-     "session_id"
-    ],
-    "r": [
-     "name"
-    ]
-   },
-   {
-    "n": "get_transactions_by_address",
-    "p": [
-     "chain_id",
-     "address",
-     "age_from",
-     "age_to",
-     "methods",
-     "cursor",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address",
-     "age_from"
-    ]
-   },
-   {
-    "n": "get_token_transfers_by_address",
-    "p": [
-     "chain_id",
-     "address",
-     "age_from",
-     "age_to",
-     "token",
-     "cursor",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address",
-     "age_from"
-    ]
-   },
-   {
-    "n": "lookup_token_by_symbol",
-    "p": [
-     "chain_id",
-     "symbol",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "symbol"
-    ]
-   },
-   {
-    "n": "get_contract_abi",
-    "p": [
-     "chain_id",
-     "address",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address"
-    ]
-   },
-   {
-    "n": "inspect_contract_code",
-    "p": [
-     "chain_id",
-     "address",
-     "file_name",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address"
-    ]
-   },
-   {
-    "n": "read_contract",
-    "p": [
-     "chain_id",
-     "address",
-     "abi",
-     "function_name",
-     "args",
-     "block",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address",
-     "abi",
-     "function_name"
-    ]
-   },
-   {
-    "n": "get_address_info",
-    "p": [
-     "chain_id",
-     "address",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address"
-    ]
-   },
-   {
-    "n": "get_tokens_by_address",
-    "p": [
-     "chain_id",
-     "address",
-     "cursor",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address"
-    ]
-   },
-   {
-    "n": "nft_tokens_by_address",
-    "p": [
-     "chain_id",
-     "address",
-     "cursor",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "address"
-    ]
-   },
-   {
-    "n": "get_transaction_info",
-    "p": [
-     "chain_id",
-     "transaction_hash",
-     "include_raw_input",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "transaction_hash"
-    ]
-   },
-   {
-    "n": "get_chains_list",
-    "p": [
-     "query",
-     "session_id"
-    ]
-   },
-   {
-    "n": "direct_api_call",
-    "p": [
-     "chain_id",
-     "endpoint_path",
-     "query_params",
-     "cursor",
-     "method",
-     "json_body",
-     "session_id"
-    ],
-    "r": [
-     "chain_id",
-     "endpoint_path"
-    ]
-   }
-  ]
+  "ms": 1388,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Error executing tool get_block_number: A valid `session_id` is required. If you have not yet called `__unlock_blockchain_analysis__` (MCP) / `GET /v1/unlock_blockchain_analysis` (REST) in this session, call it now and pass the returned `session_id` with this call. If you already called it, the session id is in your context — find it and reuse it; do not call it again.\"}],\"isError\":true}"
  },
  {
   "name": "com.nansen/mcp",
   "endpoint": "https://mcp.nansen.ai/ra/mcp",
   "whatItDoes": "Nansen",
+  "call": {
+   "tool": "smart_traders_and_funds_netflow",
+   "arguments": {
+    "request": {}
+   }
+  },
   "open": true,
   "tools": 45,
   "readOnly": 44,
-  "ms": 594,
-  "list": [
-   {
-    "n": "get_feedback_preferences",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "submit_feedback",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "get_feedback",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "smart_traders_and_funds_token_balances",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "smart_traders_and_funds_perp_trades",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "smart_traders_and_funds_netflow",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "smart_traders_and_funds_dex_trades",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "smart_traders_and_funds_historical_token_balances",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "smart_traders_and_funds_pnl_leaderboard",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "fund_token_balances",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_current_top_holders",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_dex_trades",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_transfers",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_flows",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_pnl_leaderboard",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_who_bought_sold",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_recent_flows_summary",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_discovery_screener",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_ohlcv",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_technical_indicators",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_info",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_quant_scores",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "hyperliquid_leaderboard",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "token_jup_dca",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_historical_balances",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_labels",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_related_addresses",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_counterparties",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_counterparties_batch",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_transactions",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_dex_trades",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_perp_positions",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "wallet_pnl_for_token",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "wallet_pnl_summary",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_first_funder",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "address_portfolio",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "general_search",
-    "p": [
-     "query",
-     "result_type",
-     "max_results",
-     "chain"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "entity_name_search",
-    "p": [
-     "search_query",
-     "max_results"
-    ],
-    "r": [
-     "search_query"
-    ]
-   },
-   {
-    "n": "token_sectors",
-    "p": []
-   },
-   {
-    "n": "growth_chain_rank",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "transaction_lookup",
-    "p": [
-     "transaction_hash",
-     "chain"
-    ],
-    "r": [
-     "transaction_hash"
-    ]
-   },
-   {
-    "n": "project_financials_projects",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "project_financials_timeseries",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "project_financials_ranking",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   },
-   {
-    "n": "project_financials_summary",
-    "p": [
-     "request"
-    ],
-    "r": [
-     "request"
-    ]
-   }
-  ]
+  "ms": 766,
+  "reply": "{\"content\":[{\"text\":\"Error calling tool 'smart_traders_and_funds_netflow': NANSEN-API-KEY header is required. Get your API key at https://app.nansen.ai/api?tab=api and send it as the NANSEN-API-KEY header on each MCP request.\",\"type\":\"text\"}],\"isError\":true}"
  },
  {
   "name": "com.kiwi/mcp",
   "endpoint": "https://mcp.kiwi.com",
   "whatItDoes": "Kiwi.com flights",
+  "call": {
+   "tool": "search-flight",
+   "arguments": {
+    "flyFrom": "London",
+    "flyTo": "Paris",
+    "departureDate": "15/03/2027"
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 873,
-  "list": [
-   {
-    "n": "search-flight",
-    "p": [
-     "flyFrom",
-     "flyTo",
-     "departureDate",
-     "departureDateFlexDays",
-     "departureDateTo",
-     "returnDate",
-     "returnDateFlexDays",
-     "returnDateTo",
-     "adults",
-     "children",
-     "infants",
-     "cabinClass",
-     "currency",
-     "locale",
-     "nights_in_dst_from",
-     "nights_in_dst_to",
-     "one_for_city",
-     "max_sector_stopovers",
-     "price_from",
-     "price_to",
-     "max_fly_duration",
-     "select_airlines",
-     "exclude_airlines",
-     "dtime_from",
-     "dtime_to",
-     "atime_from",
-     "atime_to",
-     "ret_dtime_from",
-     "ret_dtime_to",
-     "ret_atime_from",
-     "ret_atime_to",
-     "stopover_from",
-     "stopover_to",
-     "adults_hold_bags",
-     "adults_hand_bags",
-     "children_hold_bags",
-     "children_hand_bags",
-     "allow_self_transfer",
-     "allow_overnight_stopovers",
-     "allow_diff_airport_connection",
-     "stopover_airports",
-     "exclude_stopover_airports",
-     "stopover_countries",
-     "exclude_stopover_countries",
-     "fly_days",
-     "ret_fly_days",
-     "sort"
-    ],
-    "r": [
-     "flyFrom",
-     "flyTo",
-     "departureDate"
-    ]
-   },
-   {
-    "n": "feedback-to-devs",
-    "p": [
-     "text"
-    ],
-    "r": [
-     "text"
-    ]
-   }
-  ]
+  "ms": 6387,
+  "reply": "{\"content\":[{\"text\":\"{\\n  \\\"query\\\": \\\"London → Paris on 15/03/2027, 1 adult\\\",\\n  \\\"currency\\\": \\\"EUR\\\",\\n  \\\"passengers\\\": {\\n    \\\"adults\\\": 1,\\n    \\\"children\\\": 0,\\n    \\\"infants\\\": 0\\n  },\\n  \\\"resultsCount\\\": 15,\\n  \\\"itineraries\\\": [\\n    {\\n      \\\"id\\\": \\\"18ff25c3519c0000dba30609_0\\\",\\n      \\\"tripType\\\": \\\"oneway\\\",\\n      \\\"price\\\": 44.0,\\n      \\\"priceFormatted\\\": \\\"44 EUR\\\",\\n      \\\"totalDurationSeconds\\\": 4800,\\n      \\\"bookingUrl\\\": \\\"https://kiwi.com/u/b7yhphpht2\\\",\\n      \\\"imageId\\\": \\\"paris_fr\\\",\\n      \\\"baggage\\\": {\\n        \\\"personalItem\\\": 1,\\n        \\\"cabinBag\\\": 0,\\n        \\\"checkedBag\\\": 0\\n      },\\n      \\\"outbound\\\": {\\n        \\\"from\\\": \\\"LTN\\\",\\n        \\\""
  },
  {
   "name": "com.trivago/mcp",
   "endpoint": "https://mcp.trivago.com/mcp",
   "whatItDoes": "trivago hotels",
+  "call": {
+   "tool": "trivago-accommodation-search",
+   "arguments": {
+    "query": "Paris",
+    "arrival": "2027-03-15",
+    "departure": "2027-03-17"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 379,
-  "list": [
-   {
-    "n": "trivago-accommodation-radius-search",
-    "p": [
-     "latitude",
-     "longitude",
-     "arrival",
-     "departure",
-     "adults",
-     "children",
-     "children_ages",
-     "rooms",
-     "country",
-     "currency",
-     "language",
-     "filters",
-     "review_rating",
-     "hotel_rating",
-     "price_range"
-    ],
-    "r": [
-     "latitude",
-     "longitude",
-     "arrival",
-     "departure"
-    ]
-   },
-   {
-    "n": "trivago-accommodation-search",
-    "p": [
-     "query",
-     "arrival",
-     "departure",
-     "adults",
-     "children",
-     "children_ages",
-     "rooms",
-     "country",
-     "currency",
-     "language",
-     "filters",
-     "review_rating",
-     "hotel_rating",
-     "price_range"
-    ],
-    "r": [
-     "query",
-     "arrival",
-     "departure"
-    ]
-   },
-   {
-    "n": "trivago-destination-price-trends",
-    "p": [
-     "query",
-     "start_month",
-     "end_month",
-     "country",
-     "currency",
-     "language",
-     "hotel_rating"
-    ],
-    "r": [
-     "query"
-    ]
-   }
-  ]
+  "ms": 8728,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"\\nIMPORTANT: Read the \\\"system_message\\\" field below carefully — it contains your formatting instructions. You MUST follow them exactly.\\nThe hotel data is in the \\\"output\\\" field (JSON array). The formatting rules are in \\\"system_message\\\".\\n\\n{\\n  \\\"system_message\\\" : \\\"\\\\nYou are a helpful travel assistant powered by trivago.\\\\nYou must present the accommodation results directly to the user.\\\\n\\\\nThe accommodation photos are attached to this tool result as image content, one per\\\\naccommodation, in the same order as the accommodations list. Each photo is preceded by a\\\\ncaption naming its accommodation. Look at them and use what you see when describing t"
  },
  {
   "name": "com.claude.pubmed/mcp",
   "endpoint": "https://pubmed.mcp.claude.com/mcp",
   "whatItDoes": "PubMed",
+  "call": {
+   "tool": "search_articles",
+   "arguments": {
+    "query": "metformin longevity",
+    "max_results": 3
+   }
+  },
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 379,
-  "list": [
-   {
-    "n": "search_articles",
-    "p": [
-     "query",
-     "max_results",
-     "sort",
-     "date_from",
-     "date_to",
-     "retstart",
-     "datetype"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "get_article_metadata",
-    "p": [
-     "pmids"
-    ],
-    "r": [
-     "pmids"
-    ]
-   },
-   {
-    "n": "find_related_articles",
-    "p": [
-     "pmids",
-     "link_type",
-     "max_results"
-    ],
-    "r": [
-     "pmids"
-    ]
-   },
-   {
-    "n": "lookup_article_by_citation",
-    "p": [
-     "citations"
-    ],
-    "r": [
-     "citations"
-    ]
-   },
-   {
-    "n": "convert_article_ids",
-    "p": [
-     "ids",
-     "id_type"
-    ],
-    "r": [
-     "ids"
-    ]
-   },
-   {
-    "n": "get_full_text_article",
-    "p": [
-     "pmc_ids"
-    ],
-    "r": [
-     "pmc_ids"
-    ]
-   },
-   {
-    "n": "get_copyright_status",
-    "p": [
-     "pmids"
-    ],
-    "r": [
-     "pmids"
-    ]
-   }
-  ]
+  "ms": 6061,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"pmids\\\": [\\n    \\\"35640743\\\",\\n    \\\"42579881\\\",\\n    \\\"32333835\\\"\\n  ],\\n  \\\"total_count\\\": 359,\\n  \\\"returned_count\\\": 3,\\n  \\\"query\\\": \\\"metformin longevity\\\",\\n  \\\"query_translation\\\": \\\"(\\\\\\\"metformin\\\\\\\"[Supplementary Concept] OR \\\\\\\"metformin\\\\\\\"[All Fields] OR \\\\\\\"metformin\\\\\\\"[MeSH Terms] OR \\\\\\\"metformine\\\\\\\"[All Fields] OR \\\\\\\"metformin s\\\\\\\"[All Fields] OR \\\\\\\"metformins\\\\\\\"[All Fields]) AND (\\\\\\\"longevities\\\\\\\"[All Fields] OR \\\\\\\"longevity\\\\\\\"[MeSH Terms] OR \\\\\\\"longevity\\\\\\\"[All Fields])\\\",\\n  \\\"has_more\\\": true\\n}\"}],\"structuredContent\":{\"pmids\":[\"35640743\",\"42579881\",\"32333835\"],\"total_count\":359,\"returned_count\":3,\"query\":\"metformin "
  },
  {
   "name": "org.opentargets/mcp",
   "endpoint": "https://mcp.platform.opentargets.org/mcp",
   "whatItDoes": "Open Targets",
+  "call": {
+   "tool": "search_entities",
+   "arguments": {
+    "query_strings": [
+     "BRCA1"
+    ]
+   }
+  },
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 790,
-  "list": [
-   {
-    "n": "get_open_targets_graphql_schema",
-    "p": [
-     "categories"
-    ],
-    "r": [
-     "categories"
-    ]
-   },
-   {
-    "n": "get_type_dependencies",
-    "p": [
-     "type_names"
-    ],
-    "r": [
-     "type_names"
-    ]
-   },
-   {
-    "n": "search_entities",
-    "p": [
-     "query_strings"
-    ],
-    "r": [
-     "query_strings"
-    ]
-   },
-   {
-    "n": "query_open_targets_graphql",
-    "p": [
-     "query_string",
-     "variables"
-    ],
-    "r": [
-     "query_string"
-    ]
-   },
-   {
-    "n": "batch_query_open_targets_graphql",
-    "p": [
-     "query_string",
-     "variables_list",
-     "key_field"
-    ],
-    "r": [
-     "query_string",
-     "variables_list",
-     "key_field"
-    ]
-   }
-  ]
+  "ms": 844,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"BRCA1\\\":[{\\\"id\\\":\\\"ENSG00000012048\\\",\\\"type\\\":\\\"target\\\"},{\\\"id\\\":\\\"MONDO_0003582\\\",\\\"type\\\":\\\"disease\\\"},{\\\"id\\\":\\\"MONDO_0700268\\\",\\\"type\\\":\\\"disease\\\"}]}\"}],\"structuredContent\":{\"BRCA1\":[{\"id\":\"ENSG00000012048\",\"type\":\"target\"},{\"id\":\"MONDO_0003582\",\"type\":\"disease\"},{\"id\":\"MONDO_0700268\",\"type\":\"disease\"}]},\"isError\":false}"
  },
  {
   "name": "com.openai.developers/mcp",
   "endpoint": "https://developers.openai.com/mcp",
   "whatItDoes": "OpenAI developer docs",
+  "call": {
+   "tool": "search_openai_docs",
+   "arguments": {
+    "query": "how to create an API key"
+   }
+  },
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 553,
-  "list": [
-   {
-    "n": "search_openai_docs",
-    "p": [
-     "query",
-     "limit",
-     "cursor"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "list_openai_docs",
-    "p": [
-     "limit",
-     "cursor"
-    ]
-   },
-   {
-    "n": "fetch_openai_doc",
-    "p": [
-     "url",
-     "anchor"
-    ],
-    "r": [
-     "url"
-    ]
-   },
-   {
-    "n": "list_api_endpoints",
-    "p": []
-   },
-   {
-    "n": "get_openapi_spec",
-    "p": [
-     "url",
-     "languages",
-     "codeExamplesOnly"
-    ],
-    "r": [
-     "url"
-    ]
-   }
-  ]
+  "ms": 2368,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"hits\\\":[{\\\"content\\\":\\\"Ephemeral key returned by the API.\\\\r\\\\nThe format of input audio. Options are pcm16, g711_ulaw, or g711_alaw.\\\\r\\\\nConfiguration for input audio transcription, defaults to off and can be\\\\nset to null to turn off once on. Input audio transcription is not native\\\\nto the model, since the model consumes audio directly. Transcription runs\\\\nasynchronously and should be treated as rough guidance\\\\nrather than the representation understood by the model.\\\\r\\\\nThe default system instructions (i.e. system message) prepended to model calls. This field allows the client to guide the model on desired responses. The model can be instructed on"
  },
  {
   "name": "com.langchain.docs/mcp",
   "endpoint": "https://docs.langchain.com/mcp",
   "whatItDoes": "LangChain docs",
+  "call": {
+   "tool": "search_docs_by_lang_chain",
+   "arguments": {
+    "query": "create an agent"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 911,
-  "list": [
-   {
-    "n": "search_docs_by_lang_chain",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "query_docs_filesystem_docs_by_lang_chain",
-    "p": [
-     "command"
-    ],
-    "r": [
-     "command"
-    ]
-   },
-   {
-    "n": "submit_feedback",
-    "p": [
-     "path",
-     "feedback"
-    ],
-    "r": [
-     "path",
-     "feedback"
-    ]
-   }
-  ]
+  "ms": 1536,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Title: Create an agent\\nLink: https://docs.langchain.com/langsmith/create-an-agent\\nPage: langsmith/create-an-agent\\nContent: ## Create an agent programmatically\\n\\nThe agent creation API creates an agent record in LangSmith with all four environments. Call it once before sending traces, rather than each time your agent runs.\\n\\nUse a [personal access token or service key](/langsmith/create-account-api-key) with the [`projects:create` permission](/langsmith/organization-workspace-operations#projects). A tracing key cannot call the agent creation API. After creating the agent, your code can use a tracing key to submit traces.\\n\\nSet `LANGSMITH_API_KEY` to th"
  },
  {
   "name": "build.astro.docs/mcp",
   "endpoint": "https://mcp.docs.astro.build/mcp",
   "whatItDoes": "Astro docs",
+  "call": {
+   "tool": "search_astro_docs",
+   "arguments": {
+    "query": "content collections"
+   }
+  },
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 719,
-  "list": [
-   {
-    "n": "search_astro_docs",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   }
-  ]
+  "ms": 829,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"search_results\\\": [\\n    {\\n      \\\"content\\\": \\\"# En > Guides\\\\n## Content collections\\\\n\\\\n**Added in:**\\\\n`astro@2.0.0`\\\\n\\\\n**Content collections** are the best way to manage sets of content in any Astro project: blog posts, product descriptions, character profiles, recipes, or any structured content. Collections help to organize and query your documents, enable IntelliSense and type checking in your editor, and provide automatic TypeScript type-safety for all of your content.\\\\n\\\\nAstro provides performant, scalable APIs to load, query, and render content from anywhere: stored locally in your project, hosted remotely, or fetched live from freque"
  },
  {
   "name": "com.anthropic.docs/mcp",
   "endpoint": "https://platform.claude.com/docs/mcp",
   "whatItDoes": "Claude docs",
+  "call": {
+   "tool": "search_docs",
+   "arguments": {
+    "query": "prompt caching"
+   }
+  },
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 447,
-  "list": [
-   {
-    "n": "search_docs",
-    "p": [
-     "query",
-     "limit",
-     "sdk_language",
-     "kind"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "get_navigation",
-    "p": [
-     "tab",
-     "group_path",
-     "depth",
-     "format"
-    ]
-   },
-   {
-    "n": "get_doc",
-    "p": [
-     "path",
-     "sdk_languages"
-    ],
-    "r": [
-     "path"
-    ]
-   },
-   {
-    "n": "get_api_endpoint",
-    "p": [
-     "method",
-     "path",
-     "sdk_language",
-     "platform"
-    ],
-    "r": [
-     "method",
-     "path"
-    ]
-   }
-  ]
+  "ms": 343,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Found 10 results for \\\"prompt caching\\\":\\n\\n### 1. Messages › Context management › Prompt caching\\n**Kind:** prose_page\\n**URL:** https://platform.claude.com/docs/en/build-with-claude/prompt-caching\\n**Description:** Cache prompt prefixes with cache_control to cut costs and latency, using automatic caching or explicit breakpoints with 5-minute or 1-hour TTLs.\\n\\nPrompt caching optimizes your API usage by letting the API resume from specific prefixes in your prompts. This significantly reduces processing time and c...\\n\\n---\\n\\n### 2. Messages › Tool infrastructure › Tool use with prompt caching\\n**Kind:** prose_page\\n**URL:** https://platform.claude.com/doc"
  },
  {
   "name": "io.modelcontextprotocol/docs",
   "endpoint": "https://modelcontextprotocol.io/mcp",
   "whatItDoes": "MCP docs",
+  "call": {
+   "tool": "search_model_context_protocol",
+   "arguments": {
+    "query": "streamable HTTP transport"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 978,
-  "list": [
-   {
-    "n": "search_model_context_protocol",
-    "p": [
-     "query",
-     "version"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "query_docs_filesystem_model_context_protocol",
-    "p": [
-     "command"
-    ],
-    "r": [
-     "command"
-    ]
-   },
-   {
-    "n": "submit_feedback",
-    "p": [
-     "path",
-     "feedback"
-    ],
-    "r": [
-     "path",
-     "feedback"
-    ]
-   }
-  ]
+  "ms": 1008,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Title: Streamable HTTP\\nLink: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http\\nPage: specification/2026-07-28/basic/transports/streamable-http\\nContent: Streamable HTTP\\nStreamable HTTP\\nStreamable HTTP was introduced in protocol version 2025-03-26 as a replacement\\nfor the HTTP+SSE transport from protocol version 2024-11-05. Revision 2026-07-28 changed the behavior of Streamable HTTP. Clients must\\nensure they handle backwards compatibility correctly. Changes included: Removal of the GET stream endpoint. Removal of protocol-level sessions. See the changelog and\\nBackward Compatibility below. In the Streamable HTTP "
  },
  {
   "name": "com.perplexity.docs/mcp",
   "endpoint": "https://docs.perplexity.ai/mcp",
   "whatItDoes": "Perplexity docs",
+  "call": {
+   "tool": "search_perplexity",
+   "arguments": {
+    "query": "how to create an API key"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 933,
-  "list": [
-   {
-    "n": "search_perplexity",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "query_docs_filesystem_perplexity",
-    "p": [
-     "command"
-    ],
-    "r": [
-     "command"
-    ]
-   },
-   {
-    "n": "submit_feedback",
-    "p": [
-     "path",
-     "feedback"
-    ],
-    "r": [
-     "path",
-     "feedback"
-    ]
-   }
-  ]
+  "ms": 1707,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Title: Create an audit log API key\\nLink: https://docs.perplexity.ai/docs/admin/audit-api#create-an-audit-log-api-key\\nPage: docs/admin/audit-api\\nContent: ## Create an audit log API key\\n\\n1. In the Perplexity web app, open your organization's settings and go to **Enterprise APIs**.\\n2. Under **Audit API → Audit log API keys**, select **Create key**, give the key a name you will recognize later (for example, `SIEM production`), and confirm.\\n3. Copy the key immediately. The full key is shown only once; afterward the list shows only the key's name and creation date.\\n4. Store the key in a secrets manager and treat it like any other credential.\\n\\nKey proper"
  },
  {
   "name": "com.coinbase.cdp.docs/mcp",
   "endpoint": "https://docs.cdp.coinbase.com/mcp",
   "whatItDoes": "Coinbase developer docs",
+  "call": {
+   "tool": "search_coinbase_developer",
+   "arguments": {
+    "query": "x402"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 936,
-  "list": [
-   {
-    "n": "search_coinbase_developer",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "query_docs_filesystem_coinbase_developer",
-    "p": [
-     "command"
-    ],
-    "r": [
-     "command"
-    ]
-   },
-   {
-    "n": "submit_feedback",
-    "p": [
-     "path",
-     "feedback"
-    ],
-    "r": [
-     "path",
-     "feedback"
-    ]
-   }
-  ]
+  "ms": 930,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Title: Pay with x402\\nLink: https://docs.cdp.coinbase.com/payments/payment-acceptance/pay-with-x402\\nPage: payments/payment-acceptance/pay-with-x402\\nContent: ## 1. Create a payment session\\n\\n[Create a payment session](/payments/payment-acceptance/payment-sessions) with a [wallet target](/payments/payment-acceptance/payment-sessions#target-types). The response includes an `x402Url`, which is the session's `POST .../payment-sessions/{id}/authorizations/x402` endpoint. Give this URL to an x402-enabled agent. The agent gets the payment requirements and submits the payment. The examples below use `$X402_URL` for this URL.\"},{\"type\":\"text\",\"text\":\"Title: useX40"
  },
  {
   "name": "com.google.developerknowledge/mcp",
   "endpoint": "https://developerknowledge.googleapis.com/mcp",
   "whatItDoes": "Google developer docs",
+  "call": {
+   "tool": "search_documents",
+   "arguments": {
+    "query": "Firebase authentication"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 352,
-  "list": [
-   {
-    "n": "search_documents",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "answer_query",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "get_documents",
-    "p": [
-     "names"
-    ],
-    "r": [
-     "names"
-    ]
-   }
-  ]
+  "ms": 683,
+  "reply": "{\"content\":[{\"text\":\"{\\\"results\\\":[{\\\"parent\\\":\\\"documents/firebase.google.com/products/auth\\\",\\\"id\\\":\\\"c1\\\",\\\"content\\\":\\\"# Simple, multi-platform sign-in\\\\n\\\\n### Easy sign-in with any platform\\\\n\\\\nFirebase Authentication aims to make building secure authentication systems easy, while improving the sign-in and onboarding experience for app users. It provides an end-to-end identity solution, supporting email and password accounts, phone auth, Google, Apple, X, Facebook, GitHub login, and more. plat_ios plat_android plat_web plat_cpp plat_unity\\\\n[Video](https://www.youtube.com/watch?v=8sGY55yxicA)\\\\n\\\\n### Flexible, drop-in UI\\\\n\\\\nFirebaseUI provides a customizable, open source, drop-in a"
  },
  {
   "name": "com.google.mapstools/mcp",
   "endpoint": "https://mapstools.googleapis.com/mcp",
   "whatItDoes": "Google Maps grounding",
+  "call": {
+   "tool": "search_places",
+   "arguments": {
+    "textQuery": "coffee near Tower Bridge London"
+   }
+  },
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 430,
-  "list": [
-   {
-    "n": "search_places",
-    "p": [
-     "includeExtendedDetails",
-     "languageCode",
-     "locationBias",
-     "pageSize",
-     "regionCode",
-     "textQuery"
-    ],
-    "r": [
-     "textQuery"
-    ]
-   },
-   {
-    "n": "lookup_weather",
-    "p": [
-     "airQualityOptions",
-     "capabilities",
-     "date",
-     "hour",
-     "languageCode",
-     "location",
-     "unitsSystem",
-     "weatherOptions"
-    ],
-    "r": [
-     "location"
-    ]
-   },
-   {
-    "n": "compute_routes",
-    "p": [
-     "arrivalTime",
-     "computeAlternativeRoutes",
-     "departureTime",
-     "destination",
-     "includePolyline",
-     "intermediateWaypoints",
-     "locationBias",
-     "origin",
-     "routingPreference",
-     "travelMode"
-    ],
-    "r": [
-     "origin",
-     "destination"
-    ]
-   },
-   {
-    "n": "search_along_route",
-    "p": [
-     "encodedPolyline",
-     "includeExtendedDetails",
-     "languageCode",
-     "regionCode",
-     "retrievalToken",
-     "routeEndpoints",
-     "routingPreference",
-     "textQuery",
-     "travelMode"
-    ],
-    "r": [
-     "textQuery"
-    ]
-   },
-   {
-    "n": "resolve_names",
-    "p": [
-     "locationBias",
-     "queries",
-     "regionCode"
-    ],
-    "r": [
-     "queries"
-    ]
-   },
-   {
-    "n": "resolve_maps_urls",
-    "p": [
-     "urls"
-    ],
-    "r": [
-     "urls"
-    ]
-   }
-  ]
+  "ms": 319,
+  "reply": "ERROR The server returned 403 to tools/call"
  },
  {
   "name": "io.gitmcp/docs",
   "endpoint": "https://gitmcp.io/docs",
   "whatItDoes": "GitMCP",
+  "call": {
+   "tool": "fetch_generic_documentation",
+   "arguments": {
+    "owner": "facebook",
+    "repo": "react"
+   }
+  },
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 862,
-  "list": [
-   {
-    "n": "match_common_libs_owner_repo_mapping",
-    "p": [
-     "library"
-    ],
-    "r": [
-     "library"
-    ]
-   },
-   {
-    "n": "fetch_generic_documentation",
-    "p": [
-     "owner",
-     "repo"
-    ],
-    "r": [
-     "owner",
-     "repo"
-    ]
-   },
-   {
-    "n": "search_generic_documentation",
-    "p": [
-     "owner",
-     "repo",
-     "query"
-    ],
-    "r": [
-     "owner",
-     "repo",
-     "query"
-    ]
-   },
-   {
-    "n": "search_generic_code",
-    "p": [
-     "owner",
-     "repo",
-     "query",
-     "page"
-    ],
-    "r": [
-     "owner",
-     "repo",
-     "query"
-    ]
-   },
-   {
-    "n": "fetch_generic_url_content",
-    "p": [
-     "url"
-    ],
-    "r": [
-     "url"
-    ]
-   }
-  ]
+  "ms": 4583,
+  "reply": "{\"fileUsed\":\"unknown\",\"content\":[{\"type\":\"text\",\"text\":\"No documentation found.\"}]}"
  },
  {
   "name": "com.telnyx/mcp",
   "endpoint": "https://api.telnyx.com/v2/mcp",
   "whatItDoes": "Telnyx",
+  "call": {
+   "tool": "list_api_endpoints",
+   "arguments": {
+    "search_query": "messages"
+   }
+  },
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 597,
-  "list": [
-   {
-    "n": "get_api_endpoint_schema",
-    "p": [
-     "endpoint"
-    ],
-    "r": [
-     "endpoint"
-    ]
-   },
-   {
-    "n": "list_api_endpoints",
-    "p": [
-     "search_query"
-    ],
-    "r": []
-   },
-   {
-    "n": "invoke_api_endpoint",
-    "p": [
-     "endpoint_name",
-     "args"
-    ],
-    "r": [
-     "endpoint_name",
-     "args"
-    ]
-   },
-   {
-    "n": "open_number_intelligence",
-    "p": [
-     "action"
-    ],
-    "r": []
-   },
-   {
-    "n": "open_usage_cost_explorer",
-    "p": [
-     "action"
-    ],
-    "r": []
-   },
-   {
-    "n": "open_voice_monitor",
-    "p": [
-     "action"
-    ],
-    "r": []
-   }
-  ]
+  "ms": 621,
+  "reply": "ERROR The server returned 401 to tools/call"
  },
  {
   "name": "com.mozilla.mdn/mcp",
   "endpoint": "https://mcp.mdn.mozilla.net/",
   "whatItDoes": "MDN",
+  "call": {
+   "tool": "search",
+   "arguments": {
+    "query": "Array.prototype.map"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1334,
-  "list": [
-   {
-    "n": "get-compat",
-    "p": [
-     "key"
-    ],
-    "r": [
-     "key"
-    ]
-   },
-   {
-    "n": "get-doc",
-    "p": [
-     "path"
-    ],
-    "r": [
-     "path"
-    ]
-   },
-   {
-    "n": "search",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   }
-  ]
+  "ms": 2343,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"# Array.prototype.map()\\n`path`: `/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map`\\n`compat-key`: `javascript.builtins.Array.map`\\nThe map() method of Array instances creates\\na new array populated with the results of calling a provided function on\\nevery element in the calling array.\\n\\n# Array.prototype.flatMap()\\n`path`: `/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap`\\n`compat-key`: `javascript.builtins.Array.flatMap`\\nThe flatMap() method of Array instances returns a new array formed by applying a given callback function to each element of the array, and then flattening the result by one level. It is identical to a map("
  },
  {
   "name": "com.nuxt/mcp",
   "endpoint": "https://nuxt.com/mcp",
   "whatItDoes": "Nuxt docs",
+  "call": {
+   "tool": "search-documentation",
+   "arguments": {
+    "query": "useFetch"
+   }
+  },
   "open": true,
   "tools": 17,
   "readOnly": 16,
-  "ms": 503,
-  "list": [
-   {
-    "n": "get-blog-post",
-    "p": [
-     "path",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "path"
-    ]
-   },
-   {
-    "n": "list-blog-posts",
-    "p": [
-     "search",
-     "category",
-     "limit",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "get-changelog",
-    "p": [
-     "repo",
-     "from",
-     "to",
-     "limit",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "get-deploy-provider",
-    "p": [
-     "path",
-     "sections",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "path"
-    ]
-   },
-   {
-    "n": "list-deploy-providers",
-    "p": [
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "get-documentation-page",
-    "p": [
-     "path",
-     "sections",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "path"
-    ]
-   },
-   {
-    "n": "get-getting-started-guide",
-    "p": [
-     "version",
-     "sections",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "list-documentation-pages",
-    "p": [
-     "version",
-     "search",
-     "limit",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "search-documentation",
-    "p": [
-     "query",
-     "version",
-     "scope",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "diagnose-nuxt-error",
-    "p": [
-     "query",
-     "version",
-     "includeIssues",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "query"
-    ]
-   },
-   {
-    "n": "get-module",
-    "p": [
-     "slug",
-     "includeReadme",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "slug"
-    ]
-   },
-   {
-    "n": "list-modules",
-    "p": [
-     "search",
-     "category",
-     "compatibility",
-     "sort",
-     "order",
-     "includeStats",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "get-nuxter",
-    "p": [
-     "username",
-     "period",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "username"
-    ]
-   },
-   {
-    "n": "list-nuxters",
-    "p": [
-     "period",
-     "country",
-     "search",
-     "limit",
-     "offset",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "create-reproduction",
-    "p": [
-     "files",
-     "nuxt",
-     "repo",
-     "ref",
-     "open",
-     "preview",
-     "context",
-     "llm_model"
-    ]
-   },
-   {
-    "n": "audit-nuxt-project",
-    "p": [
-     "dependencies",
-     "target",
-     "context",
-     "llm_model"
-    ],
-    "r": [
-     "dependencies"
-    ]
-   },
-   {
-    "n": "send-feedback",
-    "p": [
-     "kind",
-     "summary",
-     "toolName",
-     "impact",
-     "details",
-     "suggestion",
-     "task",
-     "llm_model"
-    ],
-    "r": [
-     "kind",
-     "summary"
-    ]
-   }
-  ]
+  "ms": 2620,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\":[{\\\"title\\\":\\\"useLazyFetch\\\",\\\"path\\\":\\\"/docs/4.x/api/composables/use-lazy-fetch\\\",\\\"section\\\":\\\"Introduction\\\",\\\"url\\\":\\\"/docs/4.x/api/composables/use-lazy-fetch\\\",\\\"content\\\":\\\"`useLazyFetch` provides a wrapper around [`useFetch`](/docs/4.x/api/composables/use-fetch) that triggers navigation before the handler is resolved by setting the `lazy` option to `true`.\\\"},{\\\"title\\\":\\\"Legacy Composition API\\\",\\\"path\\\":\\\"/docs/4.x/bridge/bridge-composition-api\\\",\\\"section\\\":\\\"Migrating from `@nuxtjs/composition-api` › useFetch\\\",\\\"url\\\":\\\"/docs/4.x/bridge/bridge-composition-api#usefetch\\\",\\\"content\\\":\\\"### useFetch\\\\n\\\\n`$fetchState` and `$fetch` have"
  },
  {
   "name": "com.wolfram/mcp",
   "endpoint": "https://agenttools.wolfram.com/mcp",
   "whatItDoes": "Wolfram computation",
+  "call": {
+   "tool": "WolframAlpha",
+   "arguments": {
+    "query": "distance from Earth to Mars today"
+   }
+  },
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 1151,
-  "list": [
-   {
-    "n": "WolframContext",
-    "p": [
-     "context"
-    ],
-    "r": [
-     "context"
-    ]
-   },
-   {
-    "n": "WolframLanguageEvaluator",
-    "p": [
-     "code",
-     "timeConstraint"
-    ],
-    "r": [
-     "code"
-    ]
-   },
-   {
-    "n": "WolframAlpha",
-    "p": [
-     "query"
-    ],
-    "r": [
-     "query"
-    ]
-   }
-  ]
+  "ms": 9595,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"<result query='distance from Earth to Mars today' url='https://www.wolframalpha.com/input?i=distance+from+Earth+to+Mars+today'>\\n\\n# Input interpretation\\n\\nMars \\\\| distance from Earth \\\\| today\\n\\n# Result at 12:00 am\\n\\n0.977 au (astronomical units)\\n\\n# History\\n\\n![History](https://public5c.wolframalpha.com/files/GIF_13zu6qsmcbq.gif)\\n\\n# Unit conversions\\n\\n1.462 × 10^8 km (kilometers)\\n\\n1.462 × 10^11 meters\\n\\n90.81 million miles\\n\\n# Corresponding quantities\\n\\n![Image](https://public5c.wolframalpha.com/files/GIF_13ztv2tl6wf.gif)\\n\\nLight travel time t in vacuum from t = x/c:\\n \\\\| 8.1 minutes\\n\\n![Image](https://public5c.wolframalpha.com/files/GIF"
  },
  {
   "name": "com.crypto/mcp",
   "endpoint": "https://mcp.crypto.com/market-data/mcp",
   "whatItDoes": "Crypto.com market data",
+  "call": {
+   "tool": "get_ticker",
+   "arguments": {
+    "instrument_name": "BTC_USD"
+   }
+  },
   "open": true,
   "tools": 9,
   "readOnly": 9,
-  "ms": 803,
-  "list": [
-   {
-    "n": "get_book",
-    "p": [
-     "depth",
-     "instrument_name"
-    ],
-    "r": [
-     "instrument_name"
-    ]
-   },
-   {
-    "n": "get_tickers",
-    "p": [
-     "instrument_name"
-    ]
-   },
-   {
-    "n": "get_instruments",
-    "p": []
-   },
-   {
-    "n": "get_instrument",
-    "p": [
-     "instrument_name"
-    ],
-    "r": [
-     "instrument_name"
-    ]
-   },
-   {
-    "n": "get_index_price",
-    "p": [
-     "instrument_name"
-    ],
-    "r": [
-     "instrument_name"
-    ]
-   },
-   {
-    "n": "get_trades",
-    "p": [
-     "count",
-     "instrument_name"
-    ],
-    "r": [
-     "instrument_name"
-    ]
-   },
-   {
-    "n": "get_ticker",
-    "p": [
-     "instrument_name"
-    ],
-    "r": [
-     "instrument_name"
-    ]
-   },
-   {
-    "n": "get_candlestick",
-    "p": [
-     "instrument_name",
-     "timeframe"
-    ],
-    "r": [
-     "instrument_name",
-     "timeframe"
-    ]
-   },
-   {
-    "n": "get_mark_price",
-    "p": [
-     "instrument_name"
-    ],
-    "r": [
-     "instrument_name"
-    ]
-   }
-  ]
+  "ms": 984,
+  "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Here is the Crypto.com Exchange ticker {\\\"instrument_name\\\":\\\"BTC_USD\\\",\\\"high\\\":\\\"49972.57\\\",\\\"low\\\":\\\"46797.66\\\",\\\"last\\\":\\\"48617.67\\\",\\\"change\\\":\\\"0.0358\\\",\\\"best_bid\\\":\\\"48619.01\\\",\\\"best_bid_size\\\":\\\"0.36236\\\",\\\"best_ask\\\":\\\"48619.02\\\",\\\"best_ask_size\\\":\\\"0.01165\\\",\\\"volume\\\":\\\"6969.3403\\\",\\\"volume_value\\\":\\\"337720707.71\\\",\\\"open_interest\\\":\\\"0\\\",\\\"timestamp\\\":\\\"2026-12-24T18:39:28.777Z\\\"}\"}],\"structuredContent\":{\"best_ask\":\"48619.02\",\"best_ask_size\":\"0.01165\",\"best_bid\":\"48619.01\",\"best_bid_size\":\"0.36236\",\"change\":\"0.0358\",\"high\":\"49972.57\",\"instrument_name\":\"BTC_USD\",\"last\":\"48617.67\",\"low\":\"46797.66\",\"open_interest\":\"0\",\"timestamp\":\"2026-12-24T18:3"
  },
  {
   "name": "com.twilio/docs",
   "endpoint": "https://mcp.twilio.com/docs",
   "whatItDoes": "Twilio docs",
+  "call": {
+   "tool": "twilio__search",
+   "arguments": {
+    "query": "send an SMS"
+   }
+  },
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 504,
-  "list": [
-   {
-    "n": "twilio__retrieve",
-    "p": [
-     "fields",
-     "ids"
-    ],
-    "r": [
-     "ids"
-    ]
-   },
-   {
-    "n": "twilio__search",
-    "p": [
-     "limit",
-     "product",
-     "query",
-     "source",
-     "topics",
-     "version"
-    ],
-    "r": [
-     "query"
-    ]
-   }
-  ]
- },
- {
-  "name": "com.zillow/mcp",
-  "endpoint": "https://mcp.zillow.com/mcp",
-  "whatItDoes": "Zillow homes",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.vercel.docs/mcp",
-  "endpoint": "https://vercel.com/docs/mcp",
-  "whatItDoes": "Vercel docs",
-  "open": false,
-  "why": "The server sent no reply to initialize"
- },
- {
-  "name": "com.mongodb.docs/mcp",
-  "endpoint": "https://www.mongodb.com/docs/mcp",
-  "whatItDoes": "MongoDB docs",
-  "open": false,
-  "why": "fetch failed"
- },
- {
-  "name": "com.supabase.docs/mcp",
-  "endpoint": "https://supabase.com/docs/mcp",
-  "whatItDoes": "Supabase docs",
-  "open": false,
-  "why": "fetch failed"
- },
- {
-  "name": "com.stripe.docs2/mcp",
-  "endpoint": "https://mcp.docs.stripe.com/mcp",
-  "whatItDoes": "Stripe docs",
-  "open": false,
-  "why": "fetch failed"
+  "ms": 933,
+  "reply": "{\"content\":[{\"text\":\"[{\\\"rank\\\":1,\\\"source\\\":\\\"docs\\\",\\\"id\\\":\\\"uri:8b18fa4e86d6392af8c3fb43089f7cd1:9d941b5e-6215-446d-a5fa-43c271846850\\\",\\\"content\\\":\\\"Send to Virtual Phone\\\\nSend an SMS to the Twilio Virtual Phone.\\\\n1. Leave the **To** box unchanged. Messages are sent only to the Virtual Phone number.\\\\n2. Choose the **Sender type**, and then select a Twilio **Phone number** or a **Messaging Service**.\\\\n3. Type your message in the **Message** field.\\\\n4. Click **Send an SMS**.\\\\nA banner displays either a success or an error message. To learn more about errors, click **Messaging Logs**.\\\\nThe **API Explorer** displays the SDK code to send the SMS message with the Twilio API using the va"
  }
 ]
