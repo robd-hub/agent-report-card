@@ -1,0 +1,397 @@
+[
+ {
+  "name": "com.microsoft.learn/mcp",
+  "endpoint": "https://learn.microsoft.com/api/mcp",
+  "whatItDoes": "Microsoft Learn docs"
+ },
+ {
+  "name": "com.cloudflare/docs",
+  "endpoint": "https://docs.mcp.cloudflare.com/mcp",
+  "whatItDoes": "Cloudflare docs"
+ },
+ {
+  "name": "com.cloudflare/radar",
+  "endpoint": "https://radar.mcp.cloudflare.com/mcp",
+  "whatItDoes": "Cloudflare Radar"
+ },
+ {
+  "name": "com.deepwiki/mcp",
+  "endpoint": "https://mcp.deepwiki.com/mcp",
+  "whatItDoes": "DeepWiki"
+ },
+ {
+  "name": "dev.svelte/mcp",
+  "endpoint": "https://mcp.svelte.dev/mcp",
+  "whatItDoes": "Svelte docs"
+ },
+ {
+  "name": "com.context7/mcp",
+  "endpoint": "https://mcp.context7.com/mcp",
+  "whatItDoes": "Context7 library docs"
+ },
+ {
+  "name": "aws/knowledge",
+  "endpoint": "https://knowledge-mcp.global.api.aws",
+  "whatItDoes": "AWS docs and knowledge"
+ },
+ {
+  "name": "co.huggingface/hf",
+  "endpoint": "https://huggingface.co/mcp",
+  "whatItDoes": "Hugging Face hub search"
+ },
+ {
+  "name": "ai.exa/exa",
+  "endpoint": "https://mcp.exa.ai/mcp",
+  "whatItDoes": "Exa web search"
+ },
+ {
+  "name": "ai.parallel/search",
+  "endpoint": "https://search.parallel.ai/mcp",
+  "whatItDoes": "Parallel web search"
+ },
+ {
+  "name": "ai.parallel/search-old",
+  "endpoint": "https://search-mcp.parallel.ai/mcp",
+  "whatItDoes": "Parallel web search"
+ },
+ {
+  "name": "com.tavily/mcp",
+  "endpoint": "https://mcp.tavily.com/mcp",
+  "whatItDoes": "Tavily web search"
+ },
+ {
+  "name": "dev.firecrawl/mcp",
+  "endpoint": "https://mcp.firecrawl.dev/v2/mcp",
+  "whatItDoes": "Firecrawl web scrape"
+ },
+ {
+  "name": "ai.jina/mcp",
+  "endpoint": "https://mcp.jina.ai/v1",
+  "whatItDoes": "Jina reader and search"
+ },
+ {
+  "name": "com.brightdata/mcp",
+  "endpoint": "https://mcp.brightdata.com/mcp",
+  "whatItDoes": "Bright Data"
+ },
+ {
+  "name": "com.apify/mcp",
+  "endpoint": "https://mcp.apify.com",
+  "whatItDoes": "Apify"
+ },
+ {
+  "name": "com.you/mcp",
+  "endpoint": "https://api.you.com/mcp",
+  "whatItDoes": "You.com search"
+ },
+ {
+  "name": "com.linkup/mcp",
+  "endpoint": "https://mcp.linkup.so/mcp",
+  "whatItDoes": "Linkup search"
+ },
+ {
+  "name": "com.coingecko/mcp",
+  "endpoint": "https://mcp.api.coingecko.com/mcp",
+  "whatItDoes": "CoinGecko crypto data"
+ },
+ {
+  "name": "com.coinmarketcap/mcp",
+  "endpoint": "https://mcp.coinmarketcap.com/mcp",
+  "whatItDoes": "CoinMarketCap"
+ },
+ {
+  "name": "io.etherscan/keyless",
+  "endpoint": "https://mcp-keyless.etherscan.io/mcp",
+  "whatItDoes": "Etherscan"
+ },
+ {
+  "name": "com.blockscout/mcp",
+  "endpoint": "https://mcp.blockscout.com/mcp",
+  "whatItDoes": "Blockscout chain data"
+ },
+ {
+  "name": "com.dune/mcp",
+  "endpoint": "https://api.dune.com/mcp/v1",
+  "whatItDoes": "Dune"
+ },
+ {
+  "name": "com.nansen/mcp",
+  "endpoint": "https://mcp.nansen.ai/ra/mcp",
+  "whatItDoes": "Nansen"
+ },
+ {
+  "name": "com.alchemy/mcp",
+  "endpoint": "https://mcp.alchemy.com/mcp",
+  "whatItDoes": "Alchemy"
+ },
+ {
+  "name": "com.defillama/mcp",
+  "endpoint": "https://mcp.defillama.com/mcp",
+  "whatItDoes": "DefiLlama"
+ },
+ {
+  "name": "com.alphavantage/mcp",
+  "endpoint": "https://mcp.alphavantage.co/mcp",
+  "whatItDoes": "Alpha Vantage"
+ },
+ {
+  "name": "ai.financialdatasets/mcp",
+  "endpoint": "https://mcp.financialdatasets.ai/mcp",
+  "whatItDoes": "Financial Datasets"
+ },
+ {
+  "name": "com.kiwi/mcp",
+  "endpoint": "https://mcp.kiwi.com",
+  "whatItDoes": "Kiwi.com flights"
+ },
+ {
+  "name": "com.trivago/mcp",
+  "endpoint": "https://mcp.trivago.com/mcp",
+  "whatItDoes": "trivago hotels"
+ },
+ {
+  "name": "com.expedia/mcp",
+  "endpoint": "https://mcp.expedia.com/mcp",
+  "whatItDoes": "Expedia"
+ },
+ {
+  "name": "com.booking/mcp",
+  "endpoint": "https://mcp.booking.com/mcp",
+  "whatItDoes": "Booking.com"
+ },
+ {
+  "name": "com.lastminute/mcp",
+  "endpoint": "https://mcp.lastminute.com/mcp",
+  "whatItDoes": "lastminute travel"
+ },
+ {
+  "name": "com.tripadvisor/mcp",
+  "endpoint": "https://mcp.tripadvisor.com/mcp",
+  "whatItDoes": "Tripadvisor"
+ },
+ {
+  "name": "com.indeed/mcp",
+  "endpoint": "https://mcp.indeed.com/claude/mcp",
+  "whatItDoes": "Indeed jobs"
+ },
+ {
+  "name": "com.claude.pubmed/mcp",
+  "endpoint": "https://pubmed.mcp.claude.com/mcp",
+  "whatItDoes": "PubMed"
+ },
+ {
+  "name": "ai.deepsense/clinical-trials",
+  "endpoint": "https://mcp.deepsense.ai/clinical_trials/mcp",
+  "whatItDoes": "Clinical Trials"
+ },
+ {
+  "name": "ai.deepsense/biorxiv",
+  "endpoint": "https://mcp.deepsense.ai/biorxiv/mcp",
+  "whatItDoes": "bioRxiv"
+ },
+ {
+  "name": "ai.deepsense/chembl",
+  "endpoint": "https://mcp.deepsense.ai/chembl/mcp",
+  "whatItDoes": "ChEMBL"
+ },
+ {
+  "name": "org.opentargets/mcp",
+  "endpoint": "https://mcp.platform.opentargets.org/mcp",
+  "whatItDoes": "Open Targets"
+ },
+ {
+  "name": "app.consensus/mcp",
+  "endpoint": "https://mcp.consensus.app/mcp",
+  "whatItDoes": "Consensus papers"
+ },
+ {
+  "name": "com.openai.developers/mcp",
+  "endpoint": "https://developers.openai.com/mcp",
+  "whatItDoes": "OpenAI developer docs"
+ },
+ {
+  "name": "com.langchain.docs/mcp",
+  "endpoint": "https://docs.langchain.com/mcp",
+  "whatItDoes": "LangChain docs"
+ },
+ {
+  "name": "build.astro.docs/mcp",
+  "endpoint": "https://mcp.docs.astro.build/mcp",
+  "whatItDoes": "Astro docs"
+ },
+ {
+  "name": "com.anthropic.docs/mcp",
+  "endpoint": "https://platform.claude.com/docs/mcp",
+  "whatItDoes": "Claude docs"
+ },
+ {
+  "name": "io.modelcontextprotocol/docs",
+  "endpoint": "https://modelcontextprotocol.io/mcp",
+  "whatItDoes": "MCP docs"
+ },
+ {
+  "name": "com.perplexity.docs/mcp",
+  "endpoint": "https://docs.perplexity.ai/mcp",
+  "whatItDoes": "Perplexity docs"
+ },
+ {
+  "name": "com.coinbase.cdp.docs/mcp",
+  "endpoint": "https://docs.cdp.coinbase.com/mcp",
+  "whatItDoes": "Coinbase developer docs"
+ },
+ {
+  "name": "com.shopify.dev/mcp",
+  "endpoint": "https://shopify.dev/mcp",
+  "whatItDoes": "Shopify dev docs"
+ },
+ {
+  "name": "com.stripe.docs/mcp",
+  "endpoint": "https://docs.stripe.com/mcp",
+  "whatItDoes": "Stripe docs"
+ },
+ {
+  "name": "com.google.developerknowledge/mcp",
+  "endpoint": "https://developerknowledge.googleapis.com/mcp",
+  "whatItDoes": "Google developer docs"
+ },
+ {
+  "name": "com.google.mapstools/mcp",
+  "endpoint": "https://mapstools.googleapis.com/mcp",
+  "whatItDoes": "Google Maps grounding"
+ },
+ {
+  "name": "com.semgrep/mcp",
+  "endpoint": "https://mcp.semgrep.ai/mcp",
+  "whatItDoes": "Semgrep"
+ },
+ {
+  "name": "io.gitmcp/docs",
+  "endpoint": "https://gitmcp.io/docs",
+  "whatItDoes": "GitMCP"
+ },
+ {
+  "name": "com.telnyx/mcp",
+  "endpoint": "https://api.telnyx.com/v2/mcp",
+  "whatItDoes": "Telnyx"
+ },
+ {
+  "name": "com.mozilla.mdn/mcp",
+  "endpoint": "https://mcp.mdn.mozilla.net/",
+  "whatItDoes": "MDN"
+ },
+ {
+  "name": "com.nuxt/mcp",
+  "endpoint": "https://nuxt.com/mcp",
+  "whatItDoes": "Nuxt docs"
+ },
+ {
+  "name": "com.vercel/mcp",
+  "endpoint": "https://mcp.vercel.com",
+  "whatItDoes": "Vercel"
+ },
+ {
+  "name": "com.stripe/mcp",
+  "endpoint": "https://mcp.stripe.com",
+  "whatItDoes": "Stripe"
+ },
+ {
+  "name": "app.linear/mcp",
+  "endpoint": "https://mcp.linear.app/mcp",
+  "whatItDoes": "Linear"
+ },
+ {
+  "name": "com.notion/mcp",
+  "endpoint": "https://mcp.notion.com/mcp",
+  "whatItDoes": "Notion"
+ },
+ {
+  "name": "com.figma/mcp",
+  "endpoint": "https://mcp.figma.com/mcp",
+  "whatItDoes": "Figma"
+ },
+ {
+  "name": "com.atlassian/mcp",
+  "endpoint": "https://mcp.atlassian.com/v2/mcp",
+  "whatItDoes": "Atlassian"
+ },
+ {
+  "name": "com.canva/mcp",
+  "endpoint": "https://mcp.canva.com/mcp",
+  "whatItDoes": "Canva"
+ },
+ {
+  "name": "com.supabase/mcp",
+  "endpoint": "https://mcp.supabase.com/mcp",
+  "whatItDoes": "Supabase"
+ },
+ {
+  "name": "dev.sentry/mcp",
+  "endpoint": "https://mcp.sentry.dev/mcp",
+  "whatItDoes": "Sentry"
+ },
+ {
+  "name": "com.github/copilot",
+  "endpoint": "https://api.githubcopilot.com/mcp/",
+  "whatItDoes": "GitHub"
+ },
+ {
+  "name": "com.hubspot/mcp",
+  "endpoint": "https://mcp.hubspot.com",
+  "whatItDoes": "HubSpot"
+ },
+ {
+  "name": "com.slack/mcp",
+  "endpoint": "https://mcp.slack.com/mcp",
+  "whatItDoes": "Slack"
+ },
+ {
+  "name": "com.zapier/mcp",
+  "endpoint": "https://mcp.zapier.com/api/v1/connect",
+  "whatItDoes": "Zapier"
+ },
+ {
+  "name": "com.asana/mcp",
+  "endpoint": "https://mcp.asana.com/v2/mcp",
+  "whatItDoes": "Asana"
+ },
+ {
+  "name": "com.monday/mcp",
+  "endpoint": "https://mcp.monday.com/mcp",
+  "whatItDoes": "monday.com"
+ },
+ {
+  "name": "com.paypal/mcp",
+  "endpoint": "https://mcp.paypal.com/mcp",
+  "whatItDoes": "PayPal"
+ },
+ {
+  "name": "com.netlify/mcp",
+  "endpoint": "https://netlify-mcp.netlify.app/mcp",
+  "whatItDoes": "Netlify"
+ },
+ {
+  "name": "tech.neon/mcp",
+  "endpoint": "https://mcp.neon.tech/mcp",
+  "whatItDoes": "Neon"
+ },
+ {
+  "name": "com.posthog/mcp",
+  "endpoint": "https://mcp.posthog.com/mcp",
+  "whatItDoes": "PostHog"
+ },
+ {
+  "name": "com.vidiq/mcp",
+  "endpoint": "https://mcp.vidiq.com/mcp",
+  "whatItDoes": "vidIQ"
+ },
+ {
+  "name": "ai.elevenlabs/mcp",
+  "endpoint": "https://api.elevenlabs.io/v1/mcp",
+  "whatItDoes": "ElevenLabs"
+ },
+ {
+  "name": "com.datadog/mcp",
+  "endpoint": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
+  "whatItDoes": "Datadog"
+ }
+]
