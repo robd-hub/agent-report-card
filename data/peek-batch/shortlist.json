@@ -2,201 +2,402 @@
  {
   "name": "com.microsoft.learn/mcp",
   "endpoint": "https://learn.microsoft.com/api/mcp",
-  "whatItDoes": "Microsoft Learn docs"
+  "whatItDoes": "Microsoft Learn docs",
+  "call": {
+   "tool": "microsoft_docs_search",
+   "arguments": {
+    "query": "create an Azure storage account"
+   }
+  }
  },
  {
   "name": "com.cloudflare/docs",
   "endpoint": "https://docs.mcp.cloudflare.com/mcp",
-  "whatItDoes": "Cloudflare docs"
+  "whatItDoes": "Cloudflare docs",
+  "call": {
+   "tool": "search_cloudflare_documentation",
+   "arguments": {
+    "query": "Workers KV limits"
+   }
+  }
  },
  {
   "name": "com.deepwiki/mcp",
   "endpoint": "https://mcp.deepwiki.com/mcp",
-  "whatItDoes": "DeepWiki"
+  "whatItDoes": "DeepWiki",
+  "call": {
+   "tool": "read_wiki_structure",
+   "arguments": {
+    "repoName": "facebook/react"
+   }
+  }
  },
  {
   "name": "dev.svelte/mcp",
   "endpoint": "https://mcp.svelte.dev/mcp",
-  "whatItDoes": "Svelte docs"
+  "whatItDoes": "Svelte docs",
+  "call": {
+   "tool": "list-sections",
+   "arguments": {}
+  }
  },
  {
   "name": "com.context7/mcp",
   "endpoint": "https://mcp.context7.com/mcp",
-  "whatItDoes": "Context7 library docs"
+  "whatItDoes": "Context7 library docs",
+  "call": {
+   "tool": "resolve-library-id",
+   "arguments": {
+    "query": "useEffect cleanup",
+    "libraryName": "react"
+   }
+  }
  },
  {
   "name": "aws/knowledge",
   "endpoint": "https://knowledge-mcp.global.api.aws",
-  "whatItDoes": "AWS docs and knowledge"
+  "whatItDoes": "AWS docs and knowledge",
+  "call": {
+   "tool": "aws___search_documentation",
+   "arguments": {
+    "search_phrase": "S3 bucket versioning"
+   }
+  }
  },
  {
   "name": "co.huggingface/hf",
   "endpoint": "https://huggingface.co/mcp",
-  "whatItDoes": "Hugging Face hub search"
+  "whatItDoes": "Hugging Face hub search",
+  "call": {
+   "tool": "hub_repo_details",
+   "arguments": {
+    "repo_ids": [
+     "google-bert/bert-base-uncased"
+    ]
+   }
+  }
  },
  {
   "name": "ai.exa/exa",
   "endpoint": "https://mcp.exa.ai/mcp",
-  "whatItDoes": "Exa web search"
+  "whatItDoes": "Exa web search",
+  "call": {
+   "tool": "web_search_exa",
+   "arguments": {
+    "query": "Model Context Protocol specification",
+    "objective": "Find the official MCP specification"
+   }
+  }
  },
  {
   "name": "ai.parallel/search",
   "endpoint": "https://search.parallel.ai/mcp",
-  "whatItDoes": "Parallel web search"
+  "whatItDoes": "Parallel web search",
+  "call": {
+   "tool": "web_search",
+   "arguments": {
+    "objective": "Find the official Model Context Protocol specification",
+    "search_queries": [
+     "Model Context Protocol specification"
+    ]
+   }
+  }
  },
  {
   "name": "dev.firecrawl/mcp",
   "endpoint": "https://mcp.firecrawl.dev/v2/mcp",
-  "whatItDoes": "Firecrawl web scrape"
+  "whatItDoes": "Firecrawl web scrape",
+  "call": {
+   "tool": "firecrawl_search",
+   "arguments": {
+    "query": "Model Context Protocol specification",
+    "limit": 3
+   }
+  }
  },
  {
   "name": "ai.jina/mcp",
   "endpoint": "https://mcp.jina.ai/v1",
-  "whatItDoes": "Jina reader and search"
+  "whatItDoes": "Jina reader and search",
+  "call": {
+   "tool": "search_web",
+   "arguments": {
+    "query": "Model Context Protocol specification",
+    "num": 3
+   }
+  }
  },
  {
   "name": "com.coingecko/mcp",
   "endpoint": "https://mcp.api.coingecko.com/mcp",
-  "whatItDoes": "CoinGecko crypto data"
+  "whatItDoes": "CoinGecko crypto data",
+  "call": {
+   "tool": "search_docs",
+   "arguments": {
+    "query": "get bitcoin price",
+    "language": "typescript"
+   }
+  }
  },
  {
   "name": "io.etherscan/keyless",
   "endpoint": "https://mcp-keyless.etherscan.io/mcp",
-  "whatItDoes": "Etherscan"
+  "whatItDoes": "Etherscan",
+  "call": {
+   "tool": "resolve_ens_name",
+   "arguments": {
+    "name": "vitalik.eth"
+   }
+  }
  },
  {
   "name": "com.blockscout/mcp",
   "endpoint": "https://mcp.blockscout.com/mcp",
-  "whatItDoes": "Blockscout chain data"
+  "whatItDoes": "Blockscout chain data",
+  "call": {
+   "tool": "get_block_number",
+   "arguments": {
+    "chain_id": "1"
+   }
+  }
  },
  {
   "name": "com.nansen/mcp",
   "endpoint": "https://mcp.nansen.ai/ra/mcp",
-  "whatItDoes": "Nansen"
+  "whatItDoes": "Nansen",
+  "call": {
+   "tool": "smart_traders_and_funds_netflow",
+   "arguments": {
+    "request": {}
+   }
+  }
  },
  {
   "name": "com.kiwi/mcp",
   "endpoint": "https://mcp.kiwi.com",
-  "whatItDoes": "Kiwi.com flights"
+  "whatItDoes": "Kiwi.com flights",
+  "call": {
+   "tool": "search-flight",
+   "arguments": {
+    "flyFrom": "London",
+    "flyTo": "Paris",
+    "departureDate": "15/03/2027"
+   }
+  }
  },
  {
   "name": "com.trivago/mcp",
   "endpoint": "https://mcp.trivago.com/mcp",
-  "whatItDoes": "trivago hotels"
+  "whatItDoes": "trivago hotels",
+  "call": {
+   "tool": "trivago-accommodation-search",
+   "arguments": {
+    "query": "Paris",
+    "arrival": "2027-03-15",
+    "departure": "2027-03-17"
+   }
+  }
  },
  {
   "name": "com.claude.pubmed/mcp",
   "endpoint": "https://pubmed.mcp.claude.com/mcp",
-  "whatItDoes": "PubMed"
+  "whatItDoes": "PubMed",
+  "call": {
+   "tool": "search_articles",
+   "arguments": {
+    "query": "metformin longevity",
+    "max_results": 3
+   }
+  }
  },
  {
   "name": "org.opentargets/mcp",
   "endpoint": "https://mcp.platform.opentargets.org/mcp",
-  "whatItDoes": "Open Targets"
+  "whatItDoes": "Open Targets",
+  "call": {
+   "tool": "search_entities",
+   "arguments": {
+    "query_strings": [
+     "BRCA1"
+    ]
+   }
+  }
  },
  {
   "name": "com.openai.developers/mcp",
   "endpoint": "https://developers.openai.com/mcp",
-  "whatItDoes": "OpenAI developer docs"
+  "whatItDoes": "OpenAI developer docs",
+  "call": {
+   "tool": "search_openai_docs",
+   "arguments": {
+    "query": "how to create an API key"
+   }
+  }
  },
  {
   "name": "com.langchain.docs/mcp",
   "endpoint": "https://docs.langchain.com/mcp",
-  "whatItDoes": "LangChain docs"
+  "whatItDoes": "LangChain docs",
+  "call": {
+   "tool": "search_docs_by_lang_chain",
+   "arguments": {
+    "query": "create an agent"
+   }
+  }
  },
  {
   "name": "build.astro.docs/mcp",
   "endpoint": "https://mcp.docs.astro.build/mcp",
-  "whatItDoes": "Astro docs"
+  "whatItDoes": "Astro docs",
+  "call": {
+   "tool": "search_astro_docs",
+   "arguments": {
+    "query": "content collections"
+   }
+  }
  },
  {
   "name": "com.anthropic.docs/mcp",
   "endpoint": "https://platform.claude.com/docs/mcp",
-  "whatItDoes": "Claude docs"
+  "whatItDoes": "Claude docs",
+  "call": {
+   "tool": "search_docs",
+   "arguments": {
+    "query": "prompt caching"
+   }
+  }
  },
  {
   "name": "io.modelcontextprotocol/docs",
   "endpoint": "https://modelcontextprotocol.io/mcp",
-  "whatItDoes": "MCP docs"
+  "whatItDoes": "MCP docs",
+  "call": {
+   "tool": "search_model_context_protocol",
+   "arguments": {
+    "query": "streamable HTTP transport"
+   }
+  }
  },
  {
   "name": "com.perplexity.docs/mcp",
   "endpoint": "https://docs.perplexity.ai/mcp",
-  "whatItDoes": "Perplexity docs"
+  "whatItDoes": "Perplexity docs",
+  "call": {
+   "tool": "search_perplexity",
+   "arguments": {
+    "query": "how to create an API key"
+   }
+  }
  },
  {
   "name": "com.coinbase.cdp.docs/mcp",
   "endpoint": "https://docs.cdp.coinbase.com/mcp",
-  "whatItDoes": "Coinbase developer docs"
+  "whatItDoes": "Coinbase developer docs",
+  "call": {
+   "tool": "search_coinbase_developer",
+   "arguments": {
+    "query": "x402"
+   }
+  }
  },
  {
   "name": "com.google.developerknowledge/mcp",
   "endpoint": "https://developerknowledge.googleapis.com/mcp",
-  "whatItDoes": "Google developer docs"
+  "whatItDoes": "Google developer docs",
+  "call": {
+   "tool": "search_documents",
+   "arguments": {
+    "query": "Firebase authentication"
+   }
+  }
  },
  {
   "name": "com.google.mapstools/mcp",
   "endpoint": "https://mapstools.googleapis.com/mcp",
-  "whatItDoes": "Google Maps grounding"
+  "whatItDoes": "Google Maps grounding",
+  "call": {
+   "tool": "search_places",
+   "arguments": {
+    "textQuery": "coffee near Tower Bridge London"
+   }
+  }
  },
  {
   "name": "io.gitmcp/docs",
   "endpoint": "https://gitmcp.io/docs",
-  "whatItDoes": "GitMCP"
+  "whatItDoes": "GitMCP",
+  "call": {
+   "tool": "fetch_generic_documentation",
+   "arguments": {
+    "owner": "facebook",
+    "repo": "react"
+   }
+  }
  },
  {
   "name": "com.telnyx/mcp",
   "endpoint": "https://api.telnyx.com/v2/mcp",
-  "whatItDoes": "Telnyx"
+  "whatItDoes": "Telnyx",
+  "call": {
+   "tool": "list_api_endpoints",
+   "arguments": {
+    "search_query": "messages"
+   }
+  }
  },
  {
   "name": "com.mozilla.mdn/mcp",
   "endpoint": "https://mcp.mdn.mozilla.net/",
-  "whatItDoes": "MDN"
+  "whatItDoes": "MDN",
+  "call": {
+   "tool": "search",
+   "arguments": {
+    "query": "Array.prototype.map"
+   }
+  }
  },
  {
   "name": "com.nuxt/mcp",
   "endpoint": "https://nuxt.com/mcp",
-  "whatItDoes": "Nuxt docs"
+  "whatItDoes": "Nuxt docs",
+  "call": {
+   "tool": "search-documentation",
+   "arguments": {
+    "query": "useFetch"
+   }
+  }
  },
  {
   "name": "com.wolfram/mcp",
   "endpoint": "https://agenttools.wolfram.com/mcp",
-  "whatItDoes": "Wolfram computation"
+  "whatItDoes": "Wolfram computation",
+  "call": {
+   "tool": "WolframAlpha",
+   "arguments": {
+    "query": "distance from Earth to Mars today"
+   }
+  }
  },
  {
   "name": "com.crypto/mcp",
   "endpoint": "https://mcp.crypto.com/market-data/mcp",
-  "whatItDoes": "Crypto.com market data"
+  "whatItDoes": "Crypto.com market data",
+  "call": {
+   "tool": "get_ticker",
+   "arguments": {
+    "instrument_name": "BTC_USD"
+   }
+  }
  },
  {
   "name": "com.twilio/docs",
   "endpoint": "https://mcp.twilio.com/docs",
-  "whatItDoes": "Twilio docs"
- },
- {
-  "name": "com.zillow/mcp",
-  "endpoint": "https://mcp.zillow.com/mcp",
-  "whatItDoes": "Zillow homes"
- },
- {
-  "name": "com.vercel.docs/mcp",
-  "endpoint": "https://vercel.com/docs/mcp",
-  "whatItDoes": "Vercel docs"
- },
- {
-  "name": "com.mongodb.docs/mcp",
-  "endpoint": "https://www.mongodb.com/docs/mcp",
-  "whatItDoes": "MongoDB docs"
- },
- {
-  "name": "com.supabase.docs/mcp",
-  "endpoint": "https://supabase.com/docs/mcp",
-  "whatItDoes": "Supabase docs"
- },
- {
-  "name": "com.stripe.docs2/mcp",
-  "endpoint": "https://mcp.docs.stripe.com/mcp",
-  "whatItDoes": "Stripe docs"
+  "whatItDoes": "Twilio docs",
+  "call": {
+   "tool": "twilio__search",
+   "arguments": {
+    "query": "send an SMS"
+   }
+  }
  }
 ]
