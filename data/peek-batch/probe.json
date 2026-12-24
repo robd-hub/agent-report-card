@@ -6,7 +6,34 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 326
+  "ms": 665,
+  "list": [
+   {
+    "n": "microsoft_docs_search",
+    "p": [
+     "query"
+    ]
+   },
+   {
+    "n": "microsoft_docs_fetch",
+    "p": [
+     "url"
+    ],
+    "r": [
+     "url"
+    ]
+   },
+   {
+    "n": "microsoft_code_sample_search",
+    "p": [
+     "query",
+     "language"
+    ],
+    "r": [
+     "query"
+    ]
+   }
+  ]
  },
  {
   "name": "com.cloudflare/docs",
@@ -15,14 +42,22 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 194
- },
- {
-  "name": "com.cloudflare/radar",
-  "endpoint": "https://radar.mcp.cloudflare.com/mcp",
-  "whatItDoes": "Cloudflare Radar",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 307,
+  "list": [
+   {
+    "n": "search_cloudflare_documentation",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "migrate_pages_to_workers_guide",
+    "p": []
+   }
+  ]
  },
  {
   "name": "com.deepwiki/mcp",
@@ -31,7 +66,38 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 634
+  "ms": 404,
+  "list": [
+   {
+    "n": "ask_wiki_question",
+    "p": [
+     "repoName",
+     "question"
+    ],
+    "r": [
+     "repoName",
+     "question"
+    ]
+   },
+   {
+    "n": "read_wiki_contents",
+    "p": [
+     "repoName"
+    ],
+    "r": [
+     "repoName"
+    ]
+   },
+   {
+    "n": "read_wiki_structure",
+    "p": [
+     "repoName"
+    ],
+    "r": [
+     "repoName"
+    ]
+   }
+  ]
  },
  {
   "name": "dev.svelte/mcp",
@@ -40,7 +106,48 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 358
+  "ms": 655,
+  "list": [
+   {
+    "n": "get-documentation",
+    "p": [
+     "section"
+    ],
+    "r": [
+     "section"
+    ]
+   },
+   {
+    "n": "list-sections",
+    "p": []
+   },
+   {
+    "n": "playground-link",
+    "p": [
+     "name",
+     "tailwind",
+     "files"
+    ],
+    "r": [
+     "name",
+     "tailwind",
+     "files"
+    ]
+   },
+   {
+    "n": "svelte-autofixer",
+    "p": [
+     "code",
+     "desired_svelte_version",
+     "async",
+     "filename"
+    ],
+    "r": [
+     "code",
+     "desired_svelte_version"
+    ]
+   }
+  ]
  },
  {
   "name": "com.context7/mcp",
@@ -49,7 +156,33 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 204
+  "ms": 580,
+  "list": [
+   {
+    "n": "resolve-library-id",
+    "p": [
+     "query",
+     "libraryName"
+    ],
+    "r": [
+     "query",
+     "libraryName"
+    ]
+   },
+   {
+    "n": "query-docs",
+    "p": [
+     "libraryId",
+     "query",
+     "language",
+     "version"
+    ],
+    "r": [
+     "libraryId",
+     "query"
+    ]
+   }
+  ]
  },
  {
   "name": "aws/knowledge",
@@ -58,7 +191,55 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 236
+  "ms": 448,
+  "list": [
+   {
+    "n": "aws___read_documentation",
+    "p": [
+     "requests"
+    ],
+    "r": []
+   },
+   {
+    "n": "aws___search_documentation",
+    "p": [
+     "limit",
+     "search_phrase",
+     "topics"
+    ],
+    "r": [
+     "search_phrase"
+    ]
+   },
+   {
+    "n": "aws___list_regions",
+    "p": [],
+    "r": []
+   },
+   {
+    "n": "aws___get_regional_availability",
+    "p": [
+     "regions",
+     "resource_type",
+     "filters",
+     "next_token",
+     "region"
+    ],
+    "r": [
+     "resource_type"
+    ]
+   },
+   {
+    "n": "aws___retrieve_skill",
+    "p": [
+     "file",
+     "skill_name"
+    ],
+    "r": [
+     "skill_name"
+    ]
+   }
+  ]
  },
  {
   "name": "co.huggingface/hf",
@@ -67,7 +248,37 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 336
+  "ms": 430,
+  "list": [
+   {
+    "n": "hf_whoami",
+    "p": []
+   },
+   {
+    "n": "hub_repo_details",
+    "p": [
+     "repo_ids",
+     "repo_type",
+     "operations",
+     "config",
+     "split",
+     "offset",
+     "limit"
+    ],
+    "r": [
+     "repo_ids"
+    ]
+   },
+   {
+    "n": "hf_fs",
+    "p": [
+     "operations"
+    ],
+    "r": [
+     "operations"
+    ]
+   }
+  ]
  },
  {
   "name": "ai.exa/exa",
@@ -76,7 +287,32 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 446
+  "ms": 596,
+  "list": [
+   {
+    "n": "web_search_exa",
+    "p": [
+     "query",
+     "numResults",
+     "objective"
+    ],
+    "r": [
+     "query",
+     "objective"
+    ]
+   },
+   {
+    "n": "web_fetch_exa",
+    "p": [
+     "urls",
+     "maxCharacters",
+     "offset"
+    ],
+    "r": [
+     "urls"
+    ]
+   }
+  ]
  },
  {
   "name": "ai.parallel/search",
@@ -85,21 +321,37 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 227
- },
- {
-  "name": "ai.parallel/search-old",
-  "endpoint": "https://search-mcp.parallel.ai/mcp",
-  "whatItDoes": "Parallel web search",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.tavily/mcp",
-  "endpoint": "https://mcp.tavily.com/mcp",
-  "whatItDoes": "Tavily web search",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 266,
+  "list": [
+   {
+    "n": "web_search",
+    "p": [
+     "objective",
+     "search_queries",
+     "session_id",
+     "model_name"
+    ],
+    "r": [
+     "objective",
+     "search_queries"
+    ]
+   },
+   {
+    "n": "web_fetch",
+    "p": [
+     "urls",
+     "objective",
+     "search_queries",
+     "full_content",
+     "allow_live_fetch",
+     "session_id",
+     "model_name"
+    ],
+    "r": [
+     "urls"
+    ]
+   }
+  ]
  },
  {
   "name": "dev.firecrawl/mcp",
@@ -108,7 +360,99 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 130
+  "ms": 430,
+  "list": [
+   {
+    "n": "firecrawl_scrape",
+    "p": [
+     "url",
+     "formats",
+     "parseOptions",
+     "linksOptions",
+     "screenshotOptions",
+     "parsers",
+     "pdfOptions",
+     "onlyMainContent",
+     "redactPII",
+     "includeTags",
+     "excludeTags",
+     "waitFor",
+     "mobile",
+     "skipTlsVerification",
+     "removeBase64Images",
+     "location",
+     "storeInCache",
+     "zeroDataRetention",
+     "maxAge",
+     "lockdown",
+     "proxy",
+     "profile",
+     "networkOptions",
+     "toolDetail",
+     "domainTools",
+     "objective",
+     "conversationId"
+    ],
+    "r": [
+     "url",
+     "objective"
+    ]
+   },
+   {
+    "n": "firecrawl_search",
+    "p": [
+     "toolDetail",
+     "query",
+     "domainTools",
+     "highlights",
+     "limit",
+     "tbs",
+     "filter",
+     "location",
+     "includeDomains",
+     "excludeDomains",
+     "sources",
+     "categories",
+     "enterprise",
+     "scrapeOptions",
+     "lane",
+     "objective",
+     "conversationId"
+    ],
+    "r": [
+     "query",
+     "objective"
+    ]
+   },
+   {
+    "n": "firecrawl_parse",
+    "p": [
+     "formats",
+     "jsonOptions",
+     "parseOptions",
+     "linksOptions",
+     "queryOptions",
+     "parsers",
+     "pdfOptions",
+     "onlyMainContent",
+     "redactPII",
+     "includeTags",
+     "excludeTags",
+     "removeBase64Images",
+     "skipTlsVerification",
+     "storeInCache",
+     "zeroDataRetention",
+     "maxAge",
+     "proxy",
+     "filePath",
+     "uploadRef",
+     "contentType",
+     "declaredSizeBytes",
+     "objective",
+     "conversationId"
+    ]
+   }
+  ]
  },
  {
   "name": "ai.jina/mcp",
@@ -117,35 +461,174 @@
   "open": true,
   "tools": 14,
   "readOnly": 14,
-  "ms": 357
- },
- {
-  "name": "com.brightdata/mcp",
-  "endpoint": "https://mcp.brightdata.com/mcp",
-  "whatItDoes": "Bright Data",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.apify/mcp",
-  "endpoint": "https://mcp.apify.com",
-  "whatItDoes": "Apify",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.you/mcp",
-  "endpoint": "https://api.you.com/mcp",
-  "whatItDoes": "You.com search",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.linkup/mcp",
-  "endpoint": "https://mcp.linkup.so/mcp",
-  "whatItDoes": "Linkup search",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 342,
+  "list": [
+   {
+    "n": "primer",
+    "p": []
+   },
+   {
+    "n": "guess_datetime_url",
+    "p": [
+     "url"
+    ],
+    "r": [
+     "url"
+    ]
+   },
+   {
+    "n": "capture_screenshot_url",
+    "p": [
+     "url",
+     "firstScreenOnly",
+     "return_url"
+    ],
+    "r": [
+     "url"
+    ]
+   },
+   {
+    "n": "read_url",
+    "p": [
+     "url",
+     "withAllLinks",
+     "withAllImages",
+     "question",
+     "chunk_size",
+     "topk",
+     "ocr",
+     "page",
+     "verify",
+     "safety_filter"
+    ],
+    "r": [
+     "url"
+    ]
+   },
+   {
+    "n": "search_web",
+    "p": [
+     "query",
+     "num",
+     "tbs",
+     "location",
+     "gl",
+     "hl",
+     "safety_filter"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "search_arxiv",
+    "p": [
+     "query",
+     "num",
+     "tbs",
+     "safety_filter"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "search_ssrn",
+    "p": [
+     "query",
+     "num",
+     "tbs",
+     "safety_filter"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "search_jina_blog",
+    "p": [
+     "query",
+     "num",
+     "tbs",
+     "safety_filter"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "search_images",
+    "p": [
+     "query",
+     "num",
+     "return_url",
+     "tbs",
+     "location",
+     "gl",
+     "hl",
+     "safety_filter"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "sort_by_relevance",
+    "p": [
+     "query",
+     "documents",
+     "top_n"
+    ],
+    "r": [
+     "query",
+     "documents"
+    ]
+   },
+   {
+    "n": "deduplicate_strings",
+    "p": [
+     "strings",
+     "k"
+    ],
+    "r": [
+     "strings"
+    ]
+   },
+   {
+    "n": "decide",
+    "p": [
+     "state",
+     "questions"
+    ],
+    "r": [
+     "state",
+     "questions"
+    ]
+   },
+   {
+    "n": "security_check",
+    "p": [
+     "state",
+     "pack",
+     "question_ids",
+     "max_chars"
+    ],
+    "r": [
+     "state",
+     "pack"
+    ]
+   },
+   {
+    "n": "extract_pdf",
+    "p": [
+     "id",
+     "url",
+     "max_edge",
+     "type",
+     "safety_filter"
+    ]
+   }
+  ]
  },
  {
   "name": "com.coingecko/mcp",
@@ -154,14 +637,31 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 567
- },
- {
-  "name": "com.coinmarketcap/mcp",
-  "endpoint": "https://mcp.coinmarketcap.com/mcp",
-  "whatItDoes": "CoinMarketCap",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 551,
+  "list": [
+   {
+    "n": "execute",
+    "p": [
+     "code",
+     "intent"
+    ],
+    "r": [
+     "code"
+    ]
+   },
+   {
+    "n": "search_docs",
+    "p": [
+     "query",
+     "language",
+     "detail"
+    ],
+    "r": [
+     "query",
+     "language"
+    ]
+   }
+  ]
  },
  {
   "name": "io.etherscan/keyless",
@@ -170,7 +670,200 @@
   "open": true,
   "tools": 17,
   "readOnly": 17,
-  "ms": 537
+  "ms": 699,
+  "list": [
+   {
+    "n": "get_native_balance",
+    "p": [
+     "address",
+     "chainid",
+     "tag"
+    ],
+    "r": [
+     "address"
+    ]
+   },
+   {
+    "n": "get_transactions",
+    "p": [
+     "address",
+     "chainid",
+     "startblock",
+     "endblock",
+     "page",
+     "offset",
+     "sort"
+    ],
+    "r": [
+     "address"
+    ]
+   },
+   {
+    "n": "get_internal_transactions",
+    "p": [
+     "address",
+     "txhash",
+     "chainid",
+     "startblock",
+     "endblock",
+     "page",
+     "offset",
+     "sort"
+    ]
+   },
+   {
+    "n": "get_token_transfers",
+    "p": [
+     "standard",
+     "address",
+     "contractaddress",
+     "chainid",
+     "startblock",
+     "endblock",
+     "page",
+     "offset",
+     "sort"
+    ]
+   },
+   {
+    "n": "resolve_ens_name",
+    "p": [
+     "name"
+    ],
+    "r": [
+     "name"
+    ]
+   },
+   {
+    "n": "get_contract_source",
+    "p": [
+     "address",
+     "chainid"
+    ],
+    "r": [
+     "address"
+    ]
+   },
+   {
+    "n": "get_contract_abi",
+    "p": [
+     "address",
+     "chainid"
+    ],
+    "r": [
+     "address"
+    ]
+   },
+   {
+    "n": "get_contract_creation",
+    "p": [
+     "contractaddresses",
+     "include_creation_bytecode",
+     "chainid"
+    ],
+    "r": [
+     "contractaddresses"
+    ]
+   },
+   {
+    "n": "get_transaction_receipt_status",
+    "p": [
+     "txhash",
+     "chainid"
+    ],
+    "r": [
+     "txhash"
+    ]
+   },
+   {
+    "n": "get_transaction_status",
+    "p": [
+     "txhash",
+     "chainid"
+    ],
+    "r": [
+     "txhash"
+    ]
+   },
+   {
+    "n": "get_gas_oracle",
+    "p": [
+     "chainid"
+    ]
+   },
+   {
+    "n": "get_block_by_timestamp",
+    "p": [
+     "timestamp",
+     "closest",
+     "chainid"
+    ],
+    "r": [
+     "timestamp"
+    ]
+   },
+   {
+    "n": "get_supported_chains",
+    "p": []
+   },
+   {
+    "n": "get_logs",
+    "p": [
+     "address",
+     "fromblock",
+     "toblock",
+     "topic0",
+     "topic1",
+     "topic2",
+     "topic3",
+     "topic0_1_opr",
+     "topic1_2_opr",
+     "topic2_3_opr",
+     "chainid",
+     "page",
+     "offset"
+    ]
+   },
+   {
+    "n": "get_transaction_by_hash",
+    "p": [
+     "txhash",
+     "chainid"
+    ],
+    "r": [
+     "txhash"
+    ]
+   },
+   {
+    "n": "get_transaction_receipt",
+    "p": [
+     "txhash",
+     "chainid"
+    ],
+    "r": [
+     "txhash"
+    ]
+   },
+   {
+    "n": "render_etherscan_widget",
+    "p": [
+     "view",
+     "title",
+     "subtitle",
+     "chain",
+     "metrics",
+     "items",
+     "sections",
+     "chart",
+     "explorerUrl",
+     "footer"
+    ],
+    "r": [
+     "view",
+     "title"
+    ]
+   }
+  ]
  },
  {
   "name": "com.blockscout/mcp",
@@ -179,14 +872,210 @@
   "open": true,
   "tools": 16,
   "readOnly": 16,
-  "ms": 910
- },
- {
-  "name": "com.dune/mcp",
-  "endpoint": "https://api.dune.com/mcp/v1",
-  "whatItDoes": "Dune",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 1830,
+  "list": [
+   {
+    "n": "__unlock_blockchain_analysis__",
+    "p": []
+   },
+   {
+    "n": "get_block_info",
+    "p": [
+     "chain_id",
+     "number_or_hash",
+     "include_transactions",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "number_or_hash"
+    ]
+   },
+   {
+    "n": "get_block_number",
+    "p": [
+     "chain_id",
+     "datetime",
+     "session_id"
+    ],
+    "r": [
+     "chain_id"
+    ]
+   },
+   {
+    "n": "get_address_by_ens_name",
+    "p": [
+     "name",
+     "session_id"
+    ],
+    "r": [
+     "name"
+    ]
+   },
+   {
+    "n": "get_transactions_by_address",
+    "p": [
+     "chain_id",
+     "address",
+     "age_from",
+     "age_to",
+     "methods",
+     "cursor",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address",
+     "age_from"
+    ]
+   },
+   {
+    "n": "get_token_transfers_by_address",
+    "p": [
+     "chain_id",
+     "address",
+     "age_from",
+     "age_to",
+     "token",
+     "cursor",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address",
+     "age_from"
+    ]
+   },
+   {
+    "n": "lookup_token_by_symbol",
+    "p": [
+     "chain_id",
+     "symbol",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "symbol"
+    ]
+   },
+   {
+    "n": "get_contract_abi",
+    "p": [
+     "chain_id",
+     "address",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address"
+    ]
+   },
+   {
+    "n": "inspect_contract_code",
+    "p": [
+     "chain_id",
+     "address",
+     "file_name",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address"
+    ]
+   },
+   {
+    "n": "read_contract",
+    "p": [
+     "chain_id",
+     "address",
+     "abi",
+     "function_name",
+     "args",
+     "block",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address",
+     "abi",
+     "function_name"
+    ]
+   },
+   {
+    "n": "get_address_info",
+    "p": [
+     "chain_id",
+     "address",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address"
+    ]
+   },
+   {
+    "n": "get_tokens_by_address",
+    "p": [
+     "chain_id",
+     "address",
+     "cursor",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address"
+    ]
+   },
+   {
+    "n": "nft_tokens_by_address",
+    "p": [
+     "chain_id",
+     "address",
+     "cursor",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "address"
+    ]
+   },
+   {
+    "n": "get_transaction_info",
+    "p": [
+     "chain_id",
+     "transaction_hash",
+     "include_raw_input",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "transaction_hash"
+    ]
+   },
+   {
+    "n": "get_chains_list",
+    "p": [
+     "query",
+     "session_id"
+    ]
+   },
+   {
+    "n": "direct_api_call",
+    "p": [
+     "chain_id",
+     "endpoint_path",
+     "query_params",
+     "cursor",
+     "method",
+     "json_body",
+     "session_id"
+    ],
+    "r": [
+     "chain_id",
+     "endpoint_path"
+    ]
+   }
+  ]
  },
  {
   "name": "com.nansen/mcp",
@@ -195,35 +1084,414 @@
   "open": true,
   "tools": 45,
   "readOnly": 44,
-  "ms": 566
- },
- {
-  "name": "com.alchemy/mcp",
-  "endpoint": "https://mcp.alchemy.com/mcp",
-  "whatItDoes": "Alchemy",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.defillama/mcp",
-  "endpoint": "https://mcp.defillama.com/mcp",
-  "whatItDoes": "DefiLlama",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.alphavantage/mcp",
-  "endpoint": "https://mcp.alphavantage.co/mcp",
-  "whatItDoes": "Alpha Vantage",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "ai.financialdatasets/mcp",
-  "endpoint": "https://mcp.financialdatasets.ai/mcp",
-  "whatItDoes": "Financial Datasets",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 594,
+  "list": [
+   {
+    "n": "get_feedback_preferences",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "submit_feedback",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "get_feedback",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "smart_traders_and_funds_token_balances",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "smart_traders_and_funds_perp_trades",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "smart_traders_and_funds_netflow",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "smart_traders_and_funds_dex_trades",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "smart_traders_and_funds_historical_token_balances",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "smart_traders_and_funds_pnl_leaderboard",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "fund_token_balances",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_current_top_holders",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_dex_trades",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_transfers",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_flows",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_pnl_leaderboard",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_who_bought_sold",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_recent_flows_summary",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_discovery_screener",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_ohlcv",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_technical_indicators",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_info",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_quant_scores",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "hyperliquid_leaderboard",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "token_jup_dca",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_historical_balances",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_labels",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_related_addresses",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_counterparties",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_counterparties_batch",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_transactions",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_dex_trades",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_perp_positions",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "wallet_pnl_for_token",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "wallet_pnl_summary",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_first_funder",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "address_portfolio",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "general_search",
+    "p": [
+     "query",
+     "result_type",
+     "max_results",
+     "chain"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "entity_name_search",
+    "p": [
+     "search_query",
+     "max_results"
+    ],
+    "r": [
+     "search_query"
+    ]
+   },
+   {
+    "n": "token_sectors",
+    "p": []
+   },
+   {
+    "n": "growth_chain_rank",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "transaction_lookup",
+    "p": [
+     "transaction_hash",
+     "chain"
+    ],
+    "r": [
+     "transaction_hash"
+    ]
+   },
+   {
+    "n": "project_financials_projects",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "project_financials_timeseries",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "project_financials_ranking",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   },
+   {
+    "n": "project_financials_summary",
+    "p": [
+     "request"
+    ],
+    "r": [
+     "request"
+    ]
+   }
+  ]
  },
  {
   "name": "com.kiwi/mcp",
@@ -232,7 +1500,75 @@
   "open": true,
   "tools": 2,
   "readOnly": 2,
-  "ms": 696
+  "ms": 873,
+  "list": [
+   {
+    "n": "search-flight",
+    "p": [
+     "flyFrom",
+     "flyTo",
+     "departureDate",
+     "departureDateFlexDays",
+     "departureDateTo",
+     "returnDate",
+     "returnDateFlexDays",
+     "returnDateTo",
+     "adults",
+     "children",
+     "infants",
+     "cabinClass",
+     "currency",
+     "locale",
+     "nights_in_dst_from",
+     "nights_in_dst_to",
+     "one_for_city",
+     "max_sector_stopovers",
+     "price_from",
+     "price_to",
+     "max_fly_duration",
+     "select_airlines",
+     "exclude_airlines",
+     "dtime_from",
+     "dtime_to",
+     "atime_from",
+     "atime_to",
+     "ret_dtime_from",
+     "ret_dtime_to",
+     "ret_atime_from",
+     "ret_atime_to",
+     "stopover_from",
+     "stopover_to",
+     "adults_hold_bags",
+     "adults_hand_bags",
+     "children_hold_bags",
+     "children_hand_bags",
+     "allow_self_transfer",
+     "allow_overnight_stopovers",
+     "allow_diff_airport_connection",
+     "stopover_airports",
+     "exclude_stopover_airports",
+     "stopover_countries",
+     "exclude_stopover_countries",
+     "fly_days",
+     "ret_fly_days",
+     "sort"
+    ],
+    "r": [
+     "flyFrom",
+     "flyTo",
+     "departureDate"
+    ]
+   },
+   {
+    "n": "feedback-to-devs",
+    "p": [
+     "text"
+    ],
+    "r": [
+     "text"
+    ]
+   }
+  ]
  },
  {
   "name": "com.trivago/mcp",
@@ -241,42 +1577,74 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 666
- },
- {
-  "name": "com.expedia/mcp",
-  "endpoint": "https://mcp.expedia.com/mcp",
-  "whatItDoes": "Expedia",
-  "open": false,
-  "why": "fetch failed"
- },
- {
-  "name": "com.booking/mcp",
-  "endpoint": "https://mcp.booking.com/mcp",
-  "whatItDoes": "Booking.com",
-  "open": false,
-  "why": "fetch failed"
- },
- {
-  "name": "com.lastminute/mcp",
-  "endpoint": "https://mcp.lastminute.com/mcp",
-  "whatItDoes": "lastminute travel",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.tripadvisor/mcp",
-  "endpoint": "https://mcp.tripadvisor.com/mcp",
-  "whatItDoes": "Tripadvisor",
-  "open": false,
-  "why": "fetch failed"
- },
- {
-  "name": "com.indeed/mcp",
-  "endpoint": "https://mcp.indeed.com/claude/mcp",
-  "whatItDoes": "Indeed jobs",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 379,
+  "list": [
+   {
+    "n": "trivago-accommodation-radius-search",
+    "p": [
+     "latitude",
+     "longitude",
+     "arrival",
+     "departure",
+     "adults",
+     "children",
+     "children_ages",
+     "rooms",
+     "country",
+     "currency",
+     "language",
+     "filters",
+     "review_rating",
+     "hotel_rating",
+     "price_range"
+    ],
+    "r": [
+     "latitude",
+     "longitude",
+     "arrival",
+     "departure"
+    ]
+   },
+   {
+    "n": "trivago-accommodation-search",
+    "p": [
+     "query",
+     "arrival",
+     "departure",
+     "adults",
+     "children",
+     "children_ages",
+     "rooms",
+     "country",
+     "currency",
+     "language",
+     "filters",
+     "review_rating",
+     "hotel_rating",
+     "price_range"
+    ],
+    "r": [
+     "query",
+     "arrival",
+     "departure"
+    ]
+   },
+   {
+    "n": "trivago-destination-price-trends",
+    "p": [
+     "query",
+     "start_month",
+     "end_month",
+     "country",
+     "currency",
+     "language",
+     "hotel_rating"
+    ],
+    "r": [
+     "query"
+    ]
+   }
+  ]
  },
  {
   "name": "com.claude.pubmed/mcp",
@@ -285,28 +1653,81 @@
   "open": true,
   "tools": 7,
   "readOnly": 7,
-  "ms": 363
- },
- {
-  "name": "ai.deepsense/clinical-trials",
-  "endpoint": "https://mcp.deepsense.ai/clinical_trials/mcp",
-  "whatItDoes": "Clinical Trials",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "ai.deepsense/biorxiv",
-  "endpoint": "https://mcp.deepsense.ai/biorxiv/mcp",
-  "whatItDoes": "bioRxiv",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "ai.deepsense/chembl",
-  "endpoint": "https://mcp.deepsense.ai/chembl/mcp",
-  "whatItDoes": "ChEMBL",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 379,
+  "list": [
+   {
+    "n": "search_articles",
+    "p": [
+     "query",
+     "max_results",
+     "sort",
+     "date_from",
+     "date_to",
+     "retstart",
+     "datetype"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "get_article_metadata",
+    "p": [
+     "pmids"
+    ],
+    "r": [
+     "pmids"
+    ]
+   },
+   {
+    "n": "find_related_articles",
+    "p": [
+     "pmids",
+     "link_type",
+     "max_results"
+    ],
+    "r": [
+     "pmids"
+    ]
+   },
+   {
+    "n": "lookup_article_by_citation",
+    "p": [
+     "citations"
+    ],
+    "r": [
+     "citations"
+    ]
+   },
+   {
+    "n": "convert_article_ids",
+    "p": [
+     "ids",
+     "id_type"
+    ],
+    "r": [
+     "ids"
+    ]
+   },
+   {
+    "n": "get_full_text_article",
+    "p": [
+     "pmc_ids"
+    ],
+    "r": [
+     "pmc_ids"
+    ]
+   },
+   {
+    "n": "get_copyright_status",
+    "p": [
+     "pmids"
+    ],
+    "r": [
+     "pmids"
+    ]
+   }
+  ]
  },
  {
   "name": "org.opentargets/mcp",
@@ -315,14 +1736,59 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 543
- },
- {
-  "name": "app.consensus/mcp",
-  "endpoint": "https://mcp.consensus.app/mcp",
-  "whatItDoes": "Consensus papers",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 790,
+  "list": [
+   {
+    "n": "get_open_targets_graphql_schema",
+    "p": [
+     "categories"
+    ],
+    "r": [
+     "categories"
+    ]
+   },
+   {
+    "n": "get_type_dependencies",
+    "p": [
+     "type_names"
+    ],
+    "r": [
+     "type_names"
+    ]
+   },
+   {
+    "n": "search_entities",
+    "p": [
+     "query_strings"
+    ],
+    "r": [
+     "query_strings"
+    ]
+   },
+   {
+    "n": "query_open_targets_graphql",
+    "p": [
+     "query_string",
+     "variables"
+    ],
+    "r": [
+     "query_string"
+    ]
+   },
+   {
+    "n": "batch_query_open_targets_graphql",
+    "p": [
+     "query_string",
+     "variables_list",
+     "key_field"
+    ],
+    "r": [
+     "query_string",
+     "variables_list",
+     "key_field"
+    ]
+   }
+  ]
  },
  {
   "name": "com.openai.developers/mcp",
@@ -331,7 +1797,52 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 269
+  "ms": 553,
+  "list": [
+   {
+    "n": "search_openai_docs",
+    "p": [
+     "query",
+     "limit",
+     "cursor"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "list_openai_docs",
+    "p": [
+     "limit",
+     "cursor"
+    ]
+   },
+   {
+    "n": "fetch_openai_doc",
+    "p": [
+     "url",
+     "anchor"
+    ],
+    "r": [
+     "url"
+    ]
+   },
+   {
+    "n": "list_api_endpoints",
+    "p": []
+   },
+   {
+    "n": "get_openapi_spec",
+    "p": [
+     "url",
+     "languages",
+     "codeExamplesOnly"
+    ],
+    "r": [
+     "url"
+    ]
+   }
+  ]
  },
  {
   "name": "com.langchain.docs/mcp",
@@ -340,7 +1851,38 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 394
+  "ms": 911,
+  "list": [
+   {
+    "n": "search_docs_by_lang_chain",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "query_docs_filesystem_docs_by_lang_chain",
+    "p": [
+     "command"
+    ],
+    "r": [
+     "command"
+    ]
+   },
+   {
+    "n": "submit_feedback",
+    "p": [
+     "path",
+     "feedback"
+    ],
+    "r": [
+     "path",
+     "feedback"
+    ]
+   }
+  ]
  },
  {
   "name": "build.astro.docs/mcp",
@@ -349,7 +1891,18 @@
   "open": true,
   "tools": 1,
   "readOnly": 1,
-  "ms": 189
+  "ms": 719,
+  "list": [
+   {
+    "n": "search_astro_docs",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   }
+  ]
  },
  {
   "name": "com.anthropic.docs/mcp",
@@ -358,7 +1911,53 @@
   "open": true,
   "tools": 4,
   "readOnly": 4,
-  "ms": 202
+  "ms": 447,
+  "list": [
+   {
+    "n": "search_docs",
+    "p": [
+     "query",
+     "limit",
+     "sdk_language",
+     "kind"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "get_navigation",
+    "p": [
+     "tab",
+     "group_path",
+     "depth",
+     "format"
+    ]
+   },
+   {
+    "n": "get_doc",
+    "p": [
+     "path",
+     "sdk_languages"
+    ],
+    "r": [
+     "path"
+    ]
+   },
+   {
+    "n": "get_api_endpoint",
+    "p": [
+     "method",
+     "path",
+     "sdk_language",
+     "platform"
+    ],
+    "r": [
+     "method",
+     "path"
+    ]
+   }
+  ]
  },
  {
   "name": "io.modelcontextprotocol/docs",
@@ -367,7 +1966,39 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 508
+  "ms": 978,
+  "list": [
+   {
+    "n": "search_model_context_protocol",
+    "p": [
+     "query",
+     "version"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "query_docs_filesystem_model_context_protocol",
+    "p": [
+     "command"
+    ],
+    "r": [
+     "command"
+    ]
+   },
+   {
+    "n": "submit_feedback",
+    "p": [
+     "path",
+     "feedback"
+    ],
+    "r": [
+     "path",
+     "feedback"
+    ]
+   }
+  ]
  },
  {
   "name": "com.perplexity.docs/mcp",
@@ -376,7 +2007,38 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 408
+  "ms": 933,
+  "list": [
+   {
+    "n": "search_perplexity",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "query_docs_filesystem_perplexity",
+    "p": [
+     "command"
+    ],
+    "r": [
+     "command"
+    ]
+   },
+   {
+    "n": "submit_feedback",
+    "p": [
+     "path",
+     "feedback"
+    ],
+    "r": [
+     "path",
+     "feedback"
+    ]
+   }
+  ]
  },
  {
   "name": "com.coinbase.cdp.docs/mcp",
@@ -385,21 +2047,38 @@
   "open": true,
   "tools": 3,
   "readOnly": 2,
-  "ms": 509
- },
- {
-  "name": "com.shopify.dev/mcp",
-  "endpoint": "https://shopify.dev/mcp",
-  "whatItDoes": "Shopify dev docs",
-  "open": false,
-  "why": "The server returned 404 to the event stream"
- },
- {
-  "name": "com.stripe.docs/mcp",
-  "endpoint": "https://docs.stripe.com/mcp",
-  "whatItDoes": "Stripe docs",
-  "open": false,
-  "why": "The server's event stream never said where to send messages"
+  "ms": 936,
+  "list": [
+   {
+    "n": "search_coinbase_developer",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "query_docs_filesystem_coinbase_developer",
+    "p": [
+     "command"
+    ],
+    "r": [
+     "command"
+    ]
+   },
+   {
+    "n": "submit_feedback",
+    "p": [
+     "path",
+     "feedback"
+    ],
+    "r": [
+     "path",
+     "feedback"
+    ]
+   }
+  ]
  },
  {
   "name": "com.google.developerknowledge/mcp",
@@ -408,7 +2087,36 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 324
+  "ms": 352,
+  "list": [
+   {
+    "n": "search_documents",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "answer_query",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "get_documents",
+    "p": [
+     "names"
+    ],
+    "r": [
+     "names"
+    ]
+   }
+  ]
  },
  {
   "name": "com.google.mapstools/mcp",
@@ -417,14 +2125,95 @@
   "open": true,
   "tools": 6,
   "readOnly": 6,
-  "ms": 181
- },
- {
-  "name": "com.semgrep/mcp",
-  "endpoint": "https://mcp.semgrep.ai/mcp",
-  "whatItDoes": "Semgrep",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "ms": 430,
+  "list": [
+   {
+    "n": "search_places",
+    "p": [
+     "includeExtendedDetails",
+     "languageCode",
+     "locationBias",
+     "pageSize",
+     "regionCode",
+     "textQuery"
+    ],
+    "r": [
+     "textQuery"
+    ]
+   },
+   {
+    "n": "lookup_weather",
+    "p": [
+     "airQualityOptions",
+     "capabilities",
+     "date",
+     "hour",
+     "languageCode",
+     "location",
+     "unitsSystem",
+     "weatherOptions"
+    ],
+    "r": [
+     "location"
+    ]
+   },
+   {
+    "n": "compute_routes",
+    "p": [
+     "arrivalTime",
+     "computeAlternativeRoutes",
+     "departureTime",
+     "destination",
+     "includePolyline",
+     "intermediateWaypoints",
+     "locationBias",
+     "origin",
+     "routingPreference",
+     "travelMode"
+    ],
+    "r": [
+     "origin",
+     "destination"
+    ]
+   },
+   {
+    "n": "search_along_route",
+    "p": [
+     "encodedPolyline",
+     "includeExtendedDetails",
+     "languageCode",
+     "regionCode",
+     "retrievalToken",
+     "routeEndpoints",
+     "routingPreference",
+     "textQuery",
+     "travelMode"
+    ],
+    "r": [
+     "textQuery"
+    ]
+   },
+   {
+    "n": "resolve_names",
+    "p": [
+     "locationBias",
+     "queries",
+     "regionCode"
+    ],
+    "r": [
+     "queries"
+    ]
+   },
+   {
+    "n": "resolve_maps_urls",
+    "p": [
+     "urls"
+    ],
+    "r": [
+     "urls"
+    ]
+   }
+  ]
  },
  {
   "name": "io.gitmcp/docs",
@@ -433,7 +2222,65 @@
   "open": true,
   "tools": 5,
   "readOnly": 5,
-  "ms": 678
+  "ms": 862,
+  "list": [
+   {
+    "n": "match_common_libs_owner_repo_mapping",
+    "p": [
+     "library"
+    ],
+    "r": [
+     "library"
+    ]
+   },
+   {
+    "n": "fetch_generic_documentation",
+    "p": [
+     "owner",
+     "repo"
+    ],
+    "r": [
+     "owner",
+     "repo"
+    ]
+   },
+   {
+    "n": "search_generic_documentation",
+    "p": [
+     "owner",
+     "repo",
+     "query"
+    ],
+    "r": [
+     "owner",
+     "repo",
+     "query"
+    ]
+   },
+   {
+    "n": "search_generic_code",
+    "p": [
+     "owner",
+     "repo",
+     "query",
+     "page"
+    ],
+    "r": [
+     "owner",
+     "repo",
+     "query"
+    ]
+   },
+   {
+    "n": "fetch_generic_url_content",
+    "p": [
+     "url"
+    ],
+    "r": [
+     "url"
+    ]
+   }
+  ]
  },
  {
   "name": "com.telnyx/mcp",
@@ -442,7 +2289,57 @@
   "open": true,
   "tools": 6,
   "readOnly": 5,
-  "ms": 482
+  "ms": 597,
+  "list": [
+   {
+    "n": "get_api_endpoint_schema",
+    "p": [
+     "endpoint"
+    ],
+    "r": [
+     "endpoint"
+    ]
+   },
+   {
+    "n": "list_api_endpoints",
+    "p": [
+     "search_query"
+    ],
+    "r": []
+   },
+   {
+    "n": "invoke_api_endpoint",
+    "p": [
+     "endpoint_name",
+     "args"
+    ],
+    "r": [
+     "endpoint_name",
+     "args"
+    ]
+   },
+   {
+    "n": "open_number_intelligence",
+    "p": [
+     "action"
+    ],
+    "r": []
+   },
+   {
+    "n": "open_usage_cost_explorer",
+    "p": [
+     "action"
+    ],
+    "r": []
+   },
+   {
+    "n": "open_voice_monitor",
+    "p": [
+     "action"
+    ],
+    "r": []
+   }
+  ]
  },
  {
   "name": "com.mozilla.mdn/mcp",
@@ -451,7 +2348,36 @@
   "open": true,
   "tools": 3,
   "readOnly": 3,
-  "ms": 674
+  "ms": 1334,
+  "list": [
+   {
+    "n": "get-compat",
+    "p": [
+     "key"
+    ],
+    "r": [
+     "key"
+    ]
+   },
+   {
+    "n": "get-doc",
+    "p": [
+     "path"
+    ],
+    "r": [
+     "path"
+    ]
+   },
+   {
+    "n": "search",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   }
+  ]
  },
  {
   "name": "com.nuxt/mcp",
@@ -460,160 +2386,404 @@
   "open": true,
   "tools": 17,
   "readOnly": 16,
-  "ms": 323
+  "ms": 503,
+  "list": [
+   {
+    "n": "get-blog-post",
+    "p": [
+     "path",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "path"
+    ]
+   },
+   {
+    "n": "list-blog-posts",
+    "p": [
+     "search",
+     "category",
+     "limit",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "get-changelog",
+    "p": [
+     "repo",
+     "from",
+     "to",
+     "limit",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "get-deploy-provider",
+    "p": [
+     "path",
+     "sections",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "path"
+    ]
+   },
+   {
+    "n": "list-deploy-providers",
+    "p": [
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "get-documentation-page",
+    "p": [
+     "path",
+     "sections",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "path"
+    ]
+   },
+   {
+    "n": "get-getting-started-guide",
+    "p": [
+     "version",
+     "sections",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "list-documentation-pages",
+    "p": [
+     "version",
+     "search",
+     "limit",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "search-documentation",
+    "p": [
+     "query",
+     "version",
+     "scope",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "diagnose-nuxt-error",
+    "p": [
+     "query",
+     "version",
+     "includeIssues",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "query"
+    ]
+   },
+   {
+    "n": "get-module",
+    "p": [
+     "slug",
+     "includeReadme",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "slug"
+    ]
+   },
+   {
+    "n": "list-modules",
+    "p": [
+     "search",
+     "category",
+     "compatibility",
+     "sort",
+     "order",
+     "includeStats",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "get-nuxter",
+    "p": [
+     "username",
+     "period",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "username"
+    ]
+   },
+   {
+    "n": "list-nuxters",
+    "p": [
+     "period",
+     "country",
+     "search",
+     "limit",
+     "offset",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "create-reproduction",
+    "p": [
+     "files",
+     "nuxt",
+     "repo",
+     "ref",
+     "open",
+     "preview",
+     "context",
+     "llm_model"
+    ]
+   },
+   {
+    "n": "audit-nuxt-project",
+    "p": [
+     "dependencies",
+     "target",
+     "context",
+     "llm_model"
+    ],
+    "r": [
+     "dependencies"
+    ]
+   },
+   {
+    "n": "send-feedback",
+    "p": [
+     "kind",
+     "summary",
+     "toolName",
+     "impact",
+     "details",
+     "suggestion",
+     "task",
+     "llm_model"
+    ],
+    "r": [
+     "kind",
+     "summary"
+    ]
+   }
+  ]
  },
  {
-  "name": "com.vercel/mcp",
-  "endpoint": "https://mcp.vercel.com",
-  "whatItDoes": "Vercel",
+  "name": "com.wolfram/mcp",
+  "endpoint": "https://agenttools.wolfram.com/mcp",
+  "whatItDoes": "Wolfram computation",
+  "open": true,
+  "tools": 3,
+  "readOnly": 3,
+  "ms": 1151,
+  "list": [
+   {
+    "n": "WolframContext",
+    "p": [
+     "context"
+    ],
+    "r": [
+     "context"
+    ]
+   },
+   {
+    "n": "WolframLanguageEvaluator",
+    "p": [
+     "code",
+     "timeConstraint"
+    ],
+    "r": [
+     "code"
+    ]
+   },
+   {
+    "n": "WolframAlpha",
+    "p": [
+     "query"
+    ],
+    "r": [
+     "query"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "com.crypto/mcp",
+  "endpoint": "https://mcp.crypto.com/market-data/mcp",
+  "whatItDoes": "Crypto.com market data",
+  "open": true,
+  "tools": 9,
+  "readOnly": 9,
+  "ms": 803,
+  "list": [
+   {
+    "n": "get_book",
+    "p": [
+     "depth",
+     "instrument_name"
+    ],
+    "r": [
+     "instrument_name"
+    ]
+   },
+   {
+    "n": "get_tickers",
+    "p": [
+     "instrument_name"
+    ]
+   },
+   {
+    "n": "get_instruments",
+    "p": []
+   },
+   {
+    "n": "get_instrument",
+    "p": [
+     "instrument_name"
+    ],
+    "r": [
+     "instrument_name"
+    ]
+   },
+   {
+    "n": "get_index_price",
+    "p": [
+     "instrument_name"
+    ],
+    "r": [
+     "instrument_name"
+    ]
+   },
+   {
+    "n": "get_trades",
+    "p": [
+     "count",
+     "instrument_name"
+    ],
+    "r": [
+     "instrument_name"
+    ]
+   },
+   {
+    "n": "get_ticker",
+    "p": [
+     "instrument_name"
+    ],
+    "r": [
+     "instrument_name"
+    ]
+   },
+   {
+    "n": "get_candlestick",
+    "p": [
+     "instrument_name",
+     "timeframe"
+    ],
+    "r": [
+     "instrument_name",
+     "timeframe"
+    ]
+   },
+   {
+    "n": "get_mark_price",
+    "p": [
+     "instrument_name"
+    ],
+    "r": [
+     "instrument_name"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "com.twilio/docs",
+  "endpoint": "https://mcp.twilio.com/docs",
+  "whatItDoes": "Twilio docs",
+  "open": true,
+  "tools": 2,
+  "readOnly": 2,
+  "ms": 504,
+  "list": [
+   {
+    "n": "twilio__retrieve",
+    "p": [
+     "fields",
+     "ids"
+    ],
+    "r": [
+     "ids"
+    ]
+   },
+   {
+    "n": "twilio__search",
+    "p": [
+     "limit",
+     "product",
+     "query",
+     "source",
+     "topics",
+     "version"
+    ],
+    "r": [
+     "query"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "com.zillow/mcp",
+  "endpoint": "https://mcp.zillow.com/mcp",
+  "whatItDoes": "Zillow homes",
   "open": false,
   "why": "needs a key or sign-in"
  },
  {
-  "name": "com.stripe/mcp",
-  "endpoint": "https://mcp.stripe.com",
-  "whatItDoes": "Stripe",
+  "name": "com.vercel.docs/mcp",
+  "endpoint": "https://vercel.com/docs/mcp",
+  "whatItDoes": "Vercel docs",
   "open": false,
-  "why": "needs a key or sign-in"
+  "why": "The server sent no reply to initialize"
  },
  {
-  "name": "app.linear/mcp",
-  "endpoint": "https://mcp.linear.app/mcp",
-  "whatItDoes": "Linear",
+  "name": "com.mongodb.docs/mcp",
+  "endpoint": "https://www.mongodb.com/docs/mcp",
+  "whatItDoes": "MongoDB docs",
   "open": false,
-  "why": "needs a key or sign-in"
+  "why": "fetch failed"
  },
  {
-  "name": "com.notion/mcp",
-  "endpoint": "https://mcp.notion.com/mcp",
-  "whatItDoes": "Notion",
+  "name": "com.supabase.docs/mcp",
+  "endpoint": "https://supabase.com/docs/mcp",
+  "whatItDoes": "Supabase docs",
   "open": false,
-  "why": "needs a key or sign-in"
+  "why": "fetch failed"
  },
  {
-  "name": "com.figma/mcp",
-  "endpoint": "https://mcp.figma.com/mcp",
-  "whatItDoes": "Figma",
+  "name": "com.stripe.docs2/mcp",
+  "endpoint": "https://mcp.docs.stripe.com/mcp",
+  "whatItDoes": "Stripe docs",
   "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.atlassian/mcp",
-  "endpoint": "https://mcp.atlassian.com/v2/mcp",
-  "whatItDoes": "Atlassian",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.canva/mcp",
-  "endpoint": "https://mcp.canva.com/mcp",
-  "whatItDoes": "Canva",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.supabase/mcp",
-  "endpoint": "https://mcp.supabase.com/mcp",
-  "whatItDoes": "Supabase",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "dev.sentry/mcp",
-  "endpoint": "https://mcp.sentry.dev/mcp",
-  "whatItDoes": "Sentry",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.github/copilot",
-  "endpoint": "https://api.githubcopilot.com/mcp/",
-  "whatItDoes": "GitHub",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.hubspot/mcp",
-  "endpoint": "https://mcp.hubspot.com",
-  "whatItDoes": "HubSpot",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.slack/mcp",
-  "endpoint": "https://mcp.slack.com/mcp",
-  "whatItDoes": "Slack",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.zapier/mcp",
-  "endpoint": "https://mcp.zapier.com/api/v1/connect",
-  "whatItDoes": "Zapier",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.asana/mcp",
-  "endpoint": "https://mcp.asana.com/v2/mcp",
-  "whatItDoes": "Asana",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.monday/mcp",
-  "endpoint": "https://mcp.monday.com/mcp",
-  "whatItDoes": "monday.com",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.paypal/mcp",
-  "endpoint": "https://mcp.paypal.com/mcp",
-  "whatItDoes": "PayPal",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.netlify/mcp",
-  "endpoint": "https://netlify-mcp.netlify.app/mcp",
-  "whatItDoes": "Netlify",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "tech.neon/mcp",
-  "endpoint": "https://mcp.neon.tech/mcp",
-  "whatItDoes": "Neon",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.posthog/mcp",
-  "endpoint": "https://mcp.posthog.com/mcp",
-  "whatItDoes": "PostHog",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.vidiq/mcp",
-  "endpoint": "https://mcp.vidiq.com/mcp",
-  "whatItDoes": "vidIQ",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "ai.elevenlabs/mcp",
-  "endpoint": "https://api.elevenlabs.io/v1/mcp",
-  "whatItDoes": "ElevenLabs",
-  "open": false,
-  "why": "needs a key or sign-in"
- },
- {
-  "name": "com.datadog/mcp",
-  "endpoint": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
-  "whatItDoes": "Datadog",
-  "open": false,
-  "why": "needs a key or sign-in"
+  "why": "fetch failed"
  }
 ]
