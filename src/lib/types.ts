@@ -112,6 +112,12 @@ export interface ServCheck {
      */
     shown?: { score: number; summary: string };
   };
+  /**
+   * Set when the code check before the judges (src/lib/precheck.ts, from
+   * PRECHECK_FROM) held the score down: the ceiling, why, and the score the
+   * judge gave before it was held.
+   */
+  precheck?: { ceiling: number; reasons: string[]; judgeScore: number };
 }
 
 /** One step of the SERV judge graph's working. */
