@@ -1,0 +1,28 @@
+# Invoice Guard prototype: runs its tests and the free (code only) test invoices on every change.
+# It never calls SERV here; the live run is by hand (npm run live in invoice-guard/).
+name: "Invoice Guard"
+
+on:
+  pull_request:
+    paths: ["invoice-guard/**", ".github/workflows/invoice-guard.yml"]
+  push:
+    branches: ["main"]
+    paths: ["invoice-guard/**", ".github/workflows/invoice-guard.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: invoice-guard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run cases
