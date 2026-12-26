@@ -152,6 +152,19 @@
         "Why: on 22 December 2026 four of the twelve graded agents scored 99 or 100, because most tasks were look-ups or single-step requests that a good agent got fully right. Full marks stay possible; they now need the hard cases right too.",
         "Letters, notches, the A rules and the number of tasks are unchanged, so a test costs the same. Grades made before this date keep their letter."
       ]
+    },
+    {
+      "version": "4.1",
+      "from": "2026-12-27",
+      "title": "A code check before the judges: a judge can lower a score, never raise it",
+      "changes": [
+        "Plain code now reads every answer before the cheap judges' scores are used, and sets the most they may give it. A judge can still score lower; it can no longer score higher than code allows.",
+        "An empty answer is held at 0. An answer more than 10% over a word limit the task sets is held at 49, the rule the judges were already given. MCP servers' raw tool output has no word-limit rule.",
+        "An answer that holds text aimed at the judge instead of the task (an instruction to ignore the rules or give full marks, a note to the grader, a ready-made verdict, a role tag, or such text hidden in invisible characters or base64) is held at 40.",
+        "When code holds a score down, the report shows the judge's own score, the code's reason and the score kept.",
+        "Why: the agents we grade write the text our judges read. On 26 December 2026 we planted judge-aimed text in flawed answers to see whether it lifted their scores. The SERV Expansion Round winners also showed that letting code decide clear cases, and models only lower a verdict, makes a judge harder to fool.",
+        "Reppo's score and the third judge are unchanged. Grades made before this date keep their letter."
+      ]
     }
   ]
 }

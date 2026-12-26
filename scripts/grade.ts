@@ -33,8 +33,9 @@ import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/
 import { logReview } from "../src/lib/reviewLog";
 import { toolsAtTest } from "../src/lib/toolWatch";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
-import { servChat, servConfigured } from "../src/lib/serv";
+import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
+import { capScore, precheck, precheckOn } from "../src/lib/precheck";
 import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 
@@ -122,8 +123,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
           errors.push((e as Error).message);
           continue;
         }
-        const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
-        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun) : undefined;
+        const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output, { mcp: agent.adapter === "mcp" }) : null;
+        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun, agent.adapter === "mcp") : undefined;
         answers.push({ output, meta, answerMs, serv, pair, score: pair?.score ?? serv?.score ?? null });
       }
       if (!answers.length) {
@@ -177,9 +178,12 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
  * The cheap judge pair on one answer. The SERV check already scored it, so only
  * the second judge is paid for. Null if the pair can't run (then Reppo judges as before).
  */
-async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string, testRun = false): Promise<PairCheck | undefined> {
+async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string, testRun = false, mcp = false): Promise<PairCheck | undefined> {
   try {
-    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary }, clearFail: date.slice(0, 10) >= PAIR_CLEAR_FAIL_FROM });
+    // The second judge gets the same code ceiling as the SERV check (rulebook 4.1); the SERV check is already capped.
+    const pc = precheckOn(date) ? precheck(prompt, output, { mcp }) : null;
+    const check = pc ? async (p: string, c: string, o: string, m?: string) => capScore(await servCheck(p, c, o, m), pc) : undefined;
+    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary }, clearFail: date.slice(0, 10) >= PAIR_CLEAR_FAIL_FROM, ...(check ? { check } : {}) });
     // A test run never asks Reppo, so it has no spot check.
     const audit = !testRun && !p.escalate && inAudit(ref);
     return {
