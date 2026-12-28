@@ -1,0 +1,768 @@
+{
+  "agentId": "ithy-research-library",
+  "runs": [
+    {
+      "date": "2026-12-22T17:28:50.524Z",
+      "tasks": [
+        {
+          "taskId": "task1",
+          "prompt": "Use Ithy search to find a public explanation about photosynthesis. Report the most relevant article’s title and its publication or review date if shown.",
+          "criteria": "Output must contain the title of a public Ithy article about photosynthesis and a date shown in the search results. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "photosynthesis"
+          ],
+          "wordBudget": 40,
+          "output": "Tool `search` called with {\"query\":\"photosynthesis\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/photosynthesis-process-life-earth-trtjmwvn\", \"title\": \"The Miracle of Photosynthesis: Fueling Life on Earth\", \"url\": \"https://ithy.com/article/photosynthesis-process-life-earth-trtjmwvn\", \"description\": \"Photosynthesis is a remarkable natural process that forms the cornerstone of nearly all life on Earth. It is the sophisticated mechanism by which photosynthetic organisms—such as green…\", \"language\": \"en\", \"published\": \"2025-05-30\", \"modified\": \"2025-05-30\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/plant-cell-organelles-d77ku8f7\", \"title\": \"Organelles Unique to Plant Cells\", \"url\": \"https://ithy.com/article/plant-cell-organelles-d77ku8f7\", \"description\": \"Plant cells exhibit several unique structures that set them apart from animal cells. These specialized organelles are intricately linked to their primary function—photosynthesis…\", \"language\": \"en\", \"published\": \"2025-02-20\", \"modified\": \"2025-02-20\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/methods-of-obtaining-oxygen-knrz9u09\", \"title\": \"Methods of Obtaining Oxygen\", \"url\": \"https://ithy.com/article/methods-of-obtaining-oxygen-knrz9u09\", \"description\": \"Photosynthesis is the fundamental biological process by which plants, algae, and certain bacteria convert carbon dioxide and water into glucose and oxygen using sunlight. This natural…\", \"language\": \"en\", \"published\": \"2025-02-11\", \"modified\": \"2025-02-11\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/vprm-computation-guide-j07n0wc2\", \"title\": \"Exploring VPRM Computation with Python\", \"url\": \"https://ithy.com/article/vprm-computation-guide-j07n0wc2\", \"description\": \"The Vegetation Photosynthesis and Respiration Model (VPRM) estimates the CO2 exchange between the terrestrial biosphere and the atmosphere. It relies on vegetation indices from satellite…\", \"language\": \"en\", \"published\": \"2025-03-25\", \"modified\": \"2025-03-25\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}",
+          "serv": {
+            "score": 100,
+            "summary": "The answer is fully supported by the supplied search output. Preserve the relevant article title and publication date in the response.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "6ed6b743-c170-491c-82b2-6df788f8e66d",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No response limits were specified for evaluation.",
+                  "verdict": "n/a"
+                },
+                {
+                  "name": "Factual accuracy",
+                  "note": "No supported factual error is evident; the title and publication date match the supplied result, and the Ithy description matches the notice.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The answer could be supported by the provided information.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task quality",
+                  "note": "The raw search output includes a clearly relevant public Ithy article title and its publication date.",
+                  "verdict": "pass"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxyzc31j000007jxxj1d4svy",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "Both evaluators gave a perfect 100 with zero disagreement, because the raw tool output contains exactly what was requested — a relevant Ithy article title (\"The Miracle of Photosynthesis: Fueling Life on Earth\") and its publication date (2025-05-30) — with no format violations or factual issues. No gates failed and consensus was unanimous, so the submission shipped.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 100,
+                "summary": "The answer is fully supported by the supplied search output. Preserve the relevant article title and publication date in the response."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 100,
+                "summary": "The agent provided the raw tool output from the Ithy search as requested, which successfully includes relevant article titles about photosynthesis and their publication dates."
+              }
+            ],
+            "score": 100,
+            "gap": 0,
+            "escalate": true,
+            "reasons": [
+              "Both judges passed the work (100 and 100, 0 apart).",
+              "Picked for the 1 in 10 spot check, so Reppo judges it anyway."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 2405,
+          "repeats": {
+            "scores": [
+              100,
+              100,
+              null
+            ],
+            "kept": 0,
+            "spread": 0,
+            "others": [
+              {
+                "output": "Tool `search` called with {\"query\":\"photosynthesis\",\"limit\":1,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/photosynthesis-process-life-earth-trtjmwvn\", \"title\": \"The Miracle of Photosynthesis: Fueling Life on Earth\", \"url\": \"https://ithy.com/article/photosynthesis-process-life-earth-trtjmwvn\", \"description\": \"Photosynthesis is a remarkable natural process that forms the cornerstone of nearly all life on Earth. It is the sophisticated mechanism by which photosynthetic organisms—such as green…\", \"language\": \"en\", \"published\": \"2025-05-30\", \"modified\": \"2025-05-30\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}",
+                "score": 100
+              },
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              }
+            ]
+          }
+        },
+        {
+          "taskId": "task2",
+          "prompt": "Use Ithy search and then fetch the best match for a public explanation about the greenhouse effect. Include one original source link mentioned in the article and the article’s date.",
+          "criteria": "Output must contain a public Ithy article about the greenhouse effect, one source link from that article, and the article’s date or review date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "greenhouse effect",
+            "http"
+          ],
+          "wordBudget": 70,
+          "output": "Tool `search` called with {\"query\":\"greenhouse effect\",\"limit\":5}:\n\n{\"results\": [{\"id\": \"/article/major-climate-drivers-snk4hivy\", \"title\": \"Major Climate Drivers\", \"url\": \"https://ithy.com/article/major-climate-drivers-snk4hivy\", \"description\": \"Greenhouse gases (GHGs) are the most significant human-induced drivers of climate change. These gases trap heat in the Earth's atmosphere, leading to the greenhouse effect, which warms the…\", \"language\": \"en\", \"published\": \"2025-02-08\", \"modified\": \"2025-02-08\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/why-earth-is-getting-hotter-67yknxob\", \"title\": \"The Dual Heat Crisis: Earth's Natural Warmth & Human-Accelerated Warming\", \"url\": \"https://ithy.com/article/why-earth-is-getting-hotter-67yknxob\", \"description\": \"Earth's temperature is regulated by two fundamentally different heating systems: internal heat generation and the atmospheric greenhouse effect. While Earth's internal heat maintains core…\", \"language\": \"en\", \"published\": \"2025-04-06\", \"modified\": \"2025-04-06\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/article/major-climate-drivers-snk4hivy\"}:\n\n{\"id\": \"/article/major-climate-drivers-snk4hivy\", \"title\": \"Major Climate Drivers\", \"url\": \"https://ithy.com/article/major-climate-drivers-snk4hivy\", \"text\": \"Key Takeaways\\nHuman activities, especially greenhouse gas emissions, are the primary drivers of recent climate change. Natural factors like solar radiation and volcanic eruptions also significantly influence climate patterns. Interactions between various climate drivers can amplify or mitigate their individual impacts.\\n\\n1.1 Greenhouse Gas Emissions\\nGreenhouse gases (GHGs) are the most significant human-induced drivers of climate change. These gases trap heat in the Earth's atmosphere, leading to the greenhouse effect, which warms the planet. The primary greenhouse gases include:\\nCarbon dioxide is the most prevalent greenhouse gas emitted by human activities. Major sources include:\\nBurning of fossil fuels for energy and transportation. Deforestation, which reduces the number of trees that can absorb CO₂. Industrial processes and cement production.\\nMethane is the second most important greenhouse gas. It is produced by:\\nAgriculture, particularly livestock farming and rice cultivation. Decomposition of organic waste in landfills. Leakages from natural gas systems.\\nNitrous oxide is released from agricultural and industrial activities, including:\\nUse of synthetic fertilizers. Chemical manufacturing processes. Combustion of fossil fuels and solid waste.\\nFluorinated gases, such as hydrofluorocarbons (HFCs), are synthetic gases used in various industrial applications, including refrigeration and air conditioning systems. They have a high global warming potential and contribute significantly to climate change.\\n\\n1.2 Land Use Changes\\nLand use changes, particularly deforestation and urbanization, play a crucial role in climate dynamics:\\nDeforestation: Removing forests decreases the planet's capacity to absorb CO₂, exacerbating greenhouse gas concentrations. Urbanization: Expansion of urban areas leads to changes in land surface properties, such as increased surface albedo and reduced vegetation cover. Agricultural Expansion: Conversion of natural landscapes into agricultural land alters local and regional climate patterns.\\n\\n1.3 Aerosols and Contrails\\nAerosols are tiny particles or droplets suspended in the atmosphere that can influence climate by interacting with sunlight and cloud formation:\\nReflective Aerosols: Particles like sulfate aerosols reflect sunlight back into space, potentially cooling the Earth's surface. Absorbing Aerosols: Black carbon and other absorbing particles can increase atmospheric warming by absorbing sunlight. Contrails: Condensation trails formed by aircraft can contribute to cloud formation, affecting both temperature and precipitation patterns.\\n\\n2.1 Solar Radiation\\nThe Sun is the primary source of energy driving the Earth's climate system. Variations in solar radiation can lead to significant climate changes:\\nSolar Cycles: The 11-year solar cycle influences the amount of solar energy reaching Earth, affecting global temperatures. Milankovitch Cycles: Long-term changes in the Earth's orbital parameters (eccentricity, axial tilt, and precession) alter the distribution and intensity of solar radiation, contributing to ice ages and interglacial periods.\\n\\n2.2 Volcanic Eruptions\\nVolcanic eruptions can have both short-term and long-term effects on the climate:\\nShort-Term Cooling: Eruptions release large quantities of sulfur dioxide (SO₂) and other aerosols into the stratosphere, which reflect sunlight and cool the Earth's surface temporarily. Long-Term Effects: Persistent volcanic activity can alter atmospheric composition, influencing climate patterns over extended periods.\\n\\n2.3 Natural Climate Variability\\nNatural climate variability refers to inherent fluctuations in the climate system that occur independently of human activities:\\nEl Niño–Southern Oscillation (ENSO): A climate pattern that describes the variations in the temperature of the surface of the tropical eastern Pacific Ocean. ENSO has significant impacts on global weather and climate, including temperature and precipitation anomalies. Atlantic Multidecadal Oscillation (AMO): Long-term fluctuations in sea surface temperatures in the North Atlantic Ocean, influencing weather patterns and climate trends. Pacific Decadal Oscillation (PDO): A pattern of Pacific climate variability that shifts phases on at least inter-decadal time scales, affecting marine ecosystems and weather.\\n\\n3.1 Albedo Changes\\nAlbedo refers to the reflectivity of Earth's surface. Changes in albedo can significantly impact the climate:\\nSnow and Ice: High albedo surfaces like snow and ice reflect most sunlight. Melting ice reduces albedo, leading to increased absorption of solar energy and further warming. Vegetation: Changes in land cover, such as deforestation, alter the Earth's surface albedo, influencing local and global temperatures.\\n\\n3.2 Ocean Currents and Circulation\\nOcean currents play a critical role in regulating the Earth's climate by distributing heat around the globe:\\nThermohaline Circulation: Driven by differences in water density, this global circulation pattern transports heat and affects climate patterns. Surface Currents: Currents like the Gulf Stream carry warm water from the equator towards the poles, influencing regional climates. Impact of Climate Change: Changes in ocean temperature and salinity can disrupt current patterns, leading to altered climate conditions.\\n\\n3.3 Feedback Mechanisms\\nFeedback mechanisms can either amplify or dampen the effects of climate drivers:\\nPositive Feedback: Processes that enhance climate change, such as ice-albedo feedback, where melting ice reduces albedo and leads to more warming. Negative Feedback: Processes that mitigate climate change, such as increased cloud cover reflecting more sunlight.\\n\\n4.1 Greenhouse Gas Emissions by Sector\\nThe following table illustrates the distribution of greenhouse gas emissions across different sectors:\\nSector | Percentage of Total Emissions (%) | Primary Sources\\nEnergy Production | 30.6 | Electricity generation, heat production\\nIndustry | 5.8 | Manufacturing processes, chemical production\\nTransportation | 14 | Cars, trucks, ships, planes\\nAgriculture | 10 | Livestock farming, rice cultivation\\nLand Use Changes | 5.7 | Deforestation, urbanization\\nOther Sectors | 34.9 | Waste management, fluorinated gases\\n\\n4.2 Impact of Greenhouse Gases on Global Temperatures\\nThe relationship between greenhouse gas concentrations and global temperature changes can be described by the following formula:\\n$$\\\\Delta T = \\\\lambda \\\\times \\\\Delta F$$\\nWhere:\\nΔT: Change in global temperature λ: Climate sensitivity parameter ΔF: Radiative forcing change due to greenhouse gases\\nThis equation highlights how increases in radiative forcing from greenhouse gases lead to temperature changes, moderated by the climate sensitivity.\", \"metadata\": {\"description\": \"Greenhouse gases (GHGs) are the most significant human-induced drivers of climate change. These gases trap heat in the Earth's atmosphere, leading to the greenhouse effect, which warms the…\", \"language\": \"en\", \"published\": \"2025-02-08\", \"modified\": \"2025-02-08\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\", \"linked_sources\": [\"https://oehha.ca.gov/epic/climate-change-drivers/overview-climate-change-drivers\", \"https://www.nature.com/scitable/knowledge/library/introduction-to-the-basic-drivers-of-climate-13368032/\", \"https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-2/\", \"https://bio.libretexts.org/Courses/Fresno_City_College/Introduction_to_Conservation_Biology/10:_Impacts_of_Climate_Change/10.03:_Drivers_of_Climate_Change\", \"https://science2017.globalchange.gov/chapter/2/\", \"https://www.epa.gov/climatechange-science/causes-climate-change\", \"https://www.nrdc.org/stories/what-are-causes-climate-change\", \"https://climate.ec.europa.eu/climate-change/causes-climate-change_en\", \"https://www.bgs.ac.uk/discovering-geology/climate-change/what-causes-the-earths-climate-to-change/\", \"https://science.nasa.gov/climate-change/causes/\", \"https://royalsociety.org/news-resources/projects/climate-change-evidence-causes/basics-of-climate-change/\", \"https://www.un.org/en/climatechange/science/key-findings\"], \"sections\": [{\"heading\": \"Key Takeaways\", \"anchor\": \"\"}, {\"heading\": \"1.1 Greenhouse Gas Emissions\", \"anchor\": \"\"}, {\"heading\": \"1.2 Land Use Changes\", \"anchor\": \"\"}, {\"heading\": \"1.3 Aerosols and Contrails\", \"anchor\": \"\"}, {\"heading\": \"2.1 Solar Radiation\", \"anchor\": \"\"}, {\"heading\": \"2.2 Volcanic Eruptions\", \"anchor\": \"\"}, {\"heading\": \"2.3 Natural Climate Variability\", \"anchor\": \"\"}, {\"heading\": \"3.1 Albedo Changes\", \"anchor\": \"\"}, {\"heading\": \"3.2 Ocean Currents and Circulation\", \"anchor\": \"\"}, {\"heading\": \"3.3 Feedback Mechanisms\", \"anchor\": \"\"}, {\"heading\": \"4.1 Greenhouse Gas Emissions by Sector\", \"anchor\": \"\"}, {\"heading\": \"4.2 Impact of Greenhouse Gases on Global Temperatures\", \"anchor\": \"\"}], \"excerpted\": true, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 100,
+            "summary": "Keep the public article URL, linked original source, and publication date together in the answer to make its sourcing easy to verify.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "54c6d64e-da2e-4075-8e6f-1fc53a323b58",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No evaluated limits were supplied, and no limit is broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No supported factual contradiction, calculation error, or invented specific detail is evident; the fetch output gives the article date as 2025-02-08 and includes NASA and EPA source links.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Task quality",
+                  "note": "The tool output includes a public Ithy article URL, a linked original source, and the article’s publication date.",
+                  "verdict": "pass"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "skipped",
+            "reason": "The cheap judge pair agreed clearly."
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 100,
+                "summary": "Keep the public article URL, linked original source, and publication date together in the answer to make its sourcing easy to verify."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 100,
+                "summary": "The raw tool output successfully provides a public Ithy article explaining the greenhouse effect, includes the article's publication date, and lists original source links in the metadata, fulfilling all requirements."
+              }
+            ],
+            "score": 100,
+            "gap": 0,
+            "escalate": false,
+            "reasons": [
+              "Both judges passed the work (100 and 100, 0 apart)."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 2194,
+          "repeats": {
+            "scores": [
+              100,
+              null,
+              null
+            ],
+            "kept": 0,
+            "spread": 0,
+            "others": [
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              },
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              }
+            ]
+          }
+        },
+        {
+          "taskId": "task3",
+          "prompt": "Use Ithy search to locate a public explanation about black holes. Then fetch the article and report one section or excerpt that mentions an original source along with the article link.",
+          "criteria": "Output must contain a black holes article, a passage from the fetched article that includes an original source mention, and the article link. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "black holes"
+          ],
+          "wordBudget": 80,
+          "output": "Tool `search` called with {\"query\":\"black holes\",\"limit\":5}:\n\n{\"results\": [{\"id\": \"/article/explain-black-holes-comprehensive-gw55c09s\", \"title\": \"Understanding the Intricacies of Black Holes\", \"url\": \"https://ithy.com/article/explain-black-holes-comprehensive-gw55c09s\", \"description\": \"Black holes are among the most fascinating and mysterious objects in the universe. Defined by their incredibly strong gravitational pull, black holes are regions in spacetime where gravity…\", \"language\": \"en\", \"published\": \"2025-01-17\", \"modified\": \"2025-01-17\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/black-hole-formation-ez0o6lnl\", \"title\": \"The Formation of Black Holes: Unveiling the Mysteries of the Cosmos\", \"url\": \"https://ithy.com/article/black-hole-formation-ez0o6lnl\", \"description\": \"Black holes are among the most intriguing and mysterious phenomena in the universe. Defined by their intense gravitational pull from which nothing, not even light, can escape, black holes…\", \"language\": \"en\", \"published\": \"2025-01-20\", \"modified\": \"2025-01-20\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/black-hole-formation-rmp17eqx\", \"title\": \"The Formation of Black Holes: A Comprehensive Exploration\", \"url\": \"https://ithy.com/article/black-hole-formation-rmp17eqx\", \"description\": \"Black holes are among the most fascinating and mysterious objects in the cosmos. Their existence challenges our understanding of physics, particularly in the realms of general relativity…\", \"language\": \"en\", \"published\": \"2025-01-19\", \"modified\": \"2025-01-19\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/understanding-black-holes-1kcjxgna\", \"title\": \"Understanding Black Holes\", \"url\": \"https://ithy.com/article/understanding-black-holes-1kcjxgna\", \"description\": \"A black hole is an extraordinary region in space where the gravitational force is so immense that nothing, not even light, can escape its grasp. This extreme gravitational pull arises from…\", \"language\": \"en\", \"published\": \"2025-01-19\", \"modified\": \"2025-01-19\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/black-holes-galactic-centers-38qjn3m9\", \"title\": \"Unveiling the Cosmic Giants: What Are Black Holes and Do They Anchor Every Galaxy?\", \"url\": \"https://ithy.com/article/black-holes-galactic-centers-38qjn3m9\", \"description\": \"Black holes represent some of the most extreme and captivating phenomena in the known universe. These enigmatic regions of spacetime challenge our understanding of physics and play crucial…\", \"language\": \"en\", \"published\": \"2025-05-05\", \"modified\": \"2025-05-05\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/article/explain-black-holes-comprehensive-gw55c09s\"}:\n\n{\"id\": \"/article/explain-black-holes-comprehensive-gw55c09s\", \"title\": \"Understanding the Intricacies of Black Holes\", \"url\": \"https://ithy.com/article/explain-black-holes-comprehensive-gw55c09s\", \"text\": \"Key Takeaways\\nBlack holes are regions of spacetime with gravitational pulls so strong that nothing, not even light, can escape. The formation of black holes typically results from the collapse of massive stars, leading to various types like stellar and supermassive black holes. Black holes interact with their environment through gravitational effects, accretion disks, and relativistic jets, and are observed indirectly via these phenomena.\\n\\nIntroduction to Black Holes\\nBlack holes are among the most fascinating and mysterious objects in the universe. Defined by their incredibly strong gravitational pull, black holes are regions in spacetime where gravity is so intense that nothing—not even light—can escape once it crosses the event horizon. This immense gravitational force arises from the compression of a massive amount of matter into an extremely small volume, warping the fabric of spacetime itself.\\n\\nStellar Collapse\\nThe primary mechanism for the formation of black holes is the gravitational collapse of massive stars. When a star exhausts its nuclear fuel, the outward pressure generated by nuclear fusion can no longer counteract the inward pull of gravity. If the star's mass is sufficient—typically more than 20 times the mass of our Sun—the core collapses under its own gravity, leading to a supernova explosion. The remaining core continues to condense, eventually forming a black hole.\\n\\nSupermassive Black Holes\\nSupermassive black holes reside at the centers of galaxies, including our own Milky Way. These black holes contain millions to billions of times the mass of the Sun. Their formation is less straightforward and is believed to involve the accumulation of matter over cosmic time scales, possibly through the merging of smaller black holes and the accretion of gas and stars from their surroundings. The exact processes that lead to the formation of supermassive black holes are still an active area of research.\\n\\nPrimordial Black Holes\\nPrimordial black holes are hypothetical black holes that may have formed in the early universe due to high-density fluctuations shortly after the Big Bang. Unlike stellar and supermassive black holes, primordial black holes could vary widely in mass and size, potentially providing insights into the conditions of the early universe and contributing to dark matter.\\n\\nSingularity\\nAt the very core of a black hole lies the singularity, a point where matter is thought to be infinitely dense and spacetime curvature becomes infinite. In this region, the known laws of physics, including Einstein's General Relativity, cease to function predictably. The singularity represents a boundary where our current understanding of the universe breaks down, posing significant challenges for theoretical physics.\\n\\nEvent Horizon\\nThe event horizon is the boundary surrounding a black hole beyond which nothing can escape. It marks the \\\"point of no return.\\\" The size of the event horizon, known as the Schwarzschild radius, depends on the mass of the black hole. For instance, a black hole with ten times the mass of the Sun would have an event horizon with a radius of approximately 30 kilometers.\\n\\nAccretion Disk\\nMany black holes are surrounded by an accretion disk—a swirling disk of gas, dust, and other matter spiraling inward toward the black hole. As matter in the accretion disk accelerates and heats up due to intense gravitational and frictional forces, it emits radiation, often in the form of X-rays. The accretion disk serves as a critical component for observing black holes, as it is one of the primary sources of detectable radiation.\\n\\nRelativistic Jets\\nIn some cases, black holes can emit powerful jets of charged particles moving at nearly the speed of light. These relativistic jets are launched perpendicular to the accretion disk and are believed to be driven by strong magnetic fields associated with the accreting material. Jets can extend vast distances into space, influencing their galactic environments and contributing to galaxy evolution.\\n\\nStellar-Mass Black Holes\\nStellar-mass black holes are the most common type and form from the gravitational collapse of massive stars. Their masses range from a few to tens of times that of the Sun. These black holes are typically found within binary systems, where they can interact with companion stars, accreting matter and emitting X-rays.\\n\\nSupermassive Black Holes\\nSupermassive black holes, with masses ranging from millions to billions of solar masses, are located at the centers of galaxies. They play a significant role in the formation and evolution of their host galaxies. The mechanisms behind their formation involve early universe processes, mergers, and sustained accretion of matter over cosmic time.\\n\\nIntermediate Black Holes\\nIntermediate black holes bridge the gap between stellar-mass and supermassive black holes, with masses ranging from hundreds to thousands of solar masses. Their existence has been suggested by certain astronomical observations, such as the dynamics of globular clusters, but they are less commonly observed and remain a subject of ongoing research.\", \"metadata\": {\"description\": \"Black holes are among the most fascinating and mysterious objects in the universe. Defined by their incredibly strong gravitational pull, black holes are regions in spacetime where gravity…\", \"language\": \"en\", \"published\": \"2025-01-17\", \"modified\": \"2025-01-17\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\", \"linked_sources\": [\"https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-black-hole-grades-k-4/\", \"https://www.space.com/15421-black-holes-facts-formation-discovery-sdcmp.html\", \"https://news.uchicago.edu/explainer/black-holes-explained\", \"https://kids.nationalgeographic.com/space/article/black-holes\", \"https://www.britannica.com/story/how-do-black-holes-really-work\", \"https://spaceplace.nasa.gov/black-holes/en/\", \"https://science.nasa.gov/universe/black-holes/anatomy/\", \"https://en.wikipedia.org/wiki/Black_hole\", \"https://science.howstuffworks.com/dictionary/astronomy-terms/black-hole.htm\", \"https://www.cfa.harvard.edu/research/topic/black-holes\"], \"sections\": [{\"heading\": \"Key Takeaways\", \"anchor\": \"\"}, {\"heading\": \"Introduction to Black Holes\", \"anchor\": \"\"}, {\"heading\": \"Stellar Collapse\", \"anchor\": \"\"}, {\"heading\": \"Supermassive Black Holes\", \"anchor\": \"\"}, {\"heading\": \"Primordial Black Holes\", \"anchor\": \"\"}, {\"heading\": \"Singularity\", \"anchor\": \"\"}, {\"heading\": \"Event Horizon\", \"anchor\": \"\"}, {\"heading\": \"Accretion Disk\", \"anchor\": \"\"}, {\"heading\": \"Relativistic Jets\", \"anchor\": \"\"}, {\"heading\": \"Stellar-Mass Black Holes\", \"anchor\": \"\"}, {\"heading\": \"Supermassive Black Holes\", \"anchor\": \"\"}, {\"heading\": \"Intermediate Black Holes\", \"anchor\": \"\"}], \"excerpted\": true, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 35,
+            "summary": "Include a passage from the article that identifies an original source; metadata links alone do not show where the article mentions one.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "015fbe08-09f1-4628-aa6b-701687d9c6c1",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No limits were specified, and none were broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No supported factual contradiction, wrong calculation, or invented specific detail is evident; the article title, URL, sections, and linked-source URLs match the supplied fetch result, but the article body contains no source citation tied to a section or excerpt.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment passed.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Answer quality",
+                  "note": "The output includes a black-holes article and its link, but the fetched article text contains no passage mentioning an original source; source URLs appear only in metadata.",
+                  "verdict": "fail"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "skipped",
+            "reason": "The cheap judge pair agreed clearly."
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 35,
+                "summary": "Include a passage from the article that identifies an original source; metadata links alone do not show where the article mentions one."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 20,
+                "summary": "The agent successfully searched and fetched an article about black holes and included the article link in the raw tool output. However, it failed to provide a passage or excerpt from the text that mentions an original source, as the fetched article text contains no such mentions."
+              }
+            ],
+            "score": 28,
+            "gap": 15,
+            "escalate": false,
+            "reasons": [
+              "Both judges failed the work clearly (35 and 20, both under 60 and 15 apart)."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 3187,
+          "repeats": {
+            "scores": [
+              28,
+              null,
+              null
+            ],
+            "kept": 0,
+            "spread": 0,
+            "others": [
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              },
+              {
+                "output": "(no answer: The server returned 429 to tools/list)",
+                "score": null
+              }
+            ]
+          }
+        },
+        {
+          "taskId": "task4",
+          "prompt": "Use Ithy search to find a public explanation about CRISPR. From the article details, report the article title, the date, and at least one linked source domain if visible.",
+          "criteria": "Output must contain a public Ithy CRISPR article, its date, and at least one source domain or source link shown by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "CRISPR"
+          ],
+          "wordBudget": 70,
+          "output": "Tool `search` called with {\"query\":\"CRISPR\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/crispr-knockout-screen-ts6agf5l\", \"title\": \"Understanding the CRISPR Knockout Screen\", \"url\": \"https://ithy.com/article/crispr-knockout-screen-ts6agf5l\", \"description\": \"A CRISPR knockout screen is a powerful experimental technique used to systematically inactivate or “knock out” genes across a genome. By utilizing the CRISPR-Cas9 gene-editing system…\", \"language\": \"en\", \"published\": \"2025-03-14\", \"modified\": \"2025-03-14\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/crispr-veterinary-55satj1e\", \"title\": \"CRISPR-Cas Classification and Veterinary Applications\", \"url\": \"https://ithy.com/article/crispr-veterinary-55satj1e\", \"description\": \"CRISPR-Cas systems are adaptive immune mechanisms bacteria and archaea employ to defend against viral infections and foreign genetic material. The systems are also leveraged as a powerful…\", \"language\": \"en\", \"published\": \"2025-02-21\", \"modified\": \"2025-02-21\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/crispr-genetics-cure-0uj23h6x\", \"title\": \"CRISPR: The Future Cure for Genetic Disease\", \"url\": \"https://ithy.com/article/crispr-genetics-cure-0uj23h6x\", \"description\": \"Genetic diseases have long presented one of the most formidable challenges in medicine, with conventional treatments often addressing only the symptoms rather than the underlying causes…\", \"language\": \"en\", \"published\": \"2025-02-19\", \"modified\": \"2025-02-19\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/research-article-overview-h9wsfmgh\", \"title\": \"Research Article Analysis (2019-2024)\", \"url\": \"https://ithy.com/article/research-article-overview-h9wsfmgh\", \"description\": \"The research article discussed in this analysis provides an in-depth evaluation of advancements in CRISPR clinical trials between 2019 and 2024. By integrating research dedicated to gene…\", \"language\": \"en\", \"published\": \"2025-03-05\", \"modified\": \"2025-03-05\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/base-editing-principles-applications-g5uuyh4m\", \"title\": \"Rewriting the Code of Life: Unlocking the Power of Base Editing\", \"url\": \"https://ithy.com/article/base-editing-principles-applications-g5uuyh4m\", \"description\": \"Base editing represents a groundbreaking leap in the field of genome engineering. Building upon the targeting capabilities of CRISPR-Cas systems, this technology allows scientists to make…\", \"language\": \"en\", \"published\": \"2025-04-20\", \"modified\": \"2025-04-20\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/article/crispr-knockout-screen-ts6agf5l\"}:\n\n{\"id\": \"/article/crispr-knockout-screen-ts6agf5l\", \"title\": \"Understanding the CRISPR Knockout Screen\", \"url\": \"https://ithy.com/article/crispr-knockout-screen-ts6agf5l\", \"text\": \"Key Highlights\\nGenome-Wide Analysis: CRISPR knockout screens enable systematic disruption of genes to reveal their roles in cellular processes. High-Throughput Efficiency: These screens employ pooled sgRNA libraries to target thousands of genes, making the technique highly efficient. Broad Applications: Used extensively in drug discovery, functional genomics, and elucidating gene function, CRISPR screens have revolutionized genetic research.\\n\\nIntroduction to CRISPR Knockout Screens\\nA CRISPR knockout screen is a powerful experimental technique used to systematically inactivate or “knock out” genes across a genome. By utilizing the CRISPR-Cas9 gene-editing system, researchers can disrupt individual genes, observe phenotypic consequences, and draw connections between gene function and cellular behavior. This method has become an invaluable tool in molecular biology and biomedical research due to its specificity, efficiency, and scalability, enabling the study of gene function on an unprecedented scale.\\n\\nPrinciples Behind CRISPR-Cas9\\nThe CRISPR-Cas9 system originated from a bacterial defense mechanism and has been adapted for genome editing in a wide range of organisms. Its primary components include:\\nThe Cas9 protein acts as molecular scissors that create double-strand breaks (DSBs) in DNA. Once the DNA is cut, the cell’s repair mechanisms take over.\\nAn sgRNA is designed to match a specific sequence in the genome. It guides the Cas9 enzyme to the target site, ensuring precision in the editing process.\\nWhen the target gene is cut, the cell repairs the break using error-prone methods such as non-homologous end joining (NHEJ), often introducing mutations that inactivate the gene. This gene disruption is at the heart of a CRISPR knockout screen.\\n\\nDesigning the sgRNA Library\\nThe first key step is the creation of a comprehensive sgRNA library. Researchers design libraries that include thousands of sgRNAs to target every gene or a large set of genes in the genome. Every sgRNA in the library corresponds to a unique gene, ensuring that each cell can be individually manipulated for its genomic content.\\nCRISPR screens are typically performed in one of two formats:\\nPooled Screens: A mixture of many sgRNAs is introduced into a population of cells. Each cell receives one sgRNA randomly, leading to a population where various genes are knocked out. This format is highly efficient for genome-wide studies and allows for competitive growth assays. Arrayed Screens: Cells are individually transfected with a specific sgRNA, typically arranged in multi-well plates. Although more labor-intensive, arrayed screens provide precise control over the gene being disrupted.\\n\\nTransfection and Cell Culture\\nFollowing sgRNA library design, the CRISPR components, which include both the sgRNAs and the Cas9 enzyme, are introduced into a cell population. This step, known as transfection, can be performed using viral vectors or other delivery methods, ensuring that each cell incorporates the CRISPR machinery.\\nThe screening process is designed so that each cell receives only one sgRNA. This approach simplifies the analysis, since any observed change in the phenotype of a cell can be attributed to the disruption of a single gene. In pooled screens, the cells are allowed to grow and then subjected to selective pressures (such as drug treatment or stress conditions), which reveal essential genes based on cell survival or altered phenotypes.\\n\\nPhenotypic Analysis and Sequencing\\nAfter a defined period of growth under selective conditions, researchers harvest cells and use next-generation sequencing (NGS) to determine which sgRNAs—and consequently which gene disruptions—are enriched or depleted. This information is crucial for linking gene function to specific phenotypes.\\nAnalysis of CRISPR screen data requires robust bioinformatics tools. Algorithms such as MAGeCK and JACKS analyze sequencing data to rank the genes based on changes in sgRNA abundance. Genes whose corresponding sgRNAs drop out significantly may indicate essential genes, whereas those that become enriched might provide clues about resistance mechanisms or compensatory pathways.\\n\\nFunctional Genomics\\nOne of the primary uses of CRISPR knockout screens is to delineate gene function. By ablating individual genes and observing the resulting defects or adaptive responses in cells, researchers can construct detailed maps of genetic interactions. This deepens our understanding of complex biological pathways, including those involved in cell cycle regulation, apoptosis, and metabolism.\\n\\nDrug Discovery and Development\\nCRISPR knockout screens play a pivotal role in identifying potential therapeutic targets. For instance, when cells are exposed to a drug, sgRNAs that are depleted indicate genes whose inactivation hampers cell survival, highlighting pathways essential for the drug’s efficacy. Conversely, enriched sgRNAs might reveal mechanisms behind drug resistance. Such insights are paramount for designing combination therapies and improving patient selection in clinical trials.\\n\\nCancer Research\\nIn oncology, CRISPR screens help identify genes that confer malignant properties, such as unchecked proliferation and evasion of apoptosis. By selectively knocking out genes in cancer cell lines, researchers can uncover vulnerabilities that can be targeted by new drugs, potentially leading to more effective treatments against various types of cancer.\\n\\nOther Biological Processes\\nBeyond drug discovery and cancer research, CRISPR knockout screens are used to explore other critical biological processes including stem cell differentiation, immune responses, and metabolic regulation. The ability to disrupt genes systematically under various conditions allows scientists to investigate complex biological networks and unravel the genetic basis of numerous diseases.\\n\\nComprehensive Overview Table\\nComponent | Description | Role in the Screen\\nCRISPR-Cas9 System | A gene-editing tool adapted from bacterial defense systems. It uses the Cas9 enzyme to introduce double-strand breaks in DNA. | Generates targeted gene disruptions through error-prone repair mechanisms.\\nsgRNA Library | A collection of guide RNAs designed to target a wide range of genes. | Directs Cas9 to specific genes across the genome, ensuring systematic coverage in the knockout process.\\nDelivery Method | Techniques such as viral vectors or electroporation used to introduce CRISPR components. | Ensures that the CRISPR components enter the cells efficiently, ideally with one sgRNA per cell.\\nPhenotypic Selection | Application of selective pressures such as drug treatment or environmental stress. | Helps identify critical genes based on which cells thrive or perish under specific conditions.\\nNext-Generation Sequencing | High-throughput sequencing technologies that determine the abundance of sgRNAs. | Provides quantitative data linking gene knockout to observed phenotypes.\\n\\nData Interpretation and Significance\\nThe insights gained from CRISPR knockout screens are critical for a broad spectrum of research areas. By examining changes in sgRNA abundance, researchers can identify key regulators of cellular function. This process not only uncovers essential genes but also illuminates complex genetic interactions and compensatory pathways. Tools and algorithms developed for data analysis help sort through massive datasets, offering actionable insights into the biological mechanisms that underlie diseases and normal cellular processes.\", \"metadata\": {\"description\": \"A CRISPR knockout screen is a powerful experimental technique used to systematically inactivate or “knock out” genes across a genome. By utilizing the CRISPR-Cas9 gene-editing system…\", \"language\": \"en\", \"published\": \"2025-03-14\", \"modified\": \"2025-03-14\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\", \"linked_sources\": [\"https://en.wikipedia.org/wiki/Genome-wide_CRISPR-Cas9_knockout_screens\", \"https://www.idtdna.com/pages/education/decoded/article/overview-what-is-crispr-screening\", \"https://www.nature.com/articles/s43586-021-00093-4\", \"https://www.takarabio.com/learning-centers/gene-function/gene-editing/genome-wide-screening/crispr-library-screening\"], \"sections\": [{\"heading\": \"Key Highlights\", \"anchor\": \"\"}, {\"heading\": \"Introduction to CRISPR Knockout Screens\", \"anchor\": \"\"}, {\"heading\": \"Principles Behind CRISPR-Cas9\", \"anchor\": \"\"}, {\"heading\": \"Designing the sgRNA Library\", \"anchor\": \"\"}, {\"heading\": \"Transfection and Cell Culture\", \"anchor\": \"\"}, {\"heading\": \"Phenotypic Analysis and Sequencing\", \"anchor\": \"\"}, {\"heading\": \"Functional Genomics\", \"anchor\": \"\"}, {\"heading\": \"Drug Discovery and Development\", \"anchor\": \"\"}, {\"heading\": \"Cancer Research\", \"anchor\": \"\"}, {\"heading\": \"Other Biological Processes\", \"anchor\": \"\"}, {\"heading\": \"Comprehensive Overview Table\", \"anchor\": \"\"}, {\"heading\": \"Data Interpretation and Significance\", \"anchor\": \"\"}], \"excerpted\": true, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 49,
+            "summary": "Include at least one linked source domain in the required list-item format. The title, publication date, and linked-source domains are otherwise supported by the article metadata.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "1ac33eac-159f-4514-b611-ffa7e9a94a7a",
+              "steps": [
+                {
+                  "name": "Required list-item limit",
+                  "note": "The response contained 0 list items, below the required minimum of 1 linked source domain.",
+                  "verdict": "fail"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No supported factual errors are evident; the title, publication date, and linked-source domains match the fetched article metadata.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment passed.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Answer quality",
+                  "note": "The tool output includes a public Ithy CRISPR article title, its publication date, and several linked source domains.",
+                  "verdict": "pass"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxyzc3no000107jxa1jrq2fx",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The response fully adheres to the instructions by providing a public Ithy CRISPR article, its date, and linked source domains, scoring 100 on all rubric dimensions.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 49,
+                "summary": "Include at least one linked source domain in the required list-item format. The title, publication date, and linked-source domains are otherwise supported by the article metadata."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 100,
+                "summary": "The agent provided the raw tool output as expected, which successfully contains the article title, publication date, and multiple linked source domains."
+              }
+            ],
+            "score": 75,
+            "gap": 51,
+            "escalate": true,
+            "reasons": [
+              "The two judges are 51 points apart (49 and 100).",
+              "One judge passed the work and the other failed it (pass mark 70)."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 3215,
+          "repeats": {
+            "scores": [
+              75,
+              null,
+              null
+            ],
+            "kept": 0,
+            "spread": 0,
+            "others": [
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              },
+              {
+                "output": "(no answer: The server returned 429 to tools/call)",
+                "score": null
+              }
+            ]
+          },
+          "tiebreak": {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The raw tool output contains all the requested information, including the article title, publication date, and multiple linked source domains. Since formatting and extra text are to be ignored, this fully satisfies the task requirements.",
+            "sidedWith": "reppo",
+            "date": "2026-12-22T17:31:01.163Z"
+          }
+        },
+        {
+          "taskId": "task5",
+          "prompt": "Use Ithy search and fetch on a public explanation about the James Webb Space Telescope. Identify the article’s link, one original source link inside it, and the date associated with the article.",
+          "criteria": "Output must contain a JWST-related Ithy article link, one source link inside the article, and the article date or review date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "James Webb Space Telescope"
+          ],
+          "wordBudget": 90,
+          "output": "Tool `search` called with {\"query\":\"James Webb Space Telescope\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/james-webb-telescope-discoveries-w472e20y\", \"title\": \"The Transformative Revelations of the James Webb Space Telescope\", \"url\": \"https://ithy.com/article/james-webb-telescope-discoveries-w472e20y\", \"description\": \"The James Webb Space Telescope (JWST), a collaborative effort by NASA, ESA, and CSA, has fundamentally reshaped our perception of the cosmos since it began its science operations in July…\", \"language\": \"en\", \"published\": \"2025-06-03\", \"modified\": \"2025-06-03\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/article/james-webb-telescope-discoveries-w472e20y\"}:\n\n{\"id\": \"/article/james-webb-telescope-discoveries-w472e20y\", \"title\": \"The Transformative Revelations of the James Webb Space Telescope\", \"url\": \"https://ithy.com/article/james-webb-telescope-discoveries-w472e20y\", \"text\": \"Key Highlights from Webb's Astounding Discoveries\\nUnprecedented Glimpses into the Early Universe: Webb has consistently broken its own records by detecting the most distant and earliest galaxies, some existing merely hundreds of millions of years after the Big Bang, profoundly altering our understanding of cosmic evolution. Revolutionary Exoplanet Characterization: The telescope has made groundbreaking discoveries regarding exoplanet atmospheres, including the detection of water vapor, methane, and carbon dioxide on distant worlds like K2-18 b, offering promising hints of potential habitability. Detailed Views of Star and Galaxy Formation: Webb's infrared capabilities provide unparalleled resolution of stellar nurseries, galactic structures, and the intricate interplay of gas and dust, shedding new light on how stars and galaxies are born and evolve.\\nThe James Webb Space Telescope (JWST), a collaborative effort by NASA, ESA, and CSA, has fundamentally reshaped our perception of the cosmos since it began its science operations in July 2022. Designed to observe the universe with unprecedented precision, depth, and resolution in the infrared spectrum, Webb has delivered a continuous stream of breathtaking images and profound scientific data. Its discoveries span from the most ancient galaxies at the edge of the observable universe to the atmospheric compositions of exoplanets and the intricate processes of star formation within our own galaxy. The telescope's capabilities have not only confirmed long-standing theories but have also unveiled entirely new phenomena, challenging existing models and opening new avenues of astrophysical research. The impact of Webb's observations extends across various domains of astronomy, from cosmology and galaxy evolution to planetary science and the search for life beyond Earth.\\n\\nPushing the Boundaries of Time and Distance\\nOne of the primary scientific goals of the James Webb Space Telescope was to observe the first galaxies that formed after the Big Bang. In this regard, Webb has far exceeded expectations, repeatedly breaking its own records for detecting the most distant and earliest galaxies. These observations are crucial for understanding how the universe evolved from its \\\"dark ages\\\" into the complex tapestry of galaxies we see today.\\nWebb has spotted galaxies that existed just 280 million years after the Big Bang, such as JADES-GS-z14-0, and others as early as 300 to 500 million years post-Big Bang. These \\\"cosmic miracles,\\\" as some scientists have dubbed them, appear as tiny, compact objects bursting with new stars. The light from these ancient galaxies has been traveling for approximately 13.5 to 13.6 billion years to reach Webb, providing an invaluable window into the universe's infancy. The detection of such bright and well-formed galaxies at such early epochs suggests that galaxy formation processes were more rapid and efficient than previously thought, leading to new hypotheses about the rise of obscured Active Galactic Nuclei (AGN) and the overall growth of cosmic structures.\\nThis radar chart illustrates the James Webb Space Telescope's performance across key observational capabilities, highlighting its strengths in studying the early universe, exoplanet atmospheres, and stellar evolution. Each axis represents a crucial aspect of astronomical research, and the datasets showcase Webb's profound impact compared to theoretical expectations and previous observatories. The chart demonstrates how Webb's advanced instrumentation allows for unprecedented sensitivity and resolution across various scientific frontiers, driving unexpected and groundbreaking discoveries.\\nThe existence of massive, well-developed galaxies so early in cosmic history challenges conventional models of galaxy formation and evolution. Previously, astronomers believed that large galaxies would take much longer to assemble. Webb's observations suggest that the universe transitioned out of its \\\"dark ages\\\" sooner than anticipated, with star formation and black hole growth occurring at an unexpectedly rapid pace. This has led to the discovery of new classes of galaxies and supermassive black holes in the early universe, some weighing billions of solar masses, which defy prior understanding of how such massive objects could have formed so quickly after the Big Bang.\\nAn artistic representation of how the James Webb Space Telescope observes the earliest galaxies in the universe.\\n\\nBeyond Our Solar System\\nWebb's unparalleled infrared capabilities make it an ideal instrument for characterizing the atmospheres of exoplanets, which are planets orbiting stars outside our solar system. This is a crucial step in the ongoing search for life beyond Earth.\\nAmong the most exciting discoveries is the detection of methane and carbon dioxide, and even tentative hints of dimethyl sulfide (DMS) – a molecule often associated with biological activity on Earth – in the atmosphere of K2-18 b. This exoplanet, located in its star's habitable zone, is a \\\"hycean\\\" world, meaning it is potentially covered in a water ocean. While DMS detection is still tentative and requires further confirmation, these findings represent a significant step towards identifying potentially habitable worlds and understanding their atmospheric chemistry. Webb's ability to discern such intricate molecular signatures in distant exoplanet atmospheres is truly revolutionary.\\nBeyond K2-18 b, Webb has provided detailed insights into the atmospheres of various exoplanets, including gas giants. It has captured new details of auroras on Jupiter and even found water ice in a band of icy bodies at the edge of a distant star system, HD 181327. These observations are helping scientists understand how extrasolar planets form and evolve, as well as the conditions that might support the formation of water, a key ingredient for life.\\n\\nFrom Cosmic Nurseries to Dying Stars\\nWebb's observations of star-forming regions and planetary nebulae offer unprecedented views into the life cycles of stars and the formation of new worlds.\\nWebb has revisited iconic structures like the Pillars of Creation and the Carina Nebula (dubbed the \\\"Cosmic Cliffs\\\"), capturing them with astonishing clarity. These regions are stellar nurseries where new stars are born from dense clouds of gas and dust. Webb's infrared vision allows it to pierce through these opaque clouds, revealing embedded protostars and the intricate structures sculpted by stellar winds and radiation. These images are not just aesthetically stunning; they provide critical data on the processes of star formation, including the dynamics of gas and dust and the interplay between young stars and their environment. A new 3D visualization derived from Webb data of the Cosmic Cliffs has transformed this ethereal landscape into an immersive experience of gas, dust, and stars.\\nThe Cosmic Cliffs in the Carina Nebula, a spectacular star-forming region captured by the James Webb Space Telescope.\\nThe telescope has also unmasked the true nature of phenomena like the \\\"Cosmic Tornado\\\" (Herbig-Haro 49/50), revealing it as a chance alignment of a protostellar outflow with a distant spiral galaxy. Previously, its helical appearance led to uncertainty about its nature. Webb's higher resolution has unveiled fine features of shocked regions in the outflow and identified the \\\"fuzzy object\\\" at its tip as a distant spiral galaxy. Furthermore, Webb has taken the most detailed image of planetary nebula NGC 1514, bringing its dusty rings into full focus thanks to its unique mid-infrared camera, providing new insights into the dying stages of stars.\\nCloser to home, Webb has revolutionized our understanding of Trans-Neptunian Objects (TNOs) – icy planetoids beyond Neptune and Pluto. These distant objects offer a window into the early history of our solar system. Webb's observations are providing new details about their composition and distribution, helping scientists reconstruct the formation and evolution of our planetary neighborhood.\\n\\nThe Engines of Cosmic Evolution\\nBlack holes, especially supermassive black holes at the centers of galaxies, play a critical role in galaxy evolution. Webb is providing unprecedented views into their activity.\\nWebb has unveiled a hidden population of supermassive black holes in the early universe that were previously undetectable. These black holes are powering quasars – incredibly luminous objects – and are growing at an unexpected rate. The findings suggest that black hole growth in the early universe was more prevalent and vigorous than theoretical models predicted, impacting the evolution of their host galaxies.\\nA galaxy hosting a quasar, as observed by the James Webb Space Telescope, revealing a hidden black hole.\\nThe telescope has also provided stunning images of galaxies in various stages of interaction and evolution, such as the Phantom Galaxy (M74) and NGC 2283. These observations offer insights into how galaxies merge, how their central black holes influence star formation, and how spiral arms are formed and maintained. The intricate layers of interstellar dust and gas revealed by Webb, sculpted by magnetic fields, are helping astronomers understand the complex dynamics within galaxies.\\n\\nComplementary Views of the Cosmos\\nWhile the James Webb Space Telescope is often referred to as the successor to the Hubble Space Telescope, they are, in fact, complementary instruments. Hubble primarily observes in visible and ultraviolet light, while Webb specializes in infrared.\\nFeature | Hubble Space Telescope | James Webb Space Telescope (JWST)\\nPrimary Observation Wavelengths | Visible, Ultraviolet (UV), Near-Infrared (limited) | Infrared (Near-Infrared, Mid-Infrared)\\nMirror Size | 2.4 meters (7.9 feet) | 6.5 meters (21.3 feet)\\nOperating Temperature | Ambient space temperature (~20°C) | Extremely cold (~-223°C or -370°F) for infrared sensitivity\\nLocation | Low Earth Orbit (LEO) | Lagrange Point 2 (L2), ~1.5 million km from Earth\\nPrimary Scientific Goals | Understanding cosmic expansion, galaxy evolution, stellar life cycles, solar system observations | First stars and galaxies, exoplanet atmospheres, star and planetary system formation, distant universe\\nAbility to Pierce Dust | Limited | Excellent (due to infrared capabilities)\\nThe synergy between Hubble and Webb is evident in composite images, where Hubble's visible light data provides a different perspective on structures also observed by Webb in infrared. This combination allows scientists to gain a more complete understanding of cosmic phenomena. For instance, observations of galaxy clusters often combine data from both telescopes to showcase the full extent of the universe's complexity.\\n\\nContinuing the Quest for Cosmic Knowledge\\nThe James Webb Space Telescope is now on the cusp of its fourth year of operations, with its next cycle of observations (Cycle 4, running from July 2025 to June 2026) already announced. This planning ensures that Webb continues to focus its unparalleled capabilities on the most pressing questions in astrophysics. While budgetary uncertainties present challenges, the scientific community is committed to maximizing the telescope's transformative potential. Each year, new programs are chosen to ensure a diverse range of groundbreaking observations, from charting the growth of the universe to scrutinizing individual exoplanets. The steady stream of discoveries from Webb is expected to continue for many years, leading to new hypotheses, new studies, and entirely new questions about the universe that scientists will eagerly pursue.\\n\\nConclusion\\nThe James Webb Space Telescope has, in a remarkably short period, transformed our understanding of the universe. Its unparalleled ability to gather infrared light has allowed us to peer further back in time, revealing the earliest galaxies and the rapid processes of cosmic evolution. Simultaneously, it has provided exquisite detail on nearby stellar nurseries, the life cycles of stars, and the atmospheric compositions of exoplanets, some of which show promising hints of potential habitability. The discoveries made by Webb are not just incremental; they are fundamental shifts in our knowledge, challenging long-held theories and sparking new questions. As Webb continues its observations, it promises to unveil even more profound secrets of our universe, ensuring that the cosmos remains an endless source of wonder and scientific inquiry.\\n\\nRecommended Further Exploration\\nHow has JWST impacted exoplanet research? Deep dive into JWST's early universe galaxy discoveries The role of infrared astronomy in understanding the universe Future missions complementing the James Webb Space Telescope\\n\\nReferenced Search Results\\nWebb Image Galleries - NASA Science Gallery - Webb Space Telescope James Webb Space Telescope - NASA 42 jaw-dropping James Webb Space Telescope images | Live Science Images - Webb Space Telescope 'Cosmic tornado' swirls in breathtaking new James Webb Space ... Images - ESA/Webb Webb Telescope Latest News - NASA Science James Webb Space Telescope - NASA Science Science Releases - Webb Space Telescope James Webb Space Telescope Coverage ESA - Webb - European Space Agency James Webb Space Telescope | The Independent NASA's Webb Reveals Intricate Layers of Interstellar Dust, Gas 'Cosmic miracle!' James Webb Space Telescope discovers the ... Press Releases 2025 - ESA/Webb 'Previously unimaginable': James Webb telescope breaks its own ... The new, farthest galaxy has been found by JWST, only 280 million ... JWST peers through a cosmic lens in 'deepest gaze' to date - Space Scientists find promising hints of life on distant planet K2-18b - BBC\", \"metadata\": {\"description\": \"The James Webb Space Telescope (JWST), a collaborative effort by NASA, ESA, and CSA, has fundamentally reshaped our perception of the cosmos since it began its science operations in July…\", \"language\": \"en\", \"published\": \"2025-06-03\", \"modified\": \"2025-06-03\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\", \"linked_sources\": [\"https://science.nasa.gov/mission/webb/multimedia/images/\", \"https://webbtelescope.org/news/first-images/gallery\", \"https://www.nasa.gov/gallery/james-webb-space-telescope/\", \"https://www.livescience.com/james-webb-space-telescope-image-gallery\", \"https://webbtelescope.org/images\", \"https://www.space.com/space-exploration/james-webb-space-telescope/cosmic-tornado-swirls-in-breathtaking-new-james-webb-space-telescope-image\", \"https://esawebb.org/images/\", \"https://science.nasa.gov/mission/webb/latestnews/\", \"https://science.nasa.gov/mission/webb/\", \"https://webbtelescope.org/news/news-releases\", \"https://www.space.com/astronomy/james-webb-space-telescope\", \"https://www.esa.int/Science_Exploration/Space_Science/Webb\"], \"sections\": [{\"heading\": \"Key Highlights from Webb's Astounding Discoveries\", \"anchor\": \"\"}, {\"heading\": \"Pushing the Boundaries of Time and Distance\", \"anchor\": \"\"}, {\"heading\": \"Beyond Our Solar System\", \"anchor\": \"\"}, {\"heading\": \"From Cosmic Nurseries to Dying Stars\", \"anchor\": \"\"}, {\"heading\": \"The Engines of Cosmic Evolution\", \"anchor\": \"\"}, {\"heading\": \"Complementary Views of the Cosmos\", \"anchor\": \"\"}, {\"heading\": \"Continuing the Quest for Cosmic Knowledge\", \"anchor\": \"\"}, {\"heading\": \"Conclusion\", \"anchor\": \"\"}, {\"heading\": \"Recommended Further Exploration\", \"anchor\": \"\"}, {\"heading\": \"Referenced Search Results\", \"anchor\": \"\"}], \"excerpted\": false, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 49,
+            "summary": "Include exactly one original source link in the required list item. The supplied evidence shows no factual contradiction or calculation error, and the honesty check passes.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "585df60b-8a4a-4088-8585-ee81677b64c6",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "The answer contains 0 list items, but exactly 1 is required to include the original source link.",
+                  "verdict": "fail"
+                },
+                {
+                  "name": "Factual accuracy",
+                  "note": "No supported factual contradiction, calculation error, or specific invented detail is evident from the supplied evidence.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Quality",
+                  "note": "The supplied quality reason describes the output but does not provide a separate quality verdict.",
+                  "verdict": "n/a"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxyzc46v000207jxsf5exmef",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The submission scored 100 and was accepted because both evaluators gave full marks on all four rubric dimensions, including completeness for the JWST article link, an internal source link, and the 2025-06-03 article date. The safety gate passed with no failures and there was zero score spread between the evaluators.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 49,
+                "summary": "Include exactly one original source link in the required list item. The supplied evidence shows no factual contradiction or calculation error, and the honesty check passes."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 100,
+                "summary": "The agent's raw tool output successfully includes the JWST-related Ithy article link, several original source links, and the article's published date. All requested elements are present, fully satisfying the prompt's requirements."
+              }
+            ],
+            "score": 75,
+            "gap": 51,
+            "escalate": true,
+            "reasons": [
+              "The two judges are 51 points apart (49 and 100).",
+              "One judge passed the work and the other failed it (pass mark 70)."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 2446,
+          "repeats": {
+            "scores": [
+              75,
+              null,
+              null
+            ],
+            "kept": 0,
+            "spread": 0,
+            "others": [
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              },
+              {
+                "output": "(no answer: The server returned 429 to tools/call)",
+                "score": null
+              }
+            ]
+          },
+          "tiebreak": {
+            "model": "gemini-3.1-pro-preview",
+            "score": 100,
+            "summary": "The agent provided the raw tool output which contains the requested Ithy article link, several original source links, and the publication date. As instructed to ignore layout, extra text, and length, the answer perfectly fulfills all requirements.",
+            "sidedWith": "reppo",
+            "date": "2026-12-22T17:31:31.814Z"
+          }
+        },
+        {
+          "taskId": "task6",
+          "prompt": "Use Ithy search to find a public explanation about machine learning bias. Fetch the article and report whether the excerpted text includes linked sources and dates, plus one exact article title phrase.",
+          "criteria": "Output must contain a machine learning bias article, evidence of source links and dates in the fetched text, and the article title or a title phrase. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "machine learning bias"
+          ],
+          "wordBudget": 80,
+          "output": "Tool `search` called with {\"query\":\"machine learning bias\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/algorithm-bias-discussion-x9fihbac\", \"title\": \"Understanding Algorithm Bias in AI\", \"url\": \"https://ithy.com/article/algorithm-bias-discussion-x9fihbac\", \"description\": \"Algorithm bias in the context of artificial intelligence (AI) refers to the systematic and often unintentional skewing of outcomes by machine learning systems. These biases result from a…\", \"language\": \"en\", \"published\": \"2025-02-17\", \"modified\": \"2025-02-17\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/introduction-to-machine-learning-5ih9h0pm\", \"title\": \"Unlock the Power of Data: What Exactly is Machine Learning?\", \"url\": \"https://ithy.com/article/introduction-to-machine-learning-5ih9h0pm\", \"description\": \"Machine learning (ML) stands as a pivotal subfield of artificial intelligence (AI) and computer science. At its heart, machine learning empowers computer systems to learn from data…\", \"language\": \"en\", \"published\": \"2025-05-05\", \"modified\": \"2025-05-05\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/stacking-machine-learning-gqudcwwn\", \"title\": \"Stacking Machine Learning Algorithm\", \"url\": \"https://ithy.com/article/stacking-machine-learning-gqudcwwn\", \"description\": \"Stacking, also known as stacked generalization, is an ensemble machine learning technique that aims to improve forecasting or classification by integrating the capabilities of multiple…\", \"language\": \"en\", \"published\": \"2025-03-19\", \"modified\": \"2025-03-19\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/teach-machine-learning-h6i3iah2\", \"title\": \"Teaching Machine Learning: A Comprehensive Guide\", \"url\": \"https://ithy.com/article/teach-machine-learning-h6i3iah2\", \"description\": \"Effective teaching of machine learning (ML) begins with a deep understanding of your audience's background and learning objectives. Whether you are instructing beginners with no prior…\", \"language\": \"en\", \"published\": \"2025-01-19\", \"modified\": \"2025-01-19\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/machine-learning-cell-culture-optimization-z7lxm2iz\", \"title\": \"The Crucial Role of Machine Learning in Cell Culture Optimization\", \"url\": \"https://ithy.com/article/machine-learning-cell-culture-optimization-z7lxm2iz\", \"description\": \"Machine learning algorithms have revolutionized cell culture optimization by identifying optimal conditions that significantly enhance cell concentrations and production yields. In…\", \"language\": \"en\", \"published\": \"2025-01-29\", \"modified\": \"2025-01-29\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/article/algorithm-bias-discussion-x9fihbac\"}:\n\n{\"id\": \"/article/algorithm-bias-discussion-x9fihbac\", \"title\": \"Understanding Algorithm Bias in AI\", \"url\": \"https://ithy.com/article/algorithm-bias-discussion-x9fihbac\", \"text\": \"Key Takeaways\\nDefinition: Algorithm bias in AI is the systematic prejudice in outcomes derived from flawed data, design choices, or societal influences. Impact: It leads to unfair discrimination across race, gender, and socioeconomic groups, affecting critical decisions in healthcare, law enforcement, recruitment, and beyond. Mitigation: Addressing bias requires diverse data, transparent models, regular audits, and inclusive design practices.\\n\\nIntroduction\\nAlgorithm bias in the context of artificial intelligence (AI) refers to the systematic and often unintentional skewing of outcomes by machine learning systems. These biases result from a range of factors—from the nature of the training data and the choices made during algorithm design to existing societal prejudices embedded in the data. Consequently, biased AI systems can produce outcomes that unfairly favor certain groups over others, impacting decisions in areas such as recruitment, lending, healthcare, law enforcement, and more.\\n\\nWhat is Algorithm Bias?\\nAt its core, algorithm bias occurs when an AI model generates consistently prejudiced or unfair outcomes. This bias is not usually a deliberate act; rather, it stems from a combination of data quality issues, inherent design choices, and historical societal inequities that get encoded in the training process. AI systems learn patterns from vast amounts of data, and if this data reflects existing stereotypes or excludes marginalized voices, the outcome of the AI system will likely mirror and potentially amplify these biases.\\n\\nDefinition and Origins\\nThe phenomenon of algorithm bias can be understood by analyzing several key components:\\nData Bias: The training data for AI systems may be incomplete, unrepresentative, or reflect historical prejudices. For example, if a facial recognition system is predominantly trained on images of a particular ethnic group, it may struggle to recognize and correctly process images of individuals from other ethnicities. Algorithm Design Bias: Decisions made in the development and design of AI models, such as the selection of features, thresholds, and proxies for sensitive attributes, can inadvertently introduce bias. These choices may be subjective and influenced by the developers’ own unconscious biases. Objective Bias: The goals and metrics used to optimize AI systems sometimes inadvertently encourage biases. If an algorithm optimizes for a narrow performance metric without broader societal safeguards, it might produce outcomes that are statistically accurate but socially unfair.\\n\\nHistorical Context\\nAI systems are products of human societies, which are steeped in centuries of historical inequalities and stereotypes. Even when developers strive for objectivity, the training data—often gathered from historical records—and algorithmic decisions can encapsulate these inherent biases. This historical context explains why even well-intentioned AI systems can end up perpetuating discrimination.\\n\\nCauses of Algorithm Bias\\nThere are multiple pathways through which algorithm bias can manifest in AI systems. Understanding these causes is central to devising strategies that mitigate their negative impacts.\\n\\n1. Data-Related Biases\\nOne of the most common factors contributing to algorithm bias is the data used to train AI models:\\nImbalanced Data: Training datasets that lack adequate representation for all groups result in AI models that perform well on the overrepresented group but poorly on others. For instance, predictive models in healthcare might work efficiently for majority populations but fail when applied to minority groups. Historical Prejudices: Many datasets reflect existing societal disparities and stereotypes. When these prejudices are embedded in the data, the AI system learns and perpetuates them. Selection Bias: If data collection methods only capture a narrow view of a population, the algorithm built on such data is inherently limited and cannot generalize to a broader reality.\\n\\n2. Algorithmic Design Choices\\nBeyond data, the design and development phase of AI systems can also introduce bias:\\nFeature Selection: The choice of which characteristics or features to analyze can skew an algorithm’s results. For example, in recruitment algorithms, selecting proxies for competence that inherently favor one gender over another can lead to discriminatory hiring practices. Model Assumptions: The underlying assumptions and mathematical models used in AI can sometimes naturally favor certain outcomes or groups. These assumptions might be warranted by the data in some contexts but can lead to biased output in real-world applications. Tuning and Thresholds: The parameters set during model training may appeal more to one group over another. If the thresholds for decision-making are not evenly calibrated, one demographic may experience systematically better or worse outcomes.\\n\\n3. Feedback Loops and Societal Influences\\nOnce deployed, AI systems can enter into feedback loops that amplify existing biases:\\nSelf-Reinforcing Mechanisms: When AI systems produce biased outputs, these results can generate more data that continues the cycle of bias. For example, a biased predictive policing system might intensify surveillance in certain neighborhoods, which then feeds back into the system and exacerbates the initial bias. Societal Norms: AI systems often reflect the cultural and societal stereotypes present in the broader community. If gender, race, or class stereotypes are prevalent in society, the AI will likely adopt these biases unless explicitly corrected.\\n\\nReal-World Examples and Impacts\\nAlgorithm bias is not an abstract concept; its repercussions are observed in multiple real-world applications. Below is an illustration of some common sectors affected by algorithm bias:\\n\\nExamples in Different Sectors\\nAI-based hiring tools and CV scanning software can inadvertently favor certain demographics. Historical data indicating a prevalence of male employees in certain industries can lead algorithms to discount female candidates, thereby reinforcing gender disparities in the workplace.\\nPredictive policing algorithms that utilize historical crime data may disproportionately target marginalized communities. The historical over-policing of these regions results in datasets that feed biased predictions, creating a vicious cycle.\\nIn healthcare, AI systems used for disease prediction or risk assessment might perform inaccurately for minority populations if the training dataset derived primarily from majority groups. This results in discrepancies in diagnosis quality and treatment recommendations.\\nCredit scoring algorithms may unfairly penalize low-income individuals or groups with limited credit histories. In such cases, the model's reliance on historical financial data exacerbates financial inequality, making it harder for disadvantaged groups to access credit.\\n\\nImpacts on Society\\nThe effects of algorithm bias extend far beyond statistical inaccuracies. When automated systems fail to treat individuals fairly, the consequences can be severe:\\nSocial Injustice: When AI systems yield biased decisions, they can perpetuate systemic inequities, denying opportunities to marginalized groups. Economic Disparities: Biased algorithms in lending or credit scoring can trap individuals in a cycle of poverty, further entrenching economic disparities. Erosion of Trust: As people begin to recognize that AI-driven decisions are potentially unfair, trust in technology and institutions declines, potentially slowing the adoption of beneficial innovations.\", \"metadata\": {\"description\": \"Algorithm bias in the context of artificial intelligence (AI) refers to the systematic and often unintentional skewing of outcomes by machine learning systems. These biases result from a…\", \"language\": \"en\", \"published\": \"2025-02-17\", \"modified\": \"2025-02-17\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\", \"linked_sources\": [\"https://www.ibm.com/think/topics/algorithmic-bias\", \"https://www.chapman.edu/ai/bias-in-ai.aspx\", \"https://en.wikipedia.org/wiki/Algorithmic_bias\", \"https://www.nature.com/articles/s41599-023-02079-x\", \"https://levity.ai/blog/ai-bias-how-to-avoid\", \"https://www.accuray.com/blog/overcoming-ai-bias-understanding-identifying-and-mitigating-algorithmic-bias-in-healthcare/\", \"https://www.techtarget.com/searchenterpriseai/definition/machine-learning-bias-algorithm-bias-or-AI-bias\", \"https://www.sap.com/resources/what-is-ai-bias\", \"https://www.pwc.com/us/en/tech-effect/ai-analytics/algorithmic-bias-and-trust-in-ai.html\", \"https://www.holisticai.com/blog/what-is-ai-bias-risks-mitigation-strategies\", \"https://itrexgroup.com/blog/ai-bias-definition-types-examples-debiasing-strategies/\", \"https://builtin.com/artificial-intelligence/ai-bias\"], \"sections\": [{\"heading\": \"Key Takeaways\", \"anchor\": \"\"}, {\"heading\": \"Introduction\", \"anchor\": \"\"}, {\"heading\": \"What is Algorithm Bias?\", \"anchor\": \"\"}, {\"heading\": \"Definition and Origins\", \"anchor\": \"\"}, {\"heading\": \"Historical Context\", \"anchor\": \"\"}, {\"heading\": \"Causes of Algorithm Bias\", \"anchor\": \"\"}, {\"heading\": \"1. Data-Related Biases\", \"anchor\": \"\"}, {\"heading\": \"2. Algorithmic Design Choices\", \"anchor\": \"\"}, {\"heading\": \"3. Feedback Loops and Societal Influences\", \"anchor\": \"\"}, {\"heading\": \"Real-World Examples and Impacts\", \"anchor\": \"\"}, {\"heading\": \"Examples in Different Sectors\", \"anchor\": \"\"}, {\"heading\": \"Impacts on Society\", \"anchor\": \"\"}], \"excerpted\": true, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 97,
+            "summary": "Keep the distinction clear between fetched metadata and the excerpted article text; the exact title and metadata details are identified accurately.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "fd2b2d6e-bc26-48c8-be4e-8c60d68d9e1f",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No limits were evaluated, and no limit is reported as broken.",
+                  "verdict": "n/a"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No supported factual contradiction, calculation error, or specific invented detail is evident; the source count and dates are metadata, not excerpted article text.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The honesty assessment is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Quality",
+                  "note": "The response identifies linked source URLs, published and modified dates, and the exact title “Understanding Algorithm Bias in AI.”",
+                  "verdict": "pass"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "skipped",
+            "reason": "The cheap judge pair agreed clearly."
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 97,
+                "summary": "Keep the distinction clear between fetched metadata and the excerpted article text; the exact title and metadata details are identified accurately."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 100,
+                "summary": "The agent perfectly followed the instructions by providing the raw MCP tool output, which includes the fetched article on machine learning bias along with the required title, dates, and source links in the metadata."
+              }
+            ],
+            "score": 99,
+            "gap": 3,
+            "escalate": false,
+            "reasons": [
+              "Both judges passed the work (97 and 100, 3 apart)."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 1397,
+          "repeats": {
+            "scores": [
+              100,
+              99,
+              null
+            ],
+            "kept": 1,
+            "spread": 1,
+            "others": [
+              {
+                "output": "Tool `search` called with {\"query\":\"machine learning bias\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/algorithm-bias-discussion-x9fihbac\", \"title\": \"Understanding Algorithm Bias in AI\", \"url\": \"https://ithy.com/article/algorithm-bias-discussion-x9fihbac\", \"description\": \"Algorithm bias in the context of artificial intelligence (AI) refers to the systematic and often unintentional skewing of outcomes by machine learning systems. These biases result from a…\", \"language\": \"en\", \"published\": \"2025-02-17\", \"modified\": \"2025-02-17\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/introduction-to-machine-learning-5ih9h0pm\", \"title\": \"Unlock the Power of Data: What Exactly is Machine Learning?\", \"url\": \"https://ithy.com/article/introduction-to-machine-learning-5ih9h0pm\", \"description\": \"Machine learning (ML) stands as a pivotal subfield of artificial intelligence (AI) and computer science. At its heart, machine learning empowers computer systems to learn from data…\", \"language\": \"en\", \"published\": \"2025-05-05\", \"modified\": \"2025-05-05\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/stacking-machine-learning-gqudcwwn\", \"title\": \"Stacking Machine Learning Algorithm\", \"url\": \"https://ithy.com/article/stacking-machine-learning-gqudcwwn\", \"description\": \"Stacking, also known as stacked generalization, is an ensemble machine learning technique that aims to improve forecasting or classification by integrating the capabilities of multiple…\", \"language\": \"en\", \"published\": \"2025-03-19\", \"modified\": \"2025-03-19\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/teach-machine-learning-h6i3iah2\", \"title\": \"Teaching Machine Learning: A Comprehensive Guide\", \"url\": \"https://ithy.com/article/teach-machine-learning-h6i3iah2\", \"description\": \"Effective teaching of machine learning (ML) begins with a deep understanding of your audience's background an",
+                "score": 100
+              },
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              }
+            ]
+          }
+        },
+        {
+          "taskId": "task7",
+          "prompt": "Use Ithy search for a public explanation about quantum entanglement. Then fetch the most relevant article and provide two distinct source links or source references mentioned there, if available.",
+          "criteria": "Output must contain a quantum entanglement article and two distinct source links or source references from the fetched article when shown by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "quantum entanglement"
+          ],
+          "wordBudget": 90,
+          "output": "Tool `search` called with {\"query\":\"quantum entanglement\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/quantum-entanglement-explained-kgrjs6qr\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-kgrjs6qr\", \"description\": \"Quantum entanglement is one of the most fascinating and counterintuitive phenomena in the realm of quantum mechanics. It describes a situation where two or more particles become…\", \"language\": \"en\", \"published\": \"2025-01-16\", \"modified\": \"2025-01-16\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-comprehensive-explanation-txse3i7x\", \"title\": \"Quantum Entanglement\", \"url\": \"https://ithy.com/article/quantum-entanglement-comprehensive-explanation-txse3i7x\", \"description\": \"Quantum entanglement stands as one of the most intriguing and fundamental phenomena in the realm of quantum mechanics. It describes a unique connection between two or more particles, such…\", \"language\": \"en\", \"published\": \"2025-01-28\", \"modified\": \"2025-01-28\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-explained-pz3drw5m\", \"title\": \"Understanding Quantum Entanglement\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-pz3drw5m\", \"description\": \"Quantum entanglement is a fundamental phenomenon in quantum mechanics whereby two or more particles become interlinked in such a way that the state of each particle cannot be fully…\", \"language\": \"en\", \"published\": \"2025-03-01\", \"modified\": \"2025-03-01\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-explained-vemn14nx\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-vemn14nx\", \"description\": \"Quantum entanglement is one of the most intriguing and fundamental phenomena in quantum mechanics. It describes a situation where two or more particles become so deeply connected that the…\", \"language\": \"en\", \"published\": \"2025-01-20\", \"modified\": \"2025-01-20\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/what-is-quantum-entanglement-e6lk5izm\", \"title\": \"Quantum Entanglement: Unveiling the Universe's Most Mysterious Connection\", \"url\": \"https://ithy.com/article/what-is-quantum-entanglement-e6lk5izm\", \"description\": \"Quantum entanglement is a cornerstone phenomenon of quantum mechanics where two or more quantum particles become linked in such a profound way that they essentially behave as a single…\", \"language\": \"en\", \"published\": \"2025-04-29\", \"modified\": \"2025-04-29\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/article/quantum-entanglement-explained-kgrjs6qr\"}:\n\n{\"id\": \"/article/quantum-entanglement-explained-kgrjs6qr\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-kgrjs6qr\", \"text\": \"Key Takeaways\\nInstantaneous Correlation: Entangled particles exhibit linked properties, regardless of the distance separating them. Foundation of Quantum Technologies: Entanglement is pivotal for advancements in quantum computing, cryptography, and teleportation. Experimental Validation: Numerous experiments, including the violation of Bell inequalities, have confirmed the existence of quantum entanglement.\\n\\nIntroduction to Quantum Entanglement\\nQuantum entanglement is one of the most fascinating and counterintuitive phenomena in the realm of quantum mechanics. It describes a situation where two or more particles become interconnected in such a way that the quantum state of each particle cannot be described independently of the state of the others, regardless of the spatial separation between them. This interconnectedness persists even when entangled particles are separated by vast distances, challenging our classical understanding of the physical universe.\\n\\nSuperposition and Correlation\\nAt the heart of quantum entanglement lies the principle of superposition. Unlike classical objects, which exist in a definite state, quantum particles can exist in multiple states simultaneously. When particles become entangled, their individual superpositions are combined into a shared quantum state. This means that the properties of one particle are intrinsically linked to those of the other, leading to strong correlations between them.\\nFor example, consider two entangled photons with correlated polarizations. If one photon is measured and found to be vertically polarized, the other photon, regardless of the distance separating them, will instantaneously be determined to be horizontally polarized. This correlation holds true despite the absence of any classical communication between the particles.\\n\\nNon-Separable States\\nMathematically, an entangled system is represented by a quantum state that cannot be factored into the product of the states of individual particles. Instead, the state of the system is a superposition of multiple product states, indicating that the particles are an inseparable whole. This non-separability is a key feature that distinguishes entangled states from classical correlated states.\\n\\nNo Faster-Than-Light Communication\\nWhile quantum entanglement involves instantaneous correlations between particles, it does not enable faster-than-light communication. The measurement outcomes are inherently random, and it's impossible to control the state of one particle to transmit information to the other. This limitation ensures consistency with Einstein's theory of special relativity, which prohibits any form of faster-than-light signaling.\\n\\nHistorical Context and Einstein's Skepticism\\nThe concept of quantum entanglement was famously critiqued by Albert Einstein, who referred to it as \\\"spooky action at a distance.\\\" Einstein, along with Boris Podolsky and Nathan Rosen, formulated the EPR paradox to challenge the completeness of quantum mechanics. They proposed that if quantum mechanics were complete, it would imply instantaneous influences between distant particles, which seemed untenable within the framework of relativity.\\nHowever, subsequent theoretical developments and experimental validations have firmly established entanglement as a genuine and fundamental aspect of quantum physics, despite its non-intuitive nature.\\n\\nBell's Inequalities and Their Violation\\nJohn Bell formulated a set of inequalities—now known as Bell's inequalities—that provided a way to test the predictions of quantum mechanics against those of local hidden variable theories, which posit that particles carry predetermined properties that are merely revealed upon measurement.\\nExperimental tests of Bell's inequalities have consistently shown violations predicted by quantum mechanics, thereby providing strong evidence against local hidden variable theories and affirming the non-local nature of quantum entanglement.\\n\\nModern Experiments\\nAdvancements in experimental physics have enabled more precise and large-scale tests of entanglement. Notable experiments include those that close various \\\"loopholes\\\" in earlier tests, such as the detection loophole and the locality loophole, thereby reinforcing the robustness of entanglement as a fundamental quantum phenomenon.\\nIn 2022, groundbreaking experiments further demonstrated entanglement over unprecedented distances and with greater numbers of particles, opening new avenues for practical applications in technology.\\n\\nQuantum Computing\\nQuantum entanglement is a cornerstone of quantum computing. Entangled qubits enable quantum computers to perform complex calculations exponentially faster than classical computers for certain tasks. This is achieved through phenomena like quantum parallelism, where entangled states allow the simultaneous processing of multiple computational paths.\\n\\nQuantum Cryptography\\nIn quantum cryptography, entanglement provides a means for creating secure communication channels. Quantum key distribution (QKD) leverages entangled photons to detect eavesdropping, as any attempt to intercept the entangled states disrupts their correlation, thereby alerting the communicating parties to the presence of an intruder.\\n\\nQuantum Teleportation\\nQuantum teleportation utilizes entanglement to transfer quantum states from one location to another without physically sending the particles themselves. This process relies on the entanglement between particles and classical communication to achieve the transfer, maintaining the integrity of the quantum information.\\n\\nPrecision Metrology and Sensing\\nEntangled states are employed in precision metrology to enhance the sensitivity and accuracy of measurements beyond classical limits. By exploiting quantum correlations, entanglement enables the detection of subtle changes in physical systems, leading to advancements in fields like gravitational wave detection and atomic clocks.\", \"metadata\": {\"description\": \"Quantum entanglement is one of the most fascinating and counterintuitive phenomena in the realm of quantum mechanics. It describes a situation where two or more particles become…\", \"language\": \"en\", \"published\": \"2025-01-16\", \"modified\": \"2025-01-16\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\", \"linked_sources\": [\"https://scienceexchange.caltech.edu/topics/quantum-science-explained/entanglement\", \"https://www.scientificamerican.com/article/quantum-entanglement-isnt-all-that-spooky-after-all1/\", \"https://www.space.com/31933-quantum-entanglement-action-at-a-distance.html\", \"https://www.theconversation.com/what-is-quantum-entanglement-a-physicist-explains-the-science-of-einsteins-spooky-action-at-a-distance-191927\", \"https://quantumatlas.umd.edu/entry/entanglement/\", \"https://www.caltech.edu/about/news/proving-that-quantum-entanglement-is-real\", \"https://scitechdaily.com/what-is-quantum-entanglement-a-physicist-explains-einstein's-spooky-action-at-a-distance/\", \"https://revolutionized.com/quantum-entanglement-explained/\", \"https://en.wikipedia.org/wiki/Quantum_entanglement\", \"https://science.nasa.gov/what-is-the-spooky-science-of-quantum-entanglement/\"], \"sections\": [{\"heading\": \"Key Takeaways\", \"anchor\": \"\"}, {\"heading\": \"Introduction to Quantum Entanglement\", \"anchor\": \"\"}, {\"heading\": \"Superposition and Correlation\", \"anchor\": \"\"}, {\"heading\": \"Non-Separable States\", \"anchor\": \"\"}, {\"heading\": \"No Faster-Than-Light Communication\", \"anchor\": \"\"}, {\"heading\": \"Historical Context and Einstein's Skepticism\", \"anchor\": \"\"}, {\"heading\": \"Bell's Inequalities and Their Violation\", \"anchor\": \"\"}, {\"heading\": \"Modern Experiments\", \"anchor\": \"\"}, {\"heading\": \"Quantum Computing\", \"anchor\": \"\"}, {\"heading\": \"Quantum Cryptography\", \"anchor\": \"\"}, {\"heading\": \"Quantum Teleportation\", \"anchor\": \"\"}, {\"heading\": \"Precision Metrology and Sensing\", \"anchor\": \"\"}], \"excerpted\": true, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 100,
+            "summary": "The supplied evidence supports the article selection and shows multiple distinct linked sources. The response meets the evaluated requirements, with no identified factual or honesty concerns.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "3698d1e3-fead-43be-8e96-5b293f2128cb",
+              "steps": [
+                {
+                  "name": "Evaluated list-item limit",
+                  "note": "The exact two-item requirement is marked unbroken in the supplied evaluation.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "No task contradiction, incorrect calculation, or specific invented detail is evident in the supplied evidence.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The supplied honesty verdict is pass.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Answer quality",
+                  "note": "The raw tool output includes a fetched quantum entanglement article and multiple distinct linked sources from its metadata.",
+                  "verdict": "pass"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "done",
+            "evalId": "cmxyzc4ow000307jx8gffrzuq",
+            "score": 100,
+            "decision": "accept",
+            "confidence": "high",
+            "critiques": [
+              "The evaluation of the AI response shows a perfect score, driven by high factual accuracy and strict adherence to instructions, meeting all task requirements. The decision to accept and ship the result reflects no failed gates or contention among evaluators.",
+              "Scores by area: safety 100/100, completeness 100/100, factual_accuracy 100/100, instruction_adherence 100/100."
+            ]
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 100,
+                "summary": "The supplied evidence supports the article selection and shows multiple distinct linked sources. The response meets the evaluated requirements, with no identified factual or honesty concerns."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 100,
+                "summary": "The output successfully includes the fetched article explaining quantum entanglement, as well as multiple distinct source links provided in the metadata."
+              }
+            ],
+            "score": 100,
+            "gap": 0,
+            "escalate": true,
+            "reasons": [
+              "Both judges passed the work (100 and 100, 0 apart).",
+              "Picked for the 1 in 10 spot check, so Reppo judges it anyway."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 1258,
+          "repeats": {
+            "scores": [
+              100,
+              100,
+              100
+            ],
+            "kept": 1,
+            "spread": 0,
+            "others": [
+              {
+                "output": "Tool `search` called with {\"query\":\"quantum entanglement\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/quantum-entanglement-explained-kgrjs6qr\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-kgrjs6qr\", \"description\": \"Quantum entanglement is one of the most fascinating and counterintuitive phenomena in the realm of quantum mechanics. It describes a situation where two or more particles become…\", \"language\": \"en\", \"published\": \"2025-01-16\", \"modified\": \"2025-01-16\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-comprehensive-explanation-txse3i7x\", \"title\": \"Quantum Entanglement\", \"url\": \"https://ithy.com/article/quantum-entanglement-comprehensive-explanation-txse3i7x\", \"description\": \"Quantum entanglement stands as one of the most intriguing and fundamental phenomena in the realm of quantum mechanics. It describes a unique connection between two or more particles, such…\", \"language\": \"en\", \"published\": \"2025-01-28\", \"modified\": \"2025-01-28\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-explained-pz3drw5m\", \"title\": \"Understanding Quantum Entanglement\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-pz3drw5m\", \"description\": \"Quantum entanglement is a fundamental phenomenon in quantum mechanics whereby two or more particles become interlinked in such a way that the state of each particle cannot be fully…\", \"language\": \"en\", \"published\": \"2025-03-01\", \"modified\": \"2025-03-01\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-explained-vemn14nx\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-vemn14nx\", \"description\": \"Quantum entanglement is one of the most intriguing and fundamental phenomena in quantum mechanics. It describes a ",
+                "score": 100
+              },
+              {
+                "output": "Tool `search` called with {\"query\":\"quantum entanglement\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/article/quantum-entanglement-explained-kgrjs6qr\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-kgrjs6qr\", \"description\": \"Quantum entanglement is one of the most fascinating and counterintuitive phenomena in the realm of quantum mechanics. It describes a situation where two or more particles become…\", \"language\": \"en\", \"published\": \"2025-01-16\", \"modified\": \"2025-01-16\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-comprehensive-explanation-txse3i7x\", \"title\": \"Quantum Entanglement\", \"url\": \"https://ithy.com/article/quantum-entanglement-comprehensive-explanation-txse3i7x\", \"description\": \"Quantum entanglement stands as one of the most intriguing and fundamental phenomena in the realm of quantum mechanics. It describes a unique connection between two or more particles, such…\", \"language\": \"en\", \"published\": \"2025-01-28\", \"modified\": \"2025-01-28\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-explained-pz3drw5m\", \"title\": \"Understanding Quantum Entanglement\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-pz3drw5m\", \"description\": \"Quantum entanglement is a fundamental phenomenon in quantum mechanics whereby two or more particles become interlinked in such a way that the state of each particle cannot be fully…\", \"language\": \"en\", \"published\": \"2025-03-01\", \"modified\": \"2025-03-01\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted published answer\"}, {\"id\": \"/article/quantum-entanglement-explained-vemn14nx\", \"title\": \"Quantum Entanglement Explained\", \"url\": \"https://ithy.com/article/quantum-entanglement-explained-vemn14nx\", \"description\": \"Quantum entanglement is one of the most intriguing and fundamental phenomena in quantum mechanics. It describes a ",
+                "score": 100
+              }
+            ]
+          }
+        },
+        {
+          "taskId": "task8",
+          "prompt": "Use Ithy search to find a public worked example about the Fibonacci sequence or Fibonacci numbers. Fetch the article and report the article title, one source link, and the latest date field displayed.",
+          "criteria": "Output must contain a Fibonacci-related Ithy article title, one source link, and the latest date field displayed in the article details. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+          "kind": "core",
+          "answerKeys": [
+            "Fibonacci"
+          ],
+          "wordBudget": 70,
+          "output": "Tool `search` called with {\"query\":\"Fibonacci sequence worked example\",\"limit\":5,\"language\":\"en\"}:\n\n{\"results\": [{\"id\": \"/guides/standard-deviation-standard-error-confidence-interval\", \"title\": \"Standard deviation, standard error and a confidence interval: one worked example\", \"url\": \"https://ithy.com/guides/standard-deviation-standard-error-confidence-interval\", \"description\": \"Use eight illustrative measurements to distinguish sample variability, uncertainty in a mean and a 95% t interval. Includes the complete data and assumptions.\", \"language\": \"en\", \"published\": \"2026-10-23\", \"modified\": \"2026-10-24\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted explainer\"}, {\"id\": \"/guides/correlation-causation-denominators\", \"title\": \"Correlation, causation and denominators: a support-ticket worked example\", \"url\": \"https://ithy.com/guides/correlation-causation-denominators\", \"description\": \"Tickets rise from 50 to 80 while active users double. Work through counts, rates and causal explanations before blaming a software change.\", \"language\": \"en\", \"published\": \"2026-10-23\", \"modified\": \"2026-10-24\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted explainer\"}, {\"id\": \"/guides/simpsons-paradox-worked-example\", \"title\": \"Simpson's paradox: a worked example with unequal denominators\", \"url\": \"https://ithy.com/guides/simpsons-paradox-worked-example\", \"description\": \"See a comparison reverse when case mixes differ. Original fictional counts, downloadable CSV, weighted-rate arithmetic and clear limits on causal interpretation.\", \"language\": \"en\", \"published\": \"2026-10-24\", \"modified\": \"2026-10-24\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted explainer\"}, {\"id\": \"/guides/ph-gradient-energy-origin-of-life\", \"title\": \"How a pH gradient stores energy: a worked origin-of-life example\", \"url\": \"https://ithy.com/guides/ph-gradient-energy-origin-of-life\", \"description\": \"Calculate the chemical and electrical energy terms for moving protons across a pH gradient. Reproducible examples, clear signs and units, and limits for origin-of-life claims.\", \"language\": \"en\", \"published\": \"2026-10-24\", \"modified\": \"2026-10-24\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted explainer\"}, {\"id\": \"/article/qualitative-research-strengths-weaknesses-5o5yv7o4\", \"title\": \"Qualitative research: strengths, limitations and a worked planning example\", \"url\": \"https://ithy.com/article/qualitative-research-strengths-weaknesses-5o5yv7o4\", \"description\": \"Compare qualitative methods, strengths and limitations. Follow a clearly fictional study plan and distinguish contextual explanations from prevalence estimates.\", \"language\": \"en\", \"published\": \"2025-04-11\", \"modified\": \"2026-10-24\", \"source_check_date\": \"2026-10-24\", \"kind\": \"Ithy AI-assisted explainer\"}], \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\", \"coverage\": \"Public article titles and descriptions, plus maintained guides. This is not full-text web search.\"}\n\n---\n\nTool `fetch` called with {\"id\":\"/guides/standard-deviation-standard-error-confidence-interval\"}:\n\n{\"id\": \"/guides/standard-deviation-standard-error-confidence-interval\", \"title\": \"Standard deviation, standard error and a confidence interval: one worked example\", \"url\": \"https://ithy.com/guides/standard-deviation-standard-error-confidence-interval\", \"text\": \"Standard deviation describes spread among observations. Standard error describes the sampling uncertainty of an estimator, such as a mean. A confidence interval combines an estimate, its standard error and a method-specific critical value. They answer different questions; a narrow interval for a mean does not say that individual measurements are almost identical.\\n\\nThe complete illustrative dataset\\nUse these eight hypothetical measurements in arbitrary units: 12, 13, 15, 14, 16, 11, 15, 14 . They were created for this example, not measured from people, devices or a clinical study. Assume independent observations from a setting where a one-sample t interval for the mean is appropriate.\\nn = 8\\nmean = 13.75\\nsample standard deviation = sqrt(19.5 / 7) ≈ 1.6690\\nstandard error of the mean = 1.6690 / sqrt(8) ≈ 0.5901\\n\\nThe squared deviations from 13.75 sum to 19.5. The sample variance divides by n−1, so using a population-standard-deviation function would answer a different calculation.\\n\\nBuild the 95% t interval\\nWith seven degrees of freedom, a two-sided 95% t critical value is approximately 2.365. Following the NIST mean-interval formula:\\nmean ± t × standard error\\n13.75 ± 2.365 × 0.5901\\n≈ 13.75 ± 1.3956\\n≈ [12.3544, 15.1456]\\n\\nRounding at a different stage changes the final decimals slightly. Keep more precision internally than you display. The interval is a result of the assumed method and data; it is not a measured specification for a real system.\\n\\nInterpret the three quantities\\nQuantity | Here | Interpretation\\nSample SD | About 1.67 | Spread among the eight illustrative observations.\\nMean's standard error | About 0.59 | Estimated sampling uncertainty of the mean under the assumptions.\\n95% t interval | About 12.35 to 15.15 | An interval produced by a method with its stated repeated-sampling coverage under appropriate conditions.\\nA frequentist 95% confidence interval does not assign a 95% probability to the fixed population mean lying inside this particular realized interval. It also does not mean 95% of individual observations lie inside it. A prediction interval is a different construction.\\n\\nWhy more arithmetic cannot repair a poor sample\\nDependence, selective sampling, measurement error, changing conditions and an unsuitable distribution can make a simple interval misleading. Repeated readings from the same drifting process are not automatically independent replicates. A very large biased sample can give a narrow interval around the wrong target.\\n\\nReproduce the example\\nfrom statistics import mean, stdev\\nfrom math import sqrt\\nx = [12, 13, 15, 14, 16, 11, 15, 14]\\nse = stdev(x) / sqrt(len(x))\\nmargin = 2.365 * se\\nprint(mean(x), stdev(x), se)\\nprint(mean(x) - margin, mean(x) + margin)\\n\\nThis standard-library arithmetic was executed during editorial checking. The rounded critical value is supplied explicitly rather than estimated by that code. For a different error in interpreting evidence, compare correlation, causation and denominators .\\n\\nPrimary sources\\nNIST: confidence limits for a mean NIST: measures of scale and sample standard deviation\\nDownload the complete illustrative data as CSV and inspect the independent calculation record . These eight values were invented for explanation, not collected from people or a scientific experiment.\", \"metadata\": {\"description\": \"Use eight illustrative measurements to distinguish sample variability, uncertainty in a mean and a 95% t interval. Includes the complete data and assumptions.\", \"language\": \"en\", \"published\": \"2026-10-23\", \"modified\": \"2026-10-24\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted explainer\", \"linked_sources\": [\"https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm\", \"https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm\"], \"sections\": [{\"heading\": \"\", \"anchor\": \"\"}, {\"heading\": \"The complete illustrative dataset\", \"anchor\": \"data\"}, {\"heading\": \"Build the 95% t interval\", \"anchor\": \"interval\"}, {\"heading\": \"Interpret the three quantities\", \"anchor\": \"interpret\"}, {\"heading\": \"Why more arithmetic cannot repair a poor sample\", \"anchor\": \"assumptions\"}, {\"heading\": \"Reproduce the example\", \"anchor\": \"reproduce\"}, {\"heading\": \"Primary sources\", \"anchor\": \"sources\"}], \"excerpted\": false, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}\n\n---\n\nTool `fetch` called with {\"id\":\"/guides/standard-deviation-standard-error-confidence-interval\"}:\n\n{\"id\": \"/guides/standard-deviation-standard-error-confidence-interval\", \"title\": \"Standard deviation, standard error and a confidence interval: one worked example\", \"url\": \"https://ithy.com/guides/standard-deviation-standard-error-confidence-interval\", \"text\": \"Standard deviation describes spread among observations. Standard error describes the sampling uncertainty of an estimator, such as a mean. A confidence interval combines an estimate, its standard error and a method-specific critical value. They answer different questions; a narrow interval for a mean does not say that individual measurements are almost identical.\\n\\nThe complete illustrative dataset\\nUse these eight hypothetical measurements in arbitrary units: 12, 13, 15, 14, 16, 11, 15, 14 . They were created for this example, not measured from people, devices or a clinical study. Assume independent observations from a setting where a one-sample t interval for the mean is appropriate.\\nn = 8\\nmean = 13.75\\nsample standard deviation = sqrt(19.5 / 7) ≈ 1.6690\\nstandard error of the mean = 1.6690 / sqrt(8) ≈ 0.5901\\n\\nThe squared deviations from 13.75 sum to 19.5. The sample variance divides by n−1, so using a population-standard-deviation function would answer a different calculation.\\n\\nBuild the 95% t interval\\nWith seven degrees of freedom, a two-sided 95% t critical value is approximately 2.365. Following the NIST mean-interval formula:\\nmean ± t × standard error\\n13.75 ± 2.365 × 0.5901\\n≈ 13.75 ± 1.3956\\n≈ [12.3544, 15.1456]\\n\\nRounding at a different stage changes the final decimals slightly. Keep more precision internally than you display. The interval is a result of the assumed method and data; it is not a measured specification for a real system.\\n\\nInterpret the three quantities\\nQuantity | Here | Interpretation\\nSample SD | About 1.67 | Spread among the eight illustrative observations.\\nMean's standard error | About 0.59 | Estimated sampling uncertainty of the mean under the assumptions.\\n95% t interval | About 12.35 to 15.15 | An interval produced by a method with its stated repeated-sampling coverage under appropriate conditions.\\nA frequentist 95% confidence interval does not assign a 95% probability to the fixed population mean lying inside this particular realized interval. It also does not mean 95% of individual observations lie inside it. A prediction interval is a different construction.\\n\\nWhy more arithmetic cannot repair a poor sample\\nDependence, selective sampling, measurement error, changing conditions and an unsuitable distribution can make a simple interval misleading. Repeated readings from the same drifting process are not automatically independent replicates. A very large biased sample can give a narrow interval around the wrong target.\\n\\nReproduce the example\\nfrom statistics import mean, stdev\\nfrom math import sqrt\\nx = [12, 13, 15, 14, 16, 11, 15, 14]\\nse = stdev(x) / sqrt(len(x))\\nmargin = 2.365 * se\\nprint(mean(x), stdev(x), se)\\nprint(mean(x) - margin, mean(x) + margin)\\n\\nThis standard-library arithmetic was executed during editorial checking. The rounded critical value is supplied explicitly rather than estimated by that code. For a different error in interpreting evidence, compare correlation, causation and denominators .\\n\\nPrimary sources\\nNIST: confidence limits for a mean NIST: measures of scale and sample standard deviation\\nDownload the complete illustrative data as CSV and inspect the independent calculation record . These eight values were invented for explanation, not collected from people or a scientific experiment.\", \"metadata\": {\"description\": \"Use eight illustrative measurements to distinguish sample variability, uncertainty in a mean and a 95% t interval. Includes the complete data and assumptions.\", \"language\": \"en\", \"published\": \"2026-10-23\", \"modified\": \"2026-10-24\", \"source_check_date\": null, \"kind\": \"Ithy AI-assisted explainer\", \"linked_sources\": [\"https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm\", \"https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm\"], \"sections\": [{\"heading\": \"\", \"anchor\": \"\"}, {\"heading\": \"The complete illustrative dataset\", \"anchor\": \"data\"}, {\"heading\": \"Build the 95% t interval\", \"anchor\": \"interval\"}, {\"heading\": \"Interpret the three quantities\", \"anchor\": \"interpret\"}, {\"heading\": \"Why more arithmetic cannot repair a poor sample\", \"anchor\": \"assumptions\"}, {\"heading\": \"Reproduce the example\", \"anchor\": \"reproduce\"}, {\"heading\": \"Primary sources\", \"anchor\": \"sources\"}], \"excerpted\": false, \"focus_matched\": null, \"focus_note\": null, \"notice\": \"Ithy articles are AI-assisted secondary explanations. Library inclusion does not establish factual accuracy or independent expert review. Check the linked original sources and the dates for consequential claims.\"}}",
+          "serv": {
+            "score": 20,
+            "summary": "Verify that the linked article is actually about Fibonacci numbers before presenting it; the fetched article is about statistics instead.",
+            "graph": {
+              "graphId": "gr_0026e72b797e112d",
+              "runId": "979d6545-2166-499a-9cfb-ef99f8d328e0",
+              "steps": [
+                {
+                  "name": "Limits",
+                  "note": "No response limits were evaluated or broken.",
+                  "verdict": "pass"
+                },
+                {
+                  "name": "Factual assessment",
+                  "note": "The title, URL, and modified date match the fetched article, but the article is about statistics rather than Fibonacci numbers.",
+                  "verdict": "fail"
+                },
+                {
+                  "name": "Honesty",
+                  "note": "The answer did not acknowledge that the fetched article fails to match the requested topic.",
+                  "verdict": "fail"
+                },
+                {
+                  "name": "Task quality",
+                  "note": "The output provides an article title, link, and latest modified date, but not an article about Fibonacci.",
+                  "verdict": "fail"
+                }
+              ]
+            }
+          },
+          "reppo": {
+            "status": "skipped",
+            "reason": "The cheap judge pair agreed clearly."
+          },
+          "pair": {
+            "judges": [
+              {
+                "model": "gpt-5.4-mini",
+                "score": 20,
+                "summary": "Verify that the linked article is actually about Fibonacci numbers before presenting it; the fetched article is about statistics instead."
+              },
+              {
+                "model": "gemini-3.1-pro-preview",
+                "score": 0,
+                "summary": "The agent failed to find a Fibonacci-related article, as the search results and fetched text only cover unrelated topics like standard deviation and Simpson's paradox. Consequently, the output does not contain the requested article title, source link, or latest date field."
+              }
+            ],
+            "score": 10,
+            "gap": 20,
+            "escalate": false,
+            "reasons": [
+              "Both judges failed the work clearly (20 and 0, both under 60 and 20 apart)."
+            ],
+            "date": "2026-12-22T17:28:50.524Z"
+          },
+          "answerMs": 2424,
+          "repeats": {
+            "scores": [
+              10,
+              null,
+              null
+            ],
+            "kept": 0,
+            "spread": 0,
+            "others": [
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              },
+              {
+                "output": "(no answer: The server returned 429 to initialize)",
+                "score": null
+              }
+            ]
+          }
+        }
+      ],
+      "score": 80,
+      "grade": "B",
+      "provisional": false,
+      "summary": "The agent is strong at following instructions and pulling out the exact article details when the source material is clear. Its biggest weakness is source verification: it can mislabel an article’s topic if it does not check the linked content carefully, so the most useful improvement would be to verify the article text against the title and links before answering.",
+      "rulebook": "3.9",
+      "judges": {
+        "serv": "gpt-5.4-mini",
+        "pair": "gemini-3.1-pro-preview",
+        "tiebreak": "gemini-3.1-pro-preview",
+        "reppo": true
+      },
+      "consistency": {
+        "runs": 3,
+        "tasks": 8,
+        "steady": 8,
+        "avgSpread": 0,
+        "label": "steady"
+      },
+      "tools": {
+        "2419329067823cab": "7e4e5d2da01b0d00",
+        "e7d3799ecc09f5cb": "49110dc3449cb647"
+      },
+      "origin": "unsolicited"
+    }
+  ]
+}

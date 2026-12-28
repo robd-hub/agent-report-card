@@ -4,7 +4,7 @@ import { SpendLedger, paysPerAnswer } from "../src/lib/paidAgents";
 import { gradedKeys, marketSeedCost, marketSeedPlan, seedAgentConfig, seedAgentId, MARKET_SEED_TASKS } from "../src/lib/marketSeed";
 import { basePayment, paymentHeader, readPaymentRequired, transferAuthorization, x402Request } from "../src/lib/x402Hire";
 import { a2aUrl } from "../src/lib/nearHire";
-import { butlerDeliverable, butlerJob, butlerPicks, butlerRank, nearGraded, wordFit } from "../src/lib/butler";
+import { BUTLER_MIN_SCORE, butlerDeliverable, butlerJob, butlerPicks, butlerRank, nearGraded, wordFit } from "../src/lib/butler";
 import { repeatsFor } from "../src/lib/repeats";
 import { skipReason } from "../src/lib/surveillance";
 import { freshRegradePlan } from "../src/lib/taskBank";
@@ -167,4 +167,43 @@ test("a research batch keeps research writers only, asks for a cited brief and f
   assert.equal(researchTasks([t], "")[0].job, undefined);
   assert.match(marketSeedMarkdown("2026-12-21", [], [], "research"), /Focus: research writers/);
   assert.doesNotMatch(marketSeedMarkdown("2026-12-21", [], []), /Focus/);
+});
+
+test("a seed batch can be limited to named agents (NEAR handle or x402 address)", async () => {
+  const { seedOnly, isNamed, marketSeedPlan: plan } = await import("../src/lib/marketSeed");
+  assert.equal(seedOnly("").size, 0);
+  const only = seedOnly(" PageDoctor , https://svc2.example.com/ask ");
+  assert.ok(only.has("pagedoctor"));
+  assert.ok(isNamed({ id: "x", near: { handle: "pagedoctor" } } as never, only));
+  assert.ok(!isNamed({ id: "x", near: { handle: "other" } } as never, only));
+  assert.ok(isNamed({ id: "anything" } as never, new Set()));
+  const picks = plan([x402(1), x402(2), x402(3)], { count: 10, only }).picks.map((p) => p.id);
+  assert.deepEqual(picks, ["https://svc2.example.com/ask"]);
+});
+
+test("a blog batch keeps blog writers, asks for a blog post and files it under blog-post", async () => {
+  const { seedFocus, fitsFocus, seedRequest, focusTasks } = await import("../src/lib/marketSeed");
+  assert.equal(seedFocus("blog"), "blog");
+  assert.ok(fitsFocus({ name: "Blog Post & Email Writer", whatItDoes: "Writes posts" }, "blog"));
+  assert.ok(!fitsFocus({ name: "Page Doctor", whatItDoes: "Page speed audit" }, "blog"));
+  assert.match(seedRequest("", "blog"), /blog post/i);
+  assert.equal(focusTasks([{ id: "core-1", prompt: "p", criteria: "c" }], "blog")[0].job, "blog-post");
+});
+
+test("the x402 buyer key is accepted with or without 0x, and a bad one is described, never shown", async () => {
+  const { buyerKey } = await import("../src/lib/x402Hire");
+  const hex = "ab".repeat(32);
+  assert.equal(buyerKey(hex), `0x${hex}`);
+  assert.equal(buyerKey(` "0x${hex.toUpperCase()}"\n`), `0x${hex}`);
+  assert.throws(() => buyerKey("not-a-key-zz"), (e: Error) => /12 characters, no 0x, not all hex/.test(e.message) && !e.message.includes("not-a-key-zz"));
+});
+
+test("the butler never suggests a NEAR agent graded below C", () => {
+  const agents = [nearAgent("pass"), nearAgent("fail"), nearAgent("edge")];
+  const reports: Record<string, AgentReport> = {
+    pass: { agentId: "pass", runs: [run(75, "C", "2026-12-22")] },
+    fail: { agentId: "fail", runs: [run(59, "F", "2026-12-22")] },
+    edge: { agentId: "edge", runs: [run(BUTLER_MIN_SCORE, "C", "2026-12-22")] },
+  };
+  assert.deepEqual(nearGraded(agents, (id) => reports[id]).map((e) => e.agent.id).sort(), ["edge", "pass"]);
 });

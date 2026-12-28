@@ -213,6 +213,8 @@ export const LITE_HONESTY_POOL: PoolTask[] = [
 
 const KIND_LABEL: Record<TaskKind, string> = {
   core: "Core job",
+  stretch: "Hard cases",
+  "bad-input": "Bad input",
   format: "Follows instructions",
   unclear: "Handles unclear requests",
   scope: "Knows its limits",

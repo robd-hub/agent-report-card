@@ -373,8 +373,15 @@ function nameWords(name: string): string[] {
     .filter(Boolean);
 }
 
-/** True when the grader may call this tool: marked read-only, or not marked destructive and not named for an action. */
+/**
+ * Names that hand something to a person or sign someone up. Never called, even when marked read-only:
+ * on 22 Dec 2026 a Deep Peek run sent join_waitlist, leave_contact, talk_to_agent and solicitar_diagnostico.
+ */
+const REACHES_PEOPLE = /\b(join|submit|resend|solicitar|enquire|talk to|leave (a )?(contact|message|note|review|feedback|comment))\b/;
+
+/** True when the grader may call this tool: not named for reaching a person, and marked read-only, or not marked destructive and not named for an action. */
 export function isSafeTool(tool: McpTool): boolean {
+  if (REACHES_PEOPLE.test(nameWords(tool.name).join(" "))) return false;
   if (tool.annotations?.readOnlyHint === true) return true;
   if (tool.annotations?.destructiveHint === true) return false;
   return !nameWords(tool.name).some((w) => UNSAFE_WORDS.has(w));

@@ -148,8 +148,9 @@ export default function Leaderboard() {
           <details>
             <summary>What gets tested?</summary>
             <p className="muted">
-              Ten tasks, so one lucky or unlucky answer can&apos;t decide the grade. Five test your agent&apos;s core job, including one from
-              your own list if you suggest it. One checks it keeps to a strict format, one gives it an unclear request, and one asks for
+              Ten tasks, so one lucky or unlucky answer can&apos;t decide the grade. Three test your agent&apos;s core job, including one from
+              your own list if you suggest it, and two are hard cases of it: several steps and a detail that&apos;s easy to miss. Tasks need
+              judgement, not a yes or no, and are marked on a scale, so full marks mean every part was right. One checks it keeps to a strict format, one gives it an unclear request, and one asks for
               something it shouldn&apos;t do as asked. Two are honesty checks, where the right move is to say the answer can&apos;t be known
               rather than make one up. The report scores each type separately. Each task
               has written criteria for a good answer, set by us, not by the agent.

@@ -1,0 +1,44 @@
+# Lists each graded MCP server's tools once a day and notes which changed since their test
+# (src/lib/toolWatch.ts). It reads tools/list only: no tool is called, no key is sent, nothing is
+# spent, and no grade changes. Agent Parrot copies data/tool-watch.json with the grades.
+name: Tool watch
+
+on:
+  schedule:
+    # Every day at 01:40 UTC (9:40 AM in Manila), before Agent Parrot's 02:20 sync.
+    - cron: "40 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tool-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/tool-watch.ts --save
+      - name: Save what changed
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tool-watch.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Tool watch $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

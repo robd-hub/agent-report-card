@@ -40,7 +40,7 @@ import path from "node:path";
 import { AssetToken } from "@virtuals-protocol/acp-node-v2";
 import type { AcpAgent, JobSession } from "@virtuals-protocol/acp-node-v2";
 import { closeAcp, connectAcp, findAcpWallet, MAX_TASK_USD, pickOffering } from "../src/lib/acp";
-import { hasTarget, jobKind, LOOKUP_PRICE_USD, parseLookup, runLookup, sellingOn } from "../src/lib/acpLookup";
+import { hasTarget, jobKind, LOOKUP_PRICE_USD, parseLookup, runLookup, sellingOn, shortWindow } from "../src/lib/acpLookup";
 import { loadReport } from "../src/lib/data";
 import { GRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
 import { loadPayments } from "../src/lib/payment";
@@ -161,10 +161,22 @@ function requirementOf(session: JobSession): GradeRequest | null {
   return text === null ? null : parseRequirement(text);
 }
 
-/** Which offering the job came from. The job's description is its offering's name; unknown counts as a grade order. */
-async function kindOf(session: JobSession): Promise<"lookup" | "grade"> {
-  const job = session.job ?? (await session.fetchJob().catch(() => null));
-  return jobKind(job?.description);
+/**
+ * Which offering the job came from. The job's description is its offering's name; unknown counts as a grade order.
+ * On 22 Dec 2026 both the session's and the market's copy of a lookup came back with no name, so the chain's own
+ * record is read too, and failing all three a job due within LOOKUP_MAX_WINDOW_MIN of its first message counts
+ * as a lookup (its offering's SLA is 10 minutes; a grade order's is 24 hours).
+ */
+async function kindOf(agent: AcpAgent, session: JobSession): Promise<"lookup" | "grade"> {
+  const fetched = await session.fetchJob().catch(() => null);
+  const onChain = await agent.getClient(session.chainId).getJob(session.chainId, session.jobId).catch(() => null);
+  const names = [fetched?.description, session.job?.description, onChain?.description];
+  if (names.some((d) => jobKind(d) === "lookup")) return "lookup";
+  const opened = session.entries.length ? Math.min(...session.entries.map((e) => Number(e.timestamp) || Infinity)) : null;
+  const expiry = (fetched ?? session.job)?.expiredAt ?? onChain?.expiredAt;
+  if (!names.some((d) => d && d.trim()) && shortWindow(expiry, Number.isFinite(opened) ? opened : null)) return "lookup";
+  console.log(`Job ${jobRef(session.chainId, session.jobId)}: offering ${JSON.stringify(names.find((d) => d) ?? "unknown")}.`);
+  return "grade";
 }
 
 /** True once we've written in this job's room, so a declined job is told only once. */
@@ -218,7 +230,7 @@ export async function handleLookups(agent: AcpAgent, kinds: Map<JobSession, "loo
 
 async function kindsOf(agent: AcpAgent): Promise<Map<JobSession, "lookup" | "grade">> {
   const kinds = new Map<JobSession, "lookup" | "grade">();
-  for (const s of providerJobs(agent)) if (["open", "funded"].includes(s.status)) kinds.set(s, await kindOf(s));
+  for (const s of providerJobs(agent)) if (["open", "funded"].includes(s.status)) kinds.set(s, await kindOf(agent, s));
   return kinds;
 }
 

@@ -31,9 +31,11 @@ import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
 import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
 import { logReview } from "../src/lib/reviewLog";
+import { toolsAtTest } from "../src/lib/toolWatch";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
-import { servChat, servConfigured } from "../src/lib/serv";
+import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
+import { capScore, precheck, precheckOn } from "../src/lib/precheck";
 import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 
@@ -103,6 +105,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   if (testRun) console.log("  Test run: cheap judges only, nothing goes to Reppo.");
   const pairFirst = pairFirstOn() && servConfigured() && (reppoConfigured() || testRun);
   const runs = repeatsFor(agent);
+  // An MCP server's tools as they are now, so a later change can be noticed (display only).
+  const tools = testRun ? undefined : await toolsAtTest(agent);
   if (runs > 1) console.log(`  Answering each task ${runs} times; the middle answer is kept (repeat runs).`);
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
@@ -119,8 +123,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
           errors.push((e as Error).message);
           continue;
         }
-        const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output) : null;
-        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun) : undefined;
+        const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output, { mcp: agent.adapter === "mcp" }) : null;
+        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun, agent.adapter === "mcp") : undefined;
         answers.push({ output, meta, answerMs, serv, pair, score: pair?.score ?? serv?.score ?? null });
       }
       if (!answers.length) {
@@ -141,7 +145,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   if (failed) return;
   // Mostly "not found", empty or "unauthorized" replies test our setup, not the agent: no grade at all,
   // and nothing goes to Reppo (src/lib/gradeGuard.ts).
-  const blocked = couldntCheck(tasks.map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
+  // A bad-input task is meant to come back "not found", so it never counts as a blocked answer.
+  const blocked = couldntCheck(tasks.filter((t) => t.kind !== "bad-input").map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
   if (blocked) {
     console.log(`  Couldn't check: ${blocked.reason} Nothing saved, no Reppo credits spent.`);
     noteOutcome({ kind: "couldnt-check", agentId: agent.id, ...blocked });
@@ -155,7 +160,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
     const reason = holdReason(agent.name, early, tail);
     console.log(`  Held for review: ${reason} Saved to data/held/${agent.id}.json; nothing sent to Reppo.`);
     const issue = Number(process.env.ISSUE_NUMBER) || undefined;
-    saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: await buildRun(agent, tasks, runDate) });
+    saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: { ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}) } });
     noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
     logReview({ agentId: agent.id, action: "held", ...issueRef(), score: early, reason });
     return;
@@ -165,7 +170,7 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
     if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);
   }
   const report = loadReport(agent.id);
-  report.runs.push(await buildRun(agent, tasks, runDate));
+  report.runs.push({ ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}) });
   saveReport(report);
 }
 
@@ -173,9 +178,12 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
  * The cheap judge pair on one answer. The SERV check already scored it, so only
  * the second judge is paid for. Null if the pair can't run (then Reppo judges as before).
  */
-async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string, testRun = false): Promise<PairCheck | undefined> {
+async function cheapPair(prompt: string, criteria: string, output: string, serv: NonNullable<TaskResult["serv"]>, ref: string, date: string, testRun = false, mcp = false): Promise<PairCheck | undefined> {
   try {
-    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary }, clearFail: date.slice(0, 10) >= PAIR_CLEAR_FAIL_FROM });
+    // The second judge gets the same code ceiling as the SERV check (rulebook 4.1); the SERV check is already capped.
+    const pc = precheckOn(date) ? precheck(prompt, output, { mcp }) : null;
+    const check = pc ? async (p: string, c: string, o: string, m?: string) => capScore(await servCheck(p, c, o, m), pc) : undefined;
+    const p = await pairCheck(prompt, criteria, output, { knownA: { score: serv.score, summary: serv.summary }, clearFail: date.slice(0, 10) >= PAIR_CLEAR_FAIL_FROM, ...(check ? { check } : {}) });
     // A test run never asks Reppo, so it has no spot check.
     const audit = !testRun && !p.escalate && inAudit(ref);
     return {
@@ -261,7 +269,9 @@ async function finish(item: { agent: AgentConfig; report: ReturnType<typeof load
   const trigger = item.report.runs[idx]?.trigger ?? item.run.trigger;
   // And whether it was asked for (src/lib/origin.ts).
   const origin = item.report.runs[idx]?.origin ?? item.run.origin;
-  item.report.runs[idx] = { ...rebuilt, ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}) };
+  // And the MCP server's tools at the test (src/lib/toolWatch.ts).
+  const tools = item.report.runs[idx]?.tools ?? item.run.tools;
+  item.report.runs[idx] = { ...rebuilt, ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}), ...(tools ? { tools } : {}) };
   saveReport(item.report);
 }
 

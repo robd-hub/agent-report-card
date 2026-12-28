@@ -94,3 +94,30 @@ test("checks the request fields", async () => {
     assert.equal((await POST(req(job({ maxUsd: -1 })))).status, 400);
   });
 });
+
+test("writer step: an MCP hire with writeUp comes back as a written piece, with the raw results as sources", async () => {
+  await withEnv(ON, async () => {
+    let seen = "";
+    testing.hire = async () => 'Tool `wiki_summary` returned {"summary":"Ada Lovelace was a mathematician.","url":"https://en.wikipedia.org/wiki/Ada_Lovelace"}';
+    testing.write = async (system, user) => {
+      seen = `${system}\n${user}`;
+      return "Summary: Ada Lovelace was a mathematician [1].\n\n1. https://en.wikipedia.org/wiki/Ada_Lovelace";
+    };
+    try {
+      const r = await (await POST(req(job({ writeUp: true })))).json();
+      assert.equal(r.status, "ok");
+      assert.match(r.output, /^Summary: Ada Lovelace/);
+      assert.match(r.sources, /wiki_summary/);
+      assert.ok(r.writtenBy.model);
+      assert.match(seen, /only the source material/);
+      assert.match(seen, /The job:\nWrite a short cited research brief/);
+      assert.match(seen, /Source material:\nTool `wiki_summary`/);
+      // Without writeUp the raw output comes back as before.
+      const plain = await (await POST(req(job()))).json();
+      assert.match(plain.output, /^Tool `wiki_summary`/);
+      assert.equal(plain.writtenBy, undefined);
+    } finally {
+      testing.write = undefined;
+    }
+  });
+});

@@ -19,6 +19,12 @@
  * spend cap, so one job can't pay past it. Virtuals ACP is left out: its escrow flow
  * runs longer than one request.
  *
+ * Writer step (Rob, 22 Dec 2026: "add the writer step"): an MCP server hands back raw tool output (search hits,
+ * page text), never a written piece. With "writeUp": true, an MCP hire then has SERV write the piece the prompt asks
+ * for from that output alone (WRITER_RULES: only facts and https links found in it), and replies with the written
+ * piece as `output`, the tool output as `sources`, and `writtenBy` (the model). The front door labels such work as
+ * written by Polly from the server's results. One SERV call, about a cent. Other markets ignore it.
+ *
  * Reply: {"status": "ok", "output", "paidUsd", "ms"} or {"status": "failed", "error",
  * "paidUsd"}. `paidUsd` counts a payment from the moment it was signed, so a failure
  * after payment still shows what may have been spent. Saves nothing, never touches a
@@ -64,7 +70,30 @@ export function hireProblem(agent: AgentConfig | undefined, maxUsd: number): str
 }
 
 /** Swapped in by tests so nothing is paid. */
-export const testing: { hire?: (agent: AgentConfig, prompt: string, spend: SpendLedger) => Promise<string> } = {};
+export const testing: {
+  hire?: (agent: AgentConfig, prompt: string, spend: SpendLedger) => Promise<string>;
+  write?: (system: string, user: string) => Promise<string>;
+} = {};
+
+/** The source material the writer sees, cut to keep the SERV call near a cent. */
+export const WRITER_SOURCE_CHARS = 12_000;
+/** What the writer is told: the job's own rules still apply, and nothing comes from outside the material. */
+export const WRITER_RULES = [
+  "You write the piece the job asks for, using only the source material below, which a research tool returned.",
+  "Follow the job's own length, format and citation rules.",
+  "Use only facts, figures and quotes that appear in the material. Cite only https links that appear in the material, exactly as written.",
+  "Where the material doesn't cover part of the question, say plainly that the evidence is thin there. Never fill a gap from memory.",
+  "Write the piece only: no notes about the tool or these rules.",
+].join(" ");
+
+/** Turns an MCP server's raw output into the piece the job asks for. */
+export async function writeUp(prompt: string, material: string): Promise<{ output: string; model: string }> {
+  const model = process.env.SERV_MODEL || "gpt-5.4-mini";
+  const user = `The job:\n${prompt}\n\nSource material:\n${material.slice(0, WRITER_SOURCE_CHARS)}`;
+  if (testing.write) return { output: await testing.write(WRITER_RULES, user), model };
+  const { servChat } = await import("@/lib/serv");
+  return { output: await servChat(WRITER_RULES, user, model, { maxTokens: 4000 }), model };
+}
 
 async function hire(agent: AgentConfig, prompt: string, spend: SpendLedger): Promise<string> {
   if (testing.hire) return testing.hire(agent, prompt, spend);
@@ -111,10 +140,17 @@ export async function POST(request: Request): Promise<Response> {
   const spend = new SpendLedger(maxUsd, maxUsd);
   const started = Date.now();
   try {
-    const output = clean(await hire(agent!, prompt, spend), HIRE_MAX_OUTPUT_CHARS);
+    const raw = clean(await hire(agent!, prompt, spend), HIRE_MAX_OUTPUT_CHARS);
     const paidUsd = spend.total(spendKey(agent!));
-    if (!output) return json({ status: "failed", ref, agentId: agent!.id, error: "The agent delivered nothing we could read.", paidUsd }, 200, NO_STORE, gate.headers);
-    return json({ status: "ok", ref, agentId: agent!.id, output, paidUsd, ms: Date.now() - started }, 200, NO_STORE, gate.headers);
+    if (!raw) return json({ status: "failed", ref, agentId: agent!.id, error: "The agent delivered nothing we could read.", paidUsd }, 200, NO_STORE, gate.headers);
+    if (body.writeUp === true && agent!.adapter === "mcp") {
+      const written = await writeUp(prompt, raw);
+      const output = clean(written.output, HIRE_MAX_OUTPUT_CHARS);
+      if (!output) return json({ status: "failed", ref, agentId: agent!.id, error: "The writer step returned nothing.", paidUsd }, 200, NO_STORE, gate.headers);
+      return json({ status: "ok", ref, agentId: agent!.id, output, sources: raw.slice(0, 8000), writtenBy: { model: written.model }, paidUsd, ms: Date.now() - started },
+        200, NO_STORE, gate.headers);
+    }
+    return json({ status: "ok", ref, agentId: agent!.id, output: raw, paidUsd, ms: Date.now() - started }, 200, NO_STORE, gate.headers);
   } catch (e) {
     const error = (e instanceof Error ? e.message : String(e)).slice(0, 500);
     return json({ status: "failed", ref, agentId: agent!.id, error, paidUsd: spend.total(spendKey(agent!)), ms: Date.now() - started }, 200, NO_STORE, gate.headers);

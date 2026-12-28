@@ -11,6 +11,15 @@ app:
       required: true
     confluence:
       required: false
+  # Required for apps with a rovo:mcp module from 5 Jan 2027 (Forge manifest reference, "Rovo metadata").
+  rovo:
+    tag: polly
+    description: Tests your Rovo agents with real tasks and gives each an A to F report card with an honesty check.
+    keywords:
+      - agent testing
+      - grades
+      - honesty
+      - report card
 
 modules:
   rovo:agent:

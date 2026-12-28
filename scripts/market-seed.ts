@@ -31,6 +31,7 @@ import {
   seedAgentConfig,
   researchTasks,
   seedFocus,
+  seedOnly,
   seedRequest,
   seedAgentId,
   SEED_MARKETS,
@@ -65,7 +66,7 @@ async function main() {
   if (markets.includes("x402")) cands.push(...(await bazaarCandidates(errors)).cands);
   const agents = loadAgents();
   const focus = seedFocus();
-  const { picks, skipped } = marketSeedPlan(cands, { graded: gradedKeys(agents), focus });
+  const { picks, skipped } = marketSeedPlan(cands, { graded: gradedKeys(agents), focus, only: seedOnly() });
   const date = new Date().toISOString();
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "plan.json"), JSON.stringify({ date, markets, focus, errors, totals: marketSeedTotals(picks), picks, skipped }, null, 2) + "\n");

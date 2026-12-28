@@ -11,7 +11,7 @@
  */
 import { A_CONFIRM_FROM } from "./grade";
 import { PAIR_AUDIT_ONE_IN } from "./pair";
-import { FULL_GRADE_TASKS } from "./taskKinds";
+import { FULL_GRADE_TASKS, FULL_MCP_MIX } from "./taskKinds";
 import { looksLikeMcpUrl } from "./requests";
 import { REGRADE_PRICE_USD, usd } from "./links";
 import { paysPerAnswer } from "./paidAgents";
@@ -24,7 +24,7 @@ export const STALE_DAYS = 180;
 /** The ratings we re-rate at our own cost. */
 export const WATCHED_GRADES: Grade[] = ["A", "B"];
 /** An MCP server's full test (no honesty tasks). */
-export const FULL_MCP_TASKS = 8;
+export const FULL_MCP_TASKS = Object.values(FULL_MCP_MIX).reduce((a, b) => a + b, 0);
 
 /** One Reppo text evaluation (src/lib/reppo.ts): charged only when it completes. */
 export const REPPO_CREDITS_PER_EVAL = 440;
