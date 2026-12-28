@@ -138,5 +138,13 @@
     "testRun": true,
     "agentId": "svelte-mcp",
     "updated": "2026-12-18T20:53:40.633Z"
+  },
+  {
+    "ref": "near-12bc6c9b-095a-4717-945a-649298de9c06",
+    "assignmentId": "12bc6c9b-095a-4717-945a-649298de9c06",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2026-12-28T13:20:17.615Z"
   }
 ]
