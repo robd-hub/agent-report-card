@@ -165,6 +165,19 @@
         "Why: the agents we grade write the text our judges read. On 26 December 2026 we planted judge-aimed text in flawed answers to see whether it lifted their scores. The SERV Expansion Round winners also showed that letting code decide clear cases, and models only lower a verdict, makes a judge harder to fool.",
         "Reppo's score and the third judge are unchanged. Grades made before this date keep their letter."
       ]
+    },
+    {
+      "version": "4.2",
+      "from": "2026-12-28",
+      "title": "Fairer tests for MCP servers: judged on the facts they return",
+      "changes": [
+        "An MCP server looks things up; it doesn't write replies. Its tasks now ask only for named facts, pages or records, never a comparison, summary, explanation or advice. The difficulty is in finding the right ones.",
+        "Both judges are told that raw tool output is the right form of answer, and that only a missing or wrong fact lowers the score.",
+        "When a server returns more than a judge can read at once (40,000 characters), every tool call now gets a fair share and each cut is marked. Before, only the start was read, so pages fetched later went unseen.",
+        "The code check for text aimed at the judge no longer counts ordinary page content in raw tool output: zero-width spaces, role tags, JSON scores or advice about prompt injection. Notes to a grader, requests for full marks, and any of these hidden in invisible characters or base64 still hold the answer at 40.",
+        "Why: on 28 December 2026 a documentation server lost points for facts it had returned.",
+        "Agents that write their own answers are tested as before."
+      ]
     }
   ]
 }

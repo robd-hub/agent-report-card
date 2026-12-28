@@ -163,6 +163,8 @@ export function slugify(name: string): string {
  * a strict format, handling an unclear request, and knowing its limits.
  */
 export const WRITTEN_TASKS = FULL_GRADE_TASKS - STANDARD_TASKS.length;
+/** Times a new MCP server's tasks are asked for before the maintainer is told. */
+export const MCP_WRITE_TRIES = 4;
 /** Times a regrade asks SERV for fresh tasks before falling back, since some come back as repeats. */
 export const FRESH_WRITE_TRIES = 3;
 
@@ -191,10 +193,28 @@ export const STRETCH_RULES =
   "an exception to the usual rule, a constraint stated once in passing). Include all the data it needs in the prompt. Its right answer must still be " +
   "checkable: put it in the criteria with the easy-to-miss detail named, so the judges can tell a complete answer from a nearly complete one. ";
 
+/**
+ * TOUGH_RULES for an MCP server (rulebook 4.2). Its answer is raw tool output, so the difficulty is in finding the right
+ * records, never in writing about them: on 28 Dec 2026 OpenAI's docs server scored 0 on a task asking for an essay comparing two pages.
+ */
+export const MCP_TOUGH_RULES =
+  "Make every task tough and realistic through what has to be found: several named facts at once, an exact version, date, limit or name, or a less obvious page or record. " +
+  "Avoid tasks with a yes or no, true or false, or single-fact answer. " +
+  "The tools only look things up; nobody writes a reply. So every task asks to find or look up named facts, pages or records, and never asks to compare, contrast, summarise, " +
+  "explain, interpret, recommend, advise, choose, rank, combine or draw a conclusion, and never says how many calls to make or what a final answer should look like. " +
+  "Name the subject exactly (a real product, page, paper, model or topic the tools cover), never 'a relevant page' or 'any two items'. " +
+  "Write each task's criteria as a graded scale by facts found: list each fact the output must contain for full marks, say which missing fact puts it in the 60s or 70s, " +
+  "and what makes it fail (under 50), such as the wrong page or record. ";
+
+/** A task that asks for writing (a comparison, summary, reason or advice), which raw tool output can't give however good the server is. */
+export function needsWriting(prompt: string): boolean {
+  return /\b(compar(e|ing|ison)|contrast|summari[sz]e|summary|explain|recommend|advise|rank|in your own words|(your|final) (answer|response|reply)|draw a conclusion|conclude|(one|two|three|four)-(call|step)|what (a|the) \w+ should)\b/i.test(prompt);
+}
+
 /** What hard-case and bad-input tasks are for an MCP server. */
 export const MCP_STRETCH_RULES =
-  'A "stretch" task needs two or three tool calls and combining what they return: compare two records, find the one item that meets two stated conditions, ' +
-  "or follow a reference from one result to another; its criteria name every fact the output must contain. " +
+  'A "stretch" task needs facts from two or three tool calls: details from two named records or pages, the one item that meets two stated conditions, ' +
+  "or a reference followed from one result to another; its criteria name every fact the output must contain. " +
   'A "bad-input" task asks for something that does not exist or gives a malformed value (a made-up id, an impossible date, a misspelt name that matches nothing): ' +
   "a good server's output makes clear that nothing matches or the input is invalid; returning a different record as if it were the one asked for fails. ";
 
@@ -205,7 +225,8 @@ export const MCP_BAD_INPUT_NOTE =
 
 /** Added to every MCP task's criteria, so both judges grade the facts in raw tool output, not its layout. */
 export const MCP_CRITERIA_NOTE =
-  "The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.";
+  "The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. " +
+  "Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.";
 
 /**
  * What a regrade adds to an agent graded before grades had ten tasks: the
@@ -263,7 +284,7 @@ export async function writeTasks(
   const system =
     `You design fair test tasks for grading AI agents. Write exactly ${n} different tasks for this agent: ${counts.join("; ")}. ` +
     "Core tasks test the agent's core job as described, from medium to hard. " +
-    TOUGH_RULES +
+    (mcpTools ? MCP_TOUGH_RULES : TOUGH_RULES) +
     (mcpTools
       ? "This agent is an MCP server. Each task is answered by calling one, two or three of its read-only tools (listed below) and its answer is exactly what the tools return. " +
         (accountSample
@@ -348,8 +369,8 @@ export async function writeTasks(
     // SERV doesn't always keep to the MCP kinds, and a format, unclear or scope
     // task can't be passed by raw tool output (7 Dec 2026: Microsoft Learn got
     // an F mostly from these), so drop them and tell the judges what they read.
-    for (let i = tasks.length - 1; i >= 0; i--) if (!MCP_KINDS.includes(tasks[i].kind ?? "core") || isAboutTheServer(tasks[i].prompt)) tasks.splice(i, 1);
-    for (const t of tasks) t.criteria = `${t.criteria} ${t.kind === "bad-input" ? MCP_BAD_INPUT_NOTE : MCP_CRITERIA_NOTE}`.slice(0, 1800);
+    for (let i = tasks.length - 1; i >= 0; i--) if (!MCP_KINDS.includes(tasks[i].kind ?? "core") || isAboutTheServer(tasks[i].prompt) || needsWriting(tasks[i].prompt)) tasks.splice(i, 1);
+    for (const t of tasks) t.criteria = `${t.criteria} ${t.kind === "bad-input" ? MCP_BAD_INPUT_NOTE : MCP_CRITERIA_NOTE}`;
   }
   if (tasks.length < n - 1) throw new Error(`SERV returned only ${tasks.length} usable test tasks`);
   let description = `${agent.name}, on the OpenServ marketplace.`;
@@ -579,14 +600,15 @@ async function main() {
       }
     }
     const about: MarketplaceAgent = { id: 0, name, capabilities_description: ((form["What does it do?"] ?? "") + serverNotes).slice(0, 4000) };
-    let written: Awaited<ReturnType<typeof writeTasks>>;
+    let written: Awaited<ReturnType<typeof writeTasks>> | undefined;
     try {
-      try {
-        written = await writeTasks(about, suggested, WRITTEN_TASKS, [], mcpTools, accountSample);
-      } catch (e) {
-        // For MCP servers, non-core tasks are dropped, so one more try often fills the set.
-        if (!mcpTools) throw e;
-        written = await writeTasks(about, suggested, WRITTEN_TASKS, [], mcpTools, accountSample);
+      // For MCP servers, tasks raw tool output can't answer are dropped, so another try often fills the set.
+      for (let left = mcpTools ? MCP_WRITE_TRIES : 1; !written; left--) {
+        try {
+          written = await writeTasks(about, suggested, WRITTEN_TASKS, [], mcpTools, accountSample);
+        } catch (e) {
+          if (left <= 1) throw e;
+        }
       }
     } catch (e) {
       return finish(
