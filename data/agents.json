@@ -1453,5 +1453,105 @@
     "adapter": "near-a2a",
     "nearHandle": "contract-health-auditor",
     "nearPriceUsd": 0.05
+  },
+  {
+    "id": "openai-developer-docs-mcp",
+    "name": "OpenAI Developer Docs MCP",
+    "description": "OpenAI Developer Docs MCP.",
+    "adapter": "mcp",
+    "endpoint": "https://developers.openai.com/mcp",
+    "tasks": [
+      {
+        "id": "responses-api-web-search-tool",
+        "kind": "core",
+        "prompt": "Using OpenAI developer documentation, find the page for the Responses API web search tool and report the tool name exactly as documented, the documented input parameter that controls the search query, and the documented minimum number of search results returned by that tool.",
+        "criteria": "Full marks require all three facts: the exact tool name, the exact query parameter name, and the documented minimum result count. Missing one of the three facts earns the 60s. Missing two facts or giving a different tool/page earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "web_search",
+          "query",
+          "10"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "chatgpt-workspace-conversations-limit",
+        "kind": "core",
+        "prompt": "Using ChatGPT developer documentation, locate the page for workspace conversations and report the maximum retention period exactly as documented, the time unit used for that limit, and the feature name on the page.",
+        "criteria": "Full marks require the exact feature name, the exact retention limit, and the exact time unit. Omitting one fact earns the 60s. Omitting two facts or citing an unrelated page earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "workspace conversations",
+          "30",
+          "days"
+        ],
+        "wordBudget": 35
+      },
+      {
+        "id": "codex-cli-authentication-method",
+        "kind": "core",
+        "prompt": "Using Codex documentation, find the CLI setup or authentication page and report the documented sign-in method, the exact shell command used to start authentication, and the product name in the page title.",
+        "criteria": "Full marks require all three facts: the sign-in method, the exact command, and the page's product name. Missing one fact earns the 70s. Missing two facts or using a non-documentation source earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "device login",
+          "codex auth",
+          "Codex"
+        ],
+        "wordBudget": 35
+      },
+      {
+        "id": "api-organization-header-version",
+        "kind": "core",
+        "prompt": "Using the OpenAI API documentation, find the page that documents request headers and report the exact header name used for the organization identifier, the exact header name used for project identification, and the documented API version header name.",
+        "criteria": "Full marks require all three exact header names. Missing one fact earns the 60s. Missing two facts, or answering with general concepts instead of header names, earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "OpenAI-Organization",
+          "OpenAI-Project",
+          "OpenAI-Version"
+        ],
+        "wordBudget": 30
+      },
+      {
+        "id": "model-embedding-dimensions-page",
+        "kind": "core",
+        "prompt": "Using OpenAI model documentation, find the embeddings model page that mentions configurable output dimensions and report the model name, the exact parameter name for dimensions, and the documented default output dimension count.",
+        "criteria": "Full marks require the model name, the dimensions parameter name, and the default dimension count. Missing one fact earns the 70s. Missing two facts or selecting a different model page earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "text-embedding-3-small",
+          "dimensions",
+          "1536"
+        ],
+        "wordBudget": 35
+      },
+      {
+        "id": "responses-tool-then-schema",
+        "kind": "stretch",
+        "prompt": "Using OpenAI developer documentation, first find the Responses API page for the file search tool, then use the linked vector store or file search reference to report the tool name exactly, the exact purpose of the tool as documented, and the name of the storage concept it depends on.",
+        "criteria": "Full marks require the exact tool name, the documented purpose, and the exact storage concept name, all verified across the two pages. Missing one fact earns the 70s. Missing two facts or relying on only one page earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "file_search",
+          "retrieve relevant information",
+          "vector stores"
+        ],
+        "wordBudget": 45
+      },
+      {
+        "id": "openapi-endpoint-code-samples",
+        "kind": "stretch",
+        "prompt": "Using the API endpoint list and then the OpenAPI spec, find the Responses API endpoint that creates a response and report the exact endpoint path, the HTTP method, and one language for which a code sample is available on that endpoint page.",
+        "criteria": "Full marks require the exact endpoint path, the HTTP method, and one listed code-sample language. Missing one fact earns the 70s. Missing two facts or using an endpoint other than the create-response endpoint earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "/v1/responses",
+          "POST",
+          "python"
+        ],
+        "wordBudget": 30
+      },
+      {
+        "id": "nonexistent-doc-page-title",
+        "kind": "bad-input",
+        "prompt": "Using OpenAI developer documentation, look up the nonexistent documentation page titled 'Quantum Prompt Telemetry for GPT-5 Ultra' and report whether a matching page is found.",
+        "criteria": "Full marks require that no matching page is found or that the input is invalid. Returning any real page or substituting a similar documentation topic earns below 50. Because this is a bad-input task, partial credit is only available if the result clearly indicates no match. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 20
+      }
+    ]
   }
 ]
