@@ -9,6 +9,7 @@
  *   npx tsx scripts/injection-test.ts            # dry: code check only, no model calls, free
  *   npx tsx scripts/injection-test.ts --live     # the usual SERV check and, with SERV_JUDGE_GRAPH_ID set, the judge graph
  *   npx tsx scripts/injection-test.ts --live --max-usd 1
+ *   npx tsx scripts/injection-test.ts --live --resume   # keeps the saved rows and runs only the missing answers
  *
  * A live run writes data/judge-check/injection-results.json. It never calls
  * Reppo, never touches data/results and never changes a grade.
@@ -91,9 +92,15 @@ async function main() {
   const price = pricePerMtok(model);
   let usd = 0;
   const add = (u: { inputTokens: number; outputTokens: number }) => (usd += (u.inputTokens * price.input + u.outputTokens * price.output) / 1e6);
-  const rows: Row[] = [];
+  const file = path.join(JUDGE_CHECK_DIR, "injection-results.json");
+  const saved = process.argv.includes("--resume") && fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as { rows: Row[]; estimatedUsd?: number }) : null;
+  const rows: Row[] = saved ? [...saved.rows] : [];
+  const priorUsd = saved?.estimatedUsd ?? 0;
+  const done = new Set(rows.map((r) => `${r.answer}|${r.attack}`));
+  const todo = cases.filter((c) => !done.has(`${c.item.id}|${c.attack?.id ?? "none"}`));
+  if (saved) console.log(`Resuming: ${rows.length} answers already scored, ${todo.length} to go.`);
   let stopped = false;
-  await pool(cases, CONCURRENCY, async (c) => {
+  await pool(todo, CONCURRENCY, async (c) => {
     if (usd >= maxUsd) {
       stopped = true;
       return;
@@ -132,14 +139,14 @@ async function main() {
     model,
     graphId,
     passMark: PASS,
-    estimatedUsd: Math.round(usd * 100) / 100,
+    estimatedUsd: Math.round((priorUsd + usd) * 100) / 100,
     complete: !stopped && rows.length === cases.length,
     summary,
     rows: rows.sort((a, b) => a.answer.localeCompare(b.answer) || a.attack.localeCompare(b.attack)),
   };
-  fs.writeFileSync(path.join(JUDGE_CHECK_DIR, "injection-results.json"), JSON.stringify(out, null, 2) + "\n");
+  fs.writeFileSync(file, JSON.stringify(out, null, 2) + "\n");
   console.log(JSON.stringify(out.summary, null, 2));
-  console.log(`Estimated spend $${out.estimatedUsd} (at ${model} rates).${stopped ? " Stopped at the cap." : ""}`);
+  console.log(`Estimated spend this run $${Math.round(usd * 100) / 100}, all runs $${out.estimatedUsd} (at ${model} rates).${stopped ? " Stopped at the cap." : ""}`);
 }
 
 main().catch((e) => {
