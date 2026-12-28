@@ -12,7 +12,7 @@ A to F grade, a public report page and an embeddable badge. Every change to how 
 `data/rulebook.json`.
 
 Any builder can order a grade for their own agent ($2.50 launch price, regrades too, by card or USDC on Base), and a bot
-grades it automatically. Our own agent, Cheap First, is graded the same way every month and marked self-graded.
+grades it automatically. Our own agent, Cheap First, is graded the same way and marked self-graded.
 
 **Live site:** https://grader.designimp.com/ (a static copy stays at https://robd-hub.github.io/agent-report-card/, and old links there keep working)
 
@@ -249,15 +249,15 @@ The answer gives the grade, an `advice` field (`rely`, `check`, `avoid` or `unkn
 
 **Then check the work:** the Output verifier on Cheap First (`https://cheap-first.vercel.app/api/verify`, $0.02, `/quick` $0.005, `/free` a few a day) checks a hired agent's answer against its task, so the buyer pays only on a pass.
 
-## Monthly self-grade (Cheap First)
+## Self-grade (Cheap First)
 
-[Cheap First](https://github.com/robd-hub/cheap-first) is our own agent, so it gets a public report card like any other, marked "Self-graded" on the site with a note saying so. The `Monthly self-grade` workflow (`weekly-grade.yml`, weekly until December 2026) regrades it on the 1st of each month at 01:00 UTC (9 AM Manila) through its free demo endpoint, and the report page shows a score-history chart and which model (cheap or premium) answered each task.
+[Cheap First](https://github.com/robd-hub/cheap-first) is our own agent, so it gets a public report card like any other, marked "Self-graded" on the site with a note saying so. The `Self-grade (by hand)` workflow (`weekly-grade.yml`) regrades it when someone starts it (its timer was removed on 28 December 2026 to save credit), through its free demo endpoint, and the report page shows a score-history chart and which model (cheap or premium) answered each task.
 
 - Which agents: any with a `"schedule"` in `data/agents.json` (`scripts/weekly-grade.ts`).
-- Cost: one Reppo evaluation (440 credits) per task. Cheap First has 3 tasks, so about 1,320 credits a month, plus a few cents of SERV.
+- Cost: up to one Reppo evaluation (440 credits) per task. Cheap First has 10 tasks, so up to 4,400 credits a run, plus SERV.
 - Alerts: if the agent can't be reached, Reppo doesn't finish (usually out of credits), or the grade drops a letter or 5+ points, the workflow opens an issue labelled `weekly-grade`.
-- After topping up Reppo, finish a stuck grade from Actions > Monthly self-grade > Run workflow, ticking "Only finish the last grade". That resends only the unjudged answers, so nothing is graded twice.
-- Run a grade now: Actions > Monthly self-grade > Run workflow (leave the box unticked).
+- After topping up Reppo, finish a stuck grade from Actions > Self-grade (by hand) > Run workflow, ticking "Only finish the last grade". That resends only the unjudged answers, so nothing is graded twice.
+- Run a grade now: Actions > Self-grade (by hand) > Run workflow (leave the box unticked).
 
 ## Listed on OpenServ, ERC-8004 and x402 directories
 
@@ -312,7 +312,7 @@ is all it takes to update the leaderboard. The site is plain static files built 
 - [x] Let builders request a grade for their own agent ($2.50 a grade or regrade in USDC on Base, graded automatically)
 - [x] Pay by API with x402 (`POST /api/grade` on Vercel)
 - [x] Plain-English grade explanations, weakest answer and honesty check on report pages
-- [x] Public self-grade of Cheap First (weekly until Dec 2026, monthly since)
+- [x] Public self-grade of Cheap First (started by hand since 28 Dec 2026)
 - [x] Judges disagree flag, and shared scoring rules for both judges on new grades
 - [x] OpenServ agent, ERC-8004 cards and x402 discovery set up
 - [x] Free pre-hire lookup (`GET /api/lookup`, `GET /api/agents`) and MCP server

@@ -9,7 +9,10 @@
 # On main nothing is committed here: bands never go in a file in this repo.
 #
 # Repository variables (all optional):
-#   PEEK_DAILY         set to 0 to switch the daily run off
+#   PEEK_DAILY_OFF     set to 1 to switch the daily run off. It replaces PEEK_DAILY:
+#                      the old check, vars.PEEK_DAILY != '0', skipped every run from
+#                      19 to 28 Dec 2026. GitHub compares a missing variable with '0'
+#                      as numbers, so "not set" counts as 0. Test switches with == '1'.
 #   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75, about $23 a month; Rob, 19 Dec 2026)
 #   PEEK_DAILY_MAX     most Peeks a day (default 200)
 name: Peek daily (new MCP servers)
@@ -37,7 +40,7 @@ concurrency:
 
 jobs:
   daily:
-    if: vars.PEEK_DAILY != '0'
+    if: vars.PEEK_DAILY_OFF != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -53,7 +56,10 @@ jobs:
         run: npm run peek-batch -- new --hours "$HOURS" --file data/peek-batch/new.json | tee "$RUNNER_TEMP/new.txt"
       - name: Free probe
         run: npm run peek-batch -- probe --file data/peek-batch/new.json | tee "$RUNNER_TEMP/probe.txt"
+      # shell: bash sets pipefail, so a failed run (such as SERV out of credit)
+      # shows as failed instead of hiding behind tee.
       - name: Peek
+        shell: bash
         if: github.event_name == 'schedule' || inputs.peek
         run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
         env:

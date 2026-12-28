@@ -35,6 +35,7 @@ import { connectMcp, isSafeTool, listTools } from "../src/lib/mcpClient";
 import { PEEK_CLIENT, runLite } from "../src/lib/lite";
 import { runDeepPeek, type DeepPeekResult } from "../src/lib/deepPeek";
 import { PARROT_URL } from "../src/lib/links";
+import { outOfCredit, peekFault } from "../src/lib/ownFault";
 import { newServers } from "../src/lib/registryNew";
 
 interface Candidate {
@@ -110,12 +111,14 @@ async function peek() {
   const max = Number(opt("max", "25"));
   const budget = Number(opt("budget", "2"));
   if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
+  if (await outOfCredit()) throw new Error("SERV is out of credit, so no Peeks were run and nothing was sent. Top up at console.openserv.ai.");
   // Servers on their own domain (a real maker) before ones on a free app host (app.vercel..., app.netlify...).
   const hosted = (p: Probe) => (p.name.startsWith("app.") ? 1 : 0);
   const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open).sort((a, b) => hosted(a) - hosted(b));
   const results: unknown[] = [];
   let spend = 0;
   let stopped = false;
+  let dry = false;
   // Several Peeks at once: each spends most of its time waiting on the server or SERV.
   const parallel = Math.max(1, Math.min(10, Number(opt("parallel", "1"))));
   await pool(open.slice(0, max), parallel, async (p) => {
@@ -124,14 +127,21 @@ async function peek() {
       stopped = true;
       return;
     }
+    if (dry) return;
     const r = await runLite({ adapter: "mcp", endpoint: p.endpoint, name: p.name, whatItDoes: p.whatItDoes || p.name });
     spend += r.cost.estimatedUsd;
+    // SERV ran dry partway: our fault, so the server gets no result at all.
+    if (peekFault(r.tasks) === "out-of-credit") {
+      dry = true;
+      return;
+    }
     results.push({ name: p.name, endpoint: p.endpoint, band: r.band, average: r.average, reason: r.reason, checks: r.checks, tasks: r.tasks, findings: r.findings, cost: r.cost });
     console.log(`${r.bandLabel.padEnd(15)} ${p.name.padEnd(56)} ${r.cost.servCalls} calls, ${r.cost.inputTokens}/${r.cost.outputTokens} tokens, ~$${r.cost.estimatedUsd.toFixed(4)}`);
   });
   writeFileSync(PEEK_OUT, JSON.stringify(results, null, 1) + "\n");
   await sendToParrot(results as PeekNote[]);
   console.log(`\n${results.length} Peeks, estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
+  if (dry) throw new Error("Stopped early: SERV ran out of credit. The servers not checked got no result. Top up at console.openserv.ai.");
 }
 
 async function deep() {
