@@ -13,8 +13,8 @@
 #                      the old check, vars.PEEK_DAILY != '0', skipped every run from
 #                      19 to 28 Dec 2026. GitHub compares a missing variable with '0'
 #                      as numbers, so "not set" counts as 0. Test switches with == '1'.
-#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75, about $23 a month; Rob, 19 Dec 2026)
-#   PEEK_DAILY_MAX     most Peeks a day (default 200)
+#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75; Rob, 19 Dec 2026). A backstop: 40 Peeks cost well under it
+#   PEEK_DAILY_MAX     most Peeks a day (default 40, about $0.16 at $0.004 each; was 200 until Rob cut it, 29 Dec 2026)
 name: Peek daily (new MCP servers)
 
 on:
@@ -63,7 +63,7 @@ jobs:
         if: github.event_name == 'schedule' || inputs.peek
         run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
         env:
-          MAX: ${{ vars.PEEK_DAILY_MAX || 200 }}
+          MAX: ${{ vars.PEEK_DAILY_MAX || 40 }}
           BUDGET: ${{ vars.PEEK_DAILY_BUDGET || '0.75' }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}
