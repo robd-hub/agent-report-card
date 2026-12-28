@@ -79,3 +79,51 @@ test("public address check: trailing dots and reserved ranges are refused", () =
   ]) assert.equal(isPublicHttpsUrl(bad), false, bad);
   for (const good of ["https://example.com/", "https://api.example.com./mcp", "https://8.8.8.8/", "https://192.1.0.1/"]) assert.equal(isPublicHttpsUrl(good), true, good);
 });
+
+import { assertResolvesPublic, netGuard, privateAddress } from "../src/lib/netGuard";
+import { connectMcp } from "../src/lib/mcpClient";
+import { runAgent } from "../src/lib/adapters";
+
+test("address book check: private, local and reserved addresses are spotted", () => {
+  for (const ip of ["127.0.0.1", "10.1.2.3", "172.20.0.1", "192.168.0.9", "169.254.169.254", "100.100.1.1", "0.0.0.0", "224.0.0.1",
+    "::1", "::", "fd00::1", "fc12::3", "fe80::1%eth0", "ff02::1", "::ffff:127.0.0.1", "::ffff:10.0.0.1"]) assert.equal(privateAddress(ip), true, ip);
+  for (const ip of ["8.8.8.8", "1.1.1.1", "2606:4700:4700::1111", "::ffff:8.8.8.8"]) assert.equal(privateAddress(ip), false, ip);
+});
+
+async function withLookup(answer: { address: string; family: number }[] | Error, run: () => Promise<void>) {
+  const real = netGuard.lookup;
+  netGuard.lookup = async () => { if (answer instanceof Error) throw answer; return answer; };
+  try { await run(); } finally { netGuard.lookup = real; }
+}
+
+test("a public name that points at a private address is refused before any call", async () => {
+  await withLookup([{ address: "93.184.216.34", family: 4 }, { address: "10.0.0.5", family: 4 }], async () => {
+    await assert.rejects(assertResolvesPublic("https://sneaky.example.com/mcp"), /private address/);
+  });
+  await withLookup([{ address: "::1", family: 6 }], async () => {
+    await assert.rejects(assertResolvesPublic("https://sneaky.example.com/"), /private address/);
+  });
+  await withLookup([{ address: "93.184.216.34", family: 4 }], async () => {
+    await assertResolvesPublic("https://example.com/");
+  });
+  await withLookup(new Error("ENOTFOUND"), async () => {
+    await assertResolvesPublic("https://no-such-name.example/"); // nothing to reach, so the call fails on its own
+  });
+});
+
+test("MCP, plain and x402 agents are not called when their name points inside", async () => {
+  const realFetch = globalThis.fetch;
+  let called = 0;
+  globalThis.fetch = async () => { called++; throw new Error("must not be called"); };
+  try {
+    await withLookup([{ address: "127.0.0.1", family: 4 }], async () => {
+      await assert.rejects(connectMcp("https://mcp.sneaky.example.com/mcp", AbortSignal.timeout(2000)), /private address/);
+      await assert.rejects(runAgent({ id: "x", name: "x", adapter: "http-json", endpoint: "https://sneaky.example.com/ask" } as never, "hi"), /private address/);
+      const { hireX402ForAnswer } = await import("../src/lib/x402Hire");
+      await assert.rejects(hireX402ForAnswer("https://sneaky.example.com/pay", { method: "POST" } as never, "hi"), /private address/);
+    });
+    assert.equal(called, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

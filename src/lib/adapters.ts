@@ -1,5 +1,6 @@
 import { prepareMarketplaceAgent, runMarketplaceAgent } from "./openserv";
 import type { AgentConfig, TaskResult } from "./types";
+import { assertResolvesPublic } from "./netGuard";
 
 export interface AgentReply {
   answer: string;
@@ -152,6 +153,7 @@ export function answerFrom(text: string): string {
 /** An agent on its own server: POST {"prompt": "..."} and read the answer from the reply. */
 async function runHttpJson(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https endpoint`);
+  await assertResolvesPublic(agent.endpoint);
   const res = await fetch(agent.endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json, text/plain" },
@@ -171,6 +173,7 @@ async function runOpenAICompatible(agent: AgentConfig, prompt: string): Promise<
   // Only send our SERV key to SERV itself, never to an agent's own server.
   const key = isServEndpoint(agent.endpoint) ? process.env.SERV_API_KEY : undefined;
   if (!key && !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https endpoint`);
+  if (!key) await assertResolvesPublic(agent.endpoint);
   const res = await fetch(agent.endpoint, {
     signal: AbortSignal.timeout(ENDPOINT_TIMEOUT_MS),
     redirect: key ? "follow" : "error",

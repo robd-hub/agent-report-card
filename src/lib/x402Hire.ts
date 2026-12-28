@@ -16,6 +16,7 @@
  */
 import { randomBytes } from "node:crypto";
 import { answerFrom, isPublicHttpsUrl } from "./adapters";
+import { assertResolvesPublic } from "./netGuard";
 import { BASE_NETWORKS, USDC_BASE } from "./mysteryShop";
 import { ledger, type SpendLedger } from "./paidAgents";
 import type { AgentConfig } from "./types";
@@ -131,6 +132,7 @@ export function buyerKey(raw: string | undefined): `0x${string}` {
 /** Pays an x402 service for one task and returns its answer. `spend` is the cap to check against (the run's ledger by default). */
 export async function hireX402ForAnswer(endpoint: string, call: NonNullable<AgentConfig["x402Call"]>, prompt: string, spend: SpendLedger = ledger): Promise<string> {
   if (!isPublicHttpsUrl(endpoint)) throw new Error(`${endpoint} isn't a public https address`);
+  await assertResolvesPublic(endpoint);
   if (!process.env.X402_BUYER_PRIVATE_KEY) throw new Error("Set X402_BUYER_PRIVATE_KEY to grade x402 services");
   const key = buyerKey(process.env.X402_BUYER_PRIVATE_KEY);
   const { url, init } = x402Request(endpoint, call, prompt);
