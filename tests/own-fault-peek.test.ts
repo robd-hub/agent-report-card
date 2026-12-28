@@ -20,3 +20,8 @@ test("the daily Peek runs unless it is switched off, and a missing variable does
   assert.ok(lines.some((l) => l.includes("if: vars.PEEK_DAILY_OFF != '1'")));
   assert.ok(!lines.some((l) => l.includes("!= '0'")));
 });
+
+test("the daily Peek stops at 40 servers unless the variable says otherwise", () => {
+  const yml = readFileSync(".github/workflows/peek-daily.yml", "utf8");
+  assert.ok(yml.includes("MAX: ${{ vars.PEEK_DAILY_MAX || 40 }}"));
+});
