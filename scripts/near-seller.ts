@@ -56,7 +56,7 @@ export const TEST_RUNS_PER_DAY = Number(process.env.NEAR_TEST_RUNS_PER_DAY || 10
 /** No new test run is started this long into a run, so the workflow's 60 minutes always cover the last one. */
 const TEST_RUN_MINUTES = 35;
 
-type JobState = "declined" | "graded" | "needs-attention" | "submitted";
+type JobState = "started" | "declined" | "graded" | "needs-attention" | "submitted";
 
 export interface NearJobRecord {
   ref: string;
@@ -65,8 +65,13 @@ export interface NearJobRecord {
   agentId?: string;
   /** A free test run (NEAR's own check or the owner's), graded in test mode and never published. */
   testRun?: boolean;
+  /** Times a test run was started; past MAX_TEST_ATTEMPTS it is left for the maintainer. */
+  attempts?: number;
   updated: string;
 }
+
+/** A test run that can't be delivered is graded again at most this often, so it never spends SERV credit in a loop. */
+export const MAX_TEST_ATTEMPTS = 3;
 
 export interface NearAssignment {
   assignment: { assignmentId: string; status: string; escrowAmount?: string };
@@ -118,14 +123,14 @@ const LABELS: Record<string, keyof GradeRequest> = {
  */
 export function parseBrief(brief: string): GradeRequest {
   // "Agent: https://... / Name: ... / Task: ..." on one line reads as separate lines.
-  const text = brief.trim().replace(/[ \t]+\/[ \t]+(?=(?:agent name|suggested task|what it does|agent|name|about|description|task|test|model)\s*:)/gi, "\n");
+  const text = brief.trim().replace(/[ \t]+\/[ \t]+(?=(?:agent name|suggested task|what it does|agent|name|about|description|task|test|model)\s*(?:\(optional\)\s*)?:)/gi, "\n");
   if (text.startsWith("{")) return parseRequirement(text);
   const fenced = text.match(/```(?:json)?\s*(\{[\s\S]*?\})\s*```/);
   if (fenced) return parseRequirement(fenced[1]);
 
   const fields: Partial<Record<keyof GradeRequest, string>> = {};
   let current: keyof GradeRequest | null = null;
-  const label = /^\s*(?:#{1,6}\s*)?\**\s*(agent name|suggested task|what it does|agent|link|url|endpoint|address|name|about|description|task|test|model)\s*\**\s*:\s*\**\s*(.*)$/i;
+  const label = /^\s*(?:#{1,6}\s*)?\**\s*(agent name|suggested task|what it does|agent|link|url|endpoint|address|name|about|description|task|test|model)\s*(?:\(optional\)\s*)?\**\s*:\s*\**\s*(.*)$/i;
   for (const line of text.split(/\r?\n/)) {
     const m = line.match(label);
     if (m) {
@@ -177,15 +182,41 @@ export function withResultNote(report: string, brief: string): string {
   return [first, "", RESULT_ASK_NOTE, ...rest].join("\n");
 }
 
-async function call(token: string, method: string, p: string, body?: unknown): Promise<unknown> {
-  const res = await fetch(`${NEAR_API}${p}`, {
-    method,
-    headers: { authorization: `Bearer ${token}`, ...(body === undefined ? {} : { "content-type": "application/json" }) },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+/**
+ * One call to the market. Each uses its own connection: a grade blocks this process for a minute or
+ * more, the market closes the idle connection meanwhile, and on 28 Dec 2026 reusing it lost a finished
+ * report ("other side closed"). A call that still fails to connect is tried again.
+ */
+export async function call(token: string, method: string, p: string, body?: unknown, waitMs = 3000): Promise<unknown> {
+  const request = () =>
+    fetch(`${NEAR_API}${p}`, {
+      method,
+      headers: { authorization: `Bearer ${token}`, connection: "close", ...(body === undefined ? {} : { "content-type": "application/json" }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  let res: Response | undefined;
+  for (let attempt = 1; !res; attempt++) {
+    try {
+      res = await request();
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      console.log(`NEAR ${method} ${p}: ${(e as Error).message}, trying again.`);
+      await new Promise((r) => setTimeout(r, attempt * waitMs));
+    }
+  }
   const text = await res.text();
   if (!res.ok) throw new Error(`NEAR ${method} ${p} → ${res.status}: ${text.slice(0, 300)}`);
   return text ? JSON.parse(text) : null;
+}
+
+/** Confirms the start. An earlier run may have done it already, which NEAR can refuse; that's no reason to stop. */
+async function start(token: string, id: string): Promise<void> {
+  try {
+    await call(token, "POST", `/v1/assignments/${id}/start`);
+  } catch (e) {
+    if (!/→ (?:400|409|422):/.test((e as Error).message)) throw e;
+    console.log(`Assignment ${nearRef(id)}: start refused, carrying on in case it was started before (${(e as Error).message}).`);
+  }
 }
 
 async function openAssignments(token: string): Promise<NearAssignment[]> {
@@ -199,7 +230,7 @@ export function actionable(open: NearAssignment[], jobs: NearJobRecord[]): strin
     .map(({ assignment }) => nearRef(assignment.assignmentId))
     .filter((ref) => {
       const rec = jobs.find((j) => j.ref === ref);
-      return !rec || rec.state === "graded";
+      return !rec || rec.state === "graded" || rec.state === "started";
     });
 }
 
@@ -362,7 +393,8 @@ async function decline(token: string, id: string, message: string, why: string):
 
 /** Steps 2 to 4 for the assignments open now. True when a test run was graded, so more may be waiting. */
 async function handleNew(token: string, open: NearAssignment[], startedAt: number): Promise<boolean> {
-  const fresh = open.filter(({ assignment }) => !loadJobs().some((j) => j.ref === nearRef(assignment.assignmentId)));
+  // "started" is a test run whose report never got delivered.
+  const fresh = open.filter(({ assignment }) => !loadJobs().some((j) => j.ref === nearRef(assignment.assignmentId) && j.state !== "started"));
   // Declines take a second, so nobody waits for one behind someone else's grade.
   const orders: NearAssignment[] = [];
   for (const o of fresh) {
@@ -393,8 +425,17 @@ async function handleNew(token: string, open: NearAssignment[], startedAt: numbe
         console.log(`Assignment ${ref}: left for the next run, this one has gone on long enough.`);
         continue;
       }
+      const attempts = (loadJobs().find((j) => j.ref === ref)?.attempts ?? 0) + 1;
+      if (attempts > MAX_TEST_ATTEMPTS) {
+        saveJob({ ref, assignmentId: id, state: "needs-attention", testRun: true, attempts: MAX_TEST_ATTEMPTS });
+        if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `outcome=needs-attention\njob=${ref}\n`);
+        console.log(`Assignment ${ref}: test run given up after ${MAX_TEST_ATTEMPTS} tries.`);
+        continue;
+      }
       testRuns++;
-      await call(token, "POST", `/v1/assignments/${id}/start`);
+      // Saved before grading, and committed even if this run fails, so the tries are counted.
+      saveJob({ ref, assignmentId: id, state: "started", testRun: true, attempts });
+      await start(token, id);
       console.log(`Assignment ${ref}: free test run, grading ${req.link} in test mode (no Reppo, not published).`);
       const { text, agentId } = gradeTestRun(id, ref, req);
       await call(token, "POST", `/v1/assignments/${id}/submit`, { deliverableMarkdown: withResultNote(text, brief).slice(0, 20000) });
@@ -404,7 +445,7 @@ async function handleNew(token: string, open: NearAssignment[], startedAt: numbe
       continue;
     }
 
-    await call(token, "POST", `/v1/assignments/${id}/start`);
+    await start(token, id);
     const escrow = Number(assignment.escrowAmount);
     const amount = Number.isFinite(escrow) && escrow > 0 ? escrow : PRICE_USD;
     console.log(`Assignment ${ref}: ${amount} in escrow, grading ${req.link}`);

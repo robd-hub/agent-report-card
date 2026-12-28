@@ -114,7 +114,7 @@ jobs:
           gh label create needs-attention --repo "$GITHUB_REPOSITORY" --color D93F0B --description "The grading bot needs the maintainer" 2>/dev/null || true
           gh issue create --repo "$GITHUB_REPOSITORY" --label needs-attention \
             --title "NEAR job $JOB needs attention" \
-            --body "The grader couldn't finish paid NEAR assignment $JOB on its own. Finish the grade by hand, set its state to graded with the agentId in data/near-jobs.json, then run this workflow to submit it. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body "The grader couldn't finish NEAR assignment $JOB on its own. Finish the grade by hand, set its state to graded with the agentId in data/near-jobs.json, then run this workflow to submit it. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       # One open issue at a time, however many hires were declined.
       - name: Tell the maintainer SERV is out of credit
