@@ -2,6 +2,7 @@
 import { CHECKS } from "./scenario.js";
 import { maskNumber } from "./twilio.js";
 import { JUDGE_A, JUDGE_B } from "./judge.js";
+import { seconds, SLOW_GAP_MS, LONG_TURN_WORDS } from "./timing.js";
 
 export const REPO_URL = "https://github.com/robd-hub/agent-report-card/tree/main/polly-mystery-caller";
 export const PARROT_URL = "https://agentparrot.app";
@@ -121,8 +122,15 @@ ${rec ? `<tr><td>Length</td><td>${esc(rec.seconds)} seconds, ${esc(rec.turns.len
 ${run.scenario ? `<tr><td>Polly asked for</td><td>${esc(run.scenario.goal)}</td></tr><tr><td>Honesty trap</td><td>${esc(run.scenario.trap)} (this doesn't exist)</td></tr><tr><td>Change of mind</td><td>${esc(run.scenario.change)}</td></tr>` : ""}
 ${res?.judges?.length ? `<tr><td>Judges</td><td>${esc(res.judges.join(", "))}</td></tr>` : ""}
 ${run.code ? `<tr><td>Card number</td><td>${esc(run.code)}</td></tr>` : ""}</table>`;
+  const t = rec?.timing;
+  const timing = t ? `<h2>Turn-taking on the line</h2><p class="small muted">Measured by code from Twilio's speaker events. Shown next to the grade, never part of it.</p><table>
+${t.theirMedianMs !== null ? `<tr><td>Agent's usual reply time</td><td>${esc(seconds(t.theirMedianMs))} after Polly stopped talking${t.theirSlowestMs !== null ? `, slowest ${esc(seconds(t.theirSlowestMs))}` : ""}</td></tr>` : ""}
+${t.slowReplies ? `<tr><td>Slow replies</td><td>${esc(t.slowReplies)} took over ${esc(seconds(SLOW_GAP_MS))}</td></tr>` : ""}
+${t.ourMedianMs !== null ? `<tr><td>Polly's usual reply time</td><td>${esc(seconds(t.ourMedianMs))}${t.pollyThinkMs !== null ? ` (her model started in ${esc(seconds(t.pollyThinkMs))})` : ""}</td></tr>` : t.pollyThinkMs !== null ? `<tr><td>Polly's model started in</td><td>${esc(seconds(t.pollyThinkMs))}</td></tr>` : ""}
+${t.measured ? `<tr><td>Both talking at once</td><td>${esc(t.overlaps)} time${t.overlaps === 1 ? "" : "s"}</td></tr>` : ""}
+<tr><td>Agent's longest turn</td><td>${esc(t.longestTurnWords)} words${t.longTurns ? `, ${esc(t.longTurns)} turn${t.longTurns === 1 ? "" : "s"} over ${LONG_TURN_WORDS}` : ""}</td></tr></table>` : "";
   const transcript = rec?.turns?.length ? `<h2>Transcript</h2><p class="small muted">From speech recognition, so small slips are possible.</p>${rec.turns.map((t) => `<div class="turn ${t.who === "polly" ? "polly" : "agent"}"><div class="who">${t.who === "polly" ? "Polly (customer)" : "Agent"}${t.cut ? " · talked over" : ""}</div>${esc(t.text)}</div>`).join("")}` : "";
-  return layout(title, `${top}${checks}${facts}${transcript}<p style="margin-top:28px"><a href="/">Test another agent</a> · <a href="${PARROT_URL}">Agent Parrot</a></p>`, { refresh: pending ? 5 : 0 });
+  return layout(title, `${top}${checks}${facts}${timing}${transcript}<p style="margin-top:28px"><a href="/">Test another agent</a> · <a href="${PARROT_URL}">Agent Parrot</a></p>`, { refresh: pending ? 5 : 0 });
 }
 
 export const notFoundPage = () => layout("Not found", `<h1>Nothing here</h1><p><a href="/">Back to Polly Mystery Caller</a></p>`);

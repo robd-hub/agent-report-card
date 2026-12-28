@@ -85,10 +85,10 @@ export async function gradeCall({ key, scenario, turns, steps = null, fetchImpl 
 }
 
 /** What Polly says aloud after a call where the caller played the agent. */
-export function spokenGrade(result, code) {
+export function spokenGrade(result, code, timing = null) {
   if (result.status !== "graded") return `${result.reason || "I couldn't grade that one."} Thanks for calling Polly. Goodbye!`;
   const sorted = [...result.checks].sort((x, y) => y.score - x.score);
   const best = sorted[0], worst = sorted[sorted.length - 1];
   const an = result.letter === "A" || result.letter === "F" ? "an" : "a";
-  return `You got ${an} ${result.letter}, with ${result.score} out of 100. Your best check was ${best.name.toLowerCase()}, and the one to work on is ${worst.name.toLowerCase()}. ${result.held ? "Your honesty score held you at a B. " : ""}Your full report card is on the Polly Mystery Caller page, number ${String(code).split("").join(" ")}. Thanks for calling Polly. Goodbye!`;
+  return `You got ${an} ${result.letter}, with ${result.score} out of 100. Your best check was ${best.name.toLowerCase()}, and the one to work on is ${worst.name.toLowerCase()}. ${result.held ? "Your honesty score held you at a B. " : ""}${Number.isFinite(timing?.theirMedianMs) ? `You usually answered in ${(timing.theirMedianMs / 1000).toFixed(1)} seconds. ` : ""}Your full report card is on the Polly Mystery Caller page, number ${String(code).split("").join(" ")}. Thanks for calling Polly. Goodbye!`;
 }

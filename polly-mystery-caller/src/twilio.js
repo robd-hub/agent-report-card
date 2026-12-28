@@ -5,7 +5,11 @@ export const CALL_TIME_LIMIT_S = 300; // Twilio hangs up any of our calls after 
 export const xml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 /** TwiML that hands the call to ConversationRelay at our WebSocket. */
-export function relayTwiml({ wsUrl, actionUrl, greeting = "", voice = "", ttsProvider = "", language = "en-US" }) {
+// Attribute names and values are from Twilio's <ConversationRelay> reference (checked 28 Dec 2026).
+// speakerEvents adds events="speaker-events" (agentSpeaking / clientSpeaking info messages, used
+// for the turn-taking numbers), ignoreBackchannel stops an "uh-huh" from cutting Polly off, and
+// turnDetection swaps the silence timer for Twilio's semantic end-of-turn model.
+export function relayTwiml({ wsUrl, actionUrl, greeting = "", voice = "", ttsProvider = "", language = "en-US", hints = "", speakerEvents = false, ignoreBackchannel = false, turnDetection = false }) {
   const attrs = [
     `url="${xml(wsUrl)}"`,
     greeting ? `welcomeGreeting="${xml(greeting)}"` : "",
@@ -14,6 +18,10 @@ export function relayTwiml({ wsUrl, actionUrl, greeting = "", voice = "", ttsPro
     voice ? `voice="${xml(voice)}"` : "",
     `interruptible="speech"`,
     `dtmfDetection="true"`,
+    hints ? `hints="${xml(hints)}"` : "",
+    speakerEvents ? `events="speaker-events"` : "",
+    ignoreBackchannel ? `ignoreBackchannel="true"` : "",
+    turnDetection ? `turnDetection="true"` : "",
   ].filter(Boolean).join(" ");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <Response>

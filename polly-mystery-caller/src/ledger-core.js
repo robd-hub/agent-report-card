@@ -2,6 +2,7 @@
 // Runs are deleted after KEEP_DAYS. Nothing else about callers is stored.
 export const KEEP_DAYS = 30;
 export const RECENT = 40;
+export const ERRORS_KEPT = 20;
 
 export const dayKey = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
 
@@ -59,6 +60,14 @@ export class LedgerCore {
   /** A first-in, first-out list of short notes (which Bree variant the next sample call wants). */
   async setNote(key, value) { const q = (await this.s.get(`note:${key}`)) || []; q.push(value); await this.s.put(`note:${key}`, q.slice(-20)); }
   async takeNote(key) { const q = (await this.s.get(`note:${key}`)) || []; const v = q.shift(); await this.s.put(`note:${key}`, q); return v ?? null; }
+
+  /** Which run a Twilio call belongs to, so the end-of-call callback can find it. */
+  async linkCall(callSid, runId) { if (callSid) await this.s.put(`call:${callSid}`, { runId, at: Date.now() }); }
+  async runForCall(callSid) { const v = callSid ? await this.s.get(`call:${callSid}`) : null; return v ? this.getRun(v.runId) : null; }
+
+  /** The last few ConversationRelay errors (code and message only), for the /health page. */
+  async addError(entry) { const q = (await this.s.get("errors")) || []; q.unshift(entry); await this.s.put("errors", q.slice(0, ERRORS_KEPT)); }
+  async recentErrors() { return (await this.s.get("errors")) || []; }
 
   async prune(ids, now = Date.now()) {
     const cutoff = now - KEEP_DAYS * 86_400_000;

@@ -13,4 +13,8 @@ export class Ledger extends DurableObject {
   allow(kind, limit) { return this.core.allow(kind, limit); }
   setNote(key, value) { return this.core.setNote(key, value); }
   takeNote(key) { return this.core.takeNote(key); }
+  linkCall(callSid, runId) { return this.core.linkCall(callSid, runId); }
+  runForCall(callSid) { return this.core.runForCall(callSid); }
+  addError(entry) { return this.core.addError(entry); }
+  recentErrors() { return this.core.recentErrors(); }
 }

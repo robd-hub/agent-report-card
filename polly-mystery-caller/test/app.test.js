@@ -74,3 +74,44 @@ test("the home page lists Polly's number and the checks", async () => {
   assert.match(page, /Change of mind/);
   assert.match(page, /Test calls open once the access code is set/);
 });
+
+test("ConversationRelay asks for speaker events, ignores backchannels for Polly and sends hints", async () => {
+  const { env } = fakeEnv({ POLLY_NUMBER: "+14155550100" });
+  const hot = await (await twilioPost(env, "https://polly.example/twiml/hotline", { CallSid: "CA9" })).text();
+  assert.match(hot, /events="speaker-events"/);
+  assert.match(hot, /ignoreBackchannel="true"/);
+  assert.match(hot, /hints="dentist,restaurant/);
+  assert.ok(!hot.includes("turnDetection"));
+  const bree = await (await twilioPost(env, "https://polly.example/twiml/sample", { CallSid: "CA8" })).text();
+  assert.ok(!bree.includes("ignoreBackchannel"));
+  const { env: off } = fakeEnv({ SPEAKER_EVENTS: "0", TURN_DETECTION: "1" });
+  const t = await (await twilioPost(off, "https://polly.example/twiml/hotline", { CallSid: "CA7" })).text();
+  assert.ok(!t.includes("speaker-events"));
+  assert.match(t, /turnDetection="true"/);
+});
+
+test("a failed session is kept on its run and on /health, with numbers hidden", async () => {
+  const { env, core } = fakeEnv({ POLLY_NUMBER: "+14155550100" });
+  await core.putRun({ id: "run1", kind: "outbound", to: "+14155550123", status: "calling", createdAt: Date.now(), scenario: { business: "a dental clinic" } });
+  await twilioPost(env, "https://polly.example/twiml/caller/run1", { CallSid: "CA5" });
+  await twilioPost(env, "https://polly.example/after", { CallSid: "CA5", SessionStatus: "failed", ErrorCode: "64105", ErrorMessage: "WebSocket ended for +1 415 555 0123" });
+  const run = await core.getRun("run1");
+  assert.equal(run.status, "failed");
+  assert.match(run.result.reason, /64105/);
+  const h = await (await handle(new Request("https://polly.example/health"), env, ctx)).json();
+  assert.equal(h.recentErrors[0].code, "64105");
+  assert.ok(!h.recentErrors[0].message.includes("555"));
+  assert.equal(h.set.POLLY_NUMBER, true);
+  assert.equal(h.set.SERV_API_KEY, false);
+  assert.ok(!JSON.stringify(h).includes("test-token"));
+});
+
+test("the report card shows the turn-taking numbers beside the grade", async () => {
+  const { reportPage } = await import("../src/pages.js");
+  const html = reportPage({ id: "r1", kind: "sample", variant: "careful", createdAt: Date.now(), status: "done", scenario: { business: "a dental clinic", goal: "g", trap: "t", change: "c" },
+    record: { seconds: 80, turns: [{ who: "agent", text: "Hi" }], interrupts: 0, timing: { measured: true, theirMedianMs: 1400, theirSlowestMs: 3600, slowReplies: 1, ourMedianMs: 900, pollyThinkMs: 600, overlaps: 2, longestTurnWords: 30, longTurns: 0 } },
+    result: { status: "graded", score: 91, letter: "A", held: "", checks: [], summary: "Good." } });
+  assert.match(html, /Turn-taking on the line/);
+  assert.match(html, /1\.4 s after Polly stopped talking, slowest 3\.6 s/);
+  assert.match(html, /Both talking at once<\/td><td>2 times/);
+});

@@ -38,6 +38,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - name: Rehearse a scripted call (no models, no phone)
+        run: node scripts/simulate.js && node scripts/simulate.js --sloppy
       - name: Check the Worker bundles
         run: npx -y wrangler@4 deploy --dry-run --outdir /tmp/polly-build
 

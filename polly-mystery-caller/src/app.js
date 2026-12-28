@@ -17,7 +17,25 @@ export const DEFAULTS = {
   BREE_VOICE: "en-US-Chirp3-HD-Leda",
   TTS_PROVIDER: "Google",
   POLLY_MODEL: "gpt-5.4-mini",
+  SPEAKER_EVENTS: "1",       // ask Twilio for agentSpeaking / clientSpeaking (turn-taking numbers)
+  IGNORE_BACKCHANNEL: "1",   // an "uh-huh" from the far end doesn't cut Polly off
+  TURN_DETECTION: "0",       // Twilio's semantic end-of-turn model; try it on real calls first
 };
+
+export const HINTS = {
+  hotline: "dentist,restaurant,hotel,plumber,Polly,receptionist",
+  sample: "Sam Taylor,Brightside Dental,check-up,whitening,Dr Reyes,Dr Lee,front desk",
+};
+
+const on = (env, k) => String(conf(env, k)) === "1";
+/** The ConversationRelay settings every call shares. */
+export const relayOptions = (env, role) => ({
+  ttsProvider: conf(env, "TTS_PROVIDER"),
+  speakerEvents: on(env, "SPEAKER_EVENTS"),
+  ignoreBackchannel: role !== "sample" && on(env, "IGNORE_BACKCHANNEL"),
+  turnDetection: on(env, "TURN_DETECTION"),
+  hints: HINTS[role] || "",
+});
 
 const conf = (env, k) => (env[k] !== undefined && env[k] !== "" ? env[k] : DEFAULTS[k]);
 const newId = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
@@ -61,6 +79,7 @@ export async function handle(request, env, ctx) {
     const run = await L.findByCode(String(url.searchParams.get("n") || "").replace(/\D/g, ""));
     return run ? Response.redirect(`${url.origin}/r/${run.id}`, 303) : Response.redirect(`${url.origin}/?msg=nocode`, 303);
   }
+  if (request.method === "GET" && path === "/health") return json(await health(env, L));
   if (request.method === "POST" && path === "/api/test") return startTest(request, env, url, L);
 
   // ---- Twilio webhooks ----
@@ -73,25 +92,28 @@ export async function handle(request, env, ctx) {
     const [, , role, runId = "-"] = path.split("/");
     if (role === "hotline") {
       if (!(await L.allow("hotline", Number(conf(env, "DAILY_HOTLINE"))))) return xmlRes(hangupTwiml("Polly has taken all the calls she can today. Please try again tomorrow."));
-      return xmlRes(relayTwiml({ wsUrl: `${wsBase(url)}/relay/hotline/-/${token}`, actionUrl: action, greeting: HOTLINE_GREETING, voice: conf(env, "POLLY_VOICE"), ttsProvider: conf(env, "TTS_PROVIDER") }));
+      return xmlRes(relayTwiml({ wsUrl: `${wsBase(url)}/relay/hotline/-/${token}`, actionUrl: action, greeting: HOTLINE_GREETING, voice: conf(env, "POLLY_VOICE"), ...relayOptions(env, "hotline") }));
     }
     if (role === "sample") {
       let note = null;
       if (params.From && params.From === env.POLLY_NUMBER) do note = await L.takeNote("sample-variant"); while (note && Date.now() - note.at > 120_000);
       const variant = note ? note.variant : "careful";
-      return xmlRes(relayTwiml({ wsUrl: `${wsBase(url)}/relay/sample/${variant}/${token}`, actionUrl: action, greeting: GREETING, voice: conf(env, "BREE_VOICE"), ttsProvider: conf(env, "TTS_PROVIDER") }));
+      return xmlRes(relayTwiml({ wsUrl: `${wsBase(url)}/relay/sample/${variant}/${token}`, actionUrl: action, greeting: GREETING, voice: conf(env, "BREE_VOICE"), ...relayOptions(env, "sample") }));
     }
     if (role === "caller") {
       const run = await L.getRun(runId);
       if (!run) return xmlRes(hangupTwiml());
       await L.updateRun(runId, { status: "on-call", callSid });
-      return xmlRes(relayTwiml({ wsUrl: `${wsBase(url)}/relay/caller/${runId}/${token}`, actionUrl: action, voice: conf(env, "POLLY_VOICE"), ttsProvider: conf(env, "TTS_PROVIDER") }));
+      await L.linkCall(callSid, runId);
+      return xmlRes(relayTwiml({ wsUrl: `${wsBase(url)}/relay/caller/${runId}/${token}`, actionUrl: action, voice: conf(env, "POLLY_VOICE"), ...relayOptions(env, "caller") }));
     }
     return xmlRes(hangupTwiml());
   }
   if (request.method === "POST" && path === "/after") {
-    const { ok } = await twilioForm(request, env);
-    return ok ? xmlRes(hangupTwiml()) : new Response("Invalid Twilio signature", { status: 403 });
+    const { ok, params } = await twilioForm(request, env);
+    if (!ok) return new Response("Invalid Twilio signature", { status: 403 });
+    await afterCall(params, L);
+    return xmlRes(hangupTwiml());
   }
   if (request.method === "POST" && path.startsWith("/status/")) {
     const { ok, params } = await twilioForm(request, env);
@@ -107,6 +129,36 @@ export async function handle(request, env, ctx) {
   if (path.startsWith("/relay/") && request.headers.get("Upgrade") === "websocket") return openRelay(path, env, ctx, L);
 
   return html(notFoundPage(), 404);
+}
+
+/** Hides anything that looks like a phone number in text Twilio sends back. */
+export const hideNumbers = (s) => String(s || "").replace(/\+?\d[\d\s().-]{6,}\d/g, "[number]");
+
+/** <Connect action> callback: keeps a failed session's error so a broken call is easy to explain. */
+export async function afterCall(params, L) {
+  if (params.SessionStatus !== "failed" && !params.ErrorCode) return;
+  const entry = { at: Date.now(), code: String(params.ErrorCode || ""), message: hideNumbers(params.ErrorMessage).slice(0, 200) };
+  await L.addError(entry);
+  const run = await L.runForCall(params.CallSid || "");
+  if (run && !run.result) await L.updateRun(run.id, { status: "failed", result: { status: "couldnt-check", reason: `The call dropped before Polly finished (Twilio error ${entry.code || "unknown"}).` } });
+}
+
+/** What is set up, without any values: for Rob's first deploy and the judges' testing notes. */
+export async function health(env, L) {
+  return {
+    ok: Boolean(env.SERV_API_KEY && env.TWILIO_AUTH_TOKEN && env.POLLY_NUMBER),
+    set: {
+      SERV_API_KEY: Boolean(env.SERV_API_KEY),
+      TWILIO_ACCOUNT_SID: Boolean(env.TWILIO_ACCOUNT_SID),
+      TWILIO_AUTH_TOKEN: Boolean(env.TWILIO_AUTH_TOKEN),
+      ACCESS_CODE: Boolean(env.ACCESS_CODE && String(env.ACCESS_CODE).length >= 6),
+      POLLY_NUMBER: Boolean(env.POLLY_NUMBER),
+      SAMPLE_NUMBER: Boolean(env.SAMPLE_NUMBER),
+    },
+    testCalls: testsOn(env),
+    relay: { speakerEvents: on(env, "SPEAKER_EVENTS"), ignoreBackchannel: on(env, "IGNORE_BACKCHANNEL"), turnDetection: on(env, "TURN_DETECTION"), ttsProvider: conf(env, "TTS_PROVIDER"), pollyVoice: conf(env, "POLLY_VOICE"), breeVoice: conf(env, "BREE_VOICE") },
+    recentErrors: await L.recentErrors(),
+  };
 }
 
 export const testsOn = (env) => Boolean(env.ACCESS_CODE && String(env.ACCESS_CODE).length >= 6 && env.TWILIO_ACCOUNT_SID && env.POLLY_NUMBER && env.SERV_API_KEY);
@@ -172,7 +224,7 @@ async function openRelay(path, env, ctx, L) {
     const id = newId();
     const code = await L.claimCode(id);
     await L.putRun({ id, code, kind: "hotline", about: record.scenario?.business || "", scenario: record.scenario, status: "done", record, result, createdAt: Date.now(), finishedAt: Date.now() });
-    return { result, spoken: spokenGrade(result, code) };
+    return { result, spoken: spokenGrade(result, code, record.timing) };
   };
 
   const session = new Session({

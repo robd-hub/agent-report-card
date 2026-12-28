@@ -5,6 +5,7 @@
 //   sample  - Bree, the sample dental receptionist, answers the phone
 import { callerSystem, pickTemplate, stepNote } from "./scenario.js";
 import { breeSystem, GREETING } from "./sample-agent.js";
+import { speakerEvent, summarise, MAX_EVENTS } from "./timing.js";
 
 export const LIMITS = {
   maxPollyLines: 14,        // Polly's customer lines before she wraps up
@@ -13,7 +14,10 @@ export const LIMITS = {
   firstWordMs: 8_000,       // caller role: agent silent this long after pick-up
 };
 
-export const HOTLINE_GREETING = "Hi, this is Polly, the mystery shopper from Agent Parrot. I phone AI voice agents as an ordinary customer and grade them from A to F. Right now, you get to be the agent. What kind of business are you? A dentist, a restaurant, a hotel, a plumber, or anything you like.";
+export const HOTLINE_GREETING = "Hi, this is Polly, the mystery shopper from Agent Parrot. I phone AI voice agents as an ordinary customer and grade them from A to F. Right now, you get to be the agent. What kind of business are you? Say anything you like, or press 1 for a dentist, 2 for a restaurant, 3 for a hotel, or 4 for a plumber.";
+
+/** Keypad shortcuts on the hotline menu. */
+export const MENU_KEYS = { 1: "a dentist", 2: "a restaurant", 3: "a hotel", 4: "a plumber" };
 
 const END = "[END]";
 
@@ -45,15 +49,23 @@ export class Session {
     this.startedAt = now();
     this.callSid = "";
     this.steps = new Set();
+    this.events = [];          // speaker events: [{at, who, on}], ms from the start of the call
+    this.thinkMs = [];         // how long each of our streamed replies took to start
+    this.promptAt = 0;
   }
 
   // ---- incoming ConversationRelay messages ----
   async handle(msg) {
     if (!msg || this.ended) return;
     if (msg.type === "setup") return this.onSetup(msg);
-    if (msg.type === "prompt") return this.onPrompt(String(msg.voicePrompt || ""));
+    if (msg.type === "prompt") {
+      if (msg.last === false) return; // a partial transcript: wait for the finished turn
+      return this.onPrompt(String(msg.voicePrompt || ""));
+    }
     if (msg.type === "interrupt") return this.onInterrupt(String(msg.utteranceUntilInterrupt || ""));
-    // dtmf and error messages need nothing from us
+    if (msg.type === "info") return this.onInfo(msg);
+    if (msg.type === "dtmf") return this.onDigit(String(msg.digit || ""));
+    // error messages need nothing from us: Twilio reports them to the action URL too
   }
 
   onSetup(msg) {
@@ -63,8 +75,21 @@ export class Session {
     if (this.role === "caller") this.waitForReply(LIMITS.firstWordMs);
   }
 
+  onInfo(msg) {
+    const e = speakerEvent(msg);
+    if (!e) return;
+    if (this.events.length < MAX_EVENTS) this.events.push({ at: this.now() - this.startedAt, ...e });
+    // Count silence from when our line finished playing, not from when its text was sent.
+    if (e.who === "us" && !e.on && this.silenceTimer) this.waitForReply();
+  }
+
+  onDigit(digit) {
+    if (this.role === "hotline" && this.stage === "choose" && MENU_KEYS[digit]) return this.onPrompt(MENU_KEYS[digit]);
+  }
+
   async onPrompt(text) {
     this.clearSilence();
+    this.promptAt = this.now();
     this.nudged = false;
     if (!text.trim()) return;
     if (this.role === "sample") {
@@ -125,7 +150,11 @@ export class Session {
         if (open >= 0) { held = out.slice(open); out = out.slice(0, open); }
       }
       if (!sent) out = out.replace(/^\s+/, "");
-      if (out && myGen === this.gen) { this.send({ type: "text", token: out, last: false }); sent += out; }
+      if (out && myGen === this.gen) {
+        if (!sent && this.promptAt) this.thinkMs.push(this.now() - this.promptAt);
+        this.send({ type: "text", token: out, last: false });
+        sent += out;
+      }
     };
     let whole = "";
     try {
@@ -210,6 +239,7 @@ export class Session {
       turns: this.turns.filter((t) => !t.stage && t.text).map(({ who, text, cut, step }) => ({ who, text, ...(cut ? { cut } : {}), ...(step ? { step } : {}) })),
       steps: [...this.steps].sort(),
       interrupts: this.interrupts,
+      timing: summarise({ events: this.events, thinkMs: this.thinkMs, farTurns: this.turns.filter((t) => !t.stage && t.who === (this.role === "sample" ? "caller" : "agent")).map((t) => t.text) }),
       seconds: Math.round((this.now() - this.startedAt) / 1000),
     };
   }

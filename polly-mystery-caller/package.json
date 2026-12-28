@@ -5,10 +5,13 @@
   "description": "Polly Mystery Caller: phones a voice AI agent as an ordinary customer, then grades it A to F. Twilio ConversationRelay on Cloudflare Workers.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
     "dev": "npx wrangler@4 dev",
-    "deploy": "npx wrangler@4 deploy"
+    "deploy": "npx wrangler@4 deploy",
+    "simulate": "node scripts/simulate.js"
   }
 }

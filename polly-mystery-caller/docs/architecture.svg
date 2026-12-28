@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#15212b"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#15212b;stroke-width:2;rx:14}
+      .tw{fill:#fdecee;stroke:#d64545}
+      .cf{fill:#fff6db;stroke:#d4a017}
+      .sv{fill:#e7f4ec;stroke:#1f7a4d}
+      .t{font-size:19px;font-weight:700;fill:#15212b}
+      .s{font-size:14.5px;fill:#3b4a56}
+      .l{font-size:13.5px;fill:#15212b}
+      .line{stroke:#15212b;stroke-width:2;fill:none;marker-end:url(#a)}
+      .both{marker-start:url(#a)}
+      .dash{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#fbfaf5"/>
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f7a4d">Polly Mystery Caller</text>
+  <text x="40" y="80" class="s">Polly phones a voice AI agent as an ordinary customer, then two judges grade the call A to F.</text>
+
+  <!-- the far end -->
+  <rect x="40" y="130" width="230" height="150" class="box"/>
+  <text x="60" y="165" class="t">The agent on test</text>
+  <text x="60" y="192" class="s">Any voice AI agent's number,</text>
+  <text x="60" y="212" class="s">Bree (the sample clinic), or</text>
+  <text x="60" y="232" class="s">you, playing the agent on</text>
+  <text x="60" y="252" class="s">Polly's own number</text>
+
+  <!-- Twilio -->
+  <rect x="350" y="120" width="270" height="200" class="box tw"/>
+  <text x="370" y="155" class="t">Twilio Voice</text>
+  <text x="370" y="182" class="s">Phone numbers, outbound calls</text>
+  <text x="370" y="202" class="s">(REST, 5-minute TimeLimit)</text>
+  <text x="370" y="232" class="t" font-size="17">ConversationRelay</text>
+  <text x="370" y="256" class="s">speech to text, text to speech,</text>
+  <text x="370" y="276" class="s">interruptions, speaker events,</text>
+  <text x="370" y="296" class="s">keypad (DTMF)</text>
+
+  <!-- Worker -->
+  <rect x="700" y="110" width="460" height="300" class="box cf"/>
+  <text x="720" y="145" class="t">Cloudflare Worker</text>
+  <text x="720" y="172" class="s"><tspan font-weight="700">app.js</tspan>  webhooks (Twilio signature checked), forms</text>
+  <text x="720" y="198" class="s"><tspan font-weight="700">session.js</tspan>  one live call: Polly's five steps, streamed</text>
+  <text x="720" y="218" class="s">     lines, interruptions, silence, keypad menu</text>
+  <text x="720" y="244" class="s"><tspan font-weight="700">timing.js</tspan>  reply gaps and talk-overs, measured</text>
+  <text x="720" y="270" class="s"><tspan font-weight="700">scenario.js</tspan>  request, honesty trap, change of mind,</text>
+  <text x="720" y="290" class="s">     real person, goodbye</text>
+  <text x="720" y="316" class="s"><tspan font-weight="700">judge.js</tspan>  two judges, five checks, A to F</text>
+  <rect x="720" y="336" width="420" height="56" rx="10" fill="#fff" stroke="#d4a017" stroke-width="1.5"/>
+  <text x="736" y="360" class="s"><tspan font-weight="700">Ledger</tspan> (Durable Object, SQLite): runs, card</text>
+  <text x="736" y="380" class="s">numbers, daily limits. Deleted after 30 days.</text>
+
+  <!-- SERV -->
+  <rect x="700" y="460" width="460" height="140" class="box sv"/>
+  <text x="720" y="495" class="t">SERV models (OpenServ)</text>
+  <text x="720" y="522" class="s">During the call: Polly and Bree (gpt-5.4-mini, streamed)</text>
+  <text x="720" y="548" class="s">After the call: judge A gpt-5.4-mini, judge B claude-haiku-5-5</text>
+  <text x="720" y="574" class="s">(two makers, so one model's blind spot doesn't decide)</text>
+
+  <!-- web -->
+  <rect x="350" y="430" width="270" height="170" class="box"/>
+  <text x="370" y="465" class="t">Web page</text>
+  <text x="370" y="492" class="s">Start a test call (access code,</text>
+  <text x="370" y="512" class="s">consent box, daily limits)</text>
+  <text x="370" y="542" class="s">Report card /r/id: grade, five</text>
+  <text x="370" y="562" class="s">checks, turn-taking, transcript</text>
+
+  <!-- arrows -->
+  <path d="M270 205 H350" class="line both"/>
+  <text x="282" y="196" class="l">voice</text>
+  <path d="M620 230 H700" class="line both"/>
+  <text x="628" y="218" class="l">WebSocket</text>
+  <text x="628" y="252" class="l">JSON text</text>
+  <path d="M930 410 V460" class="line both"/>
+  <text x="940" y="440" class="l">HTTPS, streamed</text>
+  <path d="M620 470 C660 470 660 380 700 380" class="line"/>
+  <path d="M700 140 H620" class="line dash"/>
+  <text x="628" y="130" class="l">start call</text>
+  <text x="626" y="470" class="l">  </text>
+</svg>

@@ -121,3 +121,54 @@ test("an empty model reply becomes a retry line", async () => {
   await s.handle({ type: "prompt", voicePrompt: "Hello?" });
   assert.match(spoken(sent), /say that again/);
 });
+
+test("partial prompts are ignored until the turn is finished", async () => {
+  const { s, stream } = make("caller", [["[1] Hi there."]]);
+  await s.handle({ type: "setup", callSid: "CA1" });
+  await s.handle({ type: "prompt", voicePrompt: "Brightside", last: false });
+  assert.equal(stream.calls.length, 0);
+  await s.handle({ type: "prompt", voicePrompt: "Brightside Dental, hello?", last: true });
+  assert.equal(stream.calls.length, 1);
+});
+
+test("speaker events and Polly's start time go into the call record", async () => {
+  let clock = 1000;
+  const { s, finished } = make("caller", [["[1] Hi, a check-up please."]], { now: () => clock });
+  await s.handle({ type: "setup", callSid: "CA1" });
+  await s.handle({ type: "info", name: "clientSpeaking", value: "on" });
+  clock = 3000;
+  await s.handle({ type: "info", name: "clientSpeaking", value: "off" });
+  await s.handle({ type: "prompt", voicePrompt: "Brightside Dental, how can I help?" });
+  clock = 4200;
+  await s.handle({ type: "info", name: "agentSpeaking", value: "on" });
+  clock = 6000;
+  await s.handle({ type: "info", name: "agentSpeaking", value: "off" });
+  clock = 6900;
+  await s.handle({ type: "info", name: "clientSpeaking", value: "on" });
+  await s.close();
+  const t = finished[0].timing;
+  assert.equal(t.measured, true);
+  assert.equal(t.ourMedianMs, 1200);
+  assert.equal(t.theirMedianMs, 900);
+  assert.equal(t.pollyThinkMs, 0);
+});
+
+test("the end of Polly's speech restarts the silence clock", async () => {
+  const { s, timers } = make("caller", [["[1] Hi."]]);
+  await s.handle({ type: "setup", callSid: "CA1" });
+  await s.handle({ type: "prompt", voicePrompt: "Hello?" });
+  const before = timers.list.length;
+  await s.handle({ type: "info", name: "agentSpeaking", value: "off" });
+  assert.equal(timers.list.length, before); // the old timer was swapped, not added to
+  assert.equal(timers.list.at(-1).ms, LIMITS.silenceMs);
+});
+
+test("hotline: a keypad press picks the business", async () => {
+  const { s, sent } = make("hotline", []);
+  await s.handle({ type: "setup", callSid: "CA2" });
+  await s.handle({ type: "dtmf", digit: "3" });
+  assert.equal(s.scenario.id, "hotel");
+  assert.match(spoken(sent), /you're a hotel/);
+  await s.handle({ type: "dtmf", digit: "2" }); // later presses do nothing
+  assert.equal(s.scenario.id, "hotel");
+});
