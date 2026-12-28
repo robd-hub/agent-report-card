@@ -32,8 +32,8 @@
     "category": "assistants",
     "adapter": "http-json",
     "endpoint": "https://cheap-first.vercel.app/api/ask",
-    "selfGraded": "Cheap First is our own agent, made by the same team that runs Agent Report Card. It gets no special treatment: the same kind of tasks, the same SERV check and the same independent Reppo judges as every other agent. It is regraded automatically every Monday and every result is published here, good or bad, so a drop in quality shows up in public.",
-    "schedule": "monthly",
+    "selfGraded": "Cheap First is our own agent, made by the same team that runs Agent Report Card. It gets no special treatment: the same kind of tasks, the same SERV check and the same independent Reppo judges as every other agent. Every result is published here, good or bad, so a drop in quality shows up in public.",
+    "schedule": "manual",
     "tasks": [
       {
         "id": "everyday-explain",

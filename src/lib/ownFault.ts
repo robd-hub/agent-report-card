@@ -16,6 +16,11 @@ export function ownFault(errors: string): OwnFault | null {
   return OUT_OF_CREDIT.test(errors) ? "out-of-credit" : OWN.test(errors) ? "backend" : null;
 }
 
+/** The same for a Polly Peek, read from the tasks it couldn't score. */
+export function peekFault(tasks: { score: number | null; summary: string }[]): OwnFault | null {
+  return ownFault(tasks.filter((t) => t.score === null).map((t) => t.summary).join("\n"));
+}
+
 /** What a buyer is told; says plainly whose fault it was, with no account details. */
 export function ownFaultReply(agentName: string, fault: OwnFault): string {
   return (
