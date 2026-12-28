@@ -25,7 +25,7 @@ import { SITE_URL } from "@/lib/links";
 import { PAIR_MAX_JOB_USD, needsFullCheck, pairCheck, type PairOptions } from "@/lib/pair";
 import type { AgentConfig } from "@/lib/types";
 import { authorised } from "./lite";
-import { json, rateGate } from "./http";
+import { json, rateGate, readJsonObject } from "./http";
 
 const NO_STORE = "no-store";
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
@@ -70,12 +70,8 @@ export async function POST(request: Request): Promise<Response> {
   const gate = rateGate(request, "pair", 20);
   if (!gate.ok) return gate.response;
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
-  }
+  const body = await readJsonObject(request);
+  if (!body) return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
   const bad = (field: string, error: string) => json({ status: "invalid", field, error }, 400, NO_STORE);
   const ref = clean(body.ref, 200);
   const usd = Number(body.usd);

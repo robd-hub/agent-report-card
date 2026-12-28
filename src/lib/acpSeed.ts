@@ -14,11 +14,12 @@
 import { ACP_WRITTEN_TASKS } from "./acp";
 import { unsafeReason, type AcpListing, type AcpOffering } from "./mysteryShop";
 import { REPPO_CREDITS_PER_EVAL } from "./surveillance";
+import { envNumber } from "./envNumber";
 
 /** Agents in the seed batch. */
 export const SEED_AGENTS = Number(process.env.ACP_SEED_AGENTS || 10);
 /** Most we pay a seed agent for one test task (lower than MAX_TASK_USD, to keep the batch small). */
-export const SEED_MAX_TASK_USD = Number(process.env.ACP_SEED_MAX_TASK_USD || 0.25);
+export const SEED_MAX_TASK_USD = envNumber(process.env.ACP_SEED_MAX_TASK_USD, 0.25);
 /** Test tasks per Virtuals grade: the written ones plus the two honesty tasks. Each is one paid job. */
 export const SEED_TASKS = ACP_WRITTEN_TASKS + 2;
 /** Dollar value of one Reppo credit ($1 = 2,000 credits, Reppo billing, 12 Dec 2026). */

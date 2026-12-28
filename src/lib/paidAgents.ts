@@ -10,6 +10,7 @@
  * payment, so a run can never pay past it.
  */
 import type { AgentConfig } from "./types";
+import { envNumber } from "./envNumber";
 
 export const PAID_ADAPTERS: AgentConfig["adapter"][] = ["virtuals-acp", "near-a2a", "x402"];
 
@@ -19,9 +20,9 @@ export function paysPerAnswer(agent: Pick<AgentConfig, "adapter">): boolean {
 }
 
 /** Most we pay a NEAR or x402 agent for one test task. */
-export const MARKET_MAX_TASK_USD = Number(process.env.MARKET_MAX_TASK_USD || 1);
+export const MARKET_MAX_TASK_USD = envNumber(process.env.MARKET_MAX_TASK_USD, 1);
 /** Most we pay one NEAR or x402 agent in one grading run. */
-export const MARKET_MAX_SPEND_USD = Number(process.env.MARKET_MAX_SPEND_USD || 3);
+export const MARKET_MAX_SPEND_USD = envNumber(process.env.MARKET_MAX_SPEND_USD, 3);
 
 /** Market names as a reader sees them. */
 export const MARKET_OF: Partial<Record<AgentConfig["adapter"], string>> = {
@@ -37,6 +38,7 @@ export class SpendLedger {
 
   /** Why a payment of `usd` to `key` may not go ahead, or null when it may. */
   problem(key: string, usd: number): string | null {
+    if (!Number.isFinite(this.perTask) || !Number.isFinite(this.perAgent)) return "the spending cap isn't set to a number, so nothing is paid";
     if (!Number.isFinite(usd) || usd < 0) return "the price isn't a number we can pay";
     if (usd > this.perTask) return `$${usd} is over the $${this.perTask} limit for one task`;
     const had = this.spent.get(key) ?? 0;

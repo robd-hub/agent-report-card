@@ -12,11 +12,12 @@
 import { AcpAgent, AssetToken, PrivyAlchemyEvmProviderAdapter } from "@virtuals-protocol/acp-node-v2";
 import type { AcpAgentDetail, AcpAgentOffering, JobRoomEntry, JobSession } from "@virtuals-protocol/acp-node-v2";
 import { base } from "@account-kit/infra";
+import { envNumber } from "./envNumber";
 
 /** Most we pay an ACP agent for one test task. */
-export const MAX_TASK_USD = Number(process.env.ACP_MAX_TASK_USD || 1);
+export const MAX_TASK_USD = envNumber(process.env.ACP_MAX_TASK_USD, 1);
 /** Most we spend hiring agents in one process (one grading run). */
-export const MAX_SPEND_USD = Number(process.env.ACP_MAX_SPEND_USD || 3);
+export const MAX_SPEND_USD = envNumber(process.env.ACP_MAX_SPEND_USD, 3);
 /** Test tasks written for an ACP agent, before the two standard honesty tasks. Each task is a paid job, so this keeps it at three in all. */
 export const ACP_WRITTEN_TASKS = 1;
 /** Longest we wait for one hired job, whatever its offering's SLA says. */

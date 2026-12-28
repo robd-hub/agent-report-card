@@ -187,3 +187,4 @@ Checked 21 November 2026: GitHub had no open issues and no open pull requests, a
 - Never commit secrets, `.env`, `.env.local`, or files that `scripts/prepare-server.ts` generates. Those paths are in `.gitignore`.
 - British English is fine.
 - Do not save a partial grade, and do not invent a score when a judge key is missing.
+- Read a money cap from the environment with `envNumber` (`src/lib/envNumber.ts`), never bare `Number(...)`: a typo falls back to the default instead of turning the cap into NaN, which every `price > cap` test lets through. `SpendLedger` refuses to pay when a cap is not a number. Read a JSON request body with `readJsonObject` (`src/server/http.ts`).

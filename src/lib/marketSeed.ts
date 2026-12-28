@@ -15,15 +15,16 @@ import { REPPO_USD_PER_CREDIT } from "./acpSeed";
 import type { Candidate, Market } from "./mysteryShop";
 import { REPPO_CREDITS_PER_EVAL } from "./surveillance";
 import type { AgentConfig, TestTask } from "./types";
+import { envNumber } from "./envNumber";
 
 /** Markets this seed covers. */
 export const SEED_MARKETS: Market[] = ["near", "x402"];
 /** Agents seeded per market. */
 export const MARKET_SEED_AGENTS = Number(process.env.MARKET_SEED_AGENTS || 10);
 /** Most we pay a seed agent for one task. */
-export const MARKET_SEED_MAX_TASK_USD = Number(process.env.MARKET_SEED_MAX_TASK_USD || 0.5);
+export const MARKET_SEED_MAX_TASK_USD = envNumber(process.env.MARKET_SEED_MAX_TASK_USD, 0.5);
 /** Most a market's seed batch may cost, hires plus Reppo at its maximum (Rob: short tests, about $20). */
-export const MARKET_SEED_MAX_USD = Number(process.env.MARKET_SEED_MAX_USD || 20);
+export const MARKET_SEED_MAX_USD = envNumber(process.env.MARKET_SEED_MAX_USD, 20);
 /** Tasks in a seed grade: one written, two honesty. */
 export const MARKET_SEED_TASKS = 3;
 export const MARKET_SEED_WRITTEN = 1;
