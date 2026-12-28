@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import { acpPaidJob, marketName } from "../scripts/auto-grade";
 import { DECLINE_MESSAGE, NO_CREDIT_DECLINE, canGrade, declineReason, withResultNote, testRunReason, countActionable, nearRef, parseBrief, testDeliverable, testRunsSince, type NearAssignment, type NearJobRecord } from "../scripts/near-seller";
@@ -42,6 +45,8 @@ test("only new or graded assignments need work", () => {
     { ref: nearRef("d"), assignmentId: "d", state: "needs-attention" as const, updated: "" },
   ];
   assert.equal(countActionable([a("a"), a("b"), a("c"), a("d")], jobs), 2);
+  // A test run that was started but never delivered is picked up again.
+  assert.equal(countActionable([a("e")], [{ ref: nearRef("e"), assignmentId: "e", state: "started", testRun: true, updated: "" }]), 1);
 });
 
 test("auto-grade accepts NEAR refs from the workflow only", () => {
@@ -178,4 +183,27 @@ test("our own backend's failures are ours, the agent's are the agent's", async (
   const why = testRunReason(`Your NEAR payment is in escrow, thank you. ${reply} The maintainer will fix it and reply here, and will retry or refund.\n\n---\n_x_`);
   assert.match(why, /problem on our side/);
   assert.doesNotMatch(why, /refund|maintainer|payment/);
+});
+
+test("the brief template's Task (optional) label is a task", () => {
+  const req = parseBrief("Agent: https://a.example.com/ask\nName: A\nAbout: tax help\nTask (optional): What is VAT?");
+  assert.equal(req.about, "tax help");
+  assert.equal(req.task, "What is VAT?");
+});
+
+test("a call whose connection drops is tried again, and connections are never reused", async () => {
+  const seen: { url?: string; connection?: string }[] = [];
+  const server = createServer((req, res) => {
+    seen.push({ url: req.url, connection: req.headers.connection });
+    if (seen.length === 1) return void req.socket.destroy(); // "other side closed", as on 28 Dec 2026
+    res.end('{"ok":true}');
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const client = `import { call } from "./scripts/near-seller"; call("t", "POST", "/submit", { a: 1 }, 10).then((r) => { console.log(JSON.stringify(r)); process.exit(0); });`;
+  const env = { ...process.env, NEAR_API_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}` };
+  const out = await new Promise<string>((done, fail) => execFile("npx", ["tsx", "-e", client], { env }, (e, o) => (e ? fail(e) : done(o))));
+  server.close();
+  assert.match(out, /trying again/);
+  assert.match(out, /\{"ok":true\}/);
+  assert.deepEqual(seen, [{ url: "/submit", connection: "close" }, { url: "/submit", connection: "close" }]);
 });
