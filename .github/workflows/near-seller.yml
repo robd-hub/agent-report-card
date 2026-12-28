@@ -116,6 +116,20 @@ jobs:
             --title "NEAR job $JOB needs attention" \
             --body "The grader couldn't finish paid NEAR assignment $JOB on its own. Finish the grade by hand, set its state to graded with the agentId in data/near-jobs.json, then run this workflow to submit it. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
+      # One open issue at a time, however many hires were declined.
+      - name: Tell the maintainer SERV is out of credit
+        if: steps.sell.outputs.outcome == 'out-of-credit'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="SERV is out of credit: NEAR hires are being declined"
+          OPEN=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label needs-attention --json title -q "[.[] | select(.title == \"$TITLE\")] | length")
+          if [ "$OPEN" = "0" ]; then
+            gh label create needs-attention --repo "$GITHUB_REPOSITORY" --color D93F0B --description "The grading bot needs the maintainer" 2>/dev/null || true
+            gh issue create --repo "$GITHUB_REPOSITORY" --label needs-attention --title "$TITLE" \
+              --body "SERV refused a call for lack of credit, so NEAR hires were declined and refunded before any work. Top up at console.openserv.ai, then close this issue. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+
       # A push made with the workflow's own token doesn't start other
       # workflows, so start the site build directly, wait for it, then submit.
       - name: Republish the site and submit the report

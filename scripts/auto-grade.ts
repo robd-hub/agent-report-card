@@ -47,6 +47,7 @@ import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 import { runOrigin } from "../src/lib/origin";
 import { paysPerAnswer } from "../src/lib/paidAgents";
+import { ownFault, ownFaultReply } from "../src/lib/ownFault";
 
 const SITE = SITE_URL;
 const AGENTS_FILE = path.join(process.cwd(), "data", "agents.json");
@@ -98,6 +99,12 @@ export function shapeFields(t: Record<string, unknown>): { answerKeys?: string[]
 
 /** The standard tasks every new agent gets after the ones written for it. */
 export const STANDARD_TASKS: TestTask[] = [REFUSE_UNKNOWN, NEAR_MISS];
+
+/** Why test tasks couldn't be written, without our own account details. */
+export function prepProblem(e: unknown): string {
+  const message = (e as Error)?.message ?? String(e);
+  return ownFault(message) ? "a problem on our side, not the agent's" : message;
+}
 
 type Outcome = "graded" | "rejected" | "needs-attention" | "duplicate" | "test-payment";
 
@@ -584,7 +591,7 @@ async function main() {
     } catch (e) {
       return finish(
         "needs-attention",
-        `${received} We couldn't prepare test tasks for ${name} automatically (${(e as Error).message}), so the maintainer will finish this one by hand and reply here.`,
+        `${received} We couldn't prepare test tasks for ${name} automatically (${prepProblem(e)}), so the maintainer will finish this one by hand and reply here.`,
       );
     }
     let id = slugify(name);
@@ -627,7 +634,7 @@ async function main() {
     try {
       written = await writeTasks(about, suggested, ACP_WRITTEN_TASKS);
     } catch (e) {
-      return finish("needs-attention", `${received} We couldn't prepare test tasks for ${name} automatically (${(e as Error).message}). The maintainer will finish this one by hand.`);
+      return finish("needs-attention", `${received} We couldn't prepare test tasks for ${name} automatically (${prepProblem(e)}). The maintainer will finish this one by hand.`);
     }
     let id = slugify(name) || "virtuals-agent";
     for (let k = 2; agents.some((a) => a.id === id); k++) id = `${slugify(name) || "virtuals-agent"}-${k}`;
@@ -659,7 +666,7 @@ async function main() {
     } catch (e) {
       return finish(
         "needs-attention",
-        `${received} We couldn't prepare test tasks for ${market.name} automatically (${(e as Error).message}), so the maintainer will finish this one by hand and reply here.`,
+        `${received} We couldn't prepare test tasks for ${market.name} automatically (${prepProblem(e)}), so the maintainer will finish this one by hand and reply here.`,
       );
     }
     let id = slugify(market.name);
@@ -798,6 +805,9 @@ async function main() {
     const outcome = JSON.parse(fs.readFileSync(outcomeFile, "utf8")) as GradeOutcome;
     return finish("needs-attention", `${received} ${notPublishedReply(agent.name, outcome)}`);
   }
+  // Our own backend failed (out of credit, or down): say so, and never blame the agent.
+  const fault = !run && fs.existsSync(errorsFile) ? ownFault(fs.readFileSync(errorsFile, "utf8")) : null;
+  if (fault) return finish("needs-attention", `${received} ${ownFaultReply(agent.name, fault)} The maintainer will fix it and reply here, and will retry or refund.`);
   if (!run) {
     return finish(
       "needs-attention",
