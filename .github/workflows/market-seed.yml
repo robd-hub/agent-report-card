@@ -64,8 +64,6 @@ jobs:
           MARKET_SEED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MARKET_SEED || '' }}
           MARKET_SEED_CONFIRM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm || '' }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
-          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
-          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
           NEAR_BUYER_ACCOUNT_ID: ${{ vars.NEAR_BUYER_ACCOUNT_ID }}
           # Keys and Reppo only on a hand-started run on main.
