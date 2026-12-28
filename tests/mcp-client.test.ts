@@ -78,7 +78,7 @@ test("only read-only tools are called, and plain-text tools take the task as is"
 });
 
 test("tool results are read as text", () => {
-  assert.deepEqual(resultText({ content: [{ type: "text", text: "a" }, { type: "image", data: "x" }] }), { text: "a\n\n[image returned]", isError: false });
+  assert.deepEqual(resultText({ content: [{ type: "text", text: "a" }, { type: "image", data: "x" }] }), { text: "a\n\n[image returned]", isError: false, view: "a\n\n[image returned]" });
   assert.equal(resultText({ content: [], structuredContent: { t: 1 } }).text, '{\n  "t": 1\n}');
   assert.equal(resultText({ content: [{ type: "text", text: "bad" }], isError: true }).isError, true);
   assert.match(formatAnswer([]), /no tool was called/);
