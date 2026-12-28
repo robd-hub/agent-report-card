@@ -32,8 +32,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       RUN_MINUTES: "330"
       EVERY_SECONDS: "120"
-      # After starting the seller, wait this long before starting it again
-      # (it may still be grading, or NEAR may be having a bad moment).
+      # After starting the seller, wait this long before starting it again for the
+      # same jobs (NEAR may be having a bad moment). A changed list starts it at once.
       RETRY_MINUTES: "10"
     steps:
       - uses: actions/checkout@v4
@@ -49,18 +49,20 @@ jobs:
         run: |
           end=$(( $(date +%s) + RUN_MINUTES * 60 ))
           last=0
+          lastjobs=""
           out="$RUNNER_TEMP/check.out"
           while [ "$(date +%s)" -lt "$end" ]; do
             git pull -q --rebase origin main || true
             : > "$out"
             if GITHUB_OUTPUT="$out" timeout 90 npx tsx scripts/near-seller.ts check; then
               n=$(sed -n 's/^actionable=//p' "$out")
+              jobs=$(sed -n 's/^jobs=//p' "$out")
               busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow near-seller.yml --limit 5 --json status \
                 -q '[.[] | select(.status != "completed")] | length' || echo 1)
               now=$(date +%s)
-              if [ "${n:-0}" -gt 0 ] && [ "${busy:-1}" = "0" ] && [ $(( now - last )) -ge $(( RETRY_MINUTES * 60 )) ]; then
+              if [ "${n:-0}" -gt 0 ] && [ "${busy:-1}" = "0" ] && { [ "$jobs" != "$lastjobs" ] || [ $(( now - last )) -ge $(( RETRY_MINUTES * 60 )) ]; }; then
                 echo "Starting the seller for $n job(s)."
-                gh workflow run near-seller.yml --repo "$GITHUB_REPOSITORY" --ref main && last=$now
+                gh workflow run near-seller.yml --repo "$GITHUB_REPOSITORY" --ref main && last=$now && lastjobs=$jobs
               fi
             else
               echo "Check failed (NEAR may be down); trying again shortly."

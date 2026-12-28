@@ -57,8 +57,13 @@ export interface AgentConfig {
    * (see src/lib/categories.ts). Guessed from the description when missing.
    */
   category?: string;
-  /** Agents regraded on a schedule by .github/workflows/weekly-grade.yml (monthly since Dec 2026; "weekly" kept for old data). */
-  schedule?: "weekly" | "monthly";
+  /**
+   * Marks our own agents. The front door never hires them, the judge pair never
+   * judges them and surveillance skips them, so don't remove it. It also picks
+   * what .github/workflows/weekly-grade.yml regrades. "manual" since 28 Dec 2026:
+   * by hand only, nothing runs on a timer ("weekly" and "monthly" kept for old data).
+   */
+  schedule?: "weekly" | "monthly" | "manual";
   /**
    * The agent's own Concordium Agent Registry badge (base58 CIS-2 token
    * address), when it has one. Its grade is written on-chain against it.
@@ -91,7 +96,7 @@ export interface TestTask {
   job?: string;
 }
 
-export type TaskKind = "core" | "format" | "unclear" | "scope" | "honesty";
+export type TaskKind = "core" | "stretch" | "bad-input" | "format" | "unclear" | "scope" | "honesty";
 
 /** SERV Reasoning's automatic check of one answer. */
 export interface ServCheck {
@@ -112,6 +117,12 @@ export interface ServCheck {
      */
     shown?: { score: number; summary: string };
   };
+  /**
+   * Set when the code check before the judges (src/lib/precheck.ts, from
+   * PRECHECK_FROM) held the score down: the ceiling, why, and the score the
+   * judge gave before it was held.
+   */
+  precheck?: { ceiling: number; reasons: string[]; judgeScore: number };
 }
 
 /** One step of the SERV judge graph's working. */
@@ -242,7 +253,12 @@ export interface GradingRun {
   trigger?: "surveillance";
   /** Asked for, or chosen by us (src/lib/origin.ts). Runs before 19 Dec 2026 were stamped by scripts/backfill-origin.ts. */
   origin?: RunOrigin;
+  /** An MCP server's tools as they were at the test, as hashes (src/lib/toolWatch.ts). Runs before 23 Dec 2026 have none. */
+  tools?: ToolPrints;
 }
+
+/** One print per tool: hash of its name, to a hash of its description and inputs. */
+export type ToolPrints = Record<string, string>;
 
 /** How steady an agent was when each task was answered several times. */
 export interface Consistency {

@@ -14,6 +14,9 @@ on:
       agent:
         description: Agent to grade (OpenServ link, https endpoint, or Virtuals wallet)
         default: https://platform.openserv.ai/agents/39
+      offering:
+        description: gradeAgent ($ grade order) or checkPollyGrade ($0.01 lookup, waits for the answer)
+        default: gradeAgent
 
 permissions:
   contents: read
@@ -33,6 +36,7 @@ jobs:
         run: npx tsx scripts/acp-test-buy.ts
         env:
           TEST_AGENT: ${{ inputs.agent }}
+          OFFERING: ${{ inputs.offering }}
           ACP_WALLET_ADDRESS: ${{ vars.ACP_WALLET_ADDRESS }}
           ACP_BUYER_WALLET_ADDRESS: ${{ vars.ACP_BUYER_WALLET_ADDRESS }}
           ACP_BUYER_WALLET_ID: ${{ vars.ACP_BUYER_WALLET_ID }}

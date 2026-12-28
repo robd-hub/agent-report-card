@@ -1,15 +1,16 @@
 /**
  * Regrades every agent with a `"schedule"` in data/agents.json
  * (today that is Cheap First, our own agent), then checks the result for a
- * regression. Run by .github/workflows/weekly-grade.yml on the 1st of each month.
+ * regression. Run by .github/workflows/weekly-grade.yml, started by hand only
+ * (the monthly run was stopped on 28 Dec 2026).
  *
  *   npx tsx scripts/weekly-grade.ts            # grade, wait for Reppo, check
  *   npx tsx scripts/weekly-grade.ts --finish   # finish the last grade at Reppo (after a top-up)
  *   npx tsx scripts/weekly-grade.ts --check    # only check the saved results
  *
- * Cost per agent: one Reppo evaluation (440 credits) per task, plus a few
- * cents of SERV for the checks and summary. Cheap First has 3 tasks, so
- * about 1,320 Reppo credits a week.
+ * Cost per agent: up to one Reppo evaluation (440 credits) per task, plus SERV
+ * for the checks and summary. Cheap First has 10 tasks, so up to 4,400 Reppo
+ * credits a run.
  *
  * Writes a GitHub issue body to ALERT_FILE when something needs a person:
  * the agent couldn't be reached, Reppo didn't finish (often: out of
@@ -56,12 +57,12 @@ export function describe(agent: AgentConfig, c: Check): string | null {
     case "ok":
       return null;
     case "no-run":
-      return `**${agent.name}: not graded this week.** At least one task couldn't run (the agent was down, too slow or returned nothing), or most answers were only "not found", empty or "not allowed" replies (couldn't check). Nothing was saved and no Reppo credits were spent. See the workflow log for the reason.`;
+      return `**${agent.name}: not graded this time.** At least one task couldn't run (the agent was down, too slow or returned nothing), or most answers were only "not found", empty or "not allowed" replies (couldn't check). Nothing was saved and no Reppo credits were spent. See the workflow log for the reason.`;
     case "provisional":
       return (
         `**${agent.name}: grade is still provisional.** Reppo didn't finish judging every answer. ` +
         `This usually means the Reppo account is out of credits. Top up at eval.reppo.xyz, then open ` +
-        `Actions > "Monthly self-grade" > Run workflow and tick "Only finish the last grade" (no new answers, no double charge). ` +
+        `Actions > "Self-grade (by hand)" > Run workflow and tick "Only finish the last grade" (no new answers, no double charge). ` +
         `Reppo status per task: ${c.run.tasks.map((t) => `${t.taskId} ${t.reppo.status}`).join(", ")}. [Report card](${page})`
       );
     case "dropped": {
@@ -128,7 +129,7 @@ async function main() {
   }
   if (notes.length) {
     const file = process.env.ALERT_FILE || "alert.md";
-    fs.writeFileSync(file, `The monthly self-grade needs a look.\n\n${notes.join("\n\n")}\n`);
+    fs.writeFileSync(file, `The self-grade needs a look.\n\n${notes.join("\n\n")}\n`);
     setOutput("alert", "true");
   }
 }

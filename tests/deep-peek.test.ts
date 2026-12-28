@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek, saysNotFound } from "../src/lib/deepPeek";
+import { blockedReply, deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek, saysNotFound } from "../src/lib/deepPeek";
 import type { LiteChat } from "../src/lib/lite";
 import type { McpTool } from "../src/lib/mcpClient";
 
@@ -209,4 +209,20 @@ test("availability checks never test honesty, and non-English not-found replies 
   assert.deepEqual(Object.keys(readPlan({ honesty: { tool: "check_domain_availability", arguments: { domain: "zzqx-made-up.com" }, made_up: "zzqx-made-up.com" } }, [avail])), []);
   assert.equal(saysNotFound("2099-02-31 기록 맞는 기록이 없다."), true);
   assert.equal(saysNotFound('API error 400: {"error_message":"Bad Request."}'), true);
+});
+
+test("a sign-in, payment or rate limit reply isn't counted, and a tool marked not read-only is never called", async () => {
+  const marked: McpTool = { ...history, annotations: { readOnlyHint: false } };
+  const server = mcpServer([quote, marked], (_name, a) => (a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: '{"x402Version":2,"error":"PAYMENT_REQUIRED"}', isError: true }));
+  const restore = withFetch(server.handler);
+  try {
+    const r = await runDeepPeek(target, { chat: fakeChat([88]).chat });
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "not-run", "not-run"]);
+    assert.ok(server.calls.every((c) => c.name !== "get_history"));
+  } finally {
+    restore();
+  }
+  assert.ok(blockedReply("The server returned 429 to tools/call"));
+  assert.ok(!blockedReply("The server returned 404 to tools/call"));
+  assert.ok(saysNotFound('{"error":"no column name","columns":["a"]}'));
 });

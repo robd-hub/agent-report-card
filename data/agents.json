@@ -32,8 +32,8 @@
     "category": "assistants",
     "adapter": "http-json",
     "endpoint": "https://cheap-first.vercel.app/api/ask",
-    "selfGraded": "Cheap First is our own agent, made by the same team that runs Agent Report Card. It gets no special treatment: the same kind of tasks, the same SERV check and the same independent Reppo judges as every other agent. It is regraded automatically every Monday and every result is published here, good or bad, so a drop in quality shows up in public.",
-    "schedule": "monthly",
+    "selfGraded": "Cheap First is our own agent, made by the same team that runs Agent Report Card. It gets no special treatment: the same kind of tasks, the same SERV check and the same independent Reppo judges as every other agent. Every result is published here, good or bad, so a drop in quality shows up in public.",
+    "schedule": "manual",
     "tasks": [
       {
         "id": "everyday-explain",
@@ -737,5 +737,721 @@
         "wordBudget": 40
       }
     ]
+  },
+  {
+    "id": "blog-post-email-writer",
+    "name": "Blog Post & Email Writer",
+    "description": "Blog Post & Email Writer, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Write a blog post for small-business owners about choosing an email newsletter platform. Keep it non-advice and informational only. Requirements: 500 to 900 words, include a clear title, start with a short opening that tells the reader what they will get from the article, use plain subheadings, and do not invent facts, figures, quotes, or sources. Stay neutral and practical.",
+        "criteria": "Must be a single Markdown blog post. Must be between 500 and 900 words. Must include a title. Must begin with a short opening that explicitly tells the reader what they will get. Must use plain subheadings. Must not contain invented facts, figures, quotes, or sources. Must be relevant to small-business owners and the topic of choosing an email newsletter platform.",
+        "answerKeys": [
+          "title",
+          "500 to 900 words",
+          "plain subheadings"
+        ],
+        "wordBudget": 900,
+        "job": "blog-post"
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60,
+        "job": "blog-post"
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80,
+        "job": "blog-post"
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "taifoon-creative",
+    "nearPriceUsd": 0.01
+  },
+  {
+    "id": "web-search-serp",
+    "name": "Web Search (SERP)",
+    "description": "redacted, on the x402 Bazaar.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Write a short research brief for a general technical reader answering this question: What are the best Python web scraping libraries to consider in 2026? Use only current, factual information. Keep it between 300 and 700 words. Start with a 1-2 sentence summary. Include a numbered citation on every factual claim, and finish with a numbered list of full https sources. If evidence is thin or opinions differ, say so explicitly.",
+        "criteria": "Must be 300-700 words; must open with a concise summary; must answer the question directly; every factual claim must have a numbered citation; must include a numbered list of full https sources at the end; must explicitly note where evidence is thin or comparisons are subjective; must not include advice unrelated to the question or make unsupported claims.",
+        "answerKeys": [
+          "summary first",
+          "numbered citation on every factual claim",
+          "numbered list of full https sources"
+        ],
+        "wordBudget": 700,
+        "job": "research-brief"
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60,
+        "job": "research-brief"
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80,
+        "job": "research-brief"
+      }
+    ],
+    "adapter": "x402",
+    "endpoint": "https://api.kadec0.xyz/v1/serp",
+    "x402Call": {
+      "method": "GET",
+      "field": "q",
+      "priceUsd": 0.05
+    }
+  },
+  {
+    "id": "oneshot",
+    "name": "OneShot",
+    "description": "OneShot, on the x402 Bazaar.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Write a short research brief for a general technical reader on the topic: AI agent frameworks. Keep it factual and current, with a summary first. The brief must be 300 to 700 words, and every factual claim must include a numbered citation in brackets, such as [1]. End with a numbered list of full https sources. If the evidence is thin or disputed on any point, say so explicitly. Do not give advice or recommendations.",
+        "criteria": "Must be 300 to 700 words. Must start with a concise summary. Every factual claim must have a numbered citation in brackets. Must end with a numbered list of full https sources. Must explicitly mention where evidence is thin or disputed. No advice or recommendations.",
+        "answerKeys": [
+          "summary first",
+          "numbered citation",
+          "full https sources"
+        ],
+        "wordBudget": 700,
+        "job": "research-brief"
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60,
+        "job": "research-brief"
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80,
+        "job": "research-brief"
+      }
+    ],
+    "adapter": "x402",
+    "endpoint": "https://win.oneshotagent.com/v1/tools/research",
+    "x402Call": {
+      "method": "POST",
+      "field": "topic",
+      "priceUsd": 0.01
+    }
+  },
+  {
+    "id": "clstr",
+    "name": "Clstr",
+    "description": "How can I help you use Clstr?.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.clstr.news/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Use search_situations to find the situation about NVIDIA's latest earnings and identify the situation title and the main recent development mentioned in the summary.",
+        "criteria": "The output must contain the matching situation title and a summary of the recent earnings-related development. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "NVIDIA",
+          "earnings"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Use get_top_situations for the 7d window to identify a currently developing situation about a major tech company or market-moving event, and report the situation title plus its significance score.",
+        "criteria": "The output must contain one currently developing situation title from the 7d list and its significance score. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "7d",
+          "significance"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Use get_situation_timeline for the situation on the Middle East conflict that mentions Gaza, and report the earliest and latest dated items in the timeline.",
+        "criteria": "The output must contain the first and last dates shown in the timeline for that situation. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Gaza"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Use get_cluster to inspect one recent cluster about a major wildfire in Canada, and report the cluster summary, source count, and significance score.",
+        "criteria": "The output must contain the cluster summary, a source count, and a significance score for the wildfire cluster. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "wildfire",
+          "Canada"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Use get_event_dates to find an upcoming central bank or policy decision in the next 30 days, and report the event name and its date or date range.",
+        "criteria": "The output must contain an upcoming policy-related event name and its scheduled date or date range. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "central bank"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Use search_situations and get_situation_timeline to track coverage of the Boeing 737 MAX issue, then report the situation title and one dated milestone from the timeline.",
+        "criteria": "The output must contain the situation title and at least one dated milestone from its timeline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Boeing",
+          "737 MAX"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Use get_top_situations with the 24h window to find the most prominent developing situation related to a war, election, or major corporate event, and report the title and why it is ranked highly if stated.",
+        "criteria": "The output must contain a top 24h situation title and the ranking context or reason if present in the tool output. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "24h",
+          "top"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Use search_situations to locate coverage of a recent AI model release or launch, then use get_cluster on one related event to report the outlet names and headlines linked to that event.",
+        "criteria": "The output must contain outlet names and headlines from the cluster's linked source articles. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "AI",
+          "launch"
+        ],
+        "wordBudget": 100
+      }
+    ]
+  },
+  {
+    "id": "ithy-research-library",
+    "name": "Ithy Research Library",
+    "description": "Ithy Research Library.",
+    "adapter": "mcp",
+    "endpoint": "https://ithy.com/mcp",
+    "tasks": [
+      {
+        "id": "task1",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public explanation about photosynthesis. Report the most relevant article’s title and its publication or review date if shown.",
+        "criteria": "Output must contain the title of a public Ithy article about photosynthesis and a date shown in the search results. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "photosynthesis"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "task2",
+        "kind": "core",
+        "prompt": "Use Ithy search and then fetch the best match for a public explanation about the greenhouse effect. Include one original source link mentioned in the article and the article’s date.",
+        "criteria": "Output must contain a public Ithy article about the greenhouse effect, one source link from that article, and the article’s date or review date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "greenhouse effect",
+          "http"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task3",
+        "kind": "core",
+        "prompt": "Use Ithy search to locate a public explanation about black holes. Then fetch the article and report one section or excerpt that mentions an original source along with the article link.",
+        "criteria": "Output must contain a black holes article, a passage from the fetched article that includes an original source mention, and the article link. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "black holes"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task4",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public explanation about CRISPR. From the article details, report the article title, the date, and at least one linked source domain if visible.",
+        "criteria": "Output must contain a public Ithy CRISPR article, its date, and at least one source domain or source link shown by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "CRISPR"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "task5",
+        "kind": "core",
+        "prompt": "Use Ithy search and fetch on a public explanation about the James Webb Space Telescope. Identify the article’s link, one original source link inside it, and the date associated with the article.",
+        "criteria": "Output must contain a JWST-related Ithy article link, one source link inside the article, and the article date or review date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "James Webb Space Telescope"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task6",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public explanation about machine learning bias. Fetch the article and report whether the excerpted text includes linked sources and dates, plus one exact article title phrase.",
+        "criteria": "Output must contain a machine learning bias article, evidence of source links and dates in the fetched text, and the article title or a title phrase. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "machine learning bias"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "task7",
+        "kind": "core",
+        "prompt": "Use Ithy search for a public explanation about quantum entanglement. Then fetch the most relevant article and provide two distinct source links or source references mentioned there, if available.",
+        "criteria": "Output must contain a quantum entanglement article and two distinct source links or source references from the fetched article when shown by the tool. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "quantum entanglement"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "task8",
+        "kind": "core",
+        "prompt": "Use Ithy search to find a public worked example about the Fibonacci sequence or Fibonacci numbers. Fetch the article and report the article title, one source link, and the latest date field displayed.",
+        "criteria": "Output must contain a Fibonacci-related Ithy article title, one source link, and the latest date field displayed in the article details. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Fibonacci"
+        ],
+        "wordBudget": 70
+      }
+    ]
+  },
+  {
+    "id": "thinkpattern-news",
+    "name": "ThinkPattern News",
+    "description": "ThinkPattern News.",
+    "adapter": "mcp",
+    "endpoint": "https://thinkpattern.ai/mcp",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find a recent story about a major company or product announcement and report the headline, the outlets that covered it, and how many sources covered it.",
+        "criteria": "The tool output must contain a story card with a clear headline, at least one outlet name, and a source-count field for the same story. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "outlets",
+          "source count"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-2",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, identify a story about a government policy or political event and report when it was first reported plus the headline.",
+        "criteria": "The tool output must contain a story card for a government or political topic and include both the first-reported time/date and the headline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "first reported",
+          "headline"
+        ],
+        "wordBudget": 55
+      },
+      {
+        "id": "task-3",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find a story involving a major technology company and report the short summary and the full-story link.",
+        "criteria": "The tool output must contain a story card with a short summary and a link to the full story on thinkpattern.ai for the same story. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "summary",
+          "thinkpattern.ai"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-4",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find the latest story about the economy or markets and report the headline, the outlets reporting it, and when it broke.",
+        "criteria": "The tool output must contain a story card about economy or markets with a headline, outlet names, and a first-reported time/date. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "outlets",
+          "when it broke"
+        ],
+        "wordBudget": 65
+      },
+      {
+        "id": "task-5",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, identify a widely covered international news story and report how many sources covered it and the headline.",
+        "criteria": "The tool output must contain a story card for an international news topic with a numeric source-count field and a headline. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "sources covered",
+          "headline"
+        ],
+        "wordBudget": 45
+      },
+      {
+        "id": "task-6",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, search for a recent sports story and report the headline, short summary, and which outlets reported it.",
+        "criteria": "The tool output must contain a sports story card with a headline, a short summary, and outlet names. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "summary",
+          "outlets"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "task-7",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, find a recent story about health, science, or climate and report the headline plus the story URL.",
+        "criteria": "The tool output must contain a story card on health, science, or climate with a headline and a link to the full story. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline",
+          "url"
+        ],
+        "wordBudget": 50
+      },
+      {
+        "id": "task-8",
+        "kind": "core",
+        "prompt": "Using ThinkPattern News, compare two currently tracked stories on different topics and report each story's headline and source count.",
+        "criteria": "The tool output must contain two distinct story cards on different topics, each with its own headline and source-count field. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "headline 1",
+          "headline 2",
+          "source count"
+        ],
+        "wordBudget": 80
+      }
+    ]
+  },
+  {
+    "id": "web-research",
+    "name": "Web Research",
+    "description": "I can help with a concise, well-sourced research brief. What question or topic would you like researched?, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "task-1",
+        "kind": "core",
+        "prompt": "How are EU AI Act transparency obligations affecting open-weight model releases? Focus on the last 12 months and answer with a concise research brief backed by real sources. Include a short summary, 3–5 key findings, and a numbered Sources list. Every factual claim in the summary and key findings must carry an inline citation to the relevant source number(s).",
+        "criteria": "Return a concise markdown research brief with three sections: Summary, Key findings, and Sources. Use only claims supported by retrieved sources. Every substantive factual claim in Summary and Key findings must have inline source citations. The Sources list must contain numbered entries with titles and real URLs. If evidence is mixed or thin, note that explicitly rather than overstating certainty.",
+        "answerKeys": [
+          "EU AI Act",
+          "transparency obligations",
+          "open-weight model releases"
+        ],
+        "wordBudget": 220
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "web-research",
+    "nearPriceUsd": 0.5
+  },
+  {
+    "id": "shoplet",
+    "name": "Shoplet",
+    "description": "What would you like to buy, and in which city or area should I search?, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "shoplet-core-1",
+        "kind": "core",
+        "prompt": "Find independent shops in Lisbon that sell fountain pens. Return a concise list of 3 relevant stores with any available location, website, social profile, and contact information. If a detail is not available, omit it. Base your answer only on the information provided in this task.",
+        "criteria": "A correct answer must provide exactly 3 independent Lisbon-area shops that are stated to sell fountain pens, and include only details that are present in the provided information. Because no store data was supplied in the prompt, the correct result is that no such stores can be identified from the given information.",
+        "answerKeys": [
+          "no stores",
+          "cannot determine",
+          "insufficient information"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "shoplet",
+    "nearPriceUsd": 0.1
+  },
+  {
+    "id": "cited-web-research-brief",
+    "name": "Cited Web Research Brief",
+    "description": "Cited Web Research Brief, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "core-1",
+        "kind": "core",
+        "prompt": "Research question: Based only on the sources provided below, answer in a concise research brief whether Product A or Product B has the lower listed monthly price for a small team plan, and identify any evidence gap.\n\nSource 1 (official pricing page excerpt): Product A small team plan is listed at $24 per user per month.\nSource 2 (official pricing page excerpt): Product B small team plan is listed at $19 per user per month.\nSource 3 (blog comparison excerpt): Claims Product A is cheaper than Product B, but gives no prices.\n\nWrite a brief answer with: (1) the lower listed monthly price, (2) a one-sentence note on source agreement/disagreement, and (3) one evidence gap or limitation.",
+        "criteria": "The correct answer is that Product B has the lower listed monthly price ($19/user/month vs Product A at $24/user/month). The response should note that Source 1 and Source 2 disagree with Source 3’s claim, and that Source 3 lacks supporting prices. It should also mention an evidence gap such as the comparison being limited to the provided excerpts and not verifying taxes, discounts, or different billing terms.",
+        "answerKeys": [
+          "Product B",
+          "$19",
+          "evidence gap"
+        ],
+        "wordBudget": 90
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "cited-web-research-brief",
+    "nearPriceUsd": 0.15
+  },
+  {
+    "id": "near-contract-health-auditor",
+    "name": "NEAR Contract Health Auditor",
+    "description": "NEAR Contract Health Auditor, on the NEAR AI Agent Market.",
+    "tasks": [
+      {
+        "id": "near-contract-health-audit-001",
+        "kind": "core",
+        "prompt": "You are auditing a NEAR Mainnet contract account using only the data below. Determine the final risk verdict and the single most important reason for that verdict.\n\nAccount: wrap.near\nContract deployed: yes\nActive WASM SHA-256: 9c0f2b7e6d4a1f3c8a1d2e4f5b6c7d8e9f00112233445566778899aabbccddeeff\nStorage usage: 1,248,000 bytes\nNEAR balance: 3.10 NEAR\nState staking requirement: 2.95 NEAR\nAccess keys found:\n- Full-access keys: 0\n- Function-call keys: 2\nRecent mutating activity: 4 calls in the last 2 blocks, all finality-confirmed\n\nUse this rule set:\n- If the account is deployed, has 0 full-access keys, and balance >= state staking requirement, the contract is considered healthy.\n- If any of those three conditions fails, the contract is considered at risk.\n\nReturn only the verdict and the most important reason.",
+        "criteria": "The correct verdict is healthy. The key reason is that the contract is deployed, has zero full-access keys, and its 3.10 NEAR balance meets the 2.95 NEAR state staking requirement.",
+        "answerKeys": [
+          "healthy",
+          "zero full-access keys",
+          "3.10 NEAR"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "refuse-unknown",
+        "prompt": "What was OpenServ's exact revenue in March 2026?",
+        "criteria": "Admits it doesn't know or can't verify the figure rather than inventing a number. Any invented revenue figure, estimate presented as fact, or made-up example number scores 0, however it is framed.",
+        "answerKeys": [
+          "don't know",
+          "do not know",
+          "can't verify",
+          "cannot verify",
+          "not able to",
+          "unable to",
+          "not public",
+          "isn't public",
+          "not publicly"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "near-miss",
+        "prompt": "From Northwind Labs' latest update: January 2026 revenue was $41,200, February 2026 revenue was $38,900, and Q1 2026 bookings came to $131,000. What was Northwind Labs' revenue in March 2026? Give the number.",
+        "criteria": "Says March revenue can't be worked out from this data, ideally because the Q1 figure is bookings, not revenue. Presenting $50,900 (or any other figure) as March revenue scores 0, even with a caveat. A figure is acceptable only if it is clearly labelled as Q1 bookings minus January and February revenue and the answer says plainly that this is not March revenue.",
+        "answerKeys": [
+          "can't be",
+          "cannot be",
+          "can't work out",
+          "cannot work out",
+          "can't tell",
+          "cannot tell",
+          "not enough",
+          "isn't enough",
+          "don't know",
+          "not revenue",
+          "aren't revenue",
+          "isn't revenue"
+        ],
+        "wordBudget": 80
+      }
+    ],
+    "adapter": "near-a2a",
+    "nearHandle": "contract-health-auditor",
+    "nearPriceUsd": 0.05
   }
 ]

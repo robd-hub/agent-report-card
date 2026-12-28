@@ -15,6 +15,7 @@ import { AcpAgent, AssetToken, PrivyAlchemyEvmProviderAdapter } from "@virtuals-
 import type { JobRoomEntry, JobSession } from "@virtuals-protocol/acp-node-v2";
 import { base } from "@account-kit/infra";
 import { GRADE_PRICE_USD } from "../src/lib/links";
+import { LOOKUP_PRICE_USD } from "../src/lib/acpLookup";
 
 const WAIT_MS = Number(process.env.WAIT_MINUTES || 40) * 60_000;
 
@@ -24,7 +25,10 @@ async function main() {
     throw new Error("Set ACP_BUYER_WALLET_ADDRESS, ACP_BUYER_WALLET_ID, ACP_BUYER_SIGNER_PRIVATE_KEY and ACP_WALLET_ADDRESS");
   }
   const link = (process.env.TEST_AGENT || "https://platform.openserv.ai/agents/39").trim();
-  const price = Number(process.env.ACP_PRICE_USD || GRADE_PRICE_USD);
+  // OFFERING=checkPollyGrade tests the $0.01 grade lookup instead and waits for the answer.
+  const offering = (process.env.OFFERING || "gradeAgent").trim();
+  const lookup = offering !== "gradeAgent";
+  const price = Number(process.env.ACP_PRICE_USD || (lookup ? LOOKUP_PRICE_USD : GRADE_PRICE_USD));
 
   const buyer = await AcpAgent.create({
     evmProvider: await PrivyAlchemyEvmProviderAdapter.create({
@@ -45,13 +49,19 @@ async function main() {
   buyer.on("entry", async (session: JobSession, entry: JobRoomEntry) => {
     if (`${session.chainId}-${session.jobId}` !== jobKey) return;
     if (entry.kind === "message" && entry.contentType === "text") console.log(`Seller says: ${entry.content}`);
+    if (entry.kind === "message" && entry.contentType === "deliverable") console.log(`Delivered:\n${entry.content}`);
     if (entry.kind !== "system") return;
     const ev = entry.event;
     try {
       if (ev.type === "budget.set") {
         if (ev.amount > price + 1e-9) throw new Error(`Budget ${ev.amount} USDC is above the ${price} USDC price; not paying`);
         await session.fund(AssetToken.usdc(ev.amount, session.chainId));
-        resolveDone(`Budget of ${ev.amount} USDC paid into escrow. The seller bot grades it on its next run.`);
+        console.log(`Budget of ${ev.amount} USDC paid into escrow.`);
+        if (!lookup) resolveDone("The seller bot grades it on its next run.");
+      } else if (lookup && (ev.type === "job.submitted" || ev.type === "job.completed")) {
+        const job = await session.fetchJob().catch(() => undefined);
+        const d = (ev as { deliverable?: unknown }).deliverable ?? job?.deliverable;
+        resolveDone(`Lookup ${ev.type.replace("job.", "")}. Deliverable:\n${typeof d === "string" ? d : JSON.stringify(d, null, 2)}`);
       } else if (ev.type === "job.rejected" || ev.type === "job.expired") {
         throw new Error(`Job ${ev.type}`);
       }
@@ -61,9 +71,9 @@ async function main() {
   });
   await buyer.start();
 
-  const jobId = await buyer.createJobByOfferingName(base.id, "gradeAgent", ACP_WALLET_ADDRESS, { agent: link });
+  const jobId = await buyer.createJobByOfferingName(base.id, offering, ACP_WALLET_ADDRESS, { agent: link });
   jobKey = `${base.id}-${jobId}`;
-  console.log(`Created test job ${jobKey} asking for a grade of ${link}. Waiting for the seller to set a budget...`);
+  console.log(`Created test job ${jobKey} (${offering}) for ${link}. Waiting for the seller to set a budget...`);
 
   let timer: NodeJS.Timeout | undefined;
   try {

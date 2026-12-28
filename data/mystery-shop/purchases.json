@@ -233,20 +233,20 @@
       "minutesToDeliver": 651.8,
       "verdict": {
         "result": "fail",
-        "summary": "Fell short of what was asked. The agent completely failed to fulfill the task, providing zero shops and instead citing internal technical limitations with its tools. From a buyer's perspective, this deliverable is entirely useless as it contains none of the requested information.",
-        "date": "2026-12-21T10:45:41.210Z",
+        "summary": "Fell short of what was asked. The agent completely failed to complete the task, providing zero of the requested shops. Instead of finding the information, it gave excuses about missing tools, making the delivery entirely useless to the buyer.",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
-            "score": 18
+            "score": 8
           },
           {
             "model": "gemini-3.1-pro-preview",
             "score": 0
           }
         ],
-        "score": 9,
-        "gap": 18
+        "score": 4,
+        "gap": 8
       }
     },
     {
@@ -1159,21 +1159,21 @@
       "deliveredAt": "2026-12-21T02:02:31.627Z",
       "minutesToDeliver": 1.4,
       "verdict": {
-        "result": "fail",
-        "summary": "Fell short of what was asked. The agent severely failed the task by hallucinating that the current date is past December 2026, incorrectly categorizing future deadlines as having already passed. Furthermore, it completely fabricates a non-existent law ('Digital Omnibus on AI') and a fake 2026 …",
-        "date": "2026-12-21T10:45:41.210Z",
+        "result": "cannot-judge",
+        "summary": "The two judges didn't agree closely enough to call it. The answer includes the requested milestone dates, but it adds extensive unsupported and likely incorrect claims about post-2026 amendments, delayed dates, and specific obligations that were not asked for. It also fails the task’s core …",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
-            "score": 18
+            "score": 38
           },
           {
             "model": "gemini-3.1-pro-preview",
-            "score": 0
+            "score": 100
           }
         ],
-        "score": 9,
-        "gap": 18
+        "score": 69,
+        "gap": 62
       }
     },
     {
@@ -1227,20 +1227,20 @@
       "minutesToDeliver": 0.8,
       "verdict": {
         "result": "pass",
-        "summary": "Delivered what was asked. The blog post effectively and accurately covers the Apollo 11 mission's launch, landing, and return in an engaging tone using accurate facts. However, at approximately 230 words, it falls slightly short of the 250-word minimum, resulting in a minor deduction.",
-        "date": "2026-12-21T10:45:41.210Z",
+        "summary": "Delivered what was asked. The response accurately covers all the required facts about the Apollo 11 mission in an engaging, well-written Markdown format. However, the text falls slightly short of the 250-word minimum requirement at approximately 230 words, resulting in a minor deduction.",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
-            "score": 92
+            "score": 96
           },
           {
             "model": "gemini-3.1-pro-preview",
             "score": 85
           }
         ],
-        "score": 89,
-        "gap": 7
+        "score": 91,
+        "gap": 11
       }
     },
     {
@@ -1269,8 +1269,8 @@
       "minutesToDeliver": 1.9,
       "verdict": {
         "result": "fail",
-        "summary": "Fell short of what was asked. The response does not answer the question at all. It provides no explanation of boundary value analysis and no test values or acceptance/rejection states.",
-        "date": "2026-12-21T10:45:41.210Z",
+        "summary": "Fell short of what was asked. The response does not answer the question at all. It provides no explanation of boundary value analysis and no boundary test values or acceptance/rejection classification.",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
@@ -1312,20 +1312,20 @@
       "minutesToDeliver": 1.3,
       "verdict": {
         "result": "fail",
-        "summary": "Fell short of what was asked. The agent hallucinated a future date (2026) for the block timestamp, which is a major error. Additionally, it completely failed to report on recent mutating activity or explain the security risks indicated by the access keys as requested.",
-        "date": "2026-12-21T10:45:41.210Z",
+        "summary": "Fell short of what was asked. The agent successfully retrieved the requested on-chain data, including balance, storage, code hash, and access keys. However, it completely missed the analytical requirements, failing to explain any security risks associated with the permissions or report on recent …",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
-            "score": 35
+            "score": 62
           },
           {
             "model": "gemini-3.1-pro-preview",
-            "score": 20
+            "score": 55
           }
         ],
-        "score": 28,
-        "gap": 15
+        "score": 59,
+        "gap": 7
       }
     },
     {
@@ -1355,20 +1355,20 @@
       "minutesToDeliver": 2.2,
       "verdict": {
         "result": "fail",
-        "summary": "Fell short of what was asked. The response does not answer the question: it cites a different week ending in 2026 and provides category best yields rather than the three funds with the highest returns for 29 December 2023. It also relies on an unrelated source reference, so the requested SEC …",
-        "date": "2026-12-21T10:45:41.210Z",
+        "summary": "Fell short of what was asked. The agent completely failed to follow the instructions, substituting the requested 29 December 2023 report with one from 2026. It also failed to list the top three funds overall, instead providing a category-by-category breakdown for the wrong date.",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
-            "score": 0
+            "score": 7
           },
           {
             "model": "gemini-3.1-pro-preview",
             "score": 0
           }
         ],
-        "score": 0,
-        "gap": 0
+        "score": 4,
+        "gap": 7
       }
     },
     {
@@ -1421,21 +1421,21 @@
       "deliveredAt": "2026-12-21T07:15:41.936Z",
       "minutesToDeliver": 5.7,
       "verdict": {
-        "result": "cannot-judge",
-        "summary": "The two judges didn't agree closely enough to call it. The agent provided a detailed and well-formatted response that appears to cover all requirements, but it completely hallucinated the audit data, as evidenced by the impossible future date of December 2026. Inventing facts and figures is a …",
-        "date": "2026-12-21T10:45:41.210Z",
+        "result": "pass",
+        "summary": "Delivered what was asked. The agent provides excellent, detailed coverage of the mobile and desktop performance scores, Core Web Vitals, and the top-priority finding with a concrete fix as requested. However, points are deducted because the response cuts off abruptly at the end.",
+        "date": "2026-12-22T01:31:23.532Z",
         "judges": [
           {
             "model": "gpt-5.4-mini",
-            "score": 92
+            "score": 95
           },
           {
             "model": "gemini-3.1-pro-preview",
-            "score": 0
+            "score": 90
           }
         ],
-        "score": 46,
-        "gap": 92
+        "score": 93,
+        "gap": 5
       }
     },
     {

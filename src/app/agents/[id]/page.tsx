@@ -113,7 +113,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
         </div>
       )}
 
-      {!run && <div className="panel">This agent hasn't been graded yet.{agent.schedule ? " Its first scheduled grade runs soon." : ""}</div>}
+      {!run && <div className="panel">This agent hasn't been graded yet.</div>}
       {run && (
         <>
           <div className="panel">

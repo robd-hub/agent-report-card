@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-23T04:09:24.331Z",
+  "markets": [
+    "near"
+  ],
+  "focus": "",
+  "errors": [],
+  "totals": {
+    "near": {
+      "agents": 0,
+      "hireUsd": 0,
+      "reppoCredits": 0,
+      "maxUsd": 0
+    },
+    "x402": {
+      "agents": 0,
+      "hireUsd": 0,
+      "reppoCredits": 0,
+      "maxUsd": 0
+    },
+    "all": {
+      "agents": 0,
+      "hireUsd": 0,
+      "reppoCredits": 0,
+      "maxUsd": 0
+    }
+  },
+  "picks": [],
+  "skipped": []
+}

@@ -9,6 +9,7 @@
  * reply we can't read) falls back to the usual one-call check (servCheck), so
  * a flaky beta never costs a grade.
  */
+import { capScore, precheck, precheckOn } from "./precheck";
 import { servCheck } from "./serv";
 import type { JudgeStep, ServCheck } from "./types";
 
@@ -188,9 +189,16 @@ export function judgeGraphMode(): "show" | "grade" {
  * usual one-call check. With it, in "show" mode (the default) the usual check
  * scores the task and the graph runs beside it, adding its steps and its own
  * score for the report page; in "grade" mode the graph's score counts. Either
- * way a failed graph run leaves the usual check's result untouched.
+ * way a failed graph run leaves the usual check's result untouched. From
+ * PRECHECK_FROM the code check (src/lib/precheck.ts) then caps the score.
  */
-export async function servJudge(prompt: string, criteria: string, output: string, deps: { graphCheck?: typeof servGraphCheck; check?: typeof servCheck } = {}): Promise<ServCheck> {
+export async function servJudge(prompt: string, criteria: string, output: string, deps: { graphCheck?: typeof servGraphCheck; check?: typeof servCheck; mcp?: boolean; now?: Date } = {}): Promise<ServCheck> {
+  // The code check before the judges (rulebook 4.1): a judge can lower a score, never raise it past what code allows.
+  const pc = precheckOn(deps.now ?? new Date()) ? precheck(prompt, output, { mcp: deps.mcp }) : { ceiling: null, reasons: [] };
+  return capScore(await judgeOnce(prompt, criteria, output, deps), pc);
+}
+
+async function judgeOnce(prompt: string, criteria: string, output: string, deps: { graphCheck?: typeof servGraphCheck; check?: typeof servCheck }): Promise<ServCheck> {
   const graphId = judgeGraphId();
   const check = deps.check ?? servCheck;
   if (!graphId) return check(prompt, criteria, output);
