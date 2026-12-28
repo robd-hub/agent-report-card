@@ -1,0 +1,22 @@
+# Polly Mystery Caller on Cloudflare Workers. Secrets are set with `wrangler secret put`
+# (the GitHub workflow does it from repository secrets): SERV_API_KEY, TWILIO_ACCOUNT_SID,
+# TWILIO_AUTH_TOKEN, ACCESS_CODE. Phone numbers go in [vars] below or as variables.
+name = "polly-mystery-caller"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# POLLY_NUMBER = "+1..."   # set by the workflow from the repository variable
+# SAMPLE_NUMBER = "+1..."
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "Ledger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ledger"]
+
+[observability]
+enabled = false   # call text is personal data: no request logs kept by Cloudflare

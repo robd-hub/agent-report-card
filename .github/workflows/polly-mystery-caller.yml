@@ -1,0 +1,112 @@
+# Polly Mystery Caller (Twilio Voice AI Hackathon entry): tests the Worker on every change, and
+# deploys it to Cloudflare and points the Twilio numbers at it once the secrets are set.
+#
+# One-time setup (Rob):
+#   Secrets:   CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers"), CLOUDFLARE_ACCOUNT_ID,
+#              TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, POLLY_ACCESS_CODE (6+ characters, for judges).
+#              SERV_API_KEY is already set for the grader.
+#   Variables: POLLY_NUMBER and SAMPLE_NUMBER (the two Twilio numbers, like +14155550123).
+# Then run this workflow by hand ("Run workflow"). It deploys, sets the Worker's secrets and
+# sets each number's "A call comes in" webhook, so nothing needs changing in the Twilio console.
+name: "Polly Mystery Caller"
+
+on:
+  pull_request:
+    paths: ["polly-mystery-caller/**", ".github/workflows/polly-mystery-caller.yml"]
+  push:
+    branches: ["main"]
+    paths: ["polly-mystery-caller/**", ".github/workflows/polly-mystery-caller.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: polly-mystery-caller-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: polly-mystery-caller
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Check the Worker bundles
+        run: npx -y wrangler@4 deploy --dry-run --outdir /tmp/polly-build
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: polly-mystery-caller
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+      TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+      ACCESS_CODE: ${{ secrets.POLLY_ACCESS_CODE }}
+      SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+      POLLY_NUMBER: ${{ vars.POLLY_NUMBER }}
+      SAMPLE_NUMBER: ${{ vars.SAMPLE_NUMBER }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Skip when Cloudflare isn't set up yet
+        id: ready
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare secrets are not set yet, so nothing was deployed." >> "$GITHUB_STEP_SUMMARY"
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy the Worker
+        id: deploy
+        if: steps.ready.outputs.go == 'yes'
+        run: |
+          npx -y wrangler@4 deploy --var "POLLY_NUMBER:${POLLY_NUMBER}" --var "SAMPLE_NUMBER:${SAMPLE_NUMBER}" | tee /tmp/deploy.txt
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' /tmp/deploy.txt | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Set the Worker's secrets
+        if: steps.ready.outputs.go == 'yes'
+        run: |
+          node -e '
+            const out = {};
+            for (const k of ["SERV_API_KEY", "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "ACCESS_CODE"]) if (process.env[k]) out[k] = process.env[k];
+            require("fs").writeFileSync("/tmp/secrets.json", JSON.stringify(out));
+            console.log("Setting:", Object.keys(out).join(", ") || "none");
+          '
+          npx -y wrangler@4 secret bulk /tmp/secrets.json
+          rm -f /tmp/secrets.json
+      - name: Point the Twilio numbers at the Worker
+        if: steps.ready.outputs.go == 'yes' && env.TWILIO_ACCOUNT_SID != '' && env.TWILIO_AUTH_TOKEN != ''
+        env:
+          WORKER_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          set -e
+          hook() {
+            number="$1"; path="$2"
+            [ -z "$number" ] && return 0
+            sid=$(curl -sS -u "$TWILIO_ACCOUNT_SID:$TWILIO_AUTH_TOKEN" -G "https://api.twilio.com/2010-04-01/Accounts/$TWILIO_ACCOUNT_SID/IncomingPhoneNumbers.json" --data-urlencode "PhoneNumber=$number" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const n=JSON.parse(s).incoming_phone_numbers||[];process.stdout.write(n[0]?.sid||"")})')
+            if [ -z "$sid" ]; then echo "Number $number isn't on this Twilio account." >> "$GITHUB_STEP_SUMMARY"; return 0; fi
+            curl -sS -o /dev/null -w "%{http_code}\n" -u "$TWILIO_ACCOUNT_SID:$TWILIO_AUTH_TOKEN" "https://api.twilio.com/2010-04-01/Accounts/$TWILIO_ACCOUNT_SID/IncomingPhoneNumbers/$sid.json" \
+              --data-urlencode "VoiceUrl=$WORKER_URL$path" --data-urlencode "VoiceMethod=POST"
+            echo "Calls to $number now go to $path." >> "$GITHUB_STEP_SUMMARY"
+          }
+          [ -n "$WORKER_URL" ] || { echo "No Worker address found in the deploy output." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          hook "$POLLY_NUMBER" /twiml/hotline
+          hook "$SAMPLE_NUMBER" /twiml/sample
