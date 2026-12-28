@@ -316,7 +316,16 @@ function Setup({ data, onSaved }) {
   );
 }
 
-function Agents({ agents, onOpen }) {
+function Agents({ agents, error, onOpen, onRetry }) {
+  if (error) {
+    return (
+      <SectionMessage appearance="warning" title="Polly couldn't load the agents">
+        <Text>{error}</Text>
+        <Button onClick={onRetry}>Try again</Button>
+      </SectionMessage>
+    );
+  }
+  if (agents === null) return <Spinner label="Loading agents" />;
   if (!agents.length) return <Text>No agents graded yet. Open "Test an agent" to start, or try the practice agent.</Text>;
   const rows = agents.map((a, i) => ({
     key: a.name,
@@ -345,21 +354,28 @@ function Agents({ agents, onOpen }) {
 
 function App() {
   const [data, setData] = useState(null);
-  const [agents, setAgents] = useState([]);
+  // null until loaded, so a slow first load never shows "No agents graded yet".
+  const [agents, setAgents] = useState(null);
+  const [agentsError, setAgentsError] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [loadError, setLoadError] = useState(null);
+  const loadAgents = async () => {
+    setAgentsError(null);
+    try {
+      setAgents((await invoke("agents")) ?? []);
+    } catch (e) {
+      setAgentsError(String(e?.message ?? e));
+    }
+  };
   const load = async () => {
+    const agentsDone = loadAgents();
     try {
       setData(await invoke("overview"));
       setLoadError(null);
     } catch (e) {
       setLoadError(String(e?.message ?? e));
     }
-    try {
-      setAgents((await invoke("agents")) ?? []);
-    } catch {
-      setAgents([]);
-    }
+    await agentsDone;
   };
   useEffect(() => { load(); }, []);
 
@@ -401,7 +417,7 @@ function App() {
         </TabList>
         <TabPanel>
           <Box paddingBlock="space.200">
-            <Agents agents={agents} onOpen={(id) => setOpenId(id)} />
+            <Agents agents={agents} error={agentsError} onOpen={(id) => setOpenId(id)} onRetry={loadAgents} />
           </Box>
         </TabPanel>
         <TabPanel>
