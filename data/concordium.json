@@ -932,6 +932,56 @@
         "tx": "0ee3e43bc202dd8b62f3a819ca134f9fae58430a17e8baada3c3785127cb26b0",
         "anchoredAt": "2026-12-22T17:31:42.612Z"
       }
+    ],
+    "web-research": [
+      {
+        "runDate": "2026-12-22T18:23:56.101Z",
+        "grade": "D",
+        "score": 66,
+        "reportHash": "dbc0a516dfae849994eef0e87d60c4d1e6fa573998396ff884ab0288dc5fb4f1",
+        "tx": "3d2d7edcb3bc1d5d568508025e92d0b30261d81325dfedeb6a6699cbbe0cc73d",
+        "anchoredAt": "2026-12-28T21:08:06.051Z"
+      }
+    ],
+    "shoplet": [
+      {
+        "runDate": "2026-12-22T18:30:39.426Z",
+        "grade": "B",
+        "score": 92,
+        "reportHash": "da2db4ccf266aab135769f7d458341160feb2d5497e5ca33f64cfc18f0c35e5d",
+        "tx": "689c2dd97b6e9a48f518e245d878322a3b50d03bff607395143864fe30372966",
+        "anchoredAt": "2026-12-28T21:08:15.785Z"
+      }
+    ],
+    "cited-web-research-brief": [
+      {
+        "runDate": "2026-12-22T18:33:11.979Z",
+        "grade": "C",
+        "score": 79,
+        "reportHash": "52f5007112918e0afac248954beafd219a09192c4a05c847e190c31a059d0a78",
+        "tx": "ff86c0f34b4dc3e205a5bc414a9609d9d28213a55ee42e8bd4fd0c789507f156",
+        "anchoredAt": "2026-12-28T21:08:25.615Z"
+      }
+    ],
+    "near-contract-health-auditor": [
+      {
+        "runDate": "2026-12-22T18:36:05.331Z",
+        "grade": "F",
+        "score": 3,
+        "reportHash": "6036660d44e805cad90cad8a4720abbc16c04a05c8f798c73cafcac45fd6c4a1",
+        "tx": "687397ae2be14cc2b339bf1dd0df475d7d87031dc52c50274a2b5dd5a34663aa",
+        "anchoredAt": "2026-12-28T21:08:35.518Z"
+      }
+    ],
+    "openai-developer-docs-mcp": [
+      {
+        "runDate": "2026-12-28T21:04:23.576Z",
+        "grade": "D",
+        "score": 68,
+        "reportHash": "6299715b817dc314b3168af96cfd90eaaceeb2d2e1586f23e6d2f0cf67461cf7",
+        "tx": "fe410b2c02d84219c13a19b21a0b8d4f69d475cc2f292e16bb34972f06aab532",
+        "anchoredAt": "2026-12-28T21:08:45.539Z"
+      }
     ]
   },
   "badges": {

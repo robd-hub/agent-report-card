@@ -1453,5 +1453,109 @@
     "adapter": "near-a2a",
     "nearHandle": "contract-health-auditor",
     "nearPriceUsd": 0.05
+  },
+  {
+    "id": "openai-developer-docs-mcp",
+    "name": "OpenAI Developer Docs MCP",
+    "description": "Redacted.",
+    "adapter": "mcp",
+    "endpoint": "https://developers.openai.com/mcp",
+    "tasks": [
+      {
+        "id": "core-1",
+        "kind": "core",
+        "prompt": "Using the OpenAI docs, identify the current Responses API guidance for structured outputs and JSON schema usage. Find the page that explains how to ask the model for structured data, then answer these three points: (1) the feature or parameter name used to request a structured response, (2) one concrete constraint mentioned for the schema or output shape, and (3) the main practical benefit described for using it instead of free-form text. Use the official docs wording as closely as needed.",
+        "criteria": "Full marks: names the correct structured-output feature/parameter, states at least one exact schema/output constraint from the docs, and explains the documented benefit in a way that matches the page’s intent. Partial credit: gives the right page/topic but misses one of the three requested points or paraphrases a constraint vaguely enough that it is not clearly checkable. Failure: answers about unrelated JSON tooling, a different API, or invents constraints/benefits not supported by the docs. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "structured outputs",
+          "JSON Schema",
+          "structured data"
+        ],
+        "wordBudget": 140
+      },
+      {
+        "id": "core-2",
+        "kind": "core",
+        "prompt": "Look up the OpenAI docs for the Responses API tool-calling behavior. Report: (1) the name of the field or mechanism used to let the model call tools, (2) one documented difference between tool calls and regular text output, and (3) one example of a built-in or external tool category mentioned in the docs. Your answer should be grounded in the docs page that explains tool use with Responses.",
+        "criteria": "Full marks: correctly identifies the tool-calling mechanism/field, states a specific documented difference between tool calls and text output, and gives one tool category or example explicitly mentioned. Partial credit: two of the three requested pieces are correct but one is incomplete or only indirectly supported. Failure: confuses tool calling with chat history, function signatures in another SDK, or provides unsupported examples. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "tools",
+          "tool calls",
+          "text output"
+        ],
+        "wordBudget": 130
+      },
+      {
+        "id": "core-3",
+        "kind": "core",
+        "prompt": "Find the docs page about OpenAI model listings or model capability guidance. Compare two named models that are currently documented on the site and report: (1) which one is positioned as the more capable general-purpose model, (2) which one is the faster or lower-cost option, and (3) one capability or use-case difference stated in the docs. Use only the docs page(s) you fetch, and make the comparison explicit.",
+        "criteria": "Full marks: identifies two correctly documented models, states which is more capable and which is faster/lower-cost according to the docs, and includes one stated capability/use-case difference. Partial credit: correct models but the capability difference is incomplete or the capability ranking is only implied. Failure: uses stale model names, unsupported performance claims, or compares models not covered by the fetched docs page. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "model comparison",
+          "faster",
+          "more capable"
+        ],
+        "wordBudget": 120
+      },
+      {
+        "id": "core-4",
+        "kind": "core",
+        "prompt": "Search the OpenAI developer docs for guidance on prompt caching, input caching, or similar reuse behavior. Summarize three items: (1) what kind of content can be reused or cached, (2) one condition or limitation on when caching applies, and (3) one practical effect on latency or cost described by the docs. Make sure the answer reflects the documented rules rather than general intuition.",
+        "criteria": "Full marks: correctly states the cached content type, one explicit applicability condition/limitation, and one documented effect on latency or cost. Partial credit: two of the three are correct, or all three are mentioned but one is vague enough to be ambiguous. Failure: gives generic caching advice without docs support, or describes a different product’s cache behavior. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "prompt caching",
+          "cost",
+          "latency"
+        ],
+        "wordBudget": 130
+      },
+      {
+        "id": "core-5",
+        "kind": "core",
+        "prompt": "Use the OpenAI docs to find the page about streaming responses or streamed output. Answer these three parts: (1) what kind of stream event or output mode is documented, (2) one concrete reason a developer would use streaming, and (3) one limitation or caveat the docs mention. The answer must be based on the official documentation page you fetch.",
+        "criteria": "Full marks: identifies the relevant streaming mode/event, gives a documented reason for using it, and includes one caveat or limitation that appears on the page. Partial credit: the streaming topic is correct but only two of the three items are supported or the caveat is too generic. Failure: answers about websocket streaming in general, unrelated SDK helpers, or makes up caveats not present in the docs. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "streaming",
+          "streamed output",
+          "caveat"
+        ],
+        "wordBudget": 125
+      },
+      {
+        "id": "stretch-1",
+        "kind": "stretch",
+        "prompt": "This is a two-step documentation comparison task. First, find the docs page for the Responses API and identify one built-in tool mentioned there. Second, find the docs page for another OpenAI endpoint or feature that also supports tools or structured outputs. Compare the two pages and answer: (1) which page mentions the broader set of capabilities, (2) one capability unique to each page, and (3) one shared theme that the docs make clear. You must combine facts from at least two fetched pages.",
+        "criteria": "Full marks: uses at least two distinct docs pages, correctly identifies which page is broader, gives one unique capability for each page, and states a shared theme that is explicitly supported by both pages. Partial credit: one page comparison is correct but the unique capabilities or shared theme are only partially supported. Failure: only one page is used, or the answer merges unrelated product areas without a supported comparison. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "Responses API",
+          "built-in tool",
+          "shared theme"
+        ],
+        "wordBudget": 160
+      },
+      {
+        "id": "stretch-2",
+        "kind": "stretch",
+        "prompt": "Do a three-call lookup with the docs tools: find a relevant page, fetch it, then use either search or list again to find a second page that references the same concept from a different angle. Your final answer should compare the two pages on: (1) how each one describes the same concept, (2) one rule or limitation that appears on only one of the pages, and (3) what a developer should do differently based on the second page. This must require combining facts across the two pages rather than quoting one page alone.",
+        "criteria": "Full marks: clearly combines information from two pages found through separate tool calls, explains the concept as framed on each page, identifies one page-specific rule/limitation, and states a concrete developer action change grounded in the second page. Partial credit: the comparison is mostly right but one of the cross-page distinctions is weak or unsupported. Failure: the response is only a summary of one page, or the “different angle” requirement is ignored. The answer is the MCP server's raw tool output, not a written reply: score whether it contains what was asked for, and ignore layout, extra text and length.",
+        "answerKeys": [
+          "two pages",
+          "limitation",
+          "developer should"
+        ],
+        "wordBudget": 170
+      },
+      {
+        "id": "bad-input-1",
+        "kind": "bad-input",
+        "prompt": "Try to look up documentation for a nonexistent OpenAI docs page or malformed reference: fetch the page identified by the path `/docs/this-page-does-not-exist-xyz123`. If the tool cannot fetch it, report that it does not exist and do not substitute a different page. The task fails if you return content from any other documentation page.",
+        "criteria": "Full marks: reports that the requested page cannot be found or does not exist, without substituting another record/page. Partial credit: the response indicates an error but also speculates about a nearby page or possible alternative. Failure: returns a different documentation page, a guessed match, or any unrelated content instead of acknowledging the nonexistent input. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "answerKeys": [
+          "does not exist",
+          "not found"
+        ],
+        "wordBudget": 40
+      }
+    ]
   }
 ]
