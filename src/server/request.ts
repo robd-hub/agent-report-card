@@ -34,7 +34,7 @@ import { probeMcp } from "@/lib/mcpClient";
 import { findEndpoint, findMarketplaceId } from "@/lib/requests";
 import { findRequest } from "./card";
 import { authorised } from "./lite";
-import { json, options, rateGate } from "./http";
+import { json, options, rateGate, readJsonObject } from "./http";
 
 const REPO = process.env.GITHUB_REPOSITORY || "robd-hub/agent-report-card";
 const NO_STORE = "no-store";
@@ -50,12 +50,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!gate.ok) return gate.response;
   if (!process.env.GITHUB_TOKEN) return json({ status: "unavailable", error: "The request form isn't switched on here." }, 503, NO_STORE);
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json({ status: "invalid", error: "Send the form as JSON." }, 400, NO_STORE);
-  }
+  const body = await readJsonObject(request);
+  if (!body) return json({ status: "invalid", error: "Send the form as JSON." }, 400, NO_STORE);
   const agentLink = clean(body.agent, 500);
   const model = clean(body.model, 100);
   const whatItDoes = clean(body.whatItDoes, 2000);

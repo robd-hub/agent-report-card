@@ -20,6 +20,7 @@
  * the model, unless the server marks them readOnlyHint.
  */
 import { isPublicHttpsUrl } from "./adapters";
+import { assertResolvesPublic } from "./netGuard";
 import { MCP_SERVER } from "./mcp";
 import { hideKeys, keyHeadersFor } from "./mcpKeys";
 import { servChat, servConfigured } from "./serv";
@@ -320,6 +321,7 @@ export const GRADER_CLIENT: McpClientId = { name: `${MCP_SERVER.name}-grader`, v
 /** Connects to an MCP server and completes the opening handshake. */
 export async function connectMcp(url: string, signal: AbortSignal, client: McpClientId = GRADER_CLIENT): Promise<McpConnection> {
   if (!isPublicHttpsUrl(url)) throw new Error("An MCP server needs a public https address");
+  await assertResolvesPublic(url);
   const legacyFirst = /\/sse\/?$/i.test(new URL(url).pathname);
   const order = legacyFirst ? ["sse", "http"] : ["http", "sse"];
   let lastError: unknown;

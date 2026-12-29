@@ -19,7 +19,7 @@ import { timingSafeEqual } from "node:crypto";
 import { runLite } from "@/lib/lite";
 import { loadAgents } from "@/lib/data";
 import { findEndpoint, findMarketplaceId, knownEndpointFor } from "@/lib/requests";
-import { json, rateGate } from "./http";
+import { json, rateGate, readJsonObject } from "./http";
 
 const NO_STORE = "no-store";
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
@@ -42,12 +42,8 @@ export async function POST(request: Request): Promise<Response> {
   const gate = rateGate(request, "lite", 20);
   if (!gate.ok) return gate.response;
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
-  }
+  const body = await readJsonObject(request);
+  if (!body) return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
   const agentLink = clean(body.agent, 500);
   const model = clean(body.model, 100);
   const whatItDoes = clean(body.whatItDoes, 2000);

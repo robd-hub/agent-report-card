@@ -33,16 +33,17 @@
  * Only served on Vercel (scripts/prepare-server.ts).
  */
 import { loadAgents } from "@/lib/data";
+import { envNumber } from "@/lib/envNumber";
 import { SpendLedger } from "@/lib/paidAgents";
 import type { AgentConfig } from "@/lib/types";
 import { authorised } from "./lite";
-import { json, rateGate } from "./http";
+import { json, rateGate, readJsonObject } from "./http";
 
 const NO_STORE = "no-store";
 /** Markets this endpoint can buy from in one request. */
 export const HIRE_ADAPTERS: AgentConfig["adapter"][] = ["x402", "near-a2a", "mcp"];
 /** Most one hire may pay, whatever the caller asks (the pilot's $2 agent cap). */
-export const HIRE_MAX_JOB_USD = Number(process.env.HIRE_MAX_JOB_USD || 2);
+export const HIRE_MAX_JOB_USD = envNumber(process.env.HIRE_MAX_JOB_USD, 2);
 /** How long we wait for a NEAR agent's answer inside one request. */
 export const HIRE_NEAR_WAIT_MS = 4 * 60_000;
 /** The delivery is cut here before it goes back. */
@@ -118,12 +119,8 @@ export async function POST(request: Request): Promise<Response> {
   const gate = rateGate(request, "hire", 10);
   if (!gate.ok) return gate.response;
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
-  }
+  const body = await readJsonObject(request);
+  if (!body) return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
   const bad = (field: string, error: string) => json({ status: "invalid", field, error }, 400, NO_STORE);
   const ref = clean(body.ref, 200);
   const prompt = clean(body.prompt, 6000);

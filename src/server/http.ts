@@ -47,3 +47,17 @@ export function rateGate(
 export function options(): Response {
   return new Response(null, { status: 204, headers: CORS });
 }
+
+/**
+ * The request body as a JSON object, or null when it isn't one. `null`, a list,
+ * a string or broken JSON all come back null, so a handler answers 400 instead
+ * of crashing on `body.field`.
+ */
+export async function readJsonObject(request: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const body: unknown = await request.json();
+    return body !== null && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}

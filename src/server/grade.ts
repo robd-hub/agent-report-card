@@ -17,7 +17,7 @@
  * "Issues: read and write". Without it the endpoint says it's unavailable
  * before asking for any payment.
  */
-import { rateGate } from "./http";
+import { rateGate, readJsonObject } from "./http";
 import { probeMcp } from "@/lib/mcpClient";
 import { findEndpoint, findMarketplaceId } from "@/lib/requests";
 import { issueBody } from "@/lib/issueBody";
@@ -90,12 +90,9 @@ export async function POST(request: Request): Promise<Response> {
   if (!process.env.GITHUB_TOKEN) return json({ error: "Paying by API isn't switched on yet. Request a grade on the website instead." }, 503);
 
   const payment = paymentFrom(request);
-  let body: Record<string, unknown> = {};
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    if (payment) return json({ error: 'Send JSON like {"agent": "https://platform.openserv.ai/agents/123"}.' }, 400);
-  }
+  const parsed = await readJsonObject(request);
+  if (!parsed && payment) return json({ error: 'Send JSON like {"agent": "https://platform.openserv.ai/agents/123"}.' }, 400);
+  const body: Record<string, unknown> = parsed ?? {};
   const resource = new URL(request.url).toString();
   const agentLink = clean(body.agent, 500);
   const model = clean(body.model, 100);
