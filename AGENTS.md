@@ -24,6 +24,7 @@ npm run build
 
 ## Done means
 
+- A run ends in one state: Accepted (published), Blocked or Exhausted (nothing published, the reason printed). Never publish around the gate in `src/lib/runGate.ts`; fix the cause, then `npm run grade -- --resume <id>` keeps every answer already paid for.
 - A grade is done when someone has read every answer and score, not only the letter. If our tester was at fault, redo only that question (`data/redo/`, `redo.yml`).
 - A deploy is done when the live page returns 200 and shows the change.
 - After 2 failed retries, stop and tell Rob why.
@@ -33,5 +34,6 @@ npm run build
 
 One line each, newest first.
 
+- 29 Dec 2026: never swallow an error from a judge or a workflow (`catch`, `|| true`); a hidden failure cost money and published unfinished grades.
 - 29 Dec 2026: a changed price must also change where the card button goes; a fixed Stripe link keeps charging the old amount.
 - 29 Dec 2026: check what the judges were shown before trusting a low score; a cut answer hid a correct fact.

@@ -212,6 +212,20 @@
         "When our own tester gets a question wrong, only that question is done again. Every other answer and score from the run is kept.",
         "Letters, judges and questions are unchanged."
       ]
+    },
+    {
+      "version": "4.6",
+      "from": "2026-12-29",
+      "title": "A grade is published only when the whole test is finished",
+      "changes": [
+        "Before the first question, the test checks that the agent and our judges can be reached and that our judging accounts have credit. If not, it stops there.",
+        "Every question must have all its answers, and every judge must have given a score, before a grade is published. New grades are no longer shown as provisional while scores are missing.",
+        "Every answer and score is saved as it arrives, so a test that stops early carries on from where it was.",
+        "A passing problem, such as a timeout, is tried three times. A lasting one, such as a server that is down or needs a key, stops the test at once.",
+        "A reply that only says a job was queued is no longer judged as an answer.",
+        "The same rules apply to the Polly Peek and the Deep Peek: a check spoiled by a problem on our side gives the server no result.",
+        "Letters, judges and questions are unchanged."
+      ]
     }
   ]
 }
