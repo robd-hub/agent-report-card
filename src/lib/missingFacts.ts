@@ -14,6 +14,12 @@ export function listedFacts(criteria: string): string[] {
   return list ? list.split(/;?\s*\(\d{1,2}\)\s+/).map((f) => f.trim()).filter(Boolean) : [];
 }
 
+/**
+ * Words that say nothing alone. "Europe (Stockholm)" once passed on any "Europe", so our tester stopped looking for the
+ * four launch Regions of an AWS service (30 Dec 2026).
+ */
+const SHARED = /^(north|south|east|west|central|northeast|northwest|southeast|southwest|europe|asia|pacific|africa|america|middle|canada|region|point|http|https|html|json|cloud|service)$/i;
+
 /** Patterns of which one is enough to say the fact is there. Empty when it has nothing a text search can look for. */
 function signs(fact: string): RegExp[] {
   const out: RegExp[] = [];
@@ -53,8 +59,8 @@ function signs(fact: string): RegExp[] {
     }
   }
   if (out.length) return out;
-  // Names: any one of them will do.
-  for (const m of fact.matchAll(/(?<!\p{L})\p{Lu}[\p{L}]{3,}/gu)) out.push(new RegExp(esc(m[0]), "i"));
+  // Names: any one of them will do, but not a word that is in many of them.
+  for (const m of fact.matchAll(/(?<!\p{L})\p{Lu}[\p{L}]{3,}/gu)) if (!SHARED.test(m[0])) out.push(new RegExp(esc(m[0]), "i"));
   return out;
 }
 
@@ -64,13 +70,21 @@ function signs(fact: string): RegExp[] {
  */
 function ends(fact: string): RegExp[][] {
   const range = fact.match(/(\d[\d,.]*\s*\p{L}*)\s+to\s+(\d[\d,.]*\s*\p{L}*)/u);
-  if (!range) return [signs(fact)];
+  if (!range) {
+    // Two names, "US East (N. Virginia) and US West (Oregon)", are two facts. Text with a number or a date stays whole.
+    const parts = /\d/.test(fact) ? [] : fact.split(/\s+and\s+/).map(signs);
+    return parts.length > 1 && parts.every((p) => p.length) ? parts : [signs(fact)];
+  }
   // "between 512 and 10,240 MB": the first number goes without its unit.
   const [low, high] = [range[1], range[2]].map((r) => esc(r.match(/\d[\d,.]*/)![0]).replace(/,/g, ",?"));
   return [[...signs(range[1]), new RegExp(`(?<![\\d.,])${low}\\s?(?:\\p{L}{1,4}\\s)?\\D{1,8}${high}(?!\\d)`, "u")], signs(range[2])];
 }
 
 const COMMON = /^(the|and|for|with|from|values?|defaults?|maximum|minimum|largest|smallest|title|name|each|also|right|some|are|not)$/i;
+
+const plainWords = (fact: string) => [...new Set((fact.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !COMMON.test(w)))];
+/** Longer descriptions can be put in too many ways for a search, so those are left to the judges. */
+const hasWords = (fact: string) => plainWords(fact).length > 0 && plainWords(fact).length <= 4;
 
 /**
  * Where in an answer a looked-up fact can be read, likeliest first, so a cut never hides it from the judges
@@ -84,7 +98,7 @@ export function factPlaces(fact: string, prompt: string, output: string): number
   for (const s of signs(fact)) for (const m of output.matchAll(new RegExp(s.source, s.flags.includes("g") ? s.flags : `${s.flags}g`))) at.push(m.index!);
   if (!signs(fact).length) {
     // Plain words: a place where all of them stand close together.
-    const words = [...new Set((fact.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !COMMON.test(w)))];
+    const words = plainWords(fact);
     const low = output.toLowerCase();
     if (words.length) for (let i = low.indexOf(words[0]); i >= 0; i = low.indexOf(words[0], i + 1)) if (words.every((w) => low.slice(Math.max(0, i - 150), i + 150).includes(w))) at.push(i);
   }
@@ -106,7 +120,8 @@ const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with
 export function missingFacts(criteria: string, output: string): string[] {
   if (!output.startsWith("Tool `")) return [];
   const text = returned(output);
-  return listedFacts(criteria).filter((f) => ends(f).some((s) => s.length > 0 && !s.some((r) => r.test(text))));
+  // A fact of plain words, "low, medium and high", is there when its words stand together.
+  return listedFacts(criteria).filter((f) => (signs(f).length ? ends(f).some((s) => !s.some((r) => r.test(text))) : hasWords(f) && !factPlaces(f, "", text).length));
 }
 
 /** Said to every judge after the answer, when a fact wasn't found. */

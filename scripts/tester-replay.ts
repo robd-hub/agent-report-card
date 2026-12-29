@@ -3,6 +3,7 @@
  * model and no judge is asked.
  *
  *   npm run tester-replay            # or the "Replay the tester" workflow, by hand
+ *   npm run tester-replay -- s3-express-launch   # only the questions named
  *
  * Every case once left out a fact the server holds. A fact missing here means the change brought an old fault back, or the
  * server moved or was busy: look before merging. It never runs on its own and never blocks a pull request, because live
@@ -20,7 +21,8 @@ interface Case {
 }
 
 async function main() {
-  const { cases } = JSON.parse(fs.readFileSync("tests/fixtures/tester-replays.json", "utf8")) as { cases: Case[] };
+  const only = process.argv.slice(2);
+  const cases = (JSON.parse(fs.readFileSync("tests/fixtures/tester-replays.json", "utf8")) as { cases: Case[] }).cases.filter((c) => !only.length || only.includes(c.question));
   const agents = loadAgents();
   const say = (line: string) => console.log(line);
   let bad = 0;

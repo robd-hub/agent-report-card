@@ -363,6 +363,89 @@
      }
     }
    ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "s3-express-launch",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone storage class announcement posted date four AWS Regions generally available at launch",
+      "topics": [
+       "current_awareness"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Announcing the Amazon S3 Express One Zone storage class",
+      "topics": [
+       "current_awareness"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Announcing the Amazon S3 Express One Zone storage class",
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone announcement date regions at launch",
+      "topics": [
+       "current_awareness"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "s3-express-launch",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone announcement launch general availability AWS Regions date posted",
+      "topics": [
+       "current_awareness"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone launch four AWS Regions general availability date posted",
+      "topics": [
+       "current_awareness"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "\"Amazon S3 Express One Zone\" announcement posted date launch four AWS Regions",
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "\"Amazon S3 Express One Zone\" \"re:Invent 2023\" AWS News Blog launch November 2023 four Regions",
+      "topics": [
+       "current_awareness"
+      ],
+      "limit": 5
+     }
+    }
+   ]
   }
  ]
 }
