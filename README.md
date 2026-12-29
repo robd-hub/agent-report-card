@@ -323,4 +323,4 @@ is all it takes to update the leaderboard. The site is plain static files built 
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+All rights reserved, published for viewing only: see [LICENSE](LICENSE). This covers the code and everything in `data/`. The stdio client in `mcp/` is MIT ([mcp/LICENSE](mcp/LICENSE)).
