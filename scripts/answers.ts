@@ -10,6 +10,7 @@
  * ids in "approve" does it, then finishes the grade. After "again", carry on with redo.yml, what: resume.
  */
 import { REPPO_CREDITS_EACH } from "../src/lib/reppo";
+import { faultNotWritten, readFaults } from "../src/lib/faults";
 import { clearRedo, loadRedo } from "../src/lib/redo";
 import { listUnfinished, loadUnfinished, saveUnfinished, type Unfinished } from "../src/lib/unfinished";
 import { judgeView } from "../src/lib/judgeView";
@@ -60,6 +61,8 @@ function main() {
     if (!u || u.review === "approved") throw new Error(`${id} has no answers waiting to be read.`);
     const plan = u.replaces ? loadRedo(id) : null;
     if (!questions.length) throw new Error("Name the questions to ask again.");
+    const unwritten = faultNotWritten(readFaults());
+    if (unwritten) throw new Error(unwritten);
     for (const q of questions) if (!u.answers[q]) throw new Error(`${id} has no question ${q}.`);
     for (const q of questions) if (u.replaces && !plan?.ask.includes(q)) throw new Error(`${q} is kept from the earlier run. Add it to "ask" in data/redo/${id}.json first.`);
     for (const q of questions) u.answers[q].saved = [];
