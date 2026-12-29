@@ -8,6 +8,32 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-30: A range passed on one of its two numbers
+
+**What were the faults?**
+- AWS's Lambda question asks for memory (128 MB to 10,240 MB) and /tmp storage (512 MB to 10,240 MB). Our text search took the 10,240 of /tmp for the memory too, said nothing was missing, and the tester stopped looking. One judge gave 100 for an answer without the memory, the other 67.
+
+**What do we learn from this?**
+- The check that decides when to stop has faults of its own. When two judges differ by 30 points or more, look up each fact by hand before trusting either.
+
+**How do we prevent it?**
+- Built: a range needs both its ends (`ends` in `src/lib/missingFacts.ts`), tried on every saved answer with no false alarm.
+- Built: this question's lookups are now among those `npm run tester-replay` plays against the live server.
+- Built: reading every answer before Reppo caught it, so no credit was spent.
+
+## 2026-12-30: A grade known to be unfair was finished with another one
+
+**What were the faults?**
+- Approving Google's answers started a run that finished every test waiting for a judge. OpenAI's was one, approved earlier, so it was scored once more (440 credits) and its B 89 was saved as final, after we had found that our own cut had lowered it. The published letter and score were the same as before.
+
+**What do we learn from this?**
+- Knowing that a test is unfair stopped nothing, because the test itself was still marked approved. The run every 6 hours would have finished it too.
+- Before starting a paid run, look at everything it will touch, not only the agent named.
+
+**How do we prevent it?**
+- Built: "approve" with names finishes only those agents (`waitingAgents` with names).
+- Built: `scripts/answers.ts hold <id>` takes an approval back. Use it as soon as an approved test looks unfair, before starting anything else.
+
 ## 2026-12-30: Facts cut before the judges saw them, and searches that ran out of lookups
 
 **What were the faults?**

@@ -61,8 +61,11 @@ jobs:
 
       - id: waiting
         name: Find grades still waiting on Reppo
+        # When agents are approved by name, only theirs are finished.
+        env:
+          APPROVE: ${{ inputs.approve }}
         run: |
-          ids=$(npx tsx scripts/waiting-grades.ts)
+          ids=$(npx tsx scripts/waiting-grades.ts $APPROVE)
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "Waiting: ${ids:-none}"
 

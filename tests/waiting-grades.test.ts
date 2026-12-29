@@ -31,4 +31,7 @@ test("lists only agents whose latest run is waiting", () => {
   write("svelte-mcp", [run(false, { status: "done", score: 72 })]);
   write("older", [run(true, { status: "queued" }), run(false, { status: "done", score: 80 })]);
   assert.deepEqual(waitingAgents(dir), ["compass"]);
+  write("google", [run(true, { status: "queued" })]);
+  assert.deepEqual(waitingAgents(dir, ["google"]), ["google"], "approving one test must not finish another");
+  assert.deepEqual(waitingAgents(dir, ["svelte-mcp"]), []);
 });

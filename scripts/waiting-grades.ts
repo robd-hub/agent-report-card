@@ -3,6 +3,7 @@
  * answers waiting on Reppo (queued, pending, or one retry left after an error).
  *
  *   npx tsx scripts/waiting-grades.ts        # prints the ids, space separated
+ *   npx tsx scripts/waiting-grades.ts <id>   # only these agents, when they are waiting
  *
  * finish-grades.yml uses it to step only those agents through Reppo, so a
  * scheduled run never sends anything else.
@@ -30,7 +31,13 @@ export function isWaiting(run: GradingRun | undefined): boolean {
   });
 }
 
-export function waitingAgents(dataDir: string): string[] {
+/** With `only`, just those: approving one test once finished another that was known to be unfair (docs/faults.md, 30 Dec 2026). */
+export function waitingAgents(dataDir: string, only: string[] = []): string[] {
+  const all = everyWaiting(dataDir);
+  return only.length ? all.filter((id) => only.includes(id)) : all;
+}
+
+function everyWaiting(dataDir: string): string[] {
   const dir = path.join(dataDir, "results");
   const unfinished = path.join(dataDir, "unfinished");
   const started = fs.existsSync(unfinished)
@@ -51,5 +58,5 @@ export function waitingAgents(dataDir: string): string[] {
 }
 
 if (process.argv[1]?.endsWith("waiting-grades.ts")) {
-  console.log(waitingAgents(process.env.ARC_DATA_DIR ?? path.join(process.cwd(), "data")).join(" "));
+  console.log(waitingAgents(process.env.ARC_DATA_DIR ?? path.join(process.cwd(), "data"), process.argv.slice(2).filter((a) => !a.startsWith("--"))).join(" "));
 }
