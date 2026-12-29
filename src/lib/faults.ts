@@ -11,7 +11,7 @@ export interface FaultEntry {
   unanswered: string[];
 }
 
-export function readFaults(text = fs.readFileSync(path.join(process.cwd(), "docs", "faults.md"), "utf8")): FaultEntry[] {
+export function readFaults(text = fs.readFileSync(process.env.ARC_FAULTS_FILE || path.join(process.cwd(), "docs", "faults.md"), "utf8")): FaultEntry[] {
   return text.split(/^## /m).slice(1).map((part) => {
     const [head, ...body] = part.split("\n");
     const [, date = "", title = ""] = head.match(/^(\d{4}-\d\d-\d\d): (.+)$/) ?? [];

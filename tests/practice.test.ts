@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { THREE_QUESTIONS } from "../src/lib/faults";
 import type { GradingRun, TaskResult } from "../src/lib/types";
 import type { Unfinished } from "../src/lib/unfinished";
 
@@ -263,7 +264,10 @@ test("a refusal in the written summary is caught after judging, with every score
 
 /** Runs scripts/answers.ts on a practice folder. */
 const answers = (dir: string, ...args: string[]) => {
-  const r = spawnSync("npx", ["tsx", "scripts/answers.ts", ...args], { encoding: "utf8", env: { ...process.env, ARC_DATA_DIR: dir } });
+  // A fault log of its own, or this would fail two days after the last real entry.
+  const faults = path.join(dir, "faults.md");
+  if (!fs.existsSync(faults)) fs.writeFileSync(faults, `## ${new Date().toISOString().slice(0, 10)}: Practice\n\n${THREE_QUESTIONS.map((q) => `**${q}**\n- Yes`).join("\n\n")}\n`);
+  const r = spawnSync("npx", ["tsx", "scripts/answers.ts", ...args], { encoding: "utf8", env: { ...process.env, ARC_DATA_DIR: dir, ARC_FAULTS_FILE: faults } });
   return { code: r.status, log: r.stdout + r.stderr };
 };
 const READ = { GRADE_READ_FIRST: "" };
