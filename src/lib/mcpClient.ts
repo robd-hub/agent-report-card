@@ -601,7 +601,12 @@ export async function nextCall(tools: McpTool[], prompt: string, done: CallRecor
   const text = await chat(system, user);
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new Error("The test driver didn't choose a tool as JSON");
-  const parsed = JSON.parse(match[0]) as { tool?: unknown; arguments?: unknown };
+  let parsed: { tool?: unknown; arguments?: unknown };
+  try {
+    parsed = JSON.parse(match[0]);
+  } catch {
+    throw new Error("The test driver didn't choose a tool as JSON");
+  }
   if (parsed.tool === null || parsed.tool === undefined || parsed.tool === "") return null;
   const tool = tools.find((t) => t.name === parsed.tool);
   if (!tool) throw new Error(`The test driver chose a tool the server doesn't offer: ${String(parsed.tool).slice(0, 80)}`);
@@ -624,6 +629,9 @@ export interface McpAgentTarget {
   mcpTool?: string;
 }
 
+/** For steps that return no text of their own, so only a thrown rate limit counts. */
+const NOTHING = { text: "", isError: false, view: "" };
+
 /** Runs one task against an MCP server and returns the answer to grade. */
 export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }, limits?: LimitOptions): Promise<string> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https MCP address`);
@@ -636,9 +644,12 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
       if (timing) timing.ms += performance.now() - start;
     }
   };
-  const conn = await timed(connectMcp(agent.endpoint, signal));
+  // A server can also be over its limit while we connect or list its tools (rulebook 4.6): 11 of Ithy's 24 answers were lost that way.
+  let conn!: McpConnection;
+  await withinRateLimit(agent.endpoint, async () => ((conn = await timed(connectMcp(agent.endpoint!, signal))), NOTHING), limits);
   try {
-    const all = await timed(listTools(conn));
+    let all: McpTool[] = [];
+    await withinRateLimit(agent.endpoint, async () => ((all = await timed(listTools(conn))), NOTHING), limits);
     const tools = all.filter(isSafeTool);
     if (!tools.length) throw new Error(`Agent ${agent.id} has no read-only tools we can call (${all.length} listed)`);
     const calls: CallRecord[] = [];

@@ -103,7 +103,7 @@ test(
     try {
       const short = await send(form, SECRET);
       assert.equal(short.status, 400);
-      assert.match(short.body.error, /costs \$2\.50/);
+      assert.match(short.body.error, /costs \$5/);
       assert.equal(f.created.length, 0);
     } finally {
       f.restore();

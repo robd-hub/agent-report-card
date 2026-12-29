@@ -85,6 +85,8 @@ jobs:
         if: steps.issue.outputs.ok == 'true'
         run: npx tsx scripts/auto-grade.ts
         env:
+          # Stop in time to save every answer and reply with the reason, before the 60 minute limit ends the job.
+          GRADE_MAX_MINUTES: "45"
           # Passed as environment variables, never pasted into the script,
           # because the issue text is written by whoever opened the issue.
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
@@ -152,8 +154,9 @@ jobs:
           CONCORDIUM_ENABLED: ${{ vars.CONCORDIUM_ENABLED }}
           CONCORDIUM_TESTNET_KEY: ${{ secrets.CONCORDIUM_TESTNET_KEY }}
 
+      # Also when grading failed: answers already paid for are in data/unfinished and must not be lost.
       - name: Save results
-        if: steps.issue.outputs.ok == 'true'
+        if: always() && steps.issue.outputs.ok == 'true' && steps.grade.outcome != 'skipped'
         run: |
           git config user.name "agent-report-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

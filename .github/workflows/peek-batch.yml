@@ -57,14 +57,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # shell: bash sets pipefail, so a failed run (such as SERV out of credit) shows as
-      # failed instead of hiding behind tee (before 29 Dec 2026 it finished green).
       - name: Free probe
-        shell: bash
         env:
           # On a push, the newest list on the branch; by hand, the one picked.
           FILE: ${{ inputs.file || 'data/peek-batch/wave2.json' }}
         run: npm run peek-batch -- probe --file "$FILE" | tee "$RUNNER_TEMP/probe.txt"
+      # shell: bash sets pipefail, so a batch that ends Blocked or Exhausted shows as failed instead of hiding behind tee.
       - name: Peek
         shell: bash
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'peek'

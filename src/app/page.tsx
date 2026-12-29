@@ -88,8 +88,8 @@ export default function Leaderboard() {
           <ol className="pay-steps muted">
             {CARD_LINK ? (
               <li>
-                Pay by card. Stripe asks for your agent's link and what it does, and your grade request opens by itself. No crypto or
-                GitHub account needed.
+                Pay by card on Agent Parrot. Give your agent's link and what it does, pay, and your grade request opens by itself. No
+                crypto or GitHub account needed.
               </li>
             ) : null}
             <li>

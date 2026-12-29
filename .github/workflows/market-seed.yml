@@ -75,7 +75,7 @@ jobs:
         run: |
           git config user.name "agent-report-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/agents.json data/results data/held data/review-log.json data/market-seed; do [ -e "$f" ] && git add "$f"; done
+          for f in data/agents.json data/results data/unfinished data/held data/review-log.json data/market-seed; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Market seed grades $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
@@ -83,8 +83,10 @@ jobs:
       - name: Wait for Reppo to finish the new grades
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'grade'
         run: |
-          npx tsx scripts/grade.ts --watch || true
-          git add data/results 2>/dev/null || true
+          code=0; npx tsx scripts/grade.ts --watch || code=$?
+          # 3: a grade still waits for its judges (reason in the summary); finish-grades.yml tries again. Anything else is a real failure.
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+          for f in data/results data/unfinished; do [ -e "$f" ] && git add -A "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Market seed grades final $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done

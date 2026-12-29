@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LIMIT_RETRIES, LIMIT_SPACING_MS, rateLimitWait, taskClock, withinRateLimit } from "../src/lib/mcpClient";
+import { LIMIT_RETRIES, LIMIT_SPACING_MS, rateLimitWait, runMcpTask, taskClock, withinRateLimit } from "../src/lib/mcpClient";
 
 const GOOGLE = "Rate limit exceeded for unauthenticated access to SearchDocumentChunks. Please retry after 1m0s or provide an API key. See https://g.dev/cloud/dk-api-auth to set up authentication.";
 const limited = { text: GOOGLE, isError: true, view: GOOGLE };
@@ -62,4 +62,28 @@ test("the task clock stands still while paused", async () => {
   await new Promise((r) => setTimeout(r, 120));
   assert.equal(clock.signal.aborted, true);
   clock.stop();
+});
+
+test("a rate limit while connecting or listing tools is waited out too", async () => {
+  const real = globalThis.fetch;
+  const limits = new Set(["initialize", "tools/list"]);
+  globalThis.fetch = (async (_url: unknown, init: RequestInit = {}) => {
+    const body = init.body ? JSON.parse(String(init.body)) : null;
+    if (!body || body.id === undefined) return new Response(null, { status: 202 });
+    if (limits.delete(body.method)) return new Response("slow down", { status: 429 });
+    const result =
+      body.method === "initialize"
+        ? { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "x", version: "1" } }
+        : body.method === "tools/list"
+          ? { tools: [{ name: "search", annotations: { readOnlyHint: true }, inputSchema: { type: "object", properties: { q: { type: "string" } }, required: ["q"] } }] }
+          : { content: [{ type: "text", text: "found" }] };
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: body.id, result }), { headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+  try {
+    const answer = await runMcpTask({ id: "x", endpoint: "https://e.example.com/mcp" }, "x", AbortSignal.timeout(5000), undefined, undefined, fakeTime());
+    assert.match(answer, /found/);
+    assert.equal(limits.size, 0);
+  } finally {
+    globalThis.fetch = real;
+  }
 });

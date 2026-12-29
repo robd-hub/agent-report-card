@@ -299,7 +299,11 @@ export class Budget {
 export function json<T>(text: string, what: string): T {
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new Error(`${what} didn't come back as JSON`);
-  return JSON.parse(match[0]) as T;
+  try {
+    return JSON.parse(match[0]) as T;
+  } catch {
+    throw new Error(`${what} didn't come back as JSON`);
+  }
 }
 
 /** SERV scores one answer against its criteria, with the same rules as a full grade. */
@@ -709,7 +713,8 @@ async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: (
       const chosen =
         only && param
           ? { tool: only.name, arguments: { [param]: task.prompt } }
-          : await nextCall(safe, task.prompt, [], async (s, u) => budget.ask(s, u));
+          : // The task was written for these tools, so "no tool fits" is asked once more, as in a full test (rulebook 4.4).
+            ((await nextCall(safe, task.prompt, [], async (s, u) => budget.ask(s, u))) ?? (await nextCall(safe, task.prompt, [], async (s, u) => budget.ask(s, u), true)));
       if (!chosen) {
         tasks.push({ kind: "core", label, score: null, summary: "None of its read-only tools fit a typical request, so nothing was called.", ms: null });
         return finish(start, now, "mcp", checks, tasks, budget, false);

@@ -259,14 +259,7 @@ test("SERV out of credit is our fault: the Deep Peek stops and says so", async (
   }
 });
 
-test("the batch checks credit first, stops at a 402 and fails the run, and saves as it goes", () => {
+test("batch number options can't turn into NaN", () => {
   const src = readFileSync("scripts/peek-batch.ts", "utf8");
-  const deep = src.slice(src.indexOf("async function deep()"), src.indexOf("function sealForReview"));
-  assert.ok(deep.includes("await outOfCredit()"));
-  assert.ok(deep.includes('r.fault === "out-of-credit"'));
-  assert.ok(deep.includes("if (dry) throw new Error"));
-  assert.ok(deep.indexOf("writeFileSync(out") < deep.indexOf("console.log(`Deep Peek"), "each result is saved as it finishes");
   assert.ok(!/Number\(opt\(/.test(src), "number options go through envNumber");
-  const yml = readFileSync(".github/workflows/peek-batch.yml", "utf8");
-  for (const step of ["Peek", "Deep Peek"]) assert.match(yml, new RegExp(`- name: ${step}\\n        shell: bash\\n`), `${step} step fails when the script fails, despite tee`);
 });

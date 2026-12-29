@@ -16,6 +16,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { clearHeld, listHeld, loadHeld, loadReport, saveReport } from "../src/lib/data";
+import { currentJudges } from "../src/lib/rulebook";
+import { saveUnfinished } from "../src/lib/unfinished";
 import { logReview } from "../src/lib/reviewLog";
 import { taskScore } from "../src/lib/grade";
 import { BLOCKED_LABEL, blockedKind, excerptOf } from "../src/lib/gradeGuard";
@@ -44,13 +46,17 @@ function main() {
     return;
   }
   if (cmd === "release") {
-    const report = loadReport(id);
-    report.runs.push(held.run);
-    saveReport(report);
+    const open = held.run.tasks.filter((t) => t.reppo.status === "queued").length;
+    // Judge scores still to come: it waits with the other unfinished runs and is published once they are in.
+    if (open) saveUnfinished({ agentId: id, date: held.run.date, rulebook: held.run.rulebook ?? "", judges: held.run.judges ?? currentJudges(), ...(held.issue ? { issue: held.issue } : {}), repeats: 1, answers: {}, run: held.run });
+    else {
+      const report = loadReport(id);
+      report.runs.push(held.run);
+      saveReport(report);
+    }
     clearHeld(id);
     logReview({ agentId: id, action: "released", ...(held.issue ? { issue: held.issue } : {}), score: held.run.score, grade: held.run.grade, reason: note || "Checked by hand: the answers show a real result, published unchanged." });
-    const open = held.run.tasks.filter((t) => t.reppo.status === "queued").length;
-    console.log(`Released ${id}: ${held.run.grade ?? "-"} ${held.run.score ?? ""} is now in data/results.${open ? ` ${open} answer(s) still go to Reppo: run npm run grade -- --watch ${id}` : ""}`);
+    console.log(`Released ${id}: ${held.run.grade ?? "-"} ${held.run.score ?? ""} ${open ? "goes to data/results once every judge has scored it" : "is now in data/results"}.${open ? ` ${open} answer(s) still go to Reppo: run npm run grade -- --watch ${id}` : ""}`);
     return;
   }
   if (cmd === "drop") {
