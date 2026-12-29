@@ -437,6 +437,109 @@ export function resultText(result: unknown): { text: string; isError: boolean; v
   return { text: safe.slice(0, MAX_RESULT_CHARS), isError: r.isError === true, view: driverView(safe) };
 }
 
+/** How many times one call is made again after the server says it is over a rate limit. */
+export const LIMIT_RETRIES = 4;
+/** Once a server has said so, calls to it are spaced this far apart for the rest of the run. */
+export const LIMIT_SPACING_MS = 5_000;
+const LIMIT_WAIT_MS = 60_000;
+const MAX_LIMIT_WAIT_MS = 120_000;
+
+const RATE_LIMITED = /\brate[- ]?limit(s|ed|ing)?\b|\btoo many requests\b|\bresource_exhausted\b|\b429\b/i;
+
+/**
+ * How long a reply asks us to wait, or null when it isn't a rate limit. Only a short error reply counts, so a page
+ * about rate limits never does.
+ */
+export function rateLimitWait(text: string, isError: boolean): number | null {
+  if (!isError || text.length > 1000 || !RATE_LIMITED.test(text)) return null;
+  const m = text.match(/(?:retry|try again|wait)[^.\d]{0,30}(?:(\d+)\s*m(?:in(?:ute)?s?)?\b\s*)?(?:(\d+)m)?(?:(\d+(?:\.\d+)?)\s*s(?:ec(?:ond)?s?)?\b)?/i);
+  const ms = m ? (Number(m[1] ?? m[2] ?? 0) * 60 + Number(m[3] ?? 0)) * 1000 : 0;
+  return ms > 0 ? Math.min(ms, MAX_LIMIT_WAIT_MS) : LIMIT_WAIT_MS;
+}
+
+/** One queue per server that has rate limited us, shared by the tasks that run side by side. */
+const limitedHosts = new Map<string, { nextAt: number }>();
+
+/** A time limit that stands still while we wait our turn, so waiting never counts against the server. */
+export interface TaskClock {
+  signal: AbortSignal;
+  pause(): void;
+  resume(): void;
+  stop(): void;
+}
+
+export function taskClock(ms: number): TaskClock {
+  const ctl = new AbortController();
+  let left = ms;
+  let started = Date.now();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const start = () => {
+    started = Date.now();
+    timer = setTimeout(() => ctl.abort(new DOMException("The operation was aborted due to timeout", "TimeoutError")), left);
+  };
+  start();
+  return {
+    signal: ctl.signal,
+    pause() {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = undefined;
+      left = Math.max(0, left - (Date.now() - started));
+    },
+    resume() {
+      if (!timer) start();
+    },
+    stop() {
+      clearTimeout(timer);
+      timer = undefined;
+    },
+  };
+}
+
+export interface LimitOptions {
+  clock?: Pick<TaskClock, "pause" | "resume">;
+  sleep?: (ms: number) => Promise<void>;
+  now?: () => number;
+}
+
+/**
+ * Makes a call, waiting and asking again when the server says we are over its rate limit (rulebook 4.3). On 29 Dec 2026
+ * Google's docs server allowed about 15 calls a minute without a key, our tasks ran side by side and went over it, and
+ * its "retry after 1m0s" was judged as the answer. If it is still limited after LIMIT_RETRIES there is no answer to
+ * grade: this throws, so no grade is given.
+ */
+export async function withinRateLimit(
+  url: string,
+  call: () => Promise<{ text: string; isError: boolean; view: string }>,
+  { clock, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now }: LimitOptions = {},
+): Promise<{ text: string; isError: boolean; view: string }> {
+  const host = new URL(url).host;
+  for (let attempt = 0; ; attempt++) {
+    const queue = limitedHosts.get(host);
+    if (queue) {
+      const at = Math.max(now(), queue.nextAt);
+      queue.nextAt = at + LIMIT_SPACING_MS;
+      clock?.pause();
+      await sleep(at - now());
+      clock?.resume();
+    }
+    let wait: number | null;
+    try {
+      const reply = await call();
+      wait = rateLimitWait(reply.text, reply.isError);
+      if (wait === null) return reply;
+    } catch (e) {
+      if (!(e instanceof TransportError)) throw e;
+      wait = e.status === 429 ? LIMIT_WAIT_MS : rateLimitWait(e.message, true);
+      if (wait === null) throw e;
+    }
+    if (attempt >= LIMIT_RETRIES) throw new Error("The server's rate limit was still on after waiting, so this task could not be run");
+    const q = limitedHosts.get(host) ?? { nextAt: 0 };
+    q.nextAt = Math.max(q.nextAt, now() + wait);
+    limitedHosts.set(host, q);
+  }
+}
+
 export interface ToolCall {
   tool: string;
   arguments: Record<string, unknown>;
@@ -512,7 +615,7 @@ export interface McpAgentTarget {
 }
 
 /** Runs one task against an MCP server and returns the answer to grade. */
-export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }): Promise<string> {
+export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }, limits?: LimitOptions): Promise<string> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https MCP address`);
   // timing.ms adds up only the server's own time (connect, list, tool calls), not our model choosing tools.
   const timed = async <T>(work: Promise<T>): Promise<T> => {
@@ -530,7 +633,7 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     if (!tools.length) throw new Error(`Agent ${agent.id} has no read-only tools we can call (${all.length} listed)`);
     const calls: CallRecord[] = [];
     const call = async (c: ToolCall) => {
-      const { text, isError, view } = resultText(await timed(conn.request("tools/call", { name: c.tool, arguments: c.arguments })));
+      const { text, isError, view } = await withinRateLimit(agent.endpoint!, async () => resultText(await timed(conn.request("tools/call", { name: c.tool, arguments: c.arguments }))), limits);
       calls.push({ ...c, text, isError, view });
     };
 

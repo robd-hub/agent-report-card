@@ -91,9 +91,15 @@ async function runX402(agent: AgentConfig, prompt: string): Promise<AgentReply> 
  * return. Loaded only when needed.
  */
 async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
-  const { runMcpTask } = await import("./mcpClient");
+  const { runMcpTask, taskClock } = await import("./mcpClient");
   const timing = { ms: 0 };
-  const answer = await runMcpTask(agent, prompt, AbortSignal.timeout(ENDPOINT_TIMEOUT_MS), undefined, timing);
+  const clock = taskClock(ENDPOINT_TIMEOUT_MS);
+  let answer: string;
+  try {
+    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock });
+  } finally {
+    clock.stop();
+  }
   if (!answer.trim()) throw new Error(`Agent ${agent.id} returned no answer we could read`);
   return { answer, agentMs: Math.round(timing.ms) };
 }
