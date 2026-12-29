@@ -8,6 +8,19 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-30: A grade known to be unfair was finished with another one
+
+**What were the faults?**
+- Approving Google's answers started a run that finished every test waiting for a judge. OpenAI's was one, approved earlier, so it was scored once more (440 credits) and its B 89 was saved as final, after we had found that our own cut had lowered it. The published letter and score were the same as before.
+
+**What do we learn from this?**
+- Knowing that a test is unfair stopped nothing, because the test itself was still marked approved. The run every 6 hours would have finished it too.
+- Before starting a paid run, look at everything it will touch, not only the agent named.
+
+**How do we prevent it?**
+- Built: "approve" with names finishes only those agents (`waitingAgents` with names).
+- Built: `scripts/answers.ts hold <id>` takes an approval back. Use it as soon as an approved test looks unfair, before starting anything else.
+
 ## 2026-12-30: Facts cut before the judges saw them, and searches that ran out of lookups
 
 **What were the faults?**

@@ -290,6 +290,12 @@ test("every full test waits for its answers to be read, and Reppo is paid only a
   assert.match(answers(first.dir).log, /p, .*8 answer\(s\) to Reppo, up to 3520 credits/);
   assert.match(answers(first.dir, "read", "p").log, /Question: Question q1[\s\S]*Marking: Checked right answer/);
   assert.equal(answers(first.dir, "approve", "p").code, 0);
+  // An approval taken back stops everything again.
+  assert.equal(answers(first.dir, "hold", "p").code, 0);
+  const held = practice({ args: ["--watch", "p"], dir: first.dir, env: READ });
+  assert.equal(held.calls.length, 0, held.log);
+  assert.equal(held.runs.length, 0);
+  assert.equal(answers(first.dir, "approve", "p").code, 0);
   const done = practice({ args: ["--watch", "p"], dir: first.dir, env: READ });
   assert.equal(done.code, 0, done.log);
   assert.equal(done.runs[0].grade, "A");

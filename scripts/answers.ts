@@ -6,6 +6,7 @@
  *   npx tsx scripts/answers.ts approve <id> [<id>]    # the test was fair: Reppo may score it and it may be published
  *   ... approve <id> --fair                           # the same, although the server holds a fact an answer lacks
  *   npx tsx scripts/answers.ts again <id> <question>  # our tester was at fault on these questions: ask only them again
+ *   npx tsx scripts/answers.ts hold <id>              # an approved test turned out unfair: nothing more is paid or published
  *
  * Approve says the test was fair, never that the score is good. On GitHub: "Finish provisional grades" with the agent
  * ids in "approve" does it, then finishes the grade. After "again", carry on with redo.yml, what: resume.
@@ -69,6 +70,14 @@ function main() {
     }
     return;
   }
+  if (cmd === "hold") {
+    const u = loadUnfinished(rest[0]);
+    if (!u?.run) throw new Error(`${rest[0]} has no unpublished test to hold.`);
+    u.review = "waiting";
+    saveUnfinished(u);
+    console.log(`${rest[0]} is held: nothing goes to Reppo or gets published until it is approved again.`);
+    return;
+  }
   if (cmd === "again") {
     const [id, ...questions] = rest;
     const u = loadUnfinished(id);
@@ -86,7 +95,7 @@ function main() {
     console.log(`${id}: ${questions.join(", ")} will be asked again when the test carries on. Every other answer is kept.`);
     return;
   }
-  throw new Error(`Unknown command ${cmd}: use read, approve or again.`);
+  throw new Error(`Unknown command ${cmd}: use read, approve, hold or again.`);
 }
 
 try {
