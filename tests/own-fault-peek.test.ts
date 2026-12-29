@@ -8,6 +8,13 @@ test("a Peek that SERV refused for lack of credit is our fault, not the server's
   assert.equal(peekFault([{ score: null, summary: "The tool call didn't finish: SERV Reasoning returned 402: x" }]), "out-of-credit");
 });
 
+test("a judge that SERV refused for lack of credit is caught in its bracketed wording too", () => {
+  const judgeFailed = "The judge couldn't score this one (SERV Reasoning returned 402: Insufficient credits).";
+  assert.equal(peekFault([{ score: 80, summary: "Fine." }, { score: null, summary: judgeFailed }]), "out-of-credit");
+  assert.equal(peekFault([{ score: null, summary: "The judge couldn't score this one (SERV Reasoning returned 500: busy)." }]), "backend");
+  assert.equal(peekFault([{ score: null, summary: "It said (The server returned 402 Payment Required)." }]), null);
+});
+
 test("a server's own failure, or a scored task that mentions a 402, is not", () => {
   assert.equal(peekFault([{ score: null, summary: "The tool call didn't finish: The server returned 402" }]), null);
   assert.equal(peekFault([{ score: 20, summary: "It said: SERV Reasoning returned 402: x" }]), null);

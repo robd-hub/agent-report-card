@@ -5,9 +5,14 @@
  */
 import { servChat, servConfigured } from "./serv";
 
-/** Errors thrown by src/lib/serv.ts itself, never text a graded agent sent back. */
-const OUT_OF_CREDIT = /(?:^|: |Error: )SERV Reasoning returned 402\b/m;
-const OWN = /(?:^|: |Error: )(?:SERV Reasoning returned \d{3}|SERV_API_KEY is not set|SERV check did not return JSON|The test driver (?:didn't choose|chose) a tool)/m;
+/**
+ * Errors thrown by src/lib/serv.ts itself, never text a graded agent sent back. The message can
+ * start a line, follow a colon, or sit in brackets: a Peek's judge failure reads "The judge
+ * couldn't score this one (SERV Reasoning returned 402 ...)", and before 29 Dec 2026 that slipped
+ * through and was published as "Couldn't check" instead of being dropped.
+ */
+const OUT_OF_CREDIT = /(?:^|: |Error: |\()SERV Reasoning returned 402\b/m;
+const OWN = /(?:^|: |Error: |\()(?:SERV Reasoning returned \d{3}|SERV_API_KEY is not set|SERV check did not return JSON|The test driver (?:didn't choose|chose) a tool)/m;
 
 export type OwnFault = "out-of-credit" | "backend";
 

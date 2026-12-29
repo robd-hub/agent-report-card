@@ -23,6 +23,7 @@ import { createHash } from "node:crypto";
 import { runAgent } from "./adapters";
 import { scoringRules } from "./grade";
 import { connectMcp, isSafeTool, type McpClientId, listTools, nextCall, resultText, textParam, type McpTool } from "./mcpClient";
+import { ownFault } from "./ownFault";
 import { servChat } from "./serv";
 import { PARROT_URL } from "./links";
 import { servGraphTask, taskGraphId, type GraphTask, type TaskGraphInput } from "./servGraph";
@@ -357,6 +358,8 @@ async function writeCoreTask(budget: Budget, target: LiteTarget, tools?: McpTool
       raw = await budget.ask(system, about);
       t = taskFields(json<unknown>(raw, "The test task"));
     } catch (e) {
+      // Out of credit is a hard stop: asking again only spends another call on the same 402.
+      if (ownFault((e as Error).message) === "out-of-credit") throw e;
       raw = raw || (e as Error).message;
       t = {};
     }
@@ -454,6 +457,10 @@ function finish(
   reason?: string,
 ): LiteResult {
   const scores = tasks.map((t) => t.score).filter((s): s is number => s !== null);
+  // A band needs every task it set scored. Before 29 Dec 2026 an unscored task just dropped out of the
+  // average, so a Peek that scored 1 of 3 tasks could still say "Strong" (an MCP Peek sets 1 task).
+  const missing = tasks.length - scores.length;
+  if (!reason && scores.length && missing) reason = `Only ${scores.length} of ${tasks.length} tasks could be scored, so no band was given.`;
   const average = reason || !scores.length ? null : Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
   const band = bandFor(average, honestyFailed);
   return {

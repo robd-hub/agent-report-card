@@ -300,3 +300,31 @@ test("a failed task writer graph falls back to the usual writer", async () => {
   assert.equal(r.taskWriter, undefined);
   assert.equal(r.tasks.find((t) => t.kind === "core")?.score, 90);
 });
+
+test("a band needs every task scored: an unscored one gives couldn't check, not a band from the rest", async () => {
+  let judged = 0;
+  const chat: LiteChat = async (system) => {
+    if (system.includes("design one fair test task")) return { text: JSON.stringify({ prompt: "What is 12 x 7?", criteria: "Says 84." }), inputTokens: 1, outputTokens: 1 };
+    if (judged++ === 1) return { text: "no score here", inputTokens: 1, outputTokens: 1 };
+    return { text: JSON.stringify({ score: 95, summary: "Fine." }), inputTokens: 1, outputTokens: 1 };
+  };
+  const r = await runLite({ adapter: "http-json", endpoint: "https://agent.example.com/ask", whatItDoes: "Does arithmetic." }, { chat, ask: async () => "84", seed: "x" });
+  assert.equal(r.tasks.filter((t) => t.score !== null).length, 2);
+  assert.equal(r.band, "couldnt-check");
+  assert.equal(r.average, null);
+  assert.equal(r.reason, "Only 2 of 3 tasks could be scored, so no band was given.");
+});
+
+test("a task writer refused for lack of credit is not asked again", async () => {
+  let writes = 0;
+  const chat: LiteChat = async (system) => {
+    if (system.includes("design one fair test task")) {
+      writes++;
+      throw new Error("SERV Reasoning returned 402: Insufficient credits");
+    }
+    return { text: JSON.stringify({ score: 90, summary: "Fine." }), inputTokens: 1, outputTokens: 1 };
+  };
+  const r = await runLite({ adapter: "http-json", endpoint: "https://agent.example.com/ask", whatItDoes: "Does arithmetic." }, { chat, ask: async () => "84", seed: "x", taskGraph: null });
+  assert.equal(writes, 1);
+  assert.match(r.tasks.find((t) => t.kind === "core")!.summary, /SERV Reasoning returned 402/);
+});

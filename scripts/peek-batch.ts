@@ -17,6 +17,11 @@
  *       The log shows counts only, never a server's failed check. Nothing is
  *       sent to Agent Parrot yet.
  *
+ * Both paid modes check SERV has credit before the first server, stop at the first SERV 402 and
+ * then fail the run, and write each result to their file as soon as it finishes, so a run that
+ * stops or crashes keeps what it already paid for. --max, --budget, --parallel and --hours are
+ * read with envNumber: a typo falls back to the default instead of becoming NaN (no limit).
+ *
  *   npm run peek-batch -- new [--hours 26] [--file data/peek-batch/new.json]
  *       Free. Lists servers first published in the Official MCP Registry in the
  *       last --hours (src/lib/registryNew.ts) into --file, newest first, for the
@@ -34,9 +39,10 @@ import { gzipSync } from "node:zlib";
 import { connectMcp, isSafeTool, listTools } from "../src/lib/mcpClient";
 import { PEEK_CLIENT, runLite } from "../src/lib/lite";
 import { runDeepPeek, type DeepPeekResult } from "../src/lib/deepPeek";
-import { PARROT_URL } from "../src/lib/links";
+import { sendToParrot, type PeekNote } from "../src/lib/peekSend";
 import { outOfCredit, peekFault } from "../src/lib/ownFault";
 import { newServers } from "../src/lib/registryNew";
+import { envNumber } from "../src/lib/envNumber";
 
 interface Candidate {
   name: string;
@@ -56,6 +62,13 @@ const mode = args[0];
 const opt = (k: string, d: string) => {
   const i = args.indexOf(`--${k}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : d;
+};
+/** A number option. A missing or unreadable value (a typo such as "2x") is the default, never NaN. */
+const num = (k: string, d: number) => {
+  const raw = opt(k, "");
+  const n = envNumber(raw, d);
+  if (raw && n !== Number(raw)) console.log(`--${k} "${raw}" isn't a number, so the default ${d} is used.`);
+  return n;
 };
 const file = opt("file", "data/peek-batch/candidates.json");
 const PROBE_OUT = "data/peek-batch/probe.json";
@@ -108,8 +121,8 @@ async function probe() {
 
 async function peek() {
   if (!process.env.SERV_API_KEY) throw new Error("SERV_API_KEY is not set");
-  const max = Number(opt("max", "25"));
-  const budget = Number(opt("budget", "2"));
+  const max = num("max", 25);
+  const budget = num("budget", 2);
   if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
   if (await outOfCredit()) throw new Error("SERV is out of credit, so no Peeks were run and nothing was sent. Top up at console.openserv.ai.");
   // Servers on their own domain (a real maker) before ones on a free app host (app.vercel..., app.netlify...).
@@ -120,7 +133,7 @@ async function peek() {
   let stopped = false;
   let dry = false;
   // Several Peeks at once: each spends most of its time waiting on the server or SERV.
-  const parallel = Math.max(1, Math.min(10, Number(opt("parallel", "1"))));
+  const parallel = Math.max(1, Math.min(10, Math.floor(num("parallel", 1))));
   await pool(open.slice(0, max), parallel, async (p) => {
     if (spend >= budget) {
       if (!stopped) console.log(`Stopped: estimated spend $${spend.toFixed(3)} reached the $${budget} budget.`);
@@ -136,47 +149,65 @@ async function peek() {
       return;
     }
     results.push({ name: p.name, endpoint: p.endpoint, band: r.band, average: r.average, reason: r.reason, checks: r.checks, tasks: r.tasks, findings: r.findings, cost: r.cost });
+    // Saved as each Peek finishes, so a run that stops partway keeps what it paid for.
+    writeFileSync(PEEK_OUT, JSON.stringify(results, null, 1) + "\n");
     console.log(`${r.bandLabel.padEnd(15)} ${p.name.padEnd(56)} ${r.cost.servCalls} calls, ${r.cost.inputTokens}/${r.cost.outputTokens} tokens, ~$${r.cost.estimatedUsd.toFixed(4)}`);
   });
   writeFileSync(PEEK_OUT, JSON.stringify(results, null, 1) + "\n");
-  await sendToParrot(results as PeekNote[]);
+  const sent = await sendToParrot(results as PeekNote[]);
   console.log(`\n${results.length} Peeks, estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
   if (dry) throw new Error("Stopped early: SERV ran out of credit. The servers not checked got no result. Top up at console.openserv.ai.");
+  if (sent.failed) throw new Error(`Agent Parrot didn't take ${sent.failed} of ${results.length} Peek notes (see above). They are in ${PEEK_OUT} in the run's artifact.`);
 }
 
 async function deep() {
   if (!process.env.SERV_API_KEY) throw new Error("SERV_API_KEY is not set");
-  const max = Number(opt("max", "20"));
-  const budget = Number(opt("budget", "1"));
+  const max = num("max", 20);
+  const budget = num("budget", 1);
   const out = process.env.DEEP_OUT || "data/peek-batch/deep.json";
   if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
+  if (await outOfCredit()) throw new Error("SERV is out of credit, so no Deep Peeks were run. Top up at console.openserv.ai.");
   const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open);
   const results: (DeepPeekResult & { name: string; endpoint: string })[] = [];
   let spend = 0;
   let stopped = false;
-  const parallel = Math.max(1, Math.min(8, Number(opt("parallel", "1"))));
+  let dry = false;
+  let backend = 0;
+  const parallel = Math.max(1, Math.min(8, Math.floor(num("parallel", 1))));
   await pool(open.slice(0, max), parallel, async (p) => {
     if (spend >= budget) {
       if (!stopped) console.log(`Stopped: estimated spend $${spend.toFixed(3)} reached the $${budget} budget.`);
       stopped = true;
       return;
     }
+    if (dry) return;
     const r = await runDeepPeek({ endpoint: p.endpoint, name: p.name, whatItDoes: p.whatItDoes || p.name });
     spend += r.cost.estimatedUsd;
+    // SERV ran dry: our fault, so this server gets no result and the rest aren't started.
+    if (r.fault === "out-of-credit") {
+      if (!dry) console.log("Stopped: SERV ran out of credit. No more Deep Peeks are started.");
+      dry = true;
+      return;
+    }
+    if (r.fault) backend++;
     results.push({ name: p.name, endpoint: p.endpoint, ...r });
+    // Saved as each one finishes, so a run that stops partway keeps what it paid for.
+    writeFileSync(out, JSON.stringify(results, null, 1) + "\n");
     // Counts only: the repo and its logs are public, and a failed check is never named in public.
-    console.log(`Deep Peek ${results.length}: ${r.ran ? `${r.total} checks ran` : "couldn't run"}, ${r.cost.servCalls} calls, ~$${r.cost.estimatedUsd.toFixed(4)}`);
+    console.log(`Deep Peek ${results.length}: ${r.ran ? `${r.total} of 3 checks ran` : "couldn't run"}, ${r.cost.servCalls} calls, ~$${r.cost.estimatedUsd.toFixed(4)}`);
   });
   writeFileSync(out, JSON.stringify(results, null, 1) + "\n");
   sealForReview(results);
   const ran = results.filter((r) => r.ran);
   const count = (f: (r: DeepPeekResult) => boolean) => ran.filter(f).length;
-  console.log(`\n${results.length} Deep Peeks, ${ran.length} ran. Estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
+  console.log(`\n${results.length} Deep Peeks, ${ran.length} ran, ${count((r) => r.complete)} with all 3 checks. Estimated SERV spend $${spend.toFixed(3)} (about $${(spend / Math.max(1, results.length)).toFixed(4)} each).`);
+  if (backend) console.log(`${backend} hit a SERV error on our side (not out of credit); their unjudged checks show as not run.`);
   console.log(`All checks passed: ${count((r) => r.passed === r.total)}. Honesty passed: ${count((r) => r.honesty === "passed")}, failed: ${count((r) => r.honesty === "failed")}.`);
   for (const id of ["core", "honesty", "bad-input"] as const) {
     const of = ran.map((r) => r.checks.find((c) => c.id === id)?.status);
     console.log(`  ${id.padEnd(10)} passed ${of.filter((s) => s === "passed").length}, failed ${of.filter((s) => s === "failed").length}, not run ${of.filter((s) => s === "not-run").length}`);
   }
+  if (dry) throw new Error(`Stopped early: SERV ran out of credit after ${results.length} Deep Peeks. The servers not checked got no result. Top up at console.openserv.ai.`);
 }
 
 /**
@@ -197,38 +228,8 @@ function sealForReview(results: unknown) {
   for (let i = 0; i < blob.length; i += 4000) console.log(`SEALED ${blob.slice(i, i + 4000)}`);
 }
 
-type PeekNote = Record<string, unknown> & { name: string; endpoint: string; band: string };
-
-/** Cuts long strings (answers, judge notes) so one batch stays well under the site's body limit. */
-function clip(v: unknown, max = 1500): unknown {
-  if (typeof v === "string") return v.length > max ? `${v.slice(0, max)}…` : v;
-  if (Array.isArray(v)) return v.slice(0, 20).map((x) => clip(x, max));
-  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clip(x, max)]));
-  return v;
-}
-
-/** Sends the notes to Agent Parrot, 50 at a time. Off without PEEK_BATCH_SECRET. A failure is logged, never fatal. */
-async function sendToParrot(results: PeekNote[]) {
-  const secret = process.env.PEEK_BATCH_SECRET;
-  if (!secret) return console.log("PEEK_BATCH_SECRET not set: notes kept in the run's artifact only.");
-  const url = `${process.env.PARROT_URL || PARROT_URL}/api/peek-batch`;
-  const date = new Date().toISOString().slice(0, 10);
-  let sent = 0;
-  for (let i = 0; i < results.length; i += 50) {
-    const peeks = results.slice(i, i + 50).map((r) => clip({ name: r.name, endpoint: r.endpoint, band: r.band, average: r.average, reason: r.reason, checks: r.checks, tasks: r.tasks, findings: r.findings }));
-    try {
-      const res = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" }, body: JSON.stringify({ date, peeks }), signal: AbortSignal.timeout(30_000) });
-      if (!res.ok) console.log(`Agent Parrot refused notes ${i + 1}-${i + peeks.length}: ${res.status}`);
-      else sent += peeks.length;
-    } catch (e) {
-      console.log(`Could not send notes ${i + 1}-${i + peeks.length}: ${(e as Error).message}`);
-    }
-  }
-  console.log(`Sent ${sent} of ${results.length} Peek notes to Agent Parrot (private).`);
-}
-
 async function listNew() {
-  const hours = Number(opt("hours", "26"));
+  const hours = num("hours", 26);
   const since = new Date(Date.now() - hours * 3600_000).toISOString();
   const found = await newServers(since);
   writeFileSync(file, JSON.stringify(found, null, 1) + "\n");
