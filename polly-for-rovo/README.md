@@ -64,4 +64,4 @@ The GitHub workflow `.github/workflows/polly-for-rovo.yml` runs the tests on eve
 - `src/frontend/`: UI Kit global page and work item panel.
 - `resources/prompts/`: Polly's and the practice agent's prompts.
 
-MIT licence, as the rest of this repository.
+All rights reserved, as the rest of this repository: see [LICENSE](../LICENSE).
