@@ -240,6 +240,11 @@ test("a driver that stops with something missing is sent back once, and then our
     // With nothing left to look up in a new way, it ends, and never goes over the limit.
     const never = answers(both, { tool: null });
     assert.ok(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), never.chat, undefined, undefined, () => 1)).length <= 3);
+    // A driver that spent every lookup still leaves one plain search for each part.
+    const spent = ["a b", "c d", "e f", "g h", "i j"].map((q) => ({ tool: "read", arguments: { q } }));
+    const all = await runMcpTask(agent, "Find the Pub/Sub retention limit, and the maximum size of a firestore document", AbortSignal.timeout(5000), answers(...spent).chat, undefined, undefined, incomplete);
+    assert.ok(all.includes("1 MiB"));
+    assert.equal(made(all).filter((n) => n === "read").length, 5);
     // Everything found: no search of ours.
     assert.equal(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), answers(both, { tool: null }).chat, undefined, undefined, () => 0)).length, 1);
   });

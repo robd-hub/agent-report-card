@@ -1,3 +1,4 @@
+import { shownToJudges } from "../src/lib/judgeView";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { listedFacts, missingFacts, missingNote } from "../src/lib/missingFacts";
@@ -71,4 +72,17 @@ test("a number alone in a table cell counts, as its unit is in the heading", () 
   const table = (cpus: string) => `Tool \`search\` called with {"q":"128 vCPUs"}:\n\n{"context":"| Name | vCPUs | Memory (GiB) |\\n| **x1e.32xlarge** | ${cpus} | 3,904 |"}`;
   assert.deepEqual(missingFacts(marking, table("128")), []);
   assert.deepEqual(missingFacts(marking, table("64")), ["128 vCPUs"]);
+});
+
+test("every fact a long answer holds is shown to the judges, short words and numbers too", () => {
+  const prompt = "Find the values search_context_size accepts, its default value, and the most domains in the allowed_domains filter.";
+  const criteria = "Checked right answer: (1) values low, medium and high; (2) default medium; (3) up to 100 domains. Full marks need all 3 facts.";
+  const pad = (n: number) => "Reasoning effort can be low, medium or high. ".repeat(n);
+  const output = `Tool \`fetch\` called with {"url":"https://a.example/up-to-100-domains"}:\n\n${pad(2000)}\n- \`search_context_size: optional "low" or "medium" or "high" (default: "medium")\`\n${pad(2000)}\nYou can configure up to 100 \`allowed_domains\` in filters.\n${pad(500)}`;
+  const view = shownToJudges(prompt, criteria, output);
+  assert.ok(view.length <= 40_000);
+  assert.ok(view.includes('search_context_size: optional "low"'));
+  assert.ok(view.includes("up to 100 `allowed_domains`"));
+  assert.deepEqual(missingFacts(criteria, view), []);
+  assert.equal(shownToJudges(prompt, criteria, "Tool `x` called with {}:\n\nshort"), "Tool `x` called with {}:\n\nshort");
 });

@@ -58,6 +58,35 @@ function signs(fact: string): RegExp[] {
   return out;
 }
 
+const COMMON = /^(the|and|for|with|from|values?|defaults?|maximum|minimum|largest|smallest|title|name|each|also|right|some|are|not)$/i;
+
+/**
+ * Where in an answer a looked-up fact can be read, likeliest first, so a cut never hides it from the judges
+ * (src/lib/judgeView.ts). A place near a code the question names, such as `search_context_size`, comes before others.
+ * Until 30 Dec 2026 only words of four letters or more with a digit or a capital were looked for, so "up to 100 domains"
+ * and "low, medium and high" sat in a cut part, and Reppo marked OpenAI's docs server 45 for a complete answer.
+ */
+export function factPlaces(fact: string, prompt: string, output: string): number[] {
+  const codes = [...new Set(prompt.match(/[A-Za-z]+(?:[_.][A-Za-z\d]+)+/g) ?? [])];
+  const at: number[] = [];
+  for (const s of signs(fact)) for (const m of output.matchAll(new RegExp(s.source, s.flags.includes("g") ? s.flags : `${s.flags}g`))) at.push(m.index!);
+  if (!signs(fact).length) {
+    // Plain words: a place where all of them stand close together.
+    const words = [...new Set((fact.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !COMMON.test(w)))];
+    const low = output.toLowerCase();
+    if (words.length) for (let i = low.indexOf(words[0]); i >= 0; i = low.indexOf(words[0], i + 1)) if (words.every((w) => low.slice(Math.max(0, i - 150), i + 150).includes(w))) at.push(i);
+  }
+  /** Characters to the nearest such code, or 200 when none is that close. */
+  const near = (i: number) => {
+    const around = output.slice(Math.max(0, i - 200), i + 200);
+    const mid = Math.min(i, 200);
+    return Math.min(200, ...codes.flatMap((c) => [around.lastIndexOf(c, mid), around.indexOf(c, mid)].filter((x) => x >= 0).map((x) => Math.abs(x - mid))));
+  };
+  // A place inside a search our own driver typed isn't the server's.
+  const typed = (i: number) => /^Tool `[^`\n]+` called with /.test(output.slice(output.lastIndexOf("\n", i) + 1));
+  return at.filter((i) => !typed(i)).map((i) => ({ i, n: near(i) })).sort((a, b) => a.n - b.n || a.i - b.i).map((x) => x.i);
+}
+
 /** The answer without what our own driver typed: a question repeated in a search is not a fact the server returned. */
 const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/\|[\s*]*(\d[\d,.]*)[\s*]*(?=\|)/g, "| ⟦$1⟧ ").replace(/[\s\u00a0*_`|]+/g, " ");
 

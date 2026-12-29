@@ -779,7 +779,6 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     /** How many of the facts asked for no reply so far shows. Only a count: the driver never learns which. */
     let missing = 0;
     let stuck = false;
-    const tried = new Set<string>();
     for (let i = 0; i < MAX_TOOL_CALLS; i++) {
       const offered = fixed ? [fixed] : openTools(agent.endpoint, tools);
       const fresh = async (pick: ToolCall | null, sentBack: boolean): Promise<ToolCall | null> => {
@@ -796,18 +795,21 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
       if (!next && !calls.length) next = await nextCall(offered, prompt, calls, chat, true);
       next = await fresh(next, false);
       if (!next && missing) next = await fresh(await nextCall(offered, prompt, calls, chat, false, false, false, true), true);
-      // Told that something is missing, the driver still often stops or asks for everything again. Then our own plain search
-      // for one part of the question, made from its words alone, takes the lookup that is left (src/lib/partSearch.ts).
-      if (!next && missing) {
-        const seen = calls.map((c) => c.text).join("\n");
-        next = openParts(prompt, seen).flatMap((p) => searchCalls(offered, p)).find((c) => !tried.has(JSON.stringify(c)) && repeatsCall(c, calls) !== "same") ?? null;
-        if (next) tried.add(JSON.stringify(next));
-      }
       if (!next) break;
       await call(next);
       const now = missingCount?.(formatAnswer(calls)) ?? 0;
       stuck = i > 0 && now > 0 && now >= missing;
       missing = now;
+    }
+    // Told that something is missing, the driver still often stops, or spends its lookups asking for everything again. Then
+    // our own plain search is made for each part of the question, from its words alone (src/lib/partSearch.ts).
+    if (missing) {
+      const offered = fixed ? [fixed] : openTools(agent.endpoint, tools);
+      for (const part of openParts(prompt, calls.map((c) => c.text).join("\n"))) {
+        const next = searchCalls(offered, part).find((c) => repeatsCall(c, calls) !== "same");
+        if (next) await call(next);
+        if (!(missing = missingCount!(formatAnswer(calls)))) break;
+      }
     }
     return formatAnswer(calls);
   } finally {

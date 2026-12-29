@@ -1,3 +1,5 @@
+import { factPlaces, listedFacts } from "./missingFacts";
+
 /**
  * What the judges read of an answer (rulebook 4.2).
  *
@@ -33,8 +35,13 @@ export function checkedFacts(criteria: string): string[] {
 }
 
 /** Passages of an answer holding a checked fact that the cut view leaves out (rulebook 4.5). */
-function hiddenFacts(output: string, view: string, facts: string[]): string {
+function hiddenFacts(output: string, view: string, facts: string[], places: number[][] = []): string {
   const spots: number[] = [];
+  // Whole facts first, then their single words. One already in view needs no passage.
+  for (const at of places) {
+    const best = at.slice(0, FACT_PLACES);
+    for (const i of best) if (!view.includes(output.slice(Math.max(0, i - 40), i + 80)) && !spots.some((s) => Math.abs(s - i) < FACT_WINDOW / 2)) spots.push(i);
+  }
   for (const fact of facts) {
     if (view.includes(fact)) continue;
     for (let at = output.indexOf(fact), n = 0; at >= 0 && n < FACT_PLACES; at = output.indexOf(fact, at + FACT_WINDOW), n++) {
@@ -47,12 +54,12 @@ function hiddenFacts(output: string, view: string, facts: string[]): string {
 }
 
 /** The answer as judges read it. With `facts` (checkedFacts), a fact that was returned is never lost to the cut. */
-export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[] = []): string {
+export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[] = [], places: number[][] = []): string {
   if (output.length <= max) return output;
-  if (facts.length) {
+  if (facts.length || places.length) {
     const room = FACT_PLACES_MAX * (FACT_WINDOW + 20) + 200;
     const view = judgeView(output, max - room);
-    return view + hiddenFacts(output, view, facts);
+    return view + hiddenFacts(output, view, facts, places);
   }
   if (!output.startsWith("Tool `")) {
     const shown = Math.max(0, max - 250);
@@ -76,4 +83,10 @@ export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[
       return take < p.length ? p.slice(0, take) + cutNote(p.length - take) : p;
     })
     .join("\n\n---\n\n");
+}
+
+/** The answer as every judge is shown it: all looked-up facts it holds are in view, however long it is. */
+export function shownToJudges(prompt: string, criteria: string, output: string): string {
+  if (output.length <= JUDGE_VIEW_CHARS) return output;
+  return judgeView(output, undefined, checkedFacts(criteria), listedFacts(criteria).map((f) => factPlaces(f, prompt, output)));
 }
