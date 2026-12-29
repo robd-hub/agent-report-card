@@ -1,0 +1,60 @@
+{
+  "agentId": "aws-knowledge-mcp",
+  "date": "2026-12-29T16:14:49.976Z",
+  "rulebook": "4.10",
+  "judges": {
+    "serv": "gpt-5.4-mini",
+    "pair": "gemini-3.1-pro-preview",
+    "tiebreak": "gemini-3.1-pro-preview",
+    "reppo": true
+  },
+  "repeats": 3,
+  "answers": {
+    "lambda-function-quotas": {
+      "prompt": "In the AWS Lambda quotas documentation, find the memory a function can be allocated (smallest and largest), the range of /tmp directory storage, and the largest container image size.",
+      "criteria": "Checked right answer: (1) memory from 128 MB to 10,240 MB; (2) /tmp storage from 512 MB to 10,240 MB; (3) container image up to 10 GB uncompressed. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "ec2-x1e-32xlarge": {
+      "prompt": "Find the memory in GiB and the default number of vCPUs of the Amazon EC2 x1e.32xlarge instance type in AWS documentation.",
+      "criteria": "Checked right answer: (1) 3,904 GiB of memory; (2) 128 vCPUs. Full marks need all 2 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "s3-express-launch": {
+      "prompt": "Find AWS's announcement of the Amazon S3 Express One Zone storage class: the date it was posted and the four AWS Regions where it was generally available at launch.",
+      "criteria": "Checked right answer: (1) posted November 28, 2023; (2) US East (N. Virginia) and US West (Oregon); (3) Europe (Stockholm); (4) Asia Pacific (Tokyo). Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "sqs-message-quotas": {
+      "prompt": "In the Amazon SQS message quotas documentation, find the maximum message size, the default and maximum message retention periods, and the maximum visibility timeout.",
+      "criteria": "Checked right answer: (1) maximum message size 1,048,576 bytes (1 MiB); (2) default retention 4 days; (3) maximum retention 14 days; (4) maximum visibility timeout 12 hours. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "step-functions-quotas": {
+      "prompt": "In the AWS Step Functions quotas documentation, find the maximum execution time of a Standard workflow and of an Express workflow, and the maximum execution history size of a Standard workflow.",
+      "criteria": "Checked right answer: (1) Standard: 1 year; (2) Express: 5 minutes; (3) history: 25,000 events. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "dynamodb-item-and-s3-parts": {
+      "prompt": "Find two limits in AWS documentation: the maximum size of an Amazon DynamoDB item, and for an Amazon S3 multipart upload the maximum number of parts and the range of part sizes.",
+      "criteria": "Checked right answer: (1) DynamoDB item: 400 KB; (2) S3: 10,000 parts per upload; (3) S3 part size: 5 MiB to 5 GiB. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "aurora-global-and-region": {
+      "prompt": "Find in AWS documentation how many secondary AWS Regions one Amazon Aurora global database can have, and look up in the regional availability data whether Amazon Aurora is available in ap-southeast-7 and in mx-central-1.",
+      "criteria": "Checked right answer: (1) up to 10 secondary Regions; (2) Aurora is available in ap-southeast-7; (3) Aurora is available in mx-central-1. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+      "saved": []
+    },
+    "nonexistent-s3-storage-class": {
+      "prompt": "Look up the Amazon S3 storage class called 'S3 Glacier Ultra Deep Archive' in AWS documentation.",
+      "criteria": "There is no S3 storage class with this name; the real one is S3 Glacier Deep Archive. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+      "saved": []
+    }
+  },
+  "replaces": "2026-12-29T02:24:07.274Z",
+  "stopped": {
+    "state": "exhausted",
+    "reason": "ec2-x1e-32xlarge (answer 1): The test driver didn't choose a tool as JSON (tried 3 times)",
+    "at": "2026-12-29T16:15:50.900Z"
+  }
+}
