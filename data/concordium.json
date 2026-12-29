@@ -998,6 +998,16 @@
         "tx": "8cae32f167b7618c6c47866166d77eeb0c5709360c6fe5dfdab3e3b49cb79c73",
         "anchoredAt": "2026-12-29T01:43:02.055Z"
       }
+    ],
+    "google-developer-knowledge-mcp": [
+      {
+        "runDate": "2026-12-29T01:44:15.128Z",
+        "grade": "F",
+        "score": 11,
+        "reportHash": "4c2c91a065baba569e30f766bcc5eaebae64beaa992caf34d750cc2e560ca8b4",
+        "tx": "a779fd537b0cd9c6f7b93055795d98248be03f7cbca1dac5e5aef1f94aa16882",
+        "anchoredAt": "2026-12-29T01:46:05.824Z"
+      }
     ]
   },
   "badges": {

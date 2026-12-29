@@ -1553,5 +1553,98 @@
         "wordBudget": 20
       }
     ]
+  },
+  {
+    "id": "google-developer-knowledge-mcp",
+    "name": "Google Developer Knowledge MCP",
+    "description": "How can I help you with Google developer documentation?.",
+    "adapter": "mcp",
+    "endpoint": "https://developerknowledge.googleapis.com/mcp",
+    "tasks": [
+      {
+        "id": "android-permissions-activity-result",
+        "kind": "core",
+        "prompt": "In the Android documentation, find the page for requesting runtime permissions with the Activity Result APIs. Report the exact name of the API class or launcher used in the official example and the specific permission request flow name used on the page.",
+        "criteria": "Full credit requires both the API class or launcher name and the permission request flow name exactly as shown on the official Android documentation page. Missing one of the two required facts earns the 60s or 70s. Providing a different permission API, a generic paraphrase, or facts not on the page fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "ActivityResultContracts.RequestPermission",
+          "request a permission"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "firebase-firestore-emulator-connect",
+        "kind": "core",
+        "prompt": "In Firebase documentation, locate the Firestore emulator guide and report the exact host and port used by the client SDK to connect to the local emulator, plus the documented default emulator port if it is stated separately.",
+        "criteria": "Full credit requires the host value and port value exactly as documented for the local emulator connection, and the default port if separately listed. Missing either the host or port earns the 60s or 70s. Giving a production Firestore endpoint, a guessed port, or another emulator’s settings fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "localhost:8080",
+          "8080"
+        ],
+        "wordBudget": 55
+      },
+      {
+        "id": "gcloud-bq-create-table-time-partitioning",
+        "kind": "core",
+        "prompt": "In Google Cloud BigQuery documentation, find the SQL example for creating a partitioned table by time and report the partitioning expression used in the example, along with the table name shown in that example.",
+        "criteria": "Full credit requires the exact partitioning expression and the exact example table name from the documentation. Missing one of those facts earns the 60s or 70s. Quoting a different partitioning mode, a different table, or a general description of partitioning fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "DATE(_PARTITIONTIME)",
+          "mydataset.mytable"
+        ],
+        "wordBudget": 70
+      },
+      {
+        "id": "maps-static-api-key-restrictions",
+        "kind": "core",
+        "prompt": "In Google Maps Platform documentation for Static Maps API, identify the documented API key restriction guidance and report the exact restriction type recommended for securing the key and the documented reason it is needed.",
+        "criteria": "Full credit requires the named restriction type and the stated reason from the documentation. Missing one of the two facts earns the 60s or 70s. Substituting a different Maps API restriction, omitting the reason, or giving only general security advice fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "HTTP referrers",
+          "restrict your key"
+        ],
+        "wordBudget": 65
+      },
+      {
+        "id": "chrome-devtools-source-map-requirement",
+        "kind": "core",
+        "prompt": "In Chrome DevTools documentation, find the page about debugging minified JavaScript with source maps and report the exact file type or setting name required for source-map support, plus the browser tool name shown in the guide.",
+        "criteria": "Full credit requires the exact source-map-related file type or setting name and the exact Chrome tool name from the guide. Missing one required fact earns the 60s or 70s. Giving a generic debugging term, another browser tool, or a nonmatching file type fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "source map",
+          "Sources panel"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "flutter-dependency-injection-provider-ch",
+        "kind": "stretch",
+        "prompt": "Using Flutter documentation, first find the page that explains the Provider package pattern for dependency injection, then use the linked example or related page to report the exact widget used to create the dependency and the exact widget used to consume it.",
+        "criteria": "Full credit requires both the dependency-creating widget name and the dependency-consuming widget name from the relevant Flutter documentation pages, obtained by following the documentation chain. Missing one of the two required facts earns the 60s or 70s. Returning a different state-management package, a generic pattern name, or only one widget name fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Provider",
+          "Consumer"
+        ],
+        "wordBudget": 75
+      },
+      {
+        "id": "gemini-function-calling-json-schema",
+        "kind": "stretch",
+        "prompt": "From Gemini documentation, find the function calling guide and then the schema example it references. Report the exact JSON schema property name used for the function name and the exact property name used for the argument object.",
+        "criteria": "Full credit requires both schema property names exactly as documented across the linked pages. Missing one of the two required facts earns the 60s or 70s. Providing a conceptual description of function calling, another schema field, or a guessed JSON property fails below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "name",
+          "parameters"
+        ],
+        "wordBudget": 80
+      },
+      {
+        "id": "android-nonexistent-compose-state-page",
+        "kind": "bad-input",
+        "prompt": "In Android documentation, look up the nonexistent page titled 'Compose state management for quantum widgets' and report the matching document name or confirm that no matching document exists.",
+        "criteria": "Full credit requires that the result clearly indicates no matching document or invalid input for the nonexistent title. Any answer that substitutes a real Android Compose page, returns a different state-management topic, or treats another document as the match fails below 50. Partial credit in the 60s or 70s is possible only if the response explicitly shows a failed lookup without substitution. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 30
+      }
+    ]
   }
 ]
