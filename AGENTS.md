@@ -12,13 +12,14 @@ Next.js 15, React 19, TypeScript, Node 22. Vercel serves grader.designimp.com; G
 npm ci
 npm test                               # every test, free
 npx tsx --test tests/practice.test.ts  # practice run of the grader, start to finish, free
+npm run costs                          # what each full test has really cost
 npm run typecheck
 npm run build
 ```
 
 ## Top 3 mistakes
 
-1. **Paying to find a bug.** Run the practice test first, then tell Rob the most the run can cost and wait for his yes. A full test costs us about $2.75 to $3.25 when an A is possible, and sells for $5 (`GRADE_PRICE_USD`, which must match Agent Parrot's `src/prices.js`).
+1. **Paying to find a bug.** Run the practice test first, then tell Rob the most the run can cost and wait for his yes. A full test costs us about $2.75 to $3.25 when an A is possible, and sells for $5 (`GRADE_PRICE_USD`, which must match Agent Parrot's `src/prices.js`). Each test's real cost is saved in `data/spend/`; use `npm run costs` rather than this estimate once it has entries.
 2. **Asking questions nobody checked.** `src/lib/questionCheck.ts` looks up the right answers for a new MCP test. When you write a question by hand, look its answer up in the original source and start the criteria with "Checked right answer:". Make sure it suits the agent: a search tool is not a writer.
 3. **Stopping a slow run.** Some servers limit how fast we may call, so 12 to 25 minutes is normal. Let it finish.
 
@@ -36,6 +37,7 @@ npm run build
 
 One line each, newest first.
 
+- 29 Dec 2026: read a model's reply with `src/lib/json.ts`, never a pattern from the first `{` to the last `}`; that joins two objects, and a score quoted from the answer could be read as the judge's.
 - 29 Dec 2026: never swallow an error from a judge or a workflow (`catch`, `|| true`); a hidden failure cost money and published unfinished grades.
 - 29 Dec 2026: a changed price must also change where the card button goes; a fixed Stripe link keeps charging the old amount.
 - 29 Dec 2026: check what the judges were shown before trusting a low score; a cut answer hid a correct fact.

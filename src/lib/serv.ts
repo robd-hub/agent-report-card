@@ -1,6 +1,8 @@
 /** Minimal client for the SERV Reasoning API (OpenAI-compatible chat completions). */
 import { scoringRules } from "./grade";
 import { checkedFacts, judgeView } from "./judgeView";
+import { verdictJson } from "./json";
+import { countServ } from "./meter";
 const SERV_URL = "https://inference-api.openserv.ai/v1/chat/completions";
 
 /** Longest one SERV call may take. */
@@ -51,7 +53,9 @@ export async function servChat(system: string, user: string, model = process.env
   if (res instanceof Error) throw res;
   if (!res.ok) throw new Error(`SERV Reasoning returned ${res.status}: ${await res.text()}`);
   const body = (await res.json()) as { choices: { message: { content: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
-  opts.onUsage?.({ inputTokens: Number(body.usage?.prompt_tokens) || 0, outputTokens: Number(body.usage?.completion_tokens) || 0 });
+  const usage = { inputTokens: Number(body.usage?.prompt_tokens) || 0, outputTokens: Number(body.usage?.completion_tokens) || 0 };
+  countServ(model, usage);
+  opts.onUsage?.(usage);
   return body.choices[0]?.message.content ?? "";
 }
 
@@ -62,14 +66,8 @@ export async function servCheck(prompt: string, criteria: string, output: string
     'Reply with JSON only: {"score": <integer 0-100>, "summary": "<one or two sentences>"}.';
   const user = `Task given to the agent:\n${prompt}\n\nWhat a good answer looks like:\n${criteria}\n\n${scoringRules()}\n\nThe agent's answer:\n${judgeView(output, undefined, checkedFacts(criteria))}`;
   const text = await servChat(system, user, model, opts);
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) throw new Error(`SERV check did not return JSON: ${text}`);
-  let parsed: { score: number; summary: string };
-  try {
-    parsed = JSON.parse(match[0]);
-  } catch {
-    throw new Error("SERV check did not return JSON we can read");
-  }
+  const parsed = verdictJson(text, "SERV check");
+  if (!parsed) throw new Error(`SERV check did not return JSON with a score: ${text.slice(0, 300)}`);
   // A score that isn't a number was saved as "null" and quietly left out of the average.
   if (typeof parsed.score !== "number" || !Number.isFinite(parsed.score)) throw new Error("SERV check did not return JSON with a score");
   return { score: Math.max(0, Math.min(100, Math.round(parsed.score))), summary: String(parsed.summary ?? "") };

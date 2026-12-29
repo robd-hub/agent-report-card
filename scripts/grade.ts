@@ -37,6 +37,7 @@ import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
 import { clearUnfinished, listUnfinished, loadUnfinished, reusable, saveUnfinished, type SavedAnswer, type Unfinished } from "../src/lib/unfinished";
 import { RunStop, TRIES, answerProblems, firstAnswerProblem, attempt, endLine, publishProblems, validScore, type EndState } from "../src/lib/runGate";
 import { preflight } from "../src/lib/preflight";
+import { bankSpend, loadSpend, spendLine } from "../src/lib/spend";
 import { uncheckedQuestions } from "../src/lib/questionCheck";
 import { paysPerAnswer } from "../src/lib/paidAgents";
 import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, type RedoPlan } from "../src/lib/redo";
@@ -96,8 +97,18 @@ async function timedRun(agent: AgentConfig, prompt: string): Promise<AgentReply 
 /** How each agent's run ended. Every agent asked for gets exactly one entry. */
 const ends = new Map<string, { state: EndState; reason: string }>();
 
+/** The test being paid for now, so what it costs is written down against it (src/lib/spend.ts). */
+let paying: { agentId: string; date: string } | null = null;
+const bank = (state?: string) => paying && bankSpend(paying.agentId, paying.date, state ? { end: state } : {});
+
 function end(agent: AgentConfig, state: EndState, reason = "", ours = false): void {
   ends.set(agent.id, { state, reason });
+  const date = paying?.agentId === agent.id ? paying.date : loadUnfinished(agent.id)?.date;
+  if (date) {
+    bankSpend(agent.id, date, { end: state });
+    const cost = loadSpend(agent.id).find((e) => e.what === "test" && e.date === date);
+    if (cost) console.log(`  Cost so far: ${spendLine(agent.id, cost)}`);
+  }
   if (state === "accepted") return noteOutcome({ kind: "accepted", agentId: agent.id });
   noteFailure("run", reason);
   noteOutcome({ kind: state, agentId: agent.id, reason, ours, waiting: !!loadUnfinished(agent.id)?.run, ...(loadUnfinished(agent.id)?.review === "waiting" ? { review: true } : {}) });
@@ -150,6 +161,7 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   const sameRules = before?.rulebook === now.rulebook && JSON.stringify(before.judges) === JSON.stringify(now.judges);
   const runDate = before && sameRules ? before.date : new Date().toISOString();
   const issue = issueRef().issue ?? before?.issue;
+  paying = { agentId: agent.id, date: runDate };
   const u: Unfinished = { agentId: agent.id, date: runDate, ...now, ...(issue ? { issue } : {}), answers: {}, ...(redo ? { replaces: redo.run.date } : before?.replaces ? { replaces: before.replaces } : {}) };
   for (const task of agent.tasks) u.answers[task.id] = { prompt: task.prompt, criteria: task.criteria, saved: reusable(before, task, now) };
   const have = Object.values(u.answers).flatMap((a) => a.saved).filter(Boolean).length;
@@ -205,11 +217,13 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
         goOn();
         a.serv = await attempt(`${label}, first judge`, () => servJudge(task.prompt, task.criteria, a!.output, { mcp }));
         saveUnfinished(u);
+        bank();
       }
       if (pairFirst && !a.pair) {
         goOn();
         a.pair = await attempt(`${label}, second judge`, () => cheapPair(task.prompt, task.criteria, a!.output, a!.serv!, `${agent.id}:${task.id}:${runDate}`, runDate, testRun, mcp));
         saveUnfinished(u);
+        bank();
       }
     }
   };
@@ -265,6 +279,7 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   if (blocked) {
     console.log(`  Couldn't check: ${blocked.reason} Nothing published, no Reppo credits spent.`);
     clearUnfinished(agent.id);
+    bank("couldn't check");
     ends.set(agent.id, { state: "blocked", reason: `Couldn't check: ${blocked.reason}` });
     noteOutcome({ kind: "couldnt-check", agentId: agent.id, ...blocked });
     if (!testRun) logReview({ agentId: agent.id, action: "couldnt-check", ...issueRef(), reason: blocked.reason });
@@ -284,6 +299,7 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
     console.log(`  Held for review: ${reason} Saved to data/held/${agent.id}.json; nothing sent to Reppo.`);
     saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: { ...(await buildRun(agent, tasks, runDate)), ...extras } });
     clearUnfinished(agent.id);
+    bank("held");
     ends.set(agent.id, { state: "blocked", reason: `Held for the maintainer: ${reason}` });
     noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
     logReview({ agentId: agent.id, action: "held", ...issueRef(), score: early, reason });
@@ -404,7 +420,10 @@ async function stepReppoQueue(agents: AgentConfig[]): Promise<number> {
       if (notTaken.get(key)! >= TRIES) reppoStop = new RunStop("exhausted", `${outcome.message} (tried ${TRIES} times)`, true);
       break;
     }
-    if (outcome.status === "pending") inFlight++;
+    if (outcome.status === "pending") {
+      inFlight++;
+      bankSpend(j.agent.id, j.run.date, { reppoScores: 1 });
+    }
     t.reppo = outcome;
     console.log(`  Sent ${j.agent.name} / ${t.taskId} to Reppo: ${outcome.status}${outcome.status === "error" ? ` (${outcome.message})` : ""}`);
     j.save();
@@ -417,6 +436,7 @@ async function stepReppoQueue(agents: AgentConfig[]): Promise<number> {
 
 /** Every score is in: settles splits, writes the summary, and publishes only if the run passes the "done" gate. */
 async function finish(j: Judging): Promise<void> {
+  paying = { agentId: j.agent.id, date: j.run.date };
   try {
     for (const t of j.run.tasks) {
       if (await attempt(`${t.taskId}, third judge`, () => settleSplit(t, j.agent))) {
@@ -550,6 +570,7 @@ async function main() {
       }
     }
   }
+  paying = null;
   // With agent ids given, only those agents' answers move through Reppo, so a run never spends credits on
   // anything else. With no ids, the queue covers every agent.
   const allAgents = only.length ? agents : loadAgents();
@@ -574,6 +595,7 @@ async function main() {
     waiting = now;
     console.log(`${new Date().toISOString()}: ${waiting} answer(s) still waiting on Reppo.`);
   }
+  paying = null;
   // Whatever isn't published by now says exactly why.
   for (const agent of allAgents) {
     const j = ends.has(agent.id) ? null : judging(agent);
