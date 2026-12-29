@@ -1,0 +1,29 @@
+# Fault log
+
+Every fault of ours gets an entry here before the work goes on. All three questions are answered every time:
+
+1. **What were the faults?** What broke, and how we know it was us and not the agent.
+2. **What do we learn from this?** Why we didn't see it sooner.
+3. **How do we prevent it?** The check that would have caught it, and whether it is built yet.
+
+Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
+
+## 2026-12-30: AWS, Google and OpenAI marked wrongly by our tester
+
+**What were the faults?**
+- The test driver asked for every fact in one search, got part of the answer and stopped with lookups left.
+- The rule against repeats blocked the narrow search the next rule told it to make.
+- It kept the same topic filter on all 14 searches for one AWS question. The same searches without the filter returned the answer.
+- Judges gave marks for facts the server never returned, because the right answer is in the marking.
+
+**What do we learn from this?**
+- Each fix was tested only against made-up servers, so the paid run was its first real try.
+- Rules were added one at a time and never tested together.
+- A low score on a good server is our fault until checked. The AWS zero was first called fair without looking.
+
+**How do we prevent it?**
+- Built: a text search of every answer for each looked-up fact (#233); narrow searches allowed and stuck filters dropped (#234), replayed on the live servers before merging.
+- Built: before a paid test, a light search of the live server for every fact asked for (`src/lib/factProbe.ts`).
+- Built: before Reppo is paid, a direct search, without filters, for each fact an answer lacks. If the server has it, `answers.ts approve` refuses.
+- Built: `npm run tester-replay` plays old searches against the live servers. By hand, after any change to the driver.
+- Built: when the driver stops with a fact missing, the tester searches for each part of the question itself (`src/lib/partSearch.ts`).

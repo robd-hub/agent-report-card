@@ -4,12 +4,15 @@
  *   npx tsx scripts/answers.ts                        # tests waiting to be read
  *   npx tsx scripts/answers.ts read <id>              # every question, right answer, answer and cheap score
  *   npx tsx scripts/answers.ts approve <id> [<id>]    # the test was fair: Reppo may score it and it may be published
+ *   ... approve <id> --fair                           # the same, although the server holds a fact an answer lacks
  *   npx tsx scripts/answers.ts again <id> <question>  # our tester was at fault on these questions: ask only them again
  *
  * Approve says the test was fair, never that the score is good. On GitHub: "Finish provisional grades" with the agent
  * ids in "approve" does it, then finishes the grade. After "again", carry on with redo.yml, what: resume.
  */
 import { REPPO_CREDITS_EACH } from "../src/lib/reppo";
+import { ourGaps } from "../src/lib/factProbe";
+import { faultNotWritten, readFaults } from "../src/lib/faults";
 import { clearRedo, loadRedo } from "../src/lib/redo";
 import { listUnfinished, loadUnfinished, saveUnfinished, type Unfinished } from "../src/lib/unfinished";
 import { judgeView } from "../src/lib/judgeView";
@@ -22,6 +25,13 @@ function waiting(id: string): Unfinished {
   if (!u?.run || u.review !== "waiting") throw new Error(`${id} has no answers waiting to be read.`);
   return u;
 }
+
+/** Kept answers without a fact the server gave to a plain search of ours. */
+const gapsOf = (u: Unfinished) =>
+  u.run!.tasks.flatMap((t) => {
+    const gone = ourGaps(t.criteria ?? "", t.output, u.facts?.[t.taskId]);
+    return gone.length ? [`${t.taskId}: the server gave ${gone.map((f) => `"${f}"`).join(" and ")} to a plain search of ours, but the answer lacks it`] : [];
+  });
 
 function main() {
   const [cmd, ...rest] = process.argv.slice(2);
@@ -37,6 +47,7 @@ function main() {
     // An answer kept from the earlier run had the lookups of that run's rulebook.
     const plan = u.replaces ? loadRedo(u.agentId) : null;
     const look = u.run!.tasks.flatMap((t) => testerDoubts(t, lookupsUnder(plan && !plan.ask.includes(t.taskId) ? plan.run.rulebook : u.rulebook)).map((d) => `- ${t.taskId}: ${d}`));
+    look.unshift(...gapsOf(u).map((g) => `- ${g}`));
     console.log(look.length ? `Look at these first, because the fault may be ours:\n${look.join("\n")}` : "Nothing points at a fault of ours, but read every answer all the same.");
     for (const t of u.run!.tasks) {
       console.log(`\n=== ${t.taskId} (${t.kind ?? "core"})\nQuestion: ${t.prompt}\nMarking: ${t.criteria}\nCheap judges: ${t.pair?.judges.map((j) => `${j.score} (${j.summary})`).join(" | ") || `${t.serv?.score} (${t.serv?.summary})`}\nAll answers scored: ${t.repeats?.scores.join(", ") ?? t.pair?.score ?? t.serv?.score}\nReppo: ${t.reppo.status}\n\n${judgeView(t.output, 6000)}`);
@@ -45,7 +56,11 @@ function main() {
   }
   if (cmd === "approve") {
     // All are checked before any is changed.
-    for (const u of rest.map(waiting)) {
+    const fair = rest.includes("--fair");
+    const tests = rest.filter((r) => r !== "--fair").map(waiting);
+    const gaps = tests.flatMap((u) => gapsOf(u).map((g) => `${u.agentId}, ${g}`));
+    if (gaps.length && !fair) throw new Error(`Our tester may be at fault, so Reppo isn't paid yet:\n${gaps.join("\n")}\nAsk those questions again (answers.ts again), or approve with --fair if you read the lookups and the server was asked well.`);
+    for (const u of tests) {
       u.review = "approved";
       delete u.stopped;
       saveUnfinished(u);
@@ -60,6 +75,8 @@ function main() {
     if (!u || u.review === "approved") throw new Error(`${id} has no answers waiting to be read.`);
     const plan = u.replaces ? loadRedo(id) : null;
     if (!questions.length) throw new Error("Name the questions to ask again.");
+    const unwritten = faultNotWritten(readFaults());
+    if (unwritten) throw new Error(unwritten);
     for (const q of questions) if (!u.answers[q]) throw new Error(`${id} has no question ${q}.`);
     for (const q of questions) if (u.replaces && !plan?.ask.includes(q)) throw new Error(`${q} is kept from the earlier run. Add it to "ask" in data/redo/${id}.json first.`);
     for (const q of questions) u.answers[q].saved = [];

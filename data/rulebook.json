@@ -283,7 +283,7 @@
       "title": "No marks for facts that aren't there",
       "changes": [
         "Every judge is now told when a text search of the whole answer didn't find one of the looked-up facts, and may count that fact only by pointing to the words that say it.",
-        "When the neutral model wants to stop with lookups left and a fact is still missing, it is asked once to look for the part it hasn't found. It isn't told which part, and never sees the right answer.",
+        "When the neutral model wants to stop with lookups left and a fact is still missing, it is sent back to look for the part it hasn't found. If it still stops, our tester makes one plain search for each part of the question, made only from the question's own words. Neither is told which fact is missing, and neither sees the right answer.",
         "Why: on 30 December 2026 we found six answers from AWS, Google and OpenAI where a fact was missing and a judge still gave full or nearly full marks, because the right answer is in the marking. Those questions are asked again.",
         "Letters, judges and the rules for an A are unchanged."
       ]

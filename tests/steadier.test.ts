@@ -223,7 +223,7 @@ test("the driver may say it is done in its own words, and one unreadable reply i
   await assert.rejects(say('{"tool":"google_it"}'), /doesn't offer: google_it/);
 });
 
-test("a driver that stops with something missing is sent back once, and its own stop then stands", async () => {
+test("a driver that stops with something missing is sent back once, and then our own plain search is made", async () => {
   await withServer([lookup("search"), lookup("read")], (_n, a) => text(String(a.q).includes("firestore") ? "1 MiB" : "31 days"), async () => {
     const agent = { id: "x", endpoint: "https://missing.example.com/mcp" };
     const both = { tool: "search", arguments: { q: "pubsub limits" } };
@@ -234,8 +234,14 @@ test("a driver that stops with something missing is sent back once, and its own 
     assert.equal(made(out).length, 2);
     assert.equal(go.seen.length, 4);
     const stop = answers(both, { tool: null });
-    assert.equal(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), stop.chat, undefined, undefined, incomplete)).length, 1);
-    assert.equal(stop.seen.length, 3);
+    const ours = await runMcpTask(agent, "Find the Pub/Sub retention limit, and the maximum size of a firestore document", AbortSignal.timeout(5000), stop.chat, undefined, undefined, incomplete);
+    assert.equal(made(ours).length, 2);
+    assert.ok(ours.includes("1 MiB"));
+    // With nothing left to look up in a new way, it ends, and never goes over the limit.
+    const never = answers(both, { tool: null });
+    assert.ok(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), never.chat, undefined, undefined, () => 1)).length <= 3);
+    // Everything found: no search of ours.
+    assert.equal(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), answers(both, { tool: null }).chat, undefined, undefined, () => 0)).length, 1);
   });
 });
 

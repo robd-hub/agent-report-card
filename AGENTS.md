@@ -23,6 +23,16 @@ npm run build
 2. **Asking questions nobody checked.** `src/lib/questionCheck.ts` looks up the right answers for a new MCP test. When you write a question by hand, look its answer up in the original source and start the criteria with "Checked right answer:". Make sure it suits the agent: a search tool is not a writer.
 3. **Stopping a slow run.** Some servers limit how fast we may call, so 12 to 25 minutes is normal. Let it finish.
 
+## When something breaks
+
+Stop and answer these three, to Rob and in [docs/faults.md](docs/faults.md), before the work goes on:
+
+1. **What were the faults?**
+2. **What do we learn from this?**
+3. **How do we prevent it?** Name the check, and say if it is built.
+
+A low score on a good server is our fault until checked. After a change to the test driver, run `npm run tester-replay` (free, live servers) before asking Rob to merge, and add a case to it for every new fault. Before starting on the grader, read the newest entries in the fault log. The same fault twice means the prevention failed: fix that, not only the fault.
+
 ## Done means
 
 - Every run ends in one state: Accepted, Blocked (a retry can't fix it) or Exhausted (still failing after 3 tries), with the reason printed. A grade is published only when Accepted. Never go around the checks in `src/lib/preflight.ts` and `src/lib/runGate.ts`.

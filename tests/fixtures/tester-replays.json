@@ -1,0 +1,321 @@
+{
+ "about": "What the test driver chose on 30 Dec 2026, when it left out facts the server holds. After these it said it was done.",
+ "cases": [
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "ec2-x1e-32xlarge",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon EC2 x1e.32xlarge memory GiB default number of vCPUs AWS documentation",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory vCPUs Amazon EC2 instance type",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge EC2 instance type memory GiB vCPU",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "site:docs.aws.amazon.com x1e.32xlarge 128 GiB 128 vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "ec2-x1e-32xlarge",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon EC2 x1e.32xlarge memory GiB default number of vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge instance type memory vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory vCPU",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "site:docs.aws.amazon.com EC2 x1e.32xlarge memory GiB vCPU",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge Amazon EC2 instance type memory GiB vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "ec2-x1e-32xlarge",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon EC2 x1e.32xlarge memory GiB default vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory vCPUs Amazon EC2 instance types",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory GiB vCPU Amazon EC2 x1e.32xlarge",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge instance type memory vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 10
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory smallest largest /tmp directory storage container image size",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory /tmp container image size smallest largest",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory smallest largest /tmp directory storage largest container image size",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "sqs-message-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size default maximum message retention period maximum visibility timeout",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size visibility timeout retention period",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "sqs-message-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size default maximum message retention periods maximum visibility timeout",
+      "topics": [
+       "reference_documentation"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size visibility timeout message retention period",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "sqs-message-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size default maximum message retention periods maximum visibility timeout",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size visibility timeout retention period",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "google-developer-knowledge-mcp",
+   "question": "concurrency-and-document-name",
+   "chosen": [
+    {
+     "tool": "search_documents",
+     "arguments": {
+      "query": "Cloud Run highest maximum number of concurrent requests per instance allowed, default concurrency when deploying from the Google Cloud console, and maximum size of a Cloud Firestore document name"
+     }
+    }
+   ]
+  },
+  {
+   "agent": "google-developer-knowledge-mcp",
+   "question": "concurrency-and-document-name",
+   "chosen": [
+    {
+     "tool": "search_documents",
+     "arguments": {
+      "query": "Cloud Run maximum concurrent requests per instance default concurrency Google Cloud console Cloud Firestore document name maximum size"
+     }
+    },
+    {
+     "tool": "get_documents",
+     "arguments": {
+      "names": [
+       "documents/docs.cloud.google.com/run/docs/about-concurrency",
+       "documents/docs.cloud.google.com/run/docs/configuring/concurrency"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

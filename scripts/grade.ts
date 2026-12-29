@@ -47,6 +47,8 @@ import { toolsAtTest } from "../src/lib/toolWatch";
 import { REPPO_CREDITS_EACH, fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
+import { ourGaps, probeFacts, type FactCheck } from "../src/lib/factProbe";
+import { missingFacts } from "../src/lib/missingFacts";
 import { capScore, precheck, precheckOn } from "../src/lib/precheck";
 import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
@@ -179,6 +181,20 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   // Set up anything the agent needs (such as its OpenServ workflow) once, before
   // the tasks run side by side, so parallel tasks don't each create one.
   await attempt("Setting the agent up", () => prepareAgent(agent));
+  // Does the server hold the facts we are about to ask for? Free, and it never stops a test: it tells the reader whose fault a gap is.
+  if (before?.facts && sameRules) u.facts = before.facts;
+  const unlooked = agent.tasks.filter((t) => !kept?.has(t.id) && !u.facts?.[t.id] && u.answers[t.id].saved.filter(Boolean).length < runs);
+  if (agent.adapter === "mcp" && !testRun && process.env.GRADE_FACT_CHECK !== "0" && unlooked.length) {
+    try {
+      const found = await probeFacts(agent, unlooked, { light: true });
+      for (const [id, f] of found) (u.facts ??= {})[id] = f;
+      const all = [...found.values()];
+      if (all.length) console.log(`  Fact check: plain searches found ${all.flatMap((f) => f.held).length} of the ${all.flatMap((f) => [...f.held, ...f.notFound]).length} facts we ask for on the server.`);
+      for (const [id, f] of found) if (f.notFound.length) console.log(`    ${id}: not found by a plain search: ${f.notFound.join("; ")}`);
+    } catch (e) {
+      console.log(`  Fact check not done: ${(e as Error).message}`);
+    }
+  }
   // An MCP server's tools as they are now, so a later change can be noticed (display only).
   const tools = testRun ? undefined : await toolsAtTest(agent);
 
@@ -317,6 +333,16 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   u.run = { ...(await buildRun(agent, tasks, runDate, "")), ...extras };
   // The plan stays until the answers are approved, in case one must be asked again.
   if (!testRun && readFirst()) {
+    // The last look before Reppo can be paid: search directly for every fact a kept answer lacks.
+    const lacking = u.run.tasks.filter((t) => missingFacts(t.criteria ?? "", t.output).some((f) => !u.facts?.[t.taskId]?.held.includes(f)));
+    if (agent.adapter === "mcp" && process.env.GRADE_FACT_CHECK !== "0" && lacking.length) {
+      const found = await probeFacts(agent, agent.tasks.filter((t) => lacking.some((l) => l.taskId === t.id))).catch((e: Error) => (console.log(`  Fact check not done: ${e.message}`), new Map<string, FactCheck>()));
+      for (const [id, f] of found) (u.facts ??= {})[id] = f;
+    }
+    for (const t of u.run.tasks) {
+      const ours = ourGaps(t.criteria ?? "", t.output, u.facts?.[t.taskId]);
+      if (ours.length) console.log(`  Possibly our fault: ${t.taskId} lacks ${ours.join("; ")}, and the server gave it to a plain search. Reppo isn't paid until that is settled.`);
+    }
     u.review = "waiting";
     saveUnfinished(u);
     return endForReading(agent, u.run);
