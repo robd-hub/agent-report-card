@@ -456,6 +456,8 @@ async function handleNew(token: string, open: NearAssignment[], startedAt: numbe
         stdio: "inherit",
         env: {
           ...process.env,
+          // A marketplace order has a delivery deadline, so its answers aren't held for reading first.
+          GRADE_READ_FIRST: "0",
           ISSUE_NUMBER: "0",
           ISSUE_BODY: asIssueBody(req).replace("Paid through Virtuals ACP escrow", "Paid through NEAR AI Agent Market escrow"),
           ISSUE_AUTHOR: "",

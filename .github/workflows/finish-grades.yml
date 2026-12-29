@@ -20,6 +20,11 @@ on:
   schedule:
     - cron: "41 */6 * * *"
   workflow_dispatch:
+    inputs:
+      approve:
+        description: "Agent ids, space separated, whose answers have been read and are fair (scripts/answers.ts). Sends them to Reppo, which costs money."
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -44,6 +49,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      # Every full test stops for this before Reppo is paid (rulebook 4.7).
+      - name: Approve the tests that have been read
+        if: inputs.approve != ''
+        env:
+          APPROVE: ${{ inputs.approve }}
+        run: npx tsx scripts/answers.ts approve $APPROVE
 
       - id: waiting
         name: Find grades still waiting on Reppo

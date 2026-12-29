@@ -32,6 +32,11 @@ export interface Unfinished {
   answers: Record<string, { prompt: string; criteria: string; saved: (SavedAnswer | null)[] }>;
   /** The run, once every answer has its cheap scores. */
   run?: GradingRun;
+  /**
+   * Whether a person has read the answers (rulebook 4.7). "waiting": every answer is in, and nothing goes to Reppo or is
+   * published until scripts/answers.ts approves it.
+   */
+  review?: "waiting" | "approved";
   /** Date of the published run this one takes the place of (src/lib/redo.ts). */
   replaces?: string;
   /** How the last try ended. */

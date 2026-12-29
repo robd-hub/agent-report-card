@@ -12,8 +12,9 @@ import path from "node:path";
 import type { GradingRun } from "../src/lib/types";
 
 /** A test not published yet (data/unfinished) whose answers are all in: only judge scores, or the summary, are missing. */
-export function isUnfinishedJudging(u: { run?: GradingRun }): boolean {
-  if (!u.run) return false;
+export function isUnfinishedJudging(u: { run?: GradingRun; review?: string }): boolean {
+  // Answers nobody has read yet never go to Reppo (scripts/answers.ts).
+  if (!u.run || u.review === "waiting") return false;
   const failed = u.run.tasks.some((t) => t.reppo.status === "error" && t.reppoRetried);
   return isWaiting(u.run) || !failed;
 }

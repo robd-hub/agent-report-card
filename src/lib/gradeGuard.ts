@@ -187,7 +187,7 @@ export type GradeOutcome =
   | { kind: "held"; agentId: string; score: number | null; reason: string }
   | { kind: "accepted"; agentId: string }
   /** src/lib/runGate.ts. `ours`: the fault is on our side. `waiting`: every answer is in and only judge scores are missing. */
-  | { kind: "blocked" | "exhausted"; agentId: string; reason: string; ours: boolean; waiting: boolean };
+  | { kind: "blocked" | "exhausted"; agentId: string; reason: string; ours: boolean; waiting: boolean; review?: boolean };
 
 /** In the reply to a request whose grade waits for judges; scripts/finish-provisional.ts looks for it. */
 export const WAITING_MARK = "until every judge score is in";
@@ -208,6 +208,8 @@ export function notPublishedReply(agentName: string, outcome: GradeOutcome): str
   }
   if (outcome.kind === "accepted") return `${agentName}'s grade is published.`;
   if (outcome.kind === "blocked" || outcome.kind === "exhausted") {
+    if (outcome.review)
+      return `**${agentName} answered every question.** We read every answer before the final judges score them, to be sure our questions were fair. No grade is given and nothing is published ${WAITING_MARK}, and the grade will be posted here.`;
     const why = outcome.reason.replace(/`/g, "'");
     return [
       outcome.waiting
