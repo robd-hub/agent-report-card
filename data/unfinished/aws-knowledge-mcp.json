@@ -183,7 +183,7 @@
   },
   "stopped": {
     "state": "blocked",
-    "reason": "Every answer is in. Read them (npx tsx scripts/answers.ts read aws-knowledge-mcp), then approve the test to send 8 answer(s) to Reppo, up to 3520 credits",
-    "at": "2026-12-29T18:40:16.897Z"
+    "reason": "Preflight: Reppo has 3400 credits and this test can need 3520",
+    "at": "2026-12-29T18:57:51.618Z"
   }
 }
