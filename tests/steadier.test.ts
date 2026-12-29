@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { askedBefore } from "../src/lib/asked";
-import { MAX_TOOL_CALLS, REPEATED_CALL_RULE, lockedOut, nextCall, repeatsCall, runMcpTask, type McpConnection, type McpTool } from "../src/lib/mcpClient";
+import { JSON_ONLY_RULE, MAX_TOOL_CALLS, REPEATED_CALL_RULE, lockedOut, nextCall, repeatsCall, runMcpTask, type McpConnection, type McpTool } from "../src/lib/mcpClient";
 import { needsNewQuestions } from "../src/lib/questionCheck";
 import { lookupsUnder, testerDoubts } from "../src/lib/runGate";
 import { Budget, LITE_JUDGE_CHARS, judge } from "../src/lib/lite";
@@ -198,4 +198,27 @@ test("questions from a grade that was taken back, or kept in a redo plan, count 
 
 test("an answer kept from before rulebook 4.9 had three lookups", () => {
   assert.deepEqual(["4.3", "4.8", "4.9", "4.10", "5.0", undefined].map((v) => lookupsUnder(v)), [3, 3, 5, 5, 5, 5]);
+});
+
+test("the driver may say it is done in its own words, and one unreadable reply is asked for again", async () => {
+  const tools: McpTool[] = [{ name: "search" }, { name: "read" }];
+  const say = async (...replies: string[]) => {
+    const systems: string[] = [];
+    const call = await nextCall(tools, "Find it", [], async (s) => (systems.push(s), replies[Math.min(systems.length, replies.length) - 1]));
+    return { call, systems };
+  };
+  for (const done of ['{"tool": "none"}', '{"tool": "null", "arguments": {}}', '{"tool": none}', "none", "```json\nnull\n```", "No further tool call is needed.", '{"tool": null}']) {
+    const { call, systems } = await say(done);
+    assert.equal(call, null, done);
+    assert.equal(systems.length, 1, done);
+  }
+  const good = '{"tool":"search","arguments":{"q":"x"}}';
+  for (const odd of ["The results already hold the answer.", "", '{"tool":"google_it","arguments":{}}', 'search {"q":"none"}']) {
+    const { call, systems } = await say(odd, good);
+    assert.equal(call?.tool, "search", odd);
+    assert.equal(systems.length, 2);
+    assert.ok(!systems[0].includes(JSON_ONLY_RULE) && systems[1].includes(JSON_ONLY_RULE));
+  }
+  await assert.rejects(say("I am thinking."), /didn't choose a tool as JSON: "I am thinking\."/);
+  await assert.rejects(say('{"tool":"google_it"}'), /doesn't offer: google_it/);
 });

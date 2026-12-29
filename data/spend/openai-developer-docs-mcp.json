@@ -1,0 +1,29 @@
+{
+  "agentId": "openai-developer-docs-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T16:16:20.412Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 2,
+          "inputTokens": 9467,
+          "outputTokens": 72
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 2,
+          "inputTokens": 9950,
+          "outputTokens": 57
+        }
+      },
+      "servUsd": 0.0357,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0357,
+      "end": "blocked"
+    }
+  ]
+}
