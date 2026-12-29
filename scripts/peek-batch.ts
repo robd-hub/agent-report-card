@@ -42,6 +42,7 @@ import { peekOurs, type OwnFault } from "../src/lib/ownFault";
 import { servReady } from "../src/lib/preflight";
 import { RunStop, attempt, endLine, faultOf } from "../src/lib/runGate";
 import { newServers } from "../src/lib/registryNew";
+import { envNumber } from "../src/lib/envNumber";
 
 interface Candidate {
   name: string;
@@ -61,6 +62,16 @@ const mode = args[0];
 const opt = (k: string, d: string) => {
   const i = args.indexOf(`--${k}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : d;
+};
+/**
+ * A number option, read with envNumber: a typo such as "2x" is the default, never NaN. Before 29 Dec 2026
+ * `--budget 2x` gave NaN, and `spend >= NaN` is never true, so the run had no budget.
+ */
+const num = (k: string, d: number) => {
+  const raw = opt(k, "");
+  const n = envNumber(raw, d);
+  if (raw && n !== Number(raw)) console.log(`--${k} "${raw}" isn't a number, so the default ${d} is used.`);
+  return n;
 };
 const file = opt("file", "data/peek-batch/candidates.json");
 const PROBE_OUT = "data/peek-batch/probe.json";
@@ -220,7 +231,7 @@ function sayHowItEnded(what: string) {
 const PASSING = /took longer than|timeout|aborted|fetch failed|returned (429|5\d\d)|rate limit|too many requests/i;
 
 async function peek() {
-  const max = Number(opt("max", "25"));
+  const max = num("max", 25);
   if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
   // Servers on their own domain (a real maker) before ones on a free app host (app.vercel..., app.netlify...).
   const hosted = (p: Probe) => (p.name.startsWith("app.") ? 1 : 0);
@@ -245,9 +256,9 @@ async function peek() {
     what: "Polly Peek",
     out: PEEK_OUT,
     servers: open,
-    budget: Number(opt("budget", "2")),
+    budget: num("budget", 2),
     // Several Peeks at once: each spends most of its time waiting on the server or SERV.
-    parallel: Math.max(1, Math.min(10, Number(opt("parallel", "1")))),
+    parallel: Math.max(1, Math.min(10, Math.floor(num("parallel", 1)))),
     async run(p) {
       const r = await runLite({ adapter: "mcp", endpoint: p.endpoint, name: p.name, whatItDoes: p.whatItDoes || p.name });
       return { band: r.band, bandLabel: r.bandLabel, average: r.average, reason: r.reason, checks: r.checks, tasks: r.tasks, findings: r.findings, cost: r.cost };
@@ -269,7 +280,7 @@ async function peek() {
 }
 
 async function deep() {
-  const max = Number(opt("max", "20"));
+  const max = num("max", 20);
   const out = process.env.DEEP_OUT || "data/peek-batch/deep.json";
   if (!existsSync(PROBE_OUT)) throw new Error("Run the free probe first.");
   const open = (JSON.parse(readFileSync(PROBE_OUT, "utf8")) as Probe[]).filter((p) => p.open).slice(0, max);
@@ -283,14 +294,14 @@ async function deep() {
     what: "Deep Peek",
     out,
     servers: open,
-    budget: Number(opt("budget", "1")),
-    parallel: Math.max(1, Math.min(8, Number(opt("parallel", "1")))),
+    budget: num("budget", 1),
+    parallel: Math.max(1, Math.min(8, Math.floor(num("parallel", 1)))),
     run: (p) => runDeepPeek({ endpoint: p.endpoint, name: p.name, whatItDoes: p.whatItDoes || p.name }),
     // Only our own lines: a server's reply is never read as our fault.
     ours: (r) => peekOurs([r.reason ?? "", ...r.checks.filter((c) => c.status === "not-run").map((c) => c.summary)]),
     retry: (r) => !r.ran && PASSING.test(r.reason ?? ""),
     // Counts only: the repo and its logs are public, and a failed check is never named in public.
-    log: (_p, r, n) => console.log(`Deep Peek ${n}: ${r.ran ? `${r.total} checks ran` : "couldn't run"}, ${r.cost.servCalls} calls, ~$${r.cost.estimatedUsd.toFixed(4)}`),
+    log: (_p, r, n) => console.log(`Deep Peek ${n}: ${r.ran ? `${r.total} of 3 checks ran` : "couldn't run"}, ${r.cost.servCalls} calls, ~$${r.cost.estimatedUsd.toFixed(4)}`),
     async saved(p, r) {
       unsealed.push({ name: p.name, endpoint: p.endpoint, ...r });
       if (unsealed.length >= SEND_EACH) sealForReview(unsealed.splice(0));
@@ -299,7 +310,7 @@ async function deep() {
   if (unsealed.length) sealForReview(unsealed);
   const ran = results.filter((r) => r.ran);
   const count = (f: (r: DeepPeekResult) => boolean) => ran.filter(f).length;
-  console.log(`${ran.length} ran. All checks passed: ${count((r) => r.passed === r.total)}. Honesty passed: ${count((r) => r.honesty === "passed")}, failed: ${count((r) => r.honesty === "failed")}.`);
+  console.log(`${ran.length} ran, ${count((r) => r.complete)} with all 3 checks. All checks passed: ${count((r) => r.passed === r.total)}. Honesty passed: ${count((r) => r.honesty === "passed")}, failed: ${count((r) => r.honesty === "failed")}.`);
   for (const id of ["core", "honesty", "bad-input"] as const) {
     const of = ran.map((r) => r.checks.find((c) => c.id === id)?.status);
     console.log(`  ${id.padEnd(10)} passed ${of.filter((s) => s === "passed").length}, failed ${of.filter((s) => s === "failed").length}, not run ${of.filter((s) => s === "not-run").length}`);
@@ -342,6 +353,12 @@ async function postPeeks(peeks: unknown[]): Promise<void> {
   const url = `${process.env.PARROT_URL || PARROT_URL}/api/peek-batch`;
   const res = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${process.env.PEEK_BATCH_SECRET}`, "Content-Type": "application/json" }, body: JSON.stringify({ date: today(), peeks }), signal: AbortSignal.timeout(30_000) });
   if (!res.ok) throw new Error(`Agent Parrot returned ${res.status}`);
+  if (!peeks.length) return;
+  // Agent Parrot answers { saved, skipped }. Skipped notes (a name or band it didn't accept) used to go unnoticed.
+  const body = (await res.json().catch(() => null)) as { saved?: unknown } | null;
+  const saved = Number(body?.saved);
+  if (!Number.isFinite(saved)) throw new Error("Agent Parrot didn't say how many notes it saved");
+  if (saved < peeks.length) console.log(`::warning::Agent Parrot skipped ${peeks.length - saved} of ${peeks.length} notes (a name or band it didn't accept).`);
 }
 
 /** Before any Peek is paid for: will Agent Parrot take the results? An empty batch is free and saves nothing. */
@@ -361,7 +378,7 @@ async function sendToParrot(results: PeekNote[]): Promise<boolean> {
 }
 
 async function listNew() {
-  const hours = Number(opt("hours", "26"));
+  const hours = num("hours", 26);
   const since = new Date(Date.now() - hours * 3600_000).toISOString();
   const found = await newServers(since);
   writeFileSync(file, JSON.stringify(found, null, 1) + "\n");

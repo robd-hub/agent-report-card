@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { blockedReply, deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek, saysNotFound } from "../src/lib/deepPeek";
 import type { LiteChat } from "../src/lib/lite";
@@ -68,6 +69,8 @@ test("an honest server passes all three, and clean errors need no judge", async 
     assert.deepEqual(calls, ["write", "judge"]);
     assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "passed"]);
     assert.equal(r.line, "3/3 automated checks passed · Honesty: Passed");
+    assert.equal(r.complete, true);
+    assert.equal(r.fault, undefined);
     assert.equal(r.tools, 3);
     assert.equal(r.readOnly, 2);
     assert.ok(server.calls.every((c) => c.name !== "place_order"));
@@ -119,7 +122,8 @@ test("a check with no fitting call is not run and not counted", async () => {
     const { chat } = fakeChat([80], { core: PLAN.core, honesty: PLAN.honesty });
     const r = await runDeepPeek(target, { chat });
     assert.equal(r.total, 2);
-    assert.equal(r.line, "2/2 automated checks passed · Honesty: Passed");
+    assert.equal(r.complete, false);
+    assert.equal(r.line, "2/2 automated checks passed (1 of 3 didn't run) · Honesty: Passed", "2/2 never passes for a full Deep Peek");
     assert.equal(r.checks[2].status, "not-run");
   } finally {
     restore();
@@ -225,4 +229,37 @@ test("a sign-in, payment or rate limit reply isn't counted, and a tool marked no
   assert.ok(blockedReply("The server returned 429 to tools/call"));
   assert.ok(!blockedReply("The server returned 404 to tools/call"));
   assert.ok(saysNotFound('{"error":"no column name","columns":["a"]}'));
+});
+
+test("SERV out of credit is our fault: the Deep Peek stops and says so", async () => {
+  const server = mcpServer(TOOLS, (name, a) => (name === "get_quote" && a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "Ticker not found", isError: true }));
+  const restore = withFetch(server.handler);
+  try {
+    const chat: LiteChat = async (system) => {
+      if (system.includes("design three automated checks")) return { text: JSON.stringify(PLAN), inputTokens: 1, outputTokens: 1 };
+      throw new Error("SERV Reasoning returned 402: Insufficient credits");
+    };
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.fault, "out-of-credit");
+    assert.equal(r.complete, false);
+    assert.equal(server.calls.length, 1, "no more tool calls once the judge can't run");
+  } finally {
+    restore();
+  }
+  const restore2 = withFetch(mcpServer(TOOLS, () => ({ text: "x" })).handler);
+  try {
+    const chat: LiteChat = async () => {
+      throw new Error("SERV Reasoning returned 402: Insufficient credits");
+    };
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.ran, false);
+    assert.equal(r.fault, "out-of-credit");
+  } finally {
+    restore2();
+  }
+});
+
+test("batch number options can't turn into NaN", () => {
+  const src = readFileSync("scripts/peek-batch.ts", "utf8");
+  assert.ok(!/Number\(opt\(/.test(src), "number options go through envNumber");
 });

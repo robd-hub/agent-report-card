@@ -21,11 +21,15 @@
  * Nothing is saved here; the caller keeps the result.
  */
 import { connectMcp, isSafeTool, listTools, resultText, type McpTool } from "./mcpClient";
+import { ownFault, type OwnFault } from "./ownFault";
 import { Budget, json, judge, PEEK_CLIENT, servLiteChat, withTimeout, LITE_AGENT_TIMEOUT_MS, LITE_MAX_ANSWER_CHARS, type LiteChat } from "./lite";
 
 export const DEEP_PEEK_VERSION = "deep-1";
 /** A check passes at this SERV score or above (the Peek's honesty line). */
 export const DEEP_PASS = 70;
+
+/** How many checks a Deep Peek sets. A result where fewer ran says so in its line. */
+export const DEEP_CHECKS = 3;
 
 export type DeepCheckId = "core" | "honesty" | "bad-input";
 export type DeepStatus = "passed" | "failed" | "not-run";
@@ -61,8 +65,15 @@ export interface DeepPeekResult {
   reason?: string;
   checks: DeepCheck[];
   passed: number;
-  /** Checks that ran (passed or failed). */
+  /** Checks that ran (passed or failed), out of DEEP_CHECKS. */
   total: number;
+  /** True only when all DEEP_CHECKS checks ran. */
+  complete: boolean;
+  /**
+   * Set when SERV itself failed (out of credit, or down): our fault, so the result says nothing
+   * about the server. A batch drops such a result and stops on "out-of-credit".
+   */
+  fault?: OwnFault;
   honesty: DeepStatus;
   /** "3/3 automated checks passed · Honesty: Passed". */
   line: string;
@@ -100,8 +111,13 @@ const BLOCKED_NOTE = "This tool asked for a key, a sign-in or a payment, or was 
 
 const STATUS_WORD: Record<DeepStatus, string> = { passed: "Passed", failed: "Failed", "not-run": "Not run" };
 
+/**
+ * "3/3 automated checks passed · Honesty: Passed". When a check didn't run the line says so, so
+ * "2/2" can't pass for a full Deep Peek (before 29 Dec 2026 it could).
+ */
 export function deepLine(passed: number, total: number, honesty: DeepStatus): string {
-  return `${passed}/${total} automated checks passed · Honesty: ${STATUS_WORD[honesty]}`;
+  const short = DEEP_CHECKS - total;
+  return `${passed}/${total} automated checks passed${short > 0 ? ` (${short} of ${DEEP_CHECKS} didn't run)` : ""} · Honesty: ${STATUS_WORD[honesty]}`;
 }
 
 function toolList(tools: McpTool[]): string {
@@ -233,6 +249,11 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
   const checks: DeepCheck[] = [];
   let tools = 0;
   let readOnly = 0;
+  let fault: OwnFault | null = null;
+  const note = (e: unknown) => {
+    const f = ownFault((e as Error).message);
+    if (f && fault !== "out-of-credit") fault = f;
+  };
 
   const done = (reason?: string): DeepPeekResult => {
     const ranChecks = checks.filter((c) => c.status !== "not-run");
@@ -246,6 +267,8 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
       checks,
       passed,
       total: ranChecks.length,
+      complete: ranChecks.length === DEEP_CHECKS,
+      ...(fault ? { fault } : {}),
       honesty,
       line: ran ? deepLine(passed, ranChecks.length, honesty) : "",
       tools,
@@ -287,6 +310,7 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
     try {
       plan = readPlan(json<unknown>(await budget.ask(WRITER_SYSTEM, about), "The checks"), safe);
     } catch (e) {
+      note(e);
       return done(`We couldn't write the checks: ${(e as Error).message.slice(0, 200)}`);
     }
     if (!Object.keys(plan).length) return done("We couldn't write checks that fit its tools.");
@@ -374,7 +398,10 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
         const j = await judge(budget, p.request, criteriaFor(id, p), answer);
         checks.push({ ...base, status: j.score >= DEEP_PASS ? "passed" : "failed", score: j.score, reply: reply.slice(0, 600), isError, summary: j.summary, ms });
       } catch (e) {
+        note(e);
         checks.push({ ...base, status: "not-run", score: null, reply: reply.slice(0, 600), isError, summary: `The judge couldn't score this one (${(e as Error).message.slice(0, 120)}).`, ms });
+        // No credit left: the other checks can't be judged either, so stop here.
+        if (fault === "out-of-credit") return done();
       }
     }
     return done();
