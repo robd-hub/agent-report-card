@@ -51,5 +51,36 @@
       "2419329067823cab": "7e4e5d2da01b0d00",
       "e7d3799ecc09f5cb": "49110dc3449cb647"
     }
+  },
+  "openai-developer-docs-mcp": {
+    "testedAt": "2026-12-29T02:05:17.858Z",
+    "baseline": "test",
+    "tools": {
+      "0f456804a500ad5c": "223e68184547516e",
+      "3a6e84fb519c51ed": "7978a3fdc26b5fc5",
+      "a8deb0b6f69c88e2": "a55108119d4e7e03",
+      "ca2971de874ed7eb": "7550923ce4511075",
+      "fa0294c27f5fc77b": "cffd73d20e58d6f7"
+    }
+  },
+  "google-developer-knowledge-mcp": {
+    "testedAt": "2026-12-29T02:14:21.237Z",
+    "baseline": "test",
+    "tools": {
+      "08f9d5f3604c3969": "bb54f2d0e9d08646",
+      "2df3686cdd96898b": "285cb5d573c47112",
+      "355a1294576c4e30": "37a0c7cb57d96d25"
+    }
+  },
+  "aws-knowledge-mcp": {
+    "testedAt": "2026-12-29T02:24:07.274Z",
+    "baseline": "test",
+    "tools": {
+      "381aad2bbeb33abf": "1fff157b6e64805d",
+      "3cfa792dd7ee4535": "d216b8854c7e9c9a",
+      "4b0b1511f38d02b1": "d95e34d890b7455a",
+      "520a726b7e94b6f6": "470ed47b86e71189",
+      "8d92d22b52aad107": "1b46c39998b21044"
+    }
   }
 }
