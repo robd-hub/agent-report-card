@@ -8,6 +8,24 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-30: AWS's launch page was found and never opened, and our check said nothing was missing
+
+**What were the faults?**
+- AWS's search listed the page that announced S3 Express One Zone. Two of our three tries never opened it, so the four launch Regions were missing and the kept answer scored 53.
+- Our text search took any one name for the fact: "Europe" passed for "Europe (Stockholm)". So it said nothing was missing, and the tester stopped.
+- Facts of plain words, "low, medium and high", were never searched for at all.
+- A full stop at the end of a question counted as part of a name, so our own search for its last part lost its subject. Four other questions had it.
+
+**What do we learn from this?**
+- This is the second loose check in one night, after Lambda's range. We fixed that one case and never asked which other facts were checked as loosely.
+- A search result shows a few lines. A person would open the page.
+
+**How do we prevent it?**
+- Built: a test tries every looked-up fact on the saved answers to other questions. One found in more than 1 in 5 of them is checked too loosely, and the test fails (`tests/missing-facts.test.ts`).
+- Built: words that many names share no longer count, two names in one fact are both needed, and plain words must stand together.
+- Built: with a fact missing, the tester opens the page that fits the question best, from the addresses the server returned (`bestPage` in `src/lib/partSearch.ts`).
+- Built: both failed tries are now in `npm run tester-replay`, against the live server.
+
 ## 2026-12-30: A range passed on one of its two numbers
 
 **What were the faults?**

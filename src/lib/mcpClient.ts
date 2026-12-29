@@ -19,7 +19,7 @@
  * name says they send, write, pay or delete something, are never offered to
  * the model, unless the server marks them readOnlyHint.
  */
-import { openParts, searchCalls } from "./partSearch";
+import { bestPage, openParts, searchCalls } from "./partSearch";
 import { blockedKind } from "./gradeGuard";
 import { firstJson } from "./json";
 import { isPublicHttpsUrl } from "./adapters";
@@ -805,11 +805,19 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     // our own plain search is made for each part of the question, from its words alone (src/lib/partSearch.ts).
     if (missing) {
       const offered = fixed ? [fixed] : openTools(agent.endpoint, tools);
-      for (const part of openParts(prompt, calls.map((c) => c.text).join("\n"))) {
+      // First the page a person would click: a search result shows only a few lines of it.
+      const open = async () => {
+        const page = missing ? bestPage(offered, prompt, calls) : null;
+        if (page) await call(page);
+        missing = missingCount!(formatAnswer(calls));
+      };
+      await open();
+      if (missing) for (const part of openParts(prompt, calls.map((c) => c.text).join("\n"))) {
         const next = searchCalls(offered, part).find((c) => repeatsCall(c, calls) !== "same");
         if (next) await call(next);
         if (!(missing = missingCount!(formatAnswer(calls)))) break;
       }
+      await open();
     }
     return formatAnswer(calls);
   } finally {

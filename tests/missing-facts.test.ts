@@ -1,4 +1,6 @@
+import fs from "node:fs";
 import { shownToJudges } from "../src/lib/judgeView";
+import { bestPage, partSearches } from "../src/lib/partSearch";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { listedFacts, missingFacts, missingNote } from "../src/lib/missingFacts";
@@ -38,7 +40,8 @@ test("a fact is found in the ways pages write it", () => {
     ["largest size 640x640", "640 x 640"],
     ["Aurora is available in ap-southeast-7", "ap-southeast-7"],
     ["sponsor Łukasz Langa", "Sponsor: Łukasz Langa"],
-    ["values low, medium and high", "nothing a search can settle"],
+    ["values low, medium and high", "one of \"low\", \"medium\" or \"high\""],
+    ["messages are kept in order within the same group", "a longer description, which a search can't settle"],
   ];
   for (const [fact, page] of there) assert.deepEqual(missingFacts(marking(fact), answer(page)), [], `${fact} in ${page}`);
 });
@@ -93,4 +96,43 @@ test("every fact a long answer holds is shown to the judges, short words and num
   assert.ok(view.includes("up to 100 `allowed_domains`"));
   assert.deepEqual(missingFacts(criteria, view), []);
   assert.equal(shownToJudges(prompt, criteria, "Tool `x` called with {}:\n\nshort"), "Tool `x` called with {}:\n\nshort");
+});
+
+test("a shared word is not the fact: Europe is not Stockholm, HTTP is not HTTP Semantics", () => {
+  const regions = marking("US East (N. Virginia) and US West (Oregon)", "Europe (Stockholm)", "values low, medium and high");
+  assert.deepEqual(missingFacts(regions, answer("US East (N. Virginia), Europe (Frankfurt). Priority: high.")), ["US East (N. Virginia) and US West (Oregon)", "Europe (Stockholm)", "values low, medium and high"]);
+  assert.deepEqual(missingFacts(regions, answer("US East (N. Virginia), US West (Oregon) and Europe (Stockholm). One of low, medium or high.")), []);
+  assert.deepEqual(missingFacts(marking("title: HTTP Semantics"), answer("over HTTP")), ["title: HTTP Semantics"]);
+});
+
+/**
+ * The check of the check (30 Dec 2026). A looked-up fact that is "found" in many answers to other questions is looked for
+ * too loosely, and our tester then stops before it has the answer. It happened with a range and with Region names.
+ */
+test("no looked-up fact is found all over answers to other questions", () => {
+  const read = (p: string) => JSON.parse(fs.readFileSync(p, "utf8"));
+  const seen: [string, string][] = fs.readdirSync("data/results").filter((f) => f.endsWith(".json")).flatMap((f) => read(`data/results/${f}`).runs.flatMap((r: { tasks: TaskResult[] }) => r.tasks.filter((t) => t.output?.startsWith("Tool `")).map((t): [string, string] => [t.taskId, t.output])));
+  assert.ok(seen.length > 50);
+  const facts = new Map<string, string>();
+  for (const a of read("data/agents.json")) for (const t of a.tasks ?? []) for (const f of listedFacts(t.criteria)) facts.set(f, t.id);
+  const loose = [...facts].map(([f, id]) => {
+    const others = seen.filter(([q]) => q !== id);
+    return { f, id, share: others.filter(([, o]) => !missingFacts(marking(f), o).length).length / others.length };
+  });
+  assert.deepEqual(loose.filter((x) => x.share > 0.2).map((x) => `${x.id}: ${x.f} (${Math.round(x.share * 100)}%)`), []);
+});
+
+test("the page that fits the question is opened, from the server's own addresses only", () => {
+  const prompt = "Find AWS's announcement of the Amazon S3 Express One Zone storage class: the date it was posted and the four AWS Regions where it was generally available at launch.";
+  assert.ok(partSearches(prompt).some((p) => /S3 Express/.test(p) && /Regions/.test(p)), "each part keeps its subject");
+  assert.ok(partSearches(prompt).some((p) => p.includes("One Zone")));
+  const page = "https://aws.example/blogs/new-amazon-s3-express-one-zone-high-performance-storage-class/";
+  const calls = [{ arguments: { q: "x" }, text: `{"url":"https://aws.example/whats-new/s3-express-one-zone-4-additional-regions/"},{"url":"${page}"},{"url":"https://aws.example/faqs/"}` }];
+  const list = { name: "read_documentation", inputSchema: { properties: { requests: { type: "array", items: { properties: { url: {} } } } }, required: [] } } as unknown as McpTool;
+  const one = { name: "fetch", inputSchema: { properties: { url: { type: "string" }, max: { type: "integer" } }, required: ["url"] } } as unknown as McpTool;
+  assert.deepEqual(bestPage([{ name: "search" }, list], prompt, calls), { tool: "read_documentation", arguments: { requests: [{ url: page }] } });
+  assert.deepEqual(bestPage([one], prompt, calls)?.arguments, { url: page });
+  assert.notDeepEqual(bestPage([one], prompt, [...calls, { arguments: { url: page }, text: "" }])?.arguments, { url: page }, "never twice");
+  assert.equal(bestPage([one], prompt, [{ arguments: {}, text: "https://aws.example/faqs/" }]), null);
+  assert.equal(bestPage([{ name: "search" }], prompt, calls), null);
 });
