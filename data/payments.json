@@ -342,5 +342,14 @@
     "from": "",
     "date": "2026-12-29T02:24:06.790Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-215",
+    "issue": 215,
+    "agentId": "exa-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T02:31:39.971Z",
+    "requester": "robd-hub"
   }
 ]
