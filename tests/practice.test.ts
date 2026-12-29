@@ -48,7 +48,7 @@ function practice(opts: Practice) {
   const outcomeFile = path.join(dir, "outcome.json");
   const run = spawnSync("npx", ["tsx", "scripts/grade.ts", ...opts.args], {
     encoding: "utf8",
-    env: { ...process.env, ARC_DATA_DIR: dir, NODE_OPTIONS: `--import ${path.resolve("tests/practice/stand-ins.mjs")}`, NODE_USE_ENV_PROXY: "", SERV_API_KEY: "x", REPPO_API_KEY: "x", GRADE_REPEATS: "3", GRADE_STEP_MS: "50", GRADE_RETRY_MS: "20", GRADE_READ_FIRST: "0", GRADE_OUTCOME_FILE: outcomeFile, GRADE_ERRORS_FILE: path.join(dir, "errors"), GITHUB_STEP_SUMMARY: "", ...opts.env, PRACTICE_LOG: log, ...(opts.scores === undefined ? {} : { PRACTICE_REPPO_SCORES: String(opts.scores) }) },
+    env: { ...process.env, ARC_DATA_DIR: dir, NODE_OPTIONS: `--import ${path.resolve("tests/practice/stand-ins.mjs")}`, NODE_USE_ENV_PROXY: "", SERV_API_KEY: "x", REPPO_API_KEY: "x", GRADE_REPEATS: "3", GRADE_STEP_MS: "50", GRADE_RETRY_MS: "20", GRADE_READ_FIRST: "0", GRADE_FACT_CHECK: "0", GRADE_OUTCOME_FILE: outcomeFile, GRADE_ERRORS_FILE: path.join(dir, "errors"), GITHUB_STEP_SUMMARY: "", ...opts.env, PRACTICE_LOG: log, ...(opts.scores === undefined ? {} : { PRACTICE_REPPO_SCORES: String(opts.scores) }) },
   });
   const calls = fs.readFileSync(log, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const file = path.join(dir, "results/p.json");
@@ -404,4 +404,19 @@ test("Polly Peek: results Agent Parrot didn't take are sent again; if it never d
   const r = peeks("peek", { PRACTICE_PARROT_LOST: "100" });
   assert.equal(r.code, 3);
   assert.match(r.log, /EXHAUSTED .*3 finished Peek\(s\) couldn't be delivered/);
+});
+
+test("Reppo can't be paid while an answer lacks a fact the server gave to a plain search of ours", () => {
+  const first = full({ env: { ...READ, PRACTICE_ANSWER: "Other pages." } });
+  assert.equal(first.unfinished?.review, "waiting", first.log);
+  const file = path.join(first.dir, "unfinished/p.json");
+  const u = JSON.parse(fs.readFileSync(file, "utf8")) as Unfinished;
+  u.facts = { q1: { held: ["arXiv 1706.03762"], notFound: [] } };
+  fs.writeFileSync(file, JSON.stringify(u));
+  assert.match(answers(first.dir, "read", "p").log, /q1: the server gave "arXiv 1706\.03762" to a plain search/);
+  const no = answers(first.dir, "approve", "p");
+  assert.equal(no.code, 1);
+  assert.match(no.log, /Our tester may be at fault, so Reppo isn't paid yet/);
+  assert.equal((JSON.parse(fs.readFileSync(file, "utf8")) as Unfinished).review, "waiting");
+  assert.equal(answers(first.dir, "approve", "p", "--fair").code, 0);
 });

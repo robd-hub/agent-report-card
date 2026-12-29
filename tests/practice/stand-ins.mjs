@@ -11,7 +11,7 @@ let servLeft = Number(process.env.PRACTICE_SERV_CALLS ?? 1e9);
 let badScores = Number(process.env.PRACTICE_BAD_SCORES ?? 0);
 let reppoLost = Number(process.env.PRACTICE_REPPO_LOST ?? 0);
 let parrotLost = Number(process.env.PRACTICE_PARROT_LOST ?? 0);
-const { PRACTICE_SERVER: server, PRACTICE_CREDITS: credits, PRACTICE_ANSWER: answer = "No results.", PRACTICE_SUMMARY: summary = "A short summary." } = process.env;
+const { PRACTICE_SERVER: server, PRACTICE_CREDITS: credits, PRACTICE_ANSWER: answer = "Found arXiv 1706.03762.", PRACTICE_SUMMARY: summary = "A short summary." } = process.env;
 
 globalThis.fetch = async (url, init = {}) => {
   const href = String(url instanceof Request ? url.url : url);

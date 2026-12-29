@@ -23,4 +23,7 @@ Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) re
 
 **How do we prevent it?**
 - Built: a text search of every answer for each looked-up fact (#233); narrow searches allowed and stuck filters dropped (#234), replayed on the live servers before merging.
-- Not built yet: confirm before a paid test that the server holds every fact asked for; replay old searches on the live servers after any change to the driver; search for a missing fact directly before Reppo is paid.
+- Built: before a paid test, a light search of the live server for every fact asked for (`src/lib/factProbe.ts`).
+- Built: before Reppo is paid, a direct search, without filters, for each fact an answer lacks. If the server has it, `answers.ts approve` refuses.
+- Built: `npm run tester-replay` plays old searches against the live servers. By hand, after any change to the driver.
+- Built: when the driver stops with a fact missing, the tester searches for each part of the question itself (`src/lib/partSearch.ts`).

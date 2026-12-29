@@ -31,7 +31,7 @@ Stop and answer these three, to Rob and in [docs/faults.md](docs/faults.md), bef
 2. **What do we learn from this?**
 3. **How do we prevent it?** Name the check, and say if it is built.
 
-A low score on a good server is our fault until checked. A fix to the test driver is tried on the live servers before Rob is asked to merge.
+A low score on a good server is our fault until checked. After a change to the test driver, run `npm run tester-replay` (free, live servers) before asking Rob to merge, and add a case to it for every new fault. Before starting on the grader, read the newest entries in the fault log. The same fault twice means the prevention failed: fix that, not only the fault.
 
 ## Done means
 

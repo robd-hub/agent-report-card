@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       approve:
-        description: "Agent ids, space separated, whose answers have been read and are fair (scripts/answers.ts). Sends them to Reppo, which costs money."
+        description: "Agent ids, space separated, whose answers have been read and are fair (scripts/answers.ts). Sends them to Reppo, which costs money. Add --fair if the server holds a fact an answer lacks and you judged the lookups fair."
         type: string
         default: ""
 

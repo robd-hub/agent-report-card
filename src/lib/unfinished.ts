@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { AgentConfig, GradingRun, PairCheck, RunJudges, ServCheck, TaskResult } from "./types";
+import type { FactCheck } from "./factProbe";
 import type { EndState } from "./runGate";
 
 /**
@@ -37,6 +38,8 @@ export interface Unfinished {
    * published until scripts/answers.ts approves it.
    */
   review?: "waiting" | "approved";
+  /** By question: the checked facts the server gave to a plain search of ours (src/lib/factProbe.ts). */
+  facts?: Record<string, FactCheck>;
   /** Date of the published run this one takes the place of (src/lib/redo.ts). */
   replaces?: string;
   /** How the last try ended. */
