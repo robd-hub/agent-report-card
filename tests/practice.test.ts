@@ -139,6 +139,7 @@ for (const [name, env, why] of [
   ["Reppo can't cover the test", { PRACTICE_CREDITS: "3000" }, /Reppo has 3000 credits and this test can need 3520/],
   ["the server wants a key", { PRACTICE_SERVER: "401" }, /returned 401/],
   ["the server is down", { PRACTICE_SERVER: "down" }, /ECONNREFUSED/],
+  ["the server lists its tools but refuses every call", { PRACTICE_SERVER: "locked" }, /needs a sign-in or API key/],
 ] as [string, Record<string, string>, RegExp][])
   test(`preflight: when ${name}, it ends Blocked before asking anything`, () => {
     const r = full({ env });

@@ -32,6 +32,8 @@ permissions:
 concurrency:
   group: auto-grade
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   grade:
@@ -132,16 +134,7 @@ jobs:
         env:
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add used.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No bank tasks used."
-          else
-            git commit -m "Used in grade request #${ISSUE_NUMBER}"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in grade request #${ISSUE_NUMBER}" used.json
 
       # Writes each new final grade on the Concordium test network. Does
       # nothing until the repository variable CONCORDIUM_ENABLED is 1, and
@@ -158,17 +151,7 @@ jobs:
       - name: Save results
         if: always() && steps.issue.outputs.ok == 'true' && steps.grade.outcome != 'skipped'
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "No data changes to save."
-          else
-            git commit -m "Grade request #${ISSUE_NUMBER}"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
-          fi
+          scripts/save-results.sh "Grade request #${ISSUE_NUMBER}" data
         id: save
         env:
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}

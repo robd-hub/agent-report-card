@@ -132,7 +132,8 @@ export function markUsed(bank: TaskBank, picks: BankTask[], agentId: string, dat
 /**
  * What a regrade keeps and how many tasks it writes fresh. It keeps the first REGRADE_ANCHORS core tasks
  * (for a before and after on the report) and writes the rest of the full mix new, so most of the test is
- * unseen. MCP servers and Virtuals ACP agents keep their sets for now.
+ * unseen. An MCP server's set is written new and checked in full instead (needsNewQuestions, src/lib/questionCheck.ts), and
+ * Virtuals ACP agents keep their sets for now.
  */
 export function freshRegradePlan(
   agent: Pick<AgentConfig, "adapter" | "tasks">,

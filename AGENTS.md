@@ -37,6 +37,7 @@ npm run build
 
 One line each, newest first.
 
+- 29 Dec 2026: a workflow that shares a concurrency group needs `queue: max`, and saves with `scripts/save-results.sh`; GitHub silently cancelled waiting grade requests.
 - 29 Dec 2026: read a model's reply with `src/lib/json.ts`, never a pattern from the first `{` to the last `}`; that joins two objects, and a score quoted from the answer could be read as the judge's.
 - 29 Dec 2026: never swallow an error from a judge or a workflow (`catch`, `|| true`); a hidden failure cost money and published unfinished grades.
 - 29 Dec 2026: a changed price must also change where the card button goes; a fixed Stripe link keeps charging the old amount.

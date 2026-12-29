@@ -68,7 +68,10 @@ globalThis.fetch = async (url, init = {}) => {
     if (body.method === "initialize") return reply({ protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "practice", version: "1" } });
     if (body.method === "tools/list") return reply({ tools: [{ name: "search", description: "Search", annotations: { readOnlyHint: true }, inputSchema: { type: "object", properties: { q: { type: "string" } }, required: ["q"] } }, { name: "fetch", description: "Fetch a page", annotations: { readOnlyHint: true }, inputSchema: { type: "object", properties: { url: { type: "string" } } } }] });
     if (body.method === "tools/call") {
-      log({ to: "server", args: body.params });
+      if (server === "locked") return json({}, 401);
+      // The free call with no input that sees whether the server lets us in (lockedOut in src/lib/mcpClient.ts).
+      if (!Object.keys(body.params.arguments).length) log({ to: "trial", args: body.params });
+      else log({ to: "server", args: body.params });
       return reply({ content: [{ type: "text", text: answer }] });
     }
   }

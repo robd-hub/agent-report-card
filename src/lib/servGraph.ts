@@ -9,6 +9,7 @@
  * reply we can't read) falls back to the usual one-call check (servCheck), so
  * a flaky beta never costs a grade.
  */
+import { checkedFacts, judgeView } from "./judgeView";
 import { firstJson, verdictJson } from "./json";
 import { countServ } from "./meter";
 import { capScore, precheck, precheckOn } from "./precheck";
@@ -34,7 +35,7 @@ export function judgeGraphId(): string | null {
  * field names below are the ones the console gave the graph's input schema.
  */
 export function graphInput(prompt: string, criteria: string, output: string): string {
-  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: output.slice(0, 40_000) });
+  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: judgeView(output, undefined, checkedFacts(criteria)) });
 }
 
 /** The user turn sent with each run. The graph's prompt already holds the scoring rules. */

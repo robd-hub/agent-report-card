@@ -52,7 +52,7 @@ import { paysPerAnswer } from "../src/lib/paidAgents";
 import { looksLikeRefusal } from "../src/lib/refusal";
 import { servReady } from "../src/lib/preflight";
 import { RunStop } from "../src/lib/runGate";
-import { FACTS_MAX, checkQuestion, openPage, uncheckedQuestions, type Fact, type Page } from "../src/lib/questionCheck";
+import { FACTS_MAX, checkQuestion, needsNewQuestions, openPage, type Fact, type Page } from "../src/lib/questionCheck";
 import { ownFault, ownFaultReply } from "../src/lib/ownFault";
 
 const SITE = SITE_URL;
@@ -809,16 +809,24 @@ async function main() {
 
   if (!agent) return finish("needs-attention", "Something went wrong while setting up this request. The maintainer has been notified and will reply here.");
 
-  // An MCP server tested before rulebook 4.7 may still have questions nobody looked up. A regrade never asks those: the
-  // whole set is written again and checked, before the payment is used.
-  if (agent.adapter === "mcp" && agent.endpoint && uncheckedQuestions(agent).length) {
+  // A grade is published with its questions and right answers, so a retest of an MCP server never asks them again
+  // (rulebook 4.9): the whole set is written new and checked, before the payment is used. The same goes for questions
+  // from before rulebook 4.7 that nobody looked up.
+  let freshCount = 0;
+  let keptCount = 0;
+  const asked = pastPrompts(loadReport(agent.id).runs);
+  if (agent.endpoint && needsNewQuestions(agent, asked)) {
     const probe = await probeMcp(agent.endpoint);
     if (!probe.ok) return finish("needs-attention", `${received} But we can't test ${agent.name} yet: ${probe.reason} The maintainer will reply here, and will retry or refund.`);
     const tools = (probe.tools ?? []).filter(isSafeTool);
     try {
       const sample = Object.keys(keyHeadersFor(agent.endpoint)).length ? await sampleAccount(agent.endpoint, tools, AbortSignal.timeout(60_000)) : "";
-      const written = await writeCheckedTasks({ id: 0, name: agent.name, capabilities_description: agent.description }, suggested, tools, sample, agent.tasks);
+      const written = await writeCheckedTasks({ id: 0, name: agent.name, capabilities_description: agent.description }, suggested, tools, sample, [
+        ...agent.tasks,
+        ...asked.filter((p) => !agent!.tasks.some((t) => t.prompt === p)).map((prompt, i) => ({ id: `asked-${i + 1}`, prompt, criteria: "" })),
+      ]);
       agent = { ...agent, tasks: written.tasks };
+      if (isRegrade) freshCount = written.tasks.length;
       saveAgents(agents.map((a) => (a.id === agent!.id ? agent! : a)));
     } catch (e) {
       return finish("needs-attention", `${received} We couldn't prepare test tasks for ${agent.name} automatically (${prepProblem(e)}), so the maintainer will finish this one by hand and reply here.`);
@@ -828,8 +836,6 @@ async function main() {
   // With hidden tasks on (src/lib/taskBank.ts), a regrade keeps two earlier core tasks to compare
   // before and after, and writes every other task fresh, so most of the test is unseen.
   // If writing them fails, it falls back to the top-up below.
-  let freshCount = 0;
-  let keptCount = 0;
   const fresh = isRegrade && hiddenTasksOn() ? freshRegradePlan(agent, WRITTEN_TASKS) : null;
   if (fresh && fresh.write) {
     try {
@@ -973,7 +979,8 @@ async function main() {
   const gradeLine = run.grade ? `**${run.grade}** (${run.score}/100)` : "not available yet";
   const wasLine =
     (previous?.grade ? ` Last time: ${previous.grade} (${previous.score}/100).` : "") +
-    (freshCount ? ` This regrade kept ${keptCount} of its earlier tasks to compare before and after, and set ${freshCount} new ones it had not seen.` : "") +
+    (freshCount && !keptCount ? ` This regrade asked ${freshCount} new questions, none of them asked before.` : "") +
+    (freshCount && keptCount ? ` This regrade kept ${keptCount} of its earlier tasks to compare before and after, and set ${freshCount} new ones it had not seen.` : "") +
     (toppedUp ? ` This regrade added ${toppedUp} new tasks to the ${agent.tasks.length - toppedUp} it had, so it's now tested on ${agent.tasks.length}; compare the old tasks one by one on the report.` : "");
   const comment = [
     `${agent.name} has been ${isRegrade ? "regraded" : "graded"}: ${gradeLine}${run.provisional ? ", provisional until every judge score is in" : ""}.${wasLine}`,

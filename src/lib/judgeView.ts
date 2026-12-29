@@ -54,7 +54,10 @@ export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[
     const view = judgeView(output, max - room);
     return view + hiddenFacts(output, view, facts);
   }
-  if (!output.startsWith("Tool `")) return output.slice(0, max);
+  if (!output.startsWith("Tool `")) {
+    const shown = Math.max(0, max - 250);
+    return output.slice(0, shown) + cutNote(output.length - shown);
+  }
   const parts = [...new Set(output.split(CALL_BREAK))];
   // Leave room for the cut notes and the breaks between calls.
   let left = max - parts.length * 250;

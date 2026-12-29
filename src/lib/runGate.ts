@@ -1,3 +1,4 @@
+import { MAX_TOOL_CALLS } from "./mcpClient";
 import { looksLikeRefusal } from "./refusal";
 import { BLOCKED_LABEL, blockedKind } from "./gradeGuard";
 import { ownFault } from "./ownFault";
@@ -115,6 +116,20 @@ export function firstAnswerProblem(output: string, score: number | null): string
   if (blocked) return `it ${BLOCKED_LABEL[blocked]}`;
   if (score !== null && score < FIRST_ANSWER_LOW) return `it scored only ${Math.round(score)}/100, so the question or our tester may be at fault`;
   return null;
+}
+
+/** Tries at one question this many points apart say as much about our tester as about the agent. */
+export const WIDE_SPREAD = 30;
+
+/** Signs that a low or shaky score is our tester's doing, for whoever reads the answers before the final judges (rulebook 4.9). */
+export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind">): string[] {
+  const out: string[] = [];
+  const score = t.pair?.score ?? t.serv?.score ?? null;
+  const calls = t.output.match(/^Tool `[^`\n]+` called with /gm)?.length ?? 0;
+  if (calls >= MAX_TOOL_CALLS && score !== null && score < 90 && t.kind !== "bad-input") out.push(`all ${calls} lookups were used and the answer still falls short (${score}/100)`);
+  const s = (t.repeats?.scores ?? []).filter(validScore);
+  if (s.length > 1 && Math.max(...s) - Math.min(...s) >= WIDE_SPREAD) out.push(`the same question scored ${s.join(", ")} on different tries`);
+  return out;
 }
 
 /** Our own error text, or a value that was never filled in, where a sentence belongs. */
