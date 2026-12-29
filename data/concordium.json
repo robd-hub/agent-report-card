@@ -1025,6 +1025,14 @@
         "reportHash": "83f7846a43accca6031c147946a4921d52db0aba26f3bafb5e71aac5eb5199dd",
         "tx": "52a4a8fd96604f18d73005fab8e8e4f7b5718eeb510b0ccd0dd055a93d50a0b3",
         "anchoredAt": "2026-12-29T01:58:30.034Z"
+      },
+      {
+        "runDate": "2026-12-29T02:24:07.274Z",
+        "grade": "B",
+        "score": 81,
+        "reportHash": "796163a71bbbed3427eed70101e5c81e1d638ed7aecf65aaf6c22d9183c0a780",
+        "tx": "c643506255d5de7b831270a68e6f283855d0d0d8ac69f44705e588cf83bf7229",
+        "anchoredAt": "2026-12-29T02:30:25.208Z"
       }
     ]
   },
