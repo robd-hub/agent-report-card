@@ -15,8 +15,45 @@ const CALL_BREAK = /\n\n---\n\n(?=Tool `[^`\n]+` called with )/;
 const cutNote = (hidden: number) =>
   `\n\n[Cut here by the grader to save space: ${hidden} more characters of this result were returned but are not shown. This is not a fault in the answer.]`;
 
-export function judgeView(output: string, max = JUDGE_VIEW_CHARS): string {
+/** Characters shown around a checked fact found in a part that was cut. */
+const FACT_WINDOW = 400;
+/** Places shown per fact, and in all. */
+const FACT_PLACES = 2;
+const FACT_PLACES_MAX = 16;
+
+/**
+ * The specific words and numbers of a question's looked-up answer ("Checked right answer: ... Full marks"), such as
+ * 1706.03762 or Pragyan. Empty for a question marked any other way.
+ */
+export function checkedFacts(criteria: string): string[] {
+  const answer = criteria.match(/Checked right answer:([\s\S]*?)Full marks/)?.[1];
+  if (!answer) return [];
+  const words = answer.replace(/\(\d\)/g, " ").match(/[\p{L}\d][\p{L}\d.,:/_-]*/gu) ?? [];
+  return [...new Set(words.map((w) => w.replace(/[.,:;/-]+$/, "")).filter((w) => w.length >= 4 && (/\d/.test(w) || /^\p{Lu}/u.test(w))))];
+}
+
+/** Passages of an answer holding a checked fact that the cut view leaves out (rulebook 4.5). */
+function hiddenFacts(output: string, view: string, facts: string[]): string {
+  const spots: number[] = [];
+  for (const fact of facts) {
+    if (view.includes(fact)) continue;
+    for (let at = output.indexOf(fact), n = 0; at >= 0 && n < FACT_PLACES; at = output.indexOf(fact, at + FACT_WINDOW), n++) {
+      if (!spots.some((s) => Math.abs(s - at) < FACT_WINDOW / 2)) spots.push(at);
+    }
+  }
+  if (!spots.length) return "";
+  const passages = spots.slice(0, FACT_PLACES_MAX).sort((a, b) => a - b).map((at) => `[...] ${output.slice(Math.max(0, at - FACT_WINDOW / 2), at + FACT_WINDOW / 2)} [...]`);
+  return `\n\n[Also returned in the parts cut above, shown by the grader word for word:]\n\n${passages.join("\n\n")}`;
+}
+
+/** The answer as judges read it. With `facts` (checkedFacts), a fact that was returned is never lost to the cut. */
+export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[] = []): string {
   if (output.length <= max) return output;
+  if (facts.length) {
+    const room = FACT_PLACES_MAX * (FACT_WINDOW + 20) + 200;
+    const view = judgeView(output, max - room);
+    return view + hiddenFacts(output, view, facts);
+  }
   if (!output.startsWith("Tool `")) return output.slice(0, max);
   const parts = [...new Set(output.split(CALL_BREAK))];
   // Leave room for the cut notes and the breaks between calls.

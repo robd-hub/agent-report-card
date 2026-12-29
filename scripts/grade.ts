@@ -7,6 +7,7 @@
  *   npm run grade -- --refresh    # move the Reppo queue along once and stop
  *   npm run grade -- --watch      # keep moving the Reppo queue until every grade is final
  *   npm run grade -- --rebuild    # recompute the latest grade and summary from saved results
+ *   npm run grade -- --redo       # do again only the questions named in data/redo/ (src/lib/redo.ts), then finish those grades
  *   npm run grade -- --disagreements  # list tasks where Reppo and SERV are far apart (no API calls)
  *
  * Cheap judges first (from PAIR_FIRST_FROM in src/lib/grade.ts): each answer is
@@ -29,6 +30,7 @@ import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor } from "../src/lib/rulebook";
 import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
+import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, type RedoPlan } from "../src/lib/redo";
 import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
 import { logReview } from "../src/lib/reviewLog";
 import { toolsAtTest } from "../src/lib/toolWatch";
@@ -93,7 +95,7 @@ async function runWithRetry(agent: AgentConfig, prompt: string): Promise<AgentRe
   }
 }
 
-async function gradeAgent(agent: AgentConfig): Promise<void> {
+async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Promise<void> {
   console.log(`\nGrading ${agent.name}`);
   // Set up anything the agent needs (such as its OpenServ workflow) once, before
   // the tasks run side by side, so parallel tasks don't each create one.
@@ -107,17 +109,24 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
   const runs = repeatsFor(agent);
   // An MCP server's tools as they are now, so a later change can be noticed (display only).
   const tools = testRun ? undefined : await toolsAtTest(agent);
+  // When our tester got only some questions wrong, the rest of that run is kept (src/lib/redo.ts).
+  const kept = redo ? keptAnswers(agent, redo) : null;
+  if (redo) console.log(`  Redoing part of the run of ${redo.run.date}: asking ${redo.ask.join(", ") || "nothing"} again, judging ${redo.rejudge.join(", ") || "nothing"} again, keeping the rest.`);
   if (runs > 1) console.log(`  Answering each task ${runs} times; the middle answer is kept (repeat runs).`);
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
+      const old = kept?.get(task.id);
+      if (old && !redo!.rejudge.includes(task.id)) return keepAnswer(old);
       // Each answer is judged by the cheap judges; with repeat runs the middle one is kept.
       const answers: { output: string; meta: TaskResult["meta"]; answerMs: number; serv: TaskResult["serv"]; pair?: PairCheck; score: number | null }[] = [];
       const errors: string[] = [];
-      for (let i = 0; i < runs; i++) {
+      // A saved answer being judged again is the only one; the agent isn't asked.
+      for (let i = 0; i < (old ? 1 : runs); i++) {
         let output = "";
         let meta: TaskResult["meta"];
         let answerMs = 0;
-        try {
+        if (old) ({ output, meta, answerMs = 0 } = old);
+        else try {
           ({ answer: output, meta, answerMs } = await runWithRetry(agent, task.prompt));
         } catch (e) {
           errors.push((e as Error).message);
@@ -133,8 +142,8 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
         failed = true;
         return null as unknown as TaskResult;
       }
-      const record = runs > 1 ? repeatRecord([...answers.map((a) => ({ output: a.output, score: a.score })), ...errors.map((m) => ({ output: `(no answer: ${m})`, score: null }))]) : undefined;
-      const { output, meta, answerMs, serv, pair } = answers[record?.kept ?? 0];
+      const record = old ? old.repeats && { ...old.repeats, scores: old.repeats.scores.map((x, i) => (i === old.repeats!.kept ? answers[0].score : x)) } : runs > 1 ? repeatRecord([...answers.map((a) => ({ output: a.output, score: a.score })), ...errors.map((m) => ({ output: `(no answer: ${m})`, score: null }))]) : undefined;
+      const { output, meta, answerMs, serv, pair } = answers[old ? 0 : (record?.kept ?? 0)];
       let reppo: ReppoResult = testRun ? { status: "skipped", reason: TEST_RUN_REPPO_NOTE } : reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
       if (pair && !pair.escalate && !testRun) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
       console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
@@ -170,8 +179,11 @@ async function gradeAgent(agent: AgentConfig): Promise<void> {
     if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);
   }
   const report = loadReport(agent.id);
-  report.runs.push({ ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}) });
+  // A partly redone run takes the place of the one it corrects.
+  if (redo && report.runs.at(-1)?.date === redo.run.date) report.runs.pop();
+  report.runs.push({ ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}), ...(redo?.run.origin ? { origin: redo.run.origin } : {}), ...(redo ? { redone: { reason: redo.reason, from: redo.run.date, asked: redo.ask, rejudged: redo.rejudge } } : {}) });
   saveReport(report);
+  if (redo) clearRedo(agent.id);
 }
 
 /**
@@ -200,6 +212,9 @@ async function cheapPair(prompt: string, criteria: string, output: string, serv:
   }
 }
 
+/** Set when Reppo says our account is out of credit: nothing more is sent, and the answers wait in the queue for the next run. */
+let outOfCredit = false;
+
 /** How many Reppo evaluations may be in flight at once. */
 const MAX_IN_FLIGHT = 5;
 
@@ -216,7 +231,7 @@ async function stepReppoQueue(agents: AgentConfig[]): Promise<number> {
     return run.tasks.map((t) => ({ agent, report, run, t }));
   });
 
-  // Give each answer one more try at Reppo after an error, unless we're out of credits.
+  // Give each answer one more try at Reppo after an error.
   for (const item of open.filter((o) => o.t.reppo.status === "error" && !o.t.reppoRetried)) {
     if (/out of reppo credits/i.test((item.t.reppo as { message: string }).message)) continue;
     console.log(`  ${item.agent.name} / ${item.t.taskId}: retrying at Reppo after an error`);
@@ -242,13 +257,18 @@ async function stepReppoQueue(agents: AgentConfig[]): Promise<number> {
   }
 
   for (const next of open.filter((o) => o.t.reppo.status === "queued")) {
-    if (inFlight >= MAX_IN_FLIGHT) break;
+    if (inFlight >= MAX_IN_FLIGHT || outOfCredit) break;
     {
       // Judge the answer against the wording it was actually given.
       const task = taskWording(next.t, next.agent)!;
       const outcome = await submitEvaluation({ prompt: task.prompt, criteria: task.criteria, output: next.t.output });
       if (outcome.status === "busy") {
         console.log("  Reppo says it's busy; will retry.");
+        break;
+      } else if (outcome.status === "error" && /out of reppo credits/i.test(outcome.message)) {
+        // Not the answer's fault, so it keeps its place in the queue and its one retry.
+        console.log("  Out of Reppo credits: the remaining answers wait in the queue until there are more.");
+        outOfCredit = true;
         break;
       } else {
         if (outcome.status === "pending") inFlight++;
@@ -261,6 +281,8 @@ async function stepReppoQueue(agents: AgentConfig[]): Promise<number> {
   return open.filter((o) => o.t.reppo.status === "queued" || o.t.reppo.status === "pending").length;
 }
 
+const inFlightNow = (agents: AgentConfig[]) => agents.flatMap((a) => loadReport(a.id).runs.at(-1)?.tasks ?? []).filter((t) => t.reppo.status === "pending").length;
+
 async function finish(item: { agent: AgentConfig; report: ReturnType<typeof loadReport>; run: GradingRun }) {
   // Find the run by date: an earlier finish() in the same step may already have replaced the object.
   const idx = item.report.runs.findIndex((r) => r.date === item.run.date);
@@ -271,7 +293,9 @@ async function finish(item: { agent: AgentConfig; report: ReturnType<typeof load
   const origin = item.report.runs[idx]?.origin ?? item.run.origin;
   // And the MCP server's tools at the test (src/lib/toolWatch.ts).
   const tools = item.report.runs[idx]?.tools ?? item.run.tools;
-  item.report.runs[idx] = { ...rebuilt, ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}), ...(tools ? { tools } : {}) };
+  // And what our tester redid (src/lib/redo.ts).
+  const redone = item.report.runs[idx]?.redone ?? item.run.redone;
+  item.report.runs[idx] = { ...rebuilt, ...(redone ? { redone } : {}), ...(trigger ? { trigger } : {}), ...(origin ? { origin } : {}), ...(tools ? { tools } : {}) };
   saveReport(item.report);
 }
 
@@ -327,7 +351,14 @@ async function main() {
   const watch = args.includes("--watch");
   const rebuild = args.includes("--rebuild");
   if (args.includes("--disagreements")) return listDisagreements();
+  const redoing = args.includes("--redo");
   const only = args.filter((a) => !a.startsWith("--"));
+  // Only agents with a plan can be redone, so this never starts a full test.
+  if (redoing) {
+    const planned = listRedo().filter((id) => !only.length || only.includes(id));
+    if (!planned.length) return console.log("Nothing to redo: no plan in data/redo/.");
+    only.splice(0, only.length, ...planned);
+  }
   const agents = loadAgents().filter((a) => only.length === 0 || only.includes(a.id));
   if (!servConfigured()) console.log("Note: SERV_API_KEY is not set, so agents on SERV can't run and SERV checks are skipped.");
   if (!reppoConfigured()) console.log("Note: Reppo isn't configured, so grades stay provisional.");
@@ -342,7 +373,7 @@ async function main() {
     }
     return;
   }
-  if (!refresh && !watch) for (const agent of agents) await gradeAgent(agent);
+  if (!refresh && !watch) for (const agent of agents) await gradeAgent(agent, redoing ? loadRedo(agent.id) : null);
   if (!reppoConfigured()) return;
   // With agent ids given (as the weekly self-grade does), only move those
   // agents' answers through Reppo, so a scheduled run never spends credits on
@@ -350,8 +381,9 @@ async function main() {
   const allAgents = only.length ? agents : loadAgents();
   let waiting = await stepReppoQueue(allAgents);
   console.log(`${waiting} answer(s) still waiting on Reppo.`);
-  while (watch && waiting > 0) {
-    await new Promise((r) => setTimeout(r, 20_000));
+  // Out of credit with nothing in flight: stop now rather than wait for a top-up.
+  while ((watch || redoing) && waiting > 0 && !(outOfCredit && inFlightNow(allAgents) === 0)) {
+    await new Promise((r) => setTimeout(r, Number(process.env.GRADE_STEP_MS) || 20_000));
     waiting = await stepReppoQueue(allAgents);
     console.log(`${new Date().toISOString()}: ${waiting} answer(s) still waiting on Reppo.`);
   }

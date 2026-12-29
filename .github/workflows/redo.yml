@@ -1,0 +1,54 @@
+# Does again only the questions our own tester got wrong, keeping every other answer and judge score of that run.
+#
+# A plan is data/redo/<agent id>.json (src/lib/redo.ts). With no plan this stops at once and spends nothing.
+# Started by hand only, because it spends: SERV for each question asked or judged again, and about 440 Reppo credits
+# per score still needed. Results go to a branch for checking, not to main.
+name: Redo part of a test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shares the grading bot's queue, so it never runs beside a grade request.
+concurrency:
+  group: auto-grade
+  cancel-in-progress: false
+
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Redo the planned questions
+        env:
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
+          GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
+        # What could not finish is saved as it stands; once merged, finish-grades.yml moves it on.
+        run: timeout 30m npx tsx scripts/grade.ts --redo || true
+
+      # On its own branch, never straight to main: someone reads every new answer and score before it is published.
+      - name: Save results for checking
+        run: |
+          git config user.name "agent-report-card-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+          else
+            git checkout -b "redo-results-$GITHUB_RUN_ID"
+            git commit -m "Redo part of a test"
+            git push origin "redo-results-$GITHUB_RUN_ID"
+          fi
