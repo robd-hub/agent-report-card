@@ -22,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
+import { loadUnfinished } from "../src/lib/unfinished";
 import {
   gradedKeys,
   marketSeedMarkdown,
@@ -112,7 +113,7 @@ async function main() {
 
   // One grading run for all of them, so the spend caps cover the whole batch.
   try {
-    execFileSync("npx", ["tsx", "scripts/grade.ts", ...added.map((a) => a.id)], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+    execFileSync("npx", ["tsx", "scripts/grade.ts", ...added.map((a) => a.id)], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1", GRADE_ORIGIN: "unsolicited" } });
   } catch (e) {
     console.error(`Grading run ended with an error: ${(e as Error).message}`);
   }
@@ -129,12 +130,15 @@ async function main() {
     }
     graded.push(a.id);
   }
-  const keep = new Set(graded);
+  // A test that stopped early keeps its agent, so the answers already paid for can be carried on (grade.ts --resume).
+  const started = added.filter((a) => !graded.includes(a.id) && loadUnfinished(a.id));
+  const keep = new Set([...graded, ...started.map((a) => a.id)]);
   const now = loadAgents().filter((a) => !added.some((x) => x.id === a.id) || keep.has(a.id));
   fs.writeFileSync(AGENTS_FILE, JSON.stringify(now, null, 2) + "\n");
   report(
     `Graded ${graded.length} of ${added.length}: ${graded.join(", ") || "none"}.` +
-      (added.length > graded.length ? ` Not saved (missed a task, or couldn't be paid): ${added.filter((a) => !keep.has(a.id)).map((a) => a.name).join(", ")}.` : ""),
+      (started.length ? ` Not finished, saved to carry on: ${started.map((a) => a.name).join(", ")}.` : "") +
+      (added.length > keep.size ? ` Not saved (missed a task, or couldn't be paid): ${added.filter((a) => !keep.has(a.id)).map((a) => a.name).join(", ")}.` : ""),
   );
 }
 
