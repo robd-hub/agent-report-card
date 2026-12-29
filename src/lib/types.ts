@@ -255,6 +255,8 @@ export interface GradingRun {
   origin?: RunOrigin;
   /** An MCP server's tools as they were at the test, as hashes (src/lib/toolWatch.ts). Runs before 23 Dec 2026 have none. */
   tools?: ToolPrints;
+  /** Set when our tester got some questions wrong and only those were done again (src/lib/redo.ts). */
+  redone?: { reason: string; from: string; asked: string[]; rejudged: string[] };
 }
 
 /** One print per tool: hash of its name, to a hash of its description and inputs. */

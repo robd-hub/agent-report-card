@@ -202,6 +202,16 @@
         "The AI that drives a tool server's test must now make at least one call for every question. Before, it could decide by itself that something didn't exist and never ask the server.",
         "Letters, judges and questions are unchanged."
       ]
+    },
+    {
+      "version": "4.5",
+      "from": "2026-12-29",
+      "title": "No returned fact is hidden, and a test fault is put right on its own",
+      "changes": [
+        "When a server returns more than a judge can read at once, any passage holding a looked-up fact is now shown to the judges word for word, wherever it sits. Before, a fact in a part that was cut could be marked as missing.",
+        "When our own tester gets a question wrong, only that question is done again. Every other answer and score from the run is kept.",
+        "Letters, judges and questions are unchanged."
+      ]
     }
   ]
 }
