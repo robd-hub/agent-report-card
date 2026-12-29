@@ -989,6 +989,14 @@
         "reportHash": "16d107cc92ebf072e6d363e5039ae2b67481462fe92364c9aebd611fab6ed316",
         "tx": "8bdeccc4de60f2d185bdd2a98b0d375fcd973053ddad325e1c7ea685961cfb7c",
         "anchoredAt": "2026-12-28T21:54:47.729Z"
+      },
+      {
+        "runDate": "2026-12-29T01:37:39.852Z",
+        "grade": "C",
+        "score": 76,
+        "reportHash": "645baac67a17e2ddab876dc771bbd3004f42892d958df32e76de5c9dc325f757",
+        "tx": "8cae32f167b7618c6c47866166d77eeb0c5709360c6fe5dfdab3e3b49cb79c73",
+        "anchoredAt": "2026-12-29T01:43:02.055Z"
       }
     ]
   },
