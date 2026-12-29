@@ -193,6 +193,15 @@
         "Why: on 29 December 2026 a public documentation server allowed about 15 calls a minute without a key, and our tasks, which run side by side, went over it.",
         "Letters and judges are unchanged."
       ]
+    },
+    {
+      "version": "4.4",
+      "from": "2026-12-29",
+      "title": "Every question reaches the server",
+      "changes": [
+        "The AI that drives a tool server's test must now make at least one call for every question. Before, it could decide by itself that something didn't exist and never ask the server.",
+        "Letters, judges and questions are unchanged."
+      ]
     }
   ]
 }

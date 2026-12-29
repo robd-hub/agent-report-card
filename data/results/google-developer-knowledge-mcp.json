@@ -482,8 +482,7 @@
                 "score": 100
               }
             ]
-          },
-          "reppoRetried": true
+          }
         },
         {
           "taskId": "android-nonexistent-compose-state-page",

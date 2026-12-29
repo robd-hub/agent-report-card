@@ -483,8 +483,7 @@
                 "score": 45
               }
             ]
-          },
-          "reppoRetried": true
+          }
         },
         {
           "taskId": "nonexistent-pep",
