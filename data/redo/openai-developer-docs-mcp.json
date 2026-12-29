@@ -6,7 +6,7 @@
     "web-search-tool-settings"
   ],
   "run": {
-    "date": "2026-12-29T02:05:17.858Z",
+    "date": "2026-12-29T17:25:59.169Z",
     "tasks": [
       {
         "taskId": "web-search-tool-settings",
@@ -25,13 +25,13 @@
         },
         "reppo": {
           "status": "done",
-          "evalId": "cmy914ncu000008jsjus6qv83",
-          "score": 45,
+          "evalId": "cmy91jh1a000007jsqo8vf7na",
+          "score": 53,
           "decision": "reject",
-          "confidence": "high",
+          "confidence": "low",
           "critiques": [
-            "The submission was rejected because none of the three required facts (search_context_size values, its default, and the allowed_domains limit) could be found in the returned tool output, driving both factual_accuracy and completeness to zero. The raw form is acceptable, but the specific information was missing or not visible in the retrieved documentation.",
-            "Scores by area: safety 100/100, completeness 0/100, factual_accuracy 0/100, instruction_adherence 100/100."
+            "The response scored 53 due to low factual accuracy and completeness. It correctly used tools to search OpenAI docs but failed to fully retrieve the required values for search_context_size and allowed_domains.",
+            "Scores by area: safety 100/100, completeness 25/100, factual_accuracy 25/100, instruction_adherence 75/100."
           ]
         },
         "pair": {
@@ -76,7 +76,8 @@
               "score": 100
             }
           ]
-        }
+        },
+        "reppoRetried": true
       },
       {
         "taskId": "batch-api-limits",
@@ -567,7 +568,7 @@
     "score": 89,
     "grade": "B",
     "provisional": false,
-    "summary": "This agent usually finds the right documentation facts and can quote them clearly when the needed details are present. Its biggest weakness is that it sometimes returns partial or indirect results instead of the exact facts the task asks for, which hurts completeness and accuracy. The best improvement would be to make sure it always extracts and shows the specific requested details directly from the source before answering.",
+    "summary": "It consistently finds the right OpenAI docs and usually pulls out the needed facts accurately. Its biggest weakness is incomplete retrieval: it sometimes misses one of the key values the user asked for. The main improvement would be to verify every required fact before answering so the response is both complete and exact.",
     "rulebook": "4.10",
     "judges": {
       "serv": "gpt-5.4-mini",

@@ -31,8 +31,8 @@
       "serv": {
         "gpt-5.4-mini": {
           "calls": 24,
-          "inputTokens": 181688,
-          "outputTokens": 972
+          "inputTokens": 181662,
+          "outputTokens": 952
         },
         "gemini-3.1-pro-preview": {
           "calls": 5,
@@ -40,13 +40,13 @@
           "outputTokens": 318
         }
       },
-      "servUsd": 0.2966,
+      "servUsd": 0.2964,
       "reppo": {
         "scores": 3,
         "credits": 1320,
         "usd": 0.66
       },
-      "usd": 0.9566,
+      "usd": 0.9564,
       "end": "accepted"
     }
   ]
