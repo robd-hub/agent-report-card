@@ -264,6 +264,18 @@
         "Why: on 29 December 2026 our model made nearly the same search three times on one AWS question and the server lost the marks. The questions where that happened are asked again.",
         "Letters, judges and the rules for an A are unchanged."
       ]
+    },
+    {
+      "version": "4.10",
+      "from": "2026-12-29",
+      "title": "No lookups lost on closed tools",
+      "changes": [
+        "When one of a tool server's tools refuses us without a key, the neutral model stops calling it for the rest of the test and uses the open tools. The refusal it met stays in the answer.",
+        "For each question the model may reword an earlier search once. If it only rewords again, the lookups for that question end.",
+        "Questions from a grade that was taken back count as used, so a retest never asks them again.",
+        "Why: on 29 December 2026 one of Google's tools refused every question, and each refusal used up a lookup.",
+        "Letters, judges and the rules for an A are unchanged."
+      ]
     }
   ]
 }

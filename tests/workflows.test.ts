@@ -12,6 +12,9 @@ const read = (f: string) => fs.readFileSync(path.join(DIR, f), "utf8");
 test("no grade request waiting its turn can be dropped", () => {
   const sharing = files.filter((f) => /^ {2}group: auto-grade$/m.test(read(f)));
   assert.ok(sharing.length >= 6);
+  const peeks = files.filter((f) => /^ {2}group: peek-batch$/m.test(read(f)));
+  assert.ok(peeks.length >= 2);
+  for (const f of peeks) assert.match(read(f), /^ {2}cancel-in-progress: false\n(?: +#.*\n)* {2}queue: max$/m, f);
   for (const f of sharing) {
     assert.match(read(f), /^ {2}queue: max$/m, `${f} must keep every waiting run`);
     // GitHub refuses queue: max together with cancel-in-progress: true.
@@ -70,6 +73,29 @@ test("results main won't take are kept on a branch, and the step fails", () => {
   assert.match(r.stdout, /::error::.*rescued-results-7-1/);
   assert.equal(git(origin, "show", "main:data/x.json"), "theirs");
   assert.equal(git(origin, "show", "rescued-results-7-1:data/x.json"), "ours");
+  fs.rmSync(root, { recursive: true });
+});
+
+test("someone is told about rescued results, and a change that can't be pushed at all is printed whole", () => {
+  const { root, origin, a } = repos();
+  // gh and the server's hooks are stand-ins: every push is refused.
+  const bin = path.join(root, "bin");
+  fs.mkdirSync(bin);
+  fs.writeFileSync(path.join(bin, "gh"), `#!/bin/sh\nprintf '%s\\n' "$@" >> "${root}/told"\n`, { mode: 0o755 });
+  const env = { PATH: `${bin}:${process.env.PATH}`, GH_TOKEN: "x" };
+  const hook = path.join(origin, "hooks/pre-receive");
+  fs.writeFileSync(hook, `#!/bin/sh\nwhile read o n ref; do case "$ref" in ${"$"}{ALLOW:-refs/heads/rescued-*}) ;; *) exit 1;; esac; done\n`, { mode: 0o755 });
+  fs.writeFileSync(path.join(a, "data/x.json"), "paid for\n");
+  assert.equal(save(a, ["Ours", "data"], { ...env, GITHUB_REPOSITORY: "someone/else" }).status, 1);
+  assert.match(fs.readFileSync(path.join(root, "told"), "utf8"), /needs-attention[\s\S]*rescued-results-7-1 of the private task bank/);
+  fs.writeFileSync(hook, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  fs.writeFileSync(path.join(a, "data/x.json"), "paid for twice\n");
+  const priv = save(a, ["Ours", "data"], { ...env, GITHUB_REPOSITORY: "someone/else" });
+  assert.doesNotMatch(priv.stdout, /paid for twice/, "another repository's files never reach the public log");
+  fs.writeFileSync(path.join(a, "data/x.json"), "paid for again\n");
+  const own = save(a, ["Ours", "data"], { ...env, GITHUB_REPOSITORY: `${path.basename(root)}/origin` });
+  assert.equal(own.status, 1);
+  assert.match(own.stdout, /::stop-commands::[\s\S]*\+paid for again/);
   fs.rmSync(root, { recursive: true });
 });
 

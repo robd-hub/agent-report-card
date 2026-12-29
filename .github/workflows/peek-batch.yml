@@ -45,6 +45,8 @@ permissions:
 concurrency:
   group: peek-batch
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   batch:

@@ -75,6 +75,8 @@ jobs:
       - name: Save results
         id: save
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           scripts/save-results.sh "Self-grade $(date -u +%Y-%m-%d)" data
 

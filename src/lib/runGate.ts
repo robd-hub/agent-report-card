@@ -121,12 +121,19 @@ export function firstAnswerProblem(output: string, score: number | null): string
 /** Tries at one question this many points apart say as much about our tester as about the agent. */
 export const WIDE_SPREAD = 30;
 
+/** The most lookups one question had under a rulebook: three before 4.9. */
+export function lookupsUnder(rulebook?: string): number {
+  if (!rulebook) return MAX_TOOL_CALLS;
+  const [major, minor] = rulebook.split(".").map(Number);
+  return major < 4 || (major === 4 && minor < 9) ? 3 : MAX_TOOL_CALLS;
+}
+
 /** Signs that a low or shaky score is our tester's doing, for whoever reads the answers before the final judges (rulebook 4.9). */
-export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind">): string[] {
+export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind">, lookups = MAX_TOOL_CALLS): string[] {
   const out: string[] = [];
   const score = t.pair?.score ?? t.serv?.score ?? null;
   const calls = t.output.match(/^Tool `[^`\n]+` called with /gm)?.length ?? 0;
-  if (calls >= MAX_TOOL_CALLS && score !== null && score < 90 && t.kind !== "bad-input") out.push(`all ${calls} lookups were used and the answer still falls short (${score}/100)`);
+  if (calls >= lookups && score !== null && score < 90 && t.kind !== "bad-input") out.push(`all ${calls} lookups were used and the answer still falls short (${score}/100)`);
   const s = (t.repeats?.scores ?? []).filter(validScore);
   if (s.length > 1 && Math.max(...s) - Math.min(...s) >= WIDE_SPREAD) out.push(`the same question scored ${s.join(", ")} on different tries`);
   return out;

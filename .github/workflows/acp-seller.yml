@@ -68,6 +68,7 @@ jobs:
         run: |
           scripts/save-results.sh "Virtuals jobs ${JOB:-update}" data
         env:
+          GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
 
       - name: Flag a job for the maintainer
