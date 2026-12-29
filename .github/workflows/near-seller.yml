@@ -74,6 +74,7 @@ jobs:
         if: always() && vars.HIDDEN_TASKS == '1'
         working-directory: .task-bank
         env:
+          GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
         run: |
           "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in NEAR job ${JOB:-grade}" used.json
@@ -84,6 +85,7 @@ jobs:
         run: |
           scripts/save-results.sh "NEAR jobs ${JOB:-update}" data
         env:
+          GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
 
       - name: Flag a job for the maintainer

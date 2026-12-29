@@ -1,8 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { askedBefore } from "../src/lib/asked";
 import { MAX_TOOL_CALLS, REPEATED_CALL_RULE, lockedOut, nextCall, repeatsCall, runMcpTask, type McpConnection, type McpTool } from "../src/lib/mcpClient";
 import { needsNewQuestions } from "../src/lib/questionCheck";
-import { testerDoubts } from "../src/lib/runGate";
+import { lookupsUnder, testerDoubts } from "../src/lib/runGate";
 import { Budget, LITE_JUDGE_CHARS, judge } from "../src/lib/lite";
 import type { TaskResult, TestTask } from "../src/lib/types";
 
@@ -48,6 +52,7 @@ test("a server that lists its tools but refuses every call is locked", async () 
   assert.equal(await lockedOut(conn((n) => (tried.push(n), new Error("The server returned 401 to tools/call"))), tools), true);
   assert.deepEqual(tried.sort(), ["get_site", "list_sites"], "a tool that changes things is never called");
   assert.equal(await lockedOut(conn(() => text("Unauthorized: API key required", true)), tools), true);
+  assert.equal(await lockedOut(conn(() => text("Anonymous calls to AnswerQuery are not permitted. Please provide an API key.", true)), tools), true);
 });
 
 test("one open tool, a missing input or a slow reply is not a lock", async () => {
@@ -109,4 +114,88 @@ test("a driver that keeps making the same search is told once, and the search th
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+const answers = (...picks: object[]) => {
+  const seen: string[] = [];
+  let i = 0;
+  return { seen, chat: async (_s: string, user: string) => (seen.push(user), JSON.stringify(picks[Math.min(i++, picks.length - 1)])) };
+};
+/** A tool server at a public address, answered by `reply`. */
+async function withServer(tools: McpTool[], reply: (name: string, args: Record<string, unknown>) => unknown, work: () => Promise<void>) {
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
+    if (!init?.body) return new Response(null, { status: 405 });
+    const m = JSON.parse(String(init.body));
+    if (m.id === undefined) return new Response(null, { status: 202 });
+    const result = m.method === "initialize" ? { protocolVersion: "2025-06-18", capabilities: {}, serverInfo: { name: "t", version: "1" } } : m.method === "tools/list" ? { tools } : reply(m.params.name, m.params.arguments);
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: m.id, result }), { headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+  try {
+    await work();
+  } finally {
+    globalThis.fetch = real;
+  }
+}
+const lookup = (name: string): McpTool => ({ name, annotations: { readOnlyHint: true }, inputSchema: { type: "object", properties: { q: { type: "string" }, n: { type: "number" } }, required: ["q"] } });
+const made = (output: string) => [...output.matchAll(/^Tool `([^`]+)`/gm)].map((m) => m[1]);
+
+test("a question gets one search that is nearly a repeat, never a second", async () => {
+  await withServer([lookup("search"), lookup("read")], () => text("other pages"), async () => {
+    const pick = (q: string) => ({ tool: "search", arguments: { q } });
+    const near = pick("Amazon EC2 x1e.32xlarge memory vCPUs");
+    const nearer = pick("Amazon EC2 x1e.32xlarge memory GiB vCPUs table");
+    const { chat } = answers(pick("Amazon EC2 x1e.32xlarge memory GiB default vCPUs"), near, near, nearer, nearer, pick("never reached"));
+    const out = await runMcpTask({ id: "x", endpoint: "https://near.example.com/mcp" }, "How much memory?", AbortSignal.timeout(5000), chat);
+    assert.equal(made(out).length, 2);
+  });
+});
+
+test("a tool that asks for a key is offered once, then left alone, and its refusal stays in the answer", async () => {
+  const refusal = "Anonymous calls to AnswerQuery are not permitted. Please provide an API key.";
+  await withServer([lookup("answer_query"), lookup("search")], (n) => (n === "answer_query" ? text(refusal, true) : text("31 days")), async () => {
+    const agent = { id: "x", endpoint: "https://keys.example.com/mcp" };
+    const ask = { tool: "answer_query", arguments: { q: "limits" } };
+    const find = { tool: "search", arguments: { q: "limits" } };
+    const one = answers(ask, ask, find, { tool: null });
+    const first = await runMcpTask(agent, "Which limits?", AbortSignal.timeout(5000), one.chat);
+    assert.deepEqual(made(first), ["answer_query", "search"]);
+    assert.ok(first.includes(refusal));
+    const two = answers(find, { tool: null });
+    await runMcpTask(agent, "Another?", AbortSignal.timeout(5000), two.chat);
+    assert.ok(!two.seen[0].includes("- answer_query:"), "the next question isn't offered it");
+  });
+  // A refusal about one record says nothing about the tool.
+  await withServer([lookup("get"), lookup("search")], () => text("403 forbidden: record 7 is private", true), async () => {
+    const { seen, chat } = answers({ tool: "get", arguments: { q: "7" } }, { tool: null });
+    await runMcpTask({ id: "x", endpoint: "https://records.example.com/mcp" }, "Record 7?", AbortSignal.timeout(5000), chat);
+    assert.ok(seen[1].includes("- get:"));
+  });
+});
+
+test("a big server with an open tool far down its list is not locked", async () => {
+  const tools: McpTool[] = Array.from({ length: 12 }, (_, i) => ({ name: `get_mine_${i}` })).concat({ name: "search_docs" });
+  assert.equal(await lockedOut(conn((n) => (n === "search_docs" ? text("3 pages") : text("Unauthorized: API key required", true))), tools), false);
+});
+
+test("questions from a grade that was taken back, or kept in a redo plan, count as asked", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "asked-"));
+  const before = process.env.ARC_DATA_DIR;
+  process.env.ARC_DATA_DIR = dir;
+  try {
+    const run = (p: string) => ({ date: "2026-12-29", tasks: [{ taskId: p, prompt: p }] });
+    const put = (f: string, x: unknown) => (fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }), fs.writeFileSync(path.join(dir, f), JSON.stringify(x)));
+    assert.deepEqual(askedBefore("a"), []);
+    put("withdrawn/a.json", { runs: [{ withdrawnAt: "", reason: "", run: run("one") }] });
+    put("redo/a.json", { agentId: "a", reason: "", ask: [], rejudge: [], run: run("two") });
+    assert.deepEqual(askedBefore("a").sort(), ["one", "two"]);
+  } finally {
+    if (before === undefined) delete process.env.ARC_DATA_DIR;
+    else process.env.ARC_DATA_DIR = before;
+    fs.rmSync(dir, { recursive: true });
+  }
+});
+
+test("an answer kept from before rulebook 4.9 had three lookups", () => {
+  assert.deepEqual(["4.3", "4.8", "4.9", "4.10", "5.0", undefined].map((v) => lookupsUnder(v)), [3, 3, 5, 5, 5, 5]);
 });

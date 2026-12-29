@@ -44,7 +44,7 @@ import { servChat } from "../src/lib/serv";
 import { runShape, shapeLine } from "../src/lib/shape";
 import { FULL_GRADE_TASKS, MCP_KINDS, TASK_KINDS, WRITTEN_KINDS, mcpKinds, writtenKinds } from "../src/lib/taskKinds";
 import { findKiteRef } from "../src/lib/kite";
-import { BANK_LOW, HONESTY_SLOTS, dropSeenTasks, freshRegradePlan, pastPrompts, hiddenTasksOn, loadBank, markUsed, pickHonesty, remaining, withHiddenHonesty } from "../src/lib/taskBank";
+import { BANK_LOW, HONESTY_SLOTS, dropSeenTasks, freshRegradePlan, hiddenTasksOn, loadBank, markUsed, pickHonesty, remaining, withHiddenHonesty } from "../src/lib/taskBank";
 import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 import { runOrigin } from "../src/lib/origin";
@@ -52,6 +52,7 @@ import { paysPerAnswer } from "../src/lib/paidAgents";
 import { looksLikeRefusal } from "../src/lib/refusal";
 import { servReady } from "../src/lib/preflight";
 import { RunStop } from "../src/lib/runGate";
+import { askedBefore } from "../src/lib/asked";
 import { FACTS_MAX, checkQuestion, needsNewQuestions, openPage, type Fact, type Page } from "../src/lib/questionCheck";
 import { ownFault, ownFaultReply } from "../src/lib/ownFault";
 
@@ -814,7 +815,7 @@ async function main() {
   // from before rulebook 4.7 that nobody looked up.
   let freshCount = 0;
   let keptCount = 0;
-  const asked = pastPrompts(loadReport(agent.id).runs);
+  const asked = askedBefore(agent.id);
   if (agent.endpoint && needsNewQuestions(agent, asked)) {
     const probe = await probeMcp(agent.endpoint);
     if (!probe.ok) return finish("needs-attention", `${received} But we can't test ${agent.name} yet: ${probe.reason} The maintainer will reply here, and will retry or refund.`);
@@ -842,7 +843,7 @@ async function main() {
       const about: MarketplaceAgent = { id: agent.marketplaceId ?? 0, name: agent.name, capabilities_description: (agent.description ?? "").slice(0, 4000) };
       // "Fresh" means unseen: drop any written task that copies or barely rewords a prompt this agent
       // has been asked before (its task set or any saved run), and ask once more if too few are left.
-      const seen = [...agent.tasks.map((t) => t.prompt), ...pastPrompts(loadReport(agent.id).runs)];
+      const seen = [...agent.tasks.map((t) => t.prompt), ...askedBefore(agent.id)];
       const standardIds = new Set(STANDARD_TASKS.map((t) => t.id));
       let newTasks: TestTask[] = [];
       for (let attempt = 0; attempt < FRESH_WRITE_TRIES && newTasks.length < fresh.write; attempt++) {

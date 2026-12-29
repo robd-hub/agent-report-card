@@ -13,7 +13,7 @@ import { REPPO_CREDITS_EACH } from "../src/lib/reppo";
 import { clearRedo, loadRedo } from "../src/lib/redo";
 import { listUnfinished, loadUnfinished, saveUnfinished, type Unfinished } from "../src/lib/unfinished";
 import { judgeView } from "../src/lib/judgeView";
-import { testerDoubts } from "../src/lib/runGate";
+import { lookupsUnder, testerDoubts } from "../src/lib/runGate";
 
 const toPay = (u: Unfinished) => u.run!.tasks.filter((t) => t.reppo.status === "queued").length;
 
@@ -34,7 +34,9 @@ function main() {
   if (!rest.length) throw new Error("Give an agent id.");
   if (cmd === "read") {
     const u = waiting(rest[0]);
-    const look = u.run!.tasks.flatMap((t) => testerDoubts(t).map((d) => `- ${t.taskId}: ${d}`));
+    // An answer kept from the earlier run had the lookups of that run's rulebook.
+    const plan = u.replaces ? loadRedo(u.agentId) : null;
+    const look = u.run!.tasks.flatMap((t) => testerDoubts(t, lookupsUnder(plan && !plan.ask.includes(t.taskId) ? plan.run.rulebook : u.rulebook)).map((d) => `- ${t.taskId}: ${d}`));
     console.log(look.length ? `Look at these first, because the fault may be ours:\n${look.join("\n")}` : "Nothing points at a fault of ours, but read every answer all the same.");
     for (const t of u.run!.tasks) {
       console.log(`\n=== ${t.taskId} (${t.kind ?? "core"})\nQuestion: ${t.prompt}\nMarking: ${t.criteria}\nCheap judges: ${t.pair?.judges.map((j) => `${j.score} (${j.summary})`).join(" | ") || `${t.serv?.score} (${t.serv?.summary})`}\nAll answers scored: ${t.repeats?.scores.join(", ") ?? t.pair?.score ?? t.serv?.score}\nReppo: ${t.reppo.status}\n\n${judgeView(t.output, 6000)}`);

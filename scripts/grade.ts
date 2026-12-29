@@ -40,7 +40,7 @@ import { preflight } from "../src/lib/preflight";
 import { bankSpend, loadSpend, spendLine } from "../src/lib/spend";
 import { uncheckedQuestions } from "../src/lib/questionCheck";
 import { paysPerAnswer } from "../src/lib/paidAgents";
-import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, type RedoPlan } from "../src/lib/redo";
+import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, newerScores, type RedoPlan } from "../src/lib/redo";
 import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
 import { logReview } from "../src/lib/reviewLog";
 import { toolsAtTest } from "../src/lib/toolWatch";
@@ -152,6 +152,8 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   const pairFirst = pairFirstOn() && servConfigured() && (reppoConfigured() || testRun);
   const runs = repeatsFor(agent);
   // When our tester got only some questions wrong, the rest of that run is kept (src/lib/redo.ts).
+  const newer = redo ? newerScores(redo, loadReport(agent.id).runs) : [];
+  if (newer.length) throw new RunStop("blocked", `The plan in data/redo/${agent.id}.json is out of date: the published grade has a newer score for ${newer.join(", ")}. Update the plan or remove it`, true);
   const kept = redo ? keptAnswers(agent, redo) : null;
 
   // What an earlier try already paid for. Only a run told to carry on uses it: a fresh test asks everything afresh.
@@ -171,7 +173,8 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   if (unchecked.length) throw new RunStop("blocked", `Nobody has looked up the right answer to ${unchecked.join(", ")}, so nothing was asked`, true);
 
   // Nothing is asked, and nothing is paid, until everything the run needs is there.
-  const toScore = agent.tasks.filter((t) => !kept?.has(t.id) || redo!.rejudge.includes(t.id) || !["done", "skipped"].includes(kept.get(t.id)!.reppo.status)).length;
+  // A kept answer Reppo skipped still counts: if the new run could be an A, Reppo confirms every task (confirmPossibleA).
+  const toScore = agent.tasks.filter((t) => !kept?.has(t.id) || redo!.rejudge.includes(t.id) || kept.get(t.id)!.reppo.status !== "done").length;
   await preflight(agent, { reppoScores: testRun ? 0 : toScore, pair: pairFirst, testRun });
   // Set up anything the agent needs (such as its OpenServ workflow) once, before
   // the tasks run side by side, so parallel tasks don't each create one.
@@ -526,6 +529,12 @@ async function main() {
   if (redoing) {
     const planned = listRedo().filter((id) => !only.length || only.includes(id));
     if (!planned.length) return console.log("Nothing to redo: no plan in data/redo/.");
+    // Each plan costs money, so with several waiting the ones to run are named.
+    if (!only.length && planned.length > 1) {
+      console.error(`Nothing was run. Several plans are waiting, so name the ones to run: ${planned.join(" ")}`);
+      process.exitCode = 1;
+      return;
+    }
     only.splice(0, only.length, ...planned);
   }
   // Only tests already started can be carried on, so this never starts a new one either.

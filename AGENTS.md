@@ -37,6 +37,8 @@ npm run build
 
 One line each, newest first.
 
+- 29 Dec 2026: before quoting the price of a redo, count the answers Reppo skipped too; if the new run could be an A they are all scored (AWS: 6, not 3).
+- 29 Dec 2026: a redo plan holds a copy of the grade; a score that arrives later makes it out of date, and carrying it out would throw that score away.
 - 29 Dec 2026: a workflow that shares a concurrency group needs `queue: max`, and saves with `scripts/save-results.sh`; GitHub silently cancelled waiting grade requests.
 - 29 Dec 2026: read a model's reply with `src/lib/json.ts`, never a pattern from the first `{` to the last `}`; that joins two objects, and a score quoted from the answer could be read as the judge's.
 - 29 Dec 2026: never swallow an error from a judge or a workflow (`catch`, `|| true`); a hidden failure cost money and published unfinished grades.

@@ -82,6 +82,8 @@ jobs:
       - id: save
         name: Save results
         if: always() && steps.waiting.outputs.ids != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           scripts/save-results.sh "Finish provisional grades" data
 

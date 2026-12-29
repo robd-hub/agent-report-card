@@ -110,6 +110,20 @@ test("running out of Reppo credit publishes nothing, loses nothing, and picks up
   assert.equal(later.code, 0);
 });
 
+test("a redo plan older than the published scores is refused, and several plans need naming: nothing is spent", () => {
+  const newer = structuredClone(oldRun);
+  newer.tasks[0].reppo = { status: "done", score: 100 } as TaskResult["reppo"];
+  const old = practice({ args: ["--redo", "p"], published: newer });
+  assert.equal(old.calls.length, 0);
+  assert.match(old.log, /out of date: the published grade has a newer score for q1/);
+  assert.equal(old.runs[0].tasks[0].reppo.status, "done");
+  fs.copyFileSync(path.join(old.dir, "redo/p.json"), path.join(old.dir, "redo/q.json"));
+  const both = practice({ args: ["--redo"], dir: old.dir });
+  assert.equal(both.calls.length, 0);
+  assert.equal(both.code, 1);
+  assert.match(both.log, /name the ones to run: p q/);
+});
+
 test("with no plan, --redo does and spends nothing", () => {
   const { calls, runs } = practice({ args: ["--redo"], plan: false });
   assert.equal(calls.length, 0);

@@ -55,6 +55,16 @@ export function keptAnswers(agent: Pick<AgentConfig, "id" | "tasks">, plan: Redo
   return kept;
 }
 
+/**
+ * Questions the published run has a final score for and the plan's copy doesn't. The plan is then out of date: carrying it
+ * out would lose a score already paid for. Firecrawl's last score arrived on 29 Dec 2026 after its plan was written.
+ */
+export function newerScores(plan: RedoPlan, published: GradingRun[]): string[] {
+  const now = published.find((r) => r.date === plan.run.date);
+  const done = (r: GradingRun, id: string) => r.tasks.find((t) => t.taskId === id)?.reppo.status === "done";
+  return (now?.tasks ?? []).map((t) => t.taskId).filter((id) => done(now!, id) && !done(plan.run, id));
+}
+
 /** A kept answer as the new run saves it: finished scores stay, and one Reppo never finished goes back in its queue. */
 export function keepAnswer(old: TaskResult): TaskResult {
   const t = structuredClone(old);

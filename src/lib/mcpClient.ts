@@ -648,6 +648,8 @@ export async function nextCall(tools: McpTool[], prompt: string, done: CallRecor
   if (!parsed) throw new Error("The test driver didn't choose a tool as JSON");
   if (parsed.tool === null || parsed.tool === undefined || parsed.tool === "") return null;
   const tool = tools.find((t) => t.name === parsed.tool);
+  // A tool it can see in the earlier calls but is no longer offered, because it refused us (openTools).
+  if (!tool && done.some((c) => c.tool === parsed.tool)) return repeated ? null : nextCall(tools, prompt, done, chat, insist, true);
   if (!tool) throw new Error(`The test driver chose a tool the server doesn't offer: ${String(parsed.tool).slice(0, 80)}`);
   const args = parsed.arguments && typeof parsed.arguments === "object" && !Array.isArray(parsed.arguments) ? (parsed.arguments as Record<string, unknown>) : {};
   return { tool: tool.name, arguments: args };
@@ -670,6 +672,20 @@ export interface McpAgentTarget {
 
 /** For steps that return no text of their own, so only a thrown rate limit counts. */
 const NOTHING = { text: "", isError: false, view: "" };
+
+/**
+ * Tools that said nobody may use them without a key, by server, for the rest of the run (rulebook 4.10). On 29 Dec 2026
+ * Google's answer_query refused every question this way, and each time that was one of the lookups gone.
+ */
+const refusedTools = new Map<string, Set<string>>();
+const NEEDS_KEY = /\b(provide|requires?|missing|need(s|ed)?|invalid|without) (an? |your |valid )*(api[- _]?key|access token|authorization header|authentication)\b|\banonymous (calls?|access|requests?)\b|\bapi[- _]?key (is )?(required|missing|needed)\b|\b(sign|log)[- ]?in (is )?required\b|\bauthentication (is )?required\b|\bunauthenticated\b/i;
+
+/** The tools still worth calling. If every one refused, all are kept, so the server's own refusal is what gets judged. */
+function openTools(endpoint: string, tools: McpTool[]): McpTool[] {
+  const refused = refusedTools.get(new URL(endpoint).host);
+  const open = refused ? tools.filter((t) => !refused.has(t.name)) : tools;
+  return open.length ? open : tools;
+}
 
 /** Runs one task against an MCP server and returns the answer to grade. */
 export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }, limits?: LimitOptions): Promise<string> {
@@ -695,6 +711,10 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     const call = async (c: ToolCall) => {
       const { text, isError, view } = await withinRateLimit(agent.endpoint!, async () => resultText(await timed(conn.request("tools/call", { name: c.tool, arguments: c.arguments }))), limits);
       calls.push({ ...c, text, isError, view });
+      if (isError && text.length <= 400 && NEEDS_KEY.test(text)) {
+        const host = new URL(agent.endpoint!).host;
+        refusedTools.set(host, (refusedTools.get(host) ?? new Set()).add(c.tool));
+      }
     };
 
     // A fixed tool, or a server with one tool that takes plain text, needs no model.
@@ -706,13 +726,17 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
       return formatAnswer(calls);
     }
     if (chat === servChat && !servConfigured()) throw new Error(`Choosing ${agent.id}'s tools needs SERV_API_KEY`);
+    let reworded = 0;
     for (let i = 0; i < MAX_TOOL_CALLS; i++) {
-      let next = await nextCall(fixed ? [fixed] : tools, prompt, calls, chat);
-      if (!next && !calls.length) next = await nextCall(fixed ? [fixed] : tools, prompt, calls, chat, true);
+      const offered = fixed ? [fixed] : openTools(agent.endpoint, tools);
+      let next = await nextCall(offered, prompt, calls, chat);
+      if (!next && !calls.length) next = await nextCall(offered, prompt, calls, chat, true);
       if (next && repeatsCall(next, calls)) {
-        next = await nextCall(fixed ? [fixed] : tools, prompt, calls, chat, false, true);
-        // The very same call again can only bring the same reply, so the search is over.
-        if (next && repeatsCall(next, calls) === "same") next = null;
+        next = await nextCall(offered, prompt, calls, chat, false, true);
+        const repeat = next && repeatsCall(next, calls);
+        // The very same call again can only bring the same reply, so the search is over. One that is nearly the same may
+        // still differ in the word that matters (SQS for SNS), so a question gets one of those and no more.
+        if (repeat === "same" || (repeat === "close" && ++reworded > 1)) next = null;
       }
       if (!next) break;
       await call(next);
@@ -766,17 +790,17 @@ export async function sampleAccount(url: string, tools: McpTool[], signal: Abort
   }
 }
 
-/** Tools tried to see whether a server really lets us in. */
-const TRY_TOOLS = 5;
+/** Most tools tried to see whether a server really lets us in. An open server stops this at its first open tool. */
+const TRY_TOOLS = 20;
 
 /** True when a reply or an error says we may not come in without a key, an account or a payment. */
 function refusesEntry(text: string, isError: boolean): boolean {
-  return isError && (/returned (401|402|403) to tools\/call/.test(text) || blockedKind(`Error ${text.slice(0, 390)}`) === "unauthorized");
+  return isError && (/returned (401|402|403) to tools\/call/.test(text) || blockedKind(`Error ${text.slice(0, 390)}`) === "unauthorized" || (text.length <= 400 && NEEDS_KEY.test(text)));
 }
 
 /**
  * Many servers list their tools to anyone and ask for a key only when one is called: dotsy (twice) and Clstr, December
- * 2026, each found out after their questions were written. This calls up to five read-only tools with no input, which
+ * 2026, each found out after their questions were written. This calls up to 20 read-only tools with no input, which
  * costs nothing, and says true only when every one of them refuses us. Any other reply, a missing-input error included,
  * means the door is open.
  */

@@ -132,6 +132,7 @@ jobs:
         if: always() && vars.HIDDEN_TASKS == '1' && steps.issue.outputs.ok == 'true'
         working-directory: .task-bank
         env:
+          GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
         run: |
           "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in grade request #${ISSUE_NUMBER}" used.json
@@ -154,6 +155,7 @@ jobs:
           scripts/save-results.sh "Grade request #${ISSUE_NUMBER}" data
         id: save
         env:
+          GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
 
       - name: Reply on the request

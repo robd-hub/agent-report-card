@@ -38,11 +38,36 @@ for n in $(seq 1 "$tries"); do
   [ "$n" -lt "$tries" ] && sleep $((pause * n))
 done
 
+# Opens an issue, so a branch nobody merged is not forgotten. Needs GH_TOKEN; without it the failed step is the only sign.
+tell() {
+  [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ] || return 0
+  gh issue create --repo "$GITHUB_REPOSITORY" --label needs-attention --title "Saved results need merging ($rescue)" --body "$1
+
+Run: ${GITHUB_SERVER_URL:-https://github.com}/$GITHUB_REPOSITORY/actions/runs/${GITHUB_RUN_ID:-}" || echo "::warning::The issue about this couldn't be opened."
+}
+# This repository, or the private task bank? The address itself is never printed: it can hold a token.
+here=$(git remote get-url origin)
+here=${here%.git}
+if [ "${here%"/${GITHUB_REPOSITORY:-none}"}" != "$here" ]; then ours=1 where="this repository"; else ours="" where="the private task bank"; fi
+how=""
+[ -n "$ours" ] && how=" The whole change is in the run's log: copy it into a file and use git am."
+
 rescue="rescued-results-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 if git push -q origin "HEAD:refs/heads/$rescue"; then
   echo "::error::The results couldn't be saved to $to. They are safe on the branch $rescue: merge it by hand."
+  tell "\"$message\" couldn't be saved to $to. Everything is on the branch $rescue of $where. Merge it, then close this."
 else
-  echo "::error::The results couldn't be saved anywhere. Copy them from this log's commit before the runner goes."
-  git show --stat HEAD
+  echo "::error::The results couldn't be pushed anywhere."
+  tell "\"$message\" couldn't be pushed anywhere in $where.$how"
+  # The log is as public as the repository, so only this repository's own files are printed, never the private task bank's.
+  if [ -n "$ours" ]; then
+    # Nothing inside the results may be read as a command to the runner.
+    stop="results-${RANDOM}${RANDOM}${RANDOM}"
+    echo "::stop-commands::$stop"
+    git format-patch -1 --stdout HEAD
+    echo "::$stop::"
+  else
+    git show --stat HEAD
+  fi
 fi
 exit 1
