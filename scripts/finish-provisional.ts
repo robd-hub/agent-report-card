@@ -11,7 +11,9 @@
  * agent from data/payments.json, and if the bot's last reply was a provisional
  * grade and the agent's latest run (made after the request was opened) is now
  * final, it posts the final grade, closes the request and swaps
- * "needs-attention" for "graded". Anything else is left for the maintainer.
+ * "needs-attention" for "graded". A free request that failed but whose agent a
+ * later request has graded is closed the same way (laterGradeReply). Anything
+ * else is left for the maintainer.
  *
  *   GH_TOKEN=... GITHUB_REPOSITORY=owner/repo npx tsx scripts/finish-provisional.ts
  *
@@ -31,7 +33,7 @@ export const FINAL_MARK = "<!-- final-grade -->";
 
 export type IssueLite = { number: number; created_at: string; labels: string[] };
 export type CommentLite = { body: string; bot: boolean };
-export type Payment = { issue?: number; agentId?: string };
+export type Payment = { issue?: number; agentId?: string; amountUsd?: number };
 
 /** The final-grade reply for a request whose provisional grade has finished, or null to leave it alone. */
 export function finalReply(issue: IssueLite, comments: CommentLite[], agentId: string | undefined, run: GradingRun | null): string | null {
@@ -51,6 +53,29 @@ export function finalReply(issue: IssueLite, comments: CommentLite[], agentId: s
     `Full report: ${SITE_URL}/agents/${agentId}/`,
     "",
     "Fix the weak spots and request a regrade to raise your grade.",
+    "",
+    "---",
+    "_This reply was written automatically by the Agent Report Card grading bot._",
+  ].join("\n");
+}
+
+/**
+ * The reply for a free request that failed (for example, our judge ran out of credit) but whose agent was
+ * graded since by a later request, or null to leave it alone. OpenAI Developer Docs MCP (#206) failed on
+ * our side and was graded in #207, while #206 still said the maintainer would retry. Paid requests are
+ * never closed this way: the maintainer still owes them a retry or a refund.
+ */
+export function laterGradeReply(issue: IssueLite, comments: CommentLite[], agentId: string | undefined, run: GradingRun | null, laterIssue: number | undefined, paid: boolean): string | null {
+  if (paid || !agentId || !laterIssue || laterIssue <= issue.number || !run || run.provisional || !run.grade) return null;
+  if (!issue.labels.includes("grade-request") || !issue.labels.includes("needs-attention")) return null;
+  if (Date.parse(run.date) < Date.parse(issue.created_at)) return null;
+  const last = comments.filter((c) => c.bot).at(-1);
+  if (!last || last.body.includes(PROVISIONAL_MARK) || last.body.includes(FINAL_MARK)) return null;
+  return [
+    FINAL_MARK,
+    `This agent has been graded since, in a later request (#${laterIssue}). Its grade is **${run.grade}** (${run.score}/100), so this request is closed with nothing more to do.`,
+    "",
+    `Full report: ${SITE_URL}/agents/${agentId}/`,
     "",
     "---",
     "_This reply was written automatically by the Agent Report Card grading bot._",
@@ -83,7 +108,10 @@ async function main() {
     if (!agentId || !fs.existsSync(path.join(dataDir, "results", `${agentId}.json`))) continue;
     const comments = ((await get(`/repos/${repo}/issues/${i.number}/comments?per_page=100`)) as { body: string; user: { type: string; login: string } }[])
       .map((c) => ({ body: c.body ?? "", bot: c.user.type === "Bot" || c.user.login === "github-actions[bot]" }));
-    const reply = finalReply(issue, comments, agentId, latestRun(loadReport(agentId)));
+    const run = latestRun(loadReport(agentId));
+    const mine = payments.find((p) => p.issue === i.number);
+    const later = payments.filter((p) => p.agentId === agentId && (p.issue ?? 0) > i.number).at(-1)?.issue;
+    const reply = finalReply(issue, comments, agentId, run) ?? laterGradeReply(issue, comments, agentId, run, later, (mine?.amountUsd ?? 0) > 0);
     if (!reply) continue;
     if (!token || process.env.DRY_RUN === "1") {
       console.log(`#${i.number} (${agentId}) would get:\n${reply}\n`);
@@ -93,7 +121,7 @@ async function main() {
     await gh(token, `/repos/${repo}/issues/${i.number}/labels/needs-attention`, { method: "DELETE" }).catch(() => null);
     await gh(token, `/repos/${repo}/issues/${i.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["graded"] }) });
     await gh(token, `/repos/${repo}/issues/${i.number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) });
-    console.log(`#${i.number} (${agentId}): told the final grade and closed.`);
+    console.log(`#${i.number} (${agentId}): told the grade and closed.`);
   }
 }
 
