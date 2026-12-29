@@ -1,6 +1,6 @@
 # Does again only the questions our own tester got wrong, keeping every other answer and judge score of that run.
 #
-# A plan is data/redo/<agent id>.json (src/lib/redo.ts). With no plan this stops at once and spends nothing.
+# A plan is redo/<agent id>.json in the private task bank (src/lib/redo.ts), moved to data/redo for the run. With no plan this stops at once and spends nothing.
 # Started by hand only, because it spends: SERV for each question asked or judged again, and about 440 Reppo credits
 # per score still needed. Results go to a branch for checking, not to main.
 name: Redo or resume a test
@@ -44,8 +44,26 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # Plans wait in the private task bank until they run (src/lib/privateQuestions.ts).
+      - name: Check out the hidden task bank
+        if: vars.HIDDEN_TASKS == '1' && inputs.what != 'resume'
+        uses: actions/checkout@v4
+        with:
+          repository: robd-hub/polly-task-bank
+          token: ${{ secrets.TASK_BANK_TOKEN }}
+          path: .task-bank
+
+      - name: Bring in the plans to run
+        if: vars.HIDDEN_TASKS == '1' && inputs.what != 'resume'
+        env:
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          AGENTS: ${{ inputs.agents }}
+        run: npx tsx scripts/private-questions.ts take-redo $AGENTS
+
       - name: Redo the planned questions
         env:
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
@@ -56,6 +74,23 @@ jobs:
           AGENTS: ${{ inputs.agents }}
         # Fails when a run ends Blocked or Exhausted, with the reason on this page. What it did get is saved below.
         run: npx tsx scripts/grade.ts "--$WHAT" $AGENTS
+
+      # Questions written for a test that stopped before asking anything stay private (src/lib/privateQuestions.ts).
+      - name: Keep unasked questions private
+        if: always() && vars.HIDDEN_TASKS == '1' && inputs.what != 'resume'
+        env:
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
+        run: npx tsx scripts/private-questions.ts put-back
+
+      - name: Take the plans that ran out of the task bank
+        if: always() && vars.HIDDEN_TASKS == '1' && inputs.what != 'resume'
+        working-directory: .task-bank
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in redo run $GITHUB_RUN_ID" redo questions
 
       # On its own branch, never straight to main: someone reads every new answer and score before it is published.
       - name: Save results for checking

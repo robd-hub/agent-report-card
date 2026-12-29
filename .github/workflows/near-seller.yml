@@ -65,9 +65,19 @@ jobs:
           # Free test runs override HIDDEN_TASKS and GRADE_REPEATS (scripts/near-seller.ts gradeTestRun).
           HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
           TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
           GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
           MCP_SERVER_KEYS: ${{ secrets.MCP_SERVER_KEYS }}
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+
+      # Questions written for a test that stopped before asking anything stay private (src/lib/privateQuestions.ts).
+      - name: Keep unasked questions private
+        if: always() && vars.HIDDEN_TASKS == '1'
+        env:
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
+        run: npx tsx scripts/private-questions.ts put-back
 
       # Bank tasks are retired the moment they are drawn, so this runs even when grading failed.
       - name: Retire the hidden tasks used
@@ -77,7 +87,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
         run: |
-          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in NEAR job ${JOB:-grade}" used.json
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in NEAR job ${JOB:-grade}" used.json questions
 
       - id: save
         name: Save results

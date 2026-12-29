@@ -40,6 +40,7 @@ import { preflight } from "../src/lib/preflight";
 import { bankSpend, loadSpend, spendLine } from "../src/lib/spend";
 import { uncheckedQuestions } from "../src/lib/questionCheck";
 import { paysPerAnswer } from "../src/lib/paidAgents";
+import { noteAsked } from "../src/lib/privateQuestions";
 import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, newerScores, type RedoPlan } from "../src/lib/redo";
 import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
 import { logReview } from "../src/lib/reviewLog";
@@ -181,6 +182,8 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   // Set up anything the agent needs (such as its OpenServ workflow) once, before
   // the tasks run side by side, so parallel tasks don't each create one.
   await attempt("Setting the agent up", () => prepareAgent(agent));
+  // From here the agent meets its questions, so they no longer count as unseen (src/lib/privateQuestions.ts).
+  noteAsked(agent.id);
   // Does the server hold the facts we are about to ask for? Free, and it never stops a test: it tells the reader whose fault a gap is.
   if (before?.facts && sameRules) u.facts = before.facts;
   const unlooked = agent.tasks.filter((t) => !kept?.has(t.id) && !u.facts?.[t.id] && u.answers[t.id].saved.filter(Boolean).length < runs);

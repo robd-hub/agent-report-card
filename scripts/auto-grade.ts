@@ -25,6 +25,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { firstJson } from "../src/lib/json";
+import { takeQuestions } from "../src/lib/privateQuestions";
 import { bankSpend } from "../src/lib/spend";
 import fs from "node:fs";
 import os from "node:os";
@@ -693,6 +694,17 @@ async function main() {
     return finish("needs-attention", `${received} We haven't started yet because of a problem on our side: ${(e as Error).message.replace(/`/g, "'")}. Nothing was asked of your agent. The maintainer will fix it and start this request again.`);
   }
 
+  // Questions a person wrote and checked for this agent wait in the private task bank until now (src/lib/privateQuestions.ts).
+  const ready = takeQuestions({ id: agent?.id, endpoint: endpoint?.endpoint });
+  if (ready) {
+    if (!agent && agents.some((a) => a.id === ready.id)) throw new Error(`The task bank's questions for ${ready.id} are for another address than the one in data/agents.json`);
+    agent = agent ? { ...agent, tasks: ready.tasks } : ready;
+    saveAgents(isRegrade ? agents.map((a) => (a.id === agent!.id ? agent! : a)) : [...agents, agent]);
+    if (isRegrade) agents[agents.findIndex((a) => a.id === agent!.id)] = agent;
+    else agents.push(agent);
+    console.log(`Using the ${ready.tasks.length} questions waiting in the task bank for ${agent.id}.`);
+  }
+
   if (!agent && endpoint) {
     // Off the marketplace, the requester's own form is all we know about the agent.
     const name = (form["Agent name"] ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 80) || new URL(endpoint.endpoint).hostname;
@@ -813,7 +825,7 @@ async function main() {
   // A grade is published with its questions and right answers, so a retest of an MCP server never asks them again
   // (rulebook 4.9): the whole set is written new and checked, before the payment is used. The same goes for questions
   // from before rulebook 4.7 that nobody looked up.
-  let freshCount = 0;
+  let freshCount = isRegrade && ready ? ready.tasks.length : 0;
   let keptCount = 0;
   const asked = askedBefore(agent.id);
   if (agent.endpoint && needsNewQuestions(agent, asked)) {
@@ -837,7 +849,7 @@ async function main() {
   // With hidden tasks on (src/lib/taskBank.ts), a regrade keeps two earlier core tasks to compare
   // before and after, and writes every other task fresh, so most of the test is unseen.
   // If writing them fails, it falls back to the top-up below.
-  const fresh = isRegrade && hiddenTasksOn() ? freshRegradePlan(agent, WRITTEN_TASKS) : null;
+  const fresh = isRegrade && !ready && hiddenTasksOn() ? freshRegradePlan(agent, WRITTEN_TASKS) : null;
   if (fresh && fresh.write) {
     try {
       const about: MarketplaceAgent = { id: agent.marketplaceId ?? 0, name: agent.name, capabilities_description: (agent.description ?? "").slice(0, 4000) };
