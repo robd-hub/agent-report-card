@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { askedBefore } from "../src/lib/asked";
-import { JSON_ONLY_RULE, MAX_TOOL_CALLS, REPEATED_CALL_RULE, lockedOut, nextCall, repeatsCall, runMcpTask, type McpConnection, type McpTool } from "../src/lib/mcpClient";
+import { JSON_ONLY_RULE, MAX_TOOL_CALLS, REPEATED_CALL_RULE, lockedOut, nextCall, repeatsCall, withoutStuckFilters, runMcpTask, type McpConnection, type McpTool } from "../src/lib/mcpClient";
 import { needsNewQuestions } from "../src/lib/questionCheck";
 import { lookupsUnder, testerDoubts } from "../src/lib/runGate";
 import { Budget, LITE_JUDGE_CHARS, judge } from "../src/lib/lite";
@@ -15,7 +15,7 @@ const got = (c: ReturnType<typeof search>, text = '{"result":[{"title":"SAP HANA
 
 test("the wasted AWS searches of 29 Dec 2026 count as repeats", () => {
   const first = got(search("Amazon EC2 x1e.32xlarge memory GiB default vCPUs"));
-  assert.equal(repeatsCall(search("x1e.32xlarge memory vCPUs"), [first]), "close");
+  assert.equal(repeatsCall(search("EC2 x1e.32xlarge memory vCPU"), [first]), "close");
   assert.equal(repeatsCall(search("Amazon EC2 x1e.32xlarge memory GiB default vCPUs"), [first]), "same");
   assert.equal(repeatsCall(search("x1e.32xlarge memory vCPUs", { topics: ["general"] }), [first]), null, "another filter is a new search");
   assert.equal(repeatsCall(search("high memory instance specifications"), [first]), null);
@@ -228,7 +228,7 @@ test("a driver that stops with something missing is sent back once, and its own 
     const agent = { id: "x", endpoint: "https://missing.example.com/mcp" };
     const both = { tool: "search", arguments: { q: "pubsub limits" } };
     const one = { tool: "search", arguments: { q: "firestore size" } };
-    const incomplete = (a: string) => !a.includes("1 MiB");
+    const incomplete = (a: string) => (a.includes("1 MiB") ? 0 : 1);
     const go = answers(both, { tool: null }, one, { tool: null });
     const out = await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), go.chat, undefined, undefined, incomplete);
     assert.equal(made(out).length, 2);
@@ -236,5 +236,28 @@ test("a driver that stops with something missing is sent back once, and its own 
     const stop = answers(both, { tool: null });
     assert.equal(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), stop.chat, undefined, undefined, incomplete)).length, 1);
     assert.equal(stop.seen.length, 3);
+  });
+});
+
+test("a search for one part of the question is not a repeat of the search for all of it", () => {
+  const all = got(search("Cloud Run highest maximum concurrent requests per instance allowed default concurrency when deploying from Google Cloud console maximum size of a Cloud Firestore document name"));
+  const part = search("Cloud Firestore document name maximum size");
+  assert.equal(repeatsCall(part, [all]), null);
+  assert.equal(repeatsCall(search("Cloud Firestore maximum size of a document name"), [all, got(part)]), "close", "but only once");
+  assert.equal(repeatsCall(all, [got(part)]), "close", "and going back to all of it brings nothing new");
+});
+
+test("a filter two searches in a row used without finding the missing fact is left out of the next", async () => {
+  const schema = { type: "object", required: ["search_phrase"], properties: { search_phrase: { type: "string" }, topics: { type: "array" }, limit: { type: "integer" } } };
+  const tool = { name: "search", inputSchema: schema } as McpTool;
+  const [a, b, c] = [search("x1e.32xlarge memory"), search("x1e.32xlarge vcpu count"), search("memory optimized instances")];
+  assert.deepEqual(withoutStuckFilters(c, [a, b], tool).arguments, { search_phrase: "memory optimized instances", limit: 4 });
+  assert.deepEqual(withoutStuckFilters(c, [b], tool), c, "one search with it is fair");
+  assert.deepEqual(withoutStuckFilters(c, [a, search("x", { topics: ["general"] })], tool), c);
+  await withServer([{ ...lookup("search"), inputSchema: schema }, lookup("read")], (_n, args) => text(args.topics ? "SAP HANA" : "3,904 GiB"), async () => {
+    const go = answers(a, b, c, { tool: null });
+    const out = await runMcpTask({ id: "x", endpoint: "https://stuck.example.com/mcp" }, "Memory?", AbortSignal.timeout(5000), go.chat, undefined, undefined, (o) => (o.includes("3,904") ? 0 : 1));
+    assert.equal(made(out).length, 3);
+    assert.ok(out.includes("3,904 GiB"));
   });
 });

@@ -65,3 +65,10 @@ test("the driver is told to go on without being told what is missing", async () 
   await nextCall(tools, "Two limits?", [], async (s) => ((system = s), '{"tool":null}'), false, false, false, true);
   assert.ok(system.includes(STILL_MISSING_RULE));
 });
+
+test("a number alone in a table cell counts, as its unit is in the heading", () => {
+  const marking = "Checked right answer: (1) 3,904 GiB of memory; (2) 128 vCPUs. Full marks need all 2 facts.";
+  const table = (cpus: string) => `Tool \`search\` called with {"q":"128 vCPUs"}:\n\n{"context":"| Name | vCPUs | Memory (GiB) |\\n| **x1e.32xlarge** | ${cpus} | 3,904 |"}`;
+  assert.deepEqual(missingFacts(marking, table("128")), []);
+  assert.deepEqual(missingFacts(marking, table("64")), ["128 vCPUs"]);
+});

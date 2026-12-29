@@ -99,7 +99,7 @@ async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   const clock = taskClock(ENDPOINT_TIMEOUT_MS);
   let answer: string;
   try {
-    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length > 0);
+    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length);
   } finally {
     clock.stop();
   }

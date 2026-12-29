@@ -618,12 +618,15 @@ export function meansNoCall(text: string, tools: Pick<McpTool, "name">[]): boole
   return t.length <= 200 && !tools.some((x) => t.includes(x.name)) && /\bnone\b|\bnull\b|\bno (further |more |other |tool |additional )*(call|tool)s?\b/i.test(t);
 }
 
-const callWords = (v: string) => new Set(v.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1));
+/** Words of a search, with "vCPU" and "vCPUs" taken as one. */
+const callWords = (v: string) => new Set(v.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w)));
 
 /**
  * The earlier call this one repeats: "same" when every argument is, "close" when only the wording of a text differs, and
  * the shorter wording holds nothing the longer didn't. A search that came back empty or failed may be reworded: that is
- * what EMPTY_RETRY_RULE asks for.
+ * what EMPTY_RETRY_RULE asks for. A search of half the words or fewer is a new one: it asks for one part of the question,
+ * as STILL_MISSING_RULE says to. Until 30 Dec 2026 it counted as a repeat of the search for all parts at once, so the
+ * driver stopped after one lookup on AWS and Google questions whose facts one narrow search each would have found.
  */
 export function repeatsCall(next: ToolCall, done: (ToolCall & { text: string; isError: boolean })[]): "same" | "close" | null {
   let found: "same" | "close" | null = null;
@@ -637,12 +640,28 @@ export function repeatsCall(next: ToolCall, done: (ToolCall & { text: string; is
     const close = changed.every((k) => {
       const [a, b] = [c.arguments[k], next.arguments[k]];
       if (typeof a !== "string" || typeof b !== "string" || !/\s/.test(a.trim()) || !/\s/.test(b.trim())) return false;
-      const [few, many] = [callWords(a), callWords(b)].sort((x, y) => x.size - y.size);
+      const [before, after] = [callWords(a), callWords(b)];
+      if (after.size >= 2 && after.size <= before.size / 2) return false;
+      const [few, many] = [before, after].sort((x, y) => x.size - y.size);
       return few.size >= 2 && [...few].filter((w) => many.has(w)).length / few.size >= 0.8;
     });
     if (close) found = "close";
   }
   return found;
+}
+
+/**
+ * The next call without the optional filters the last two calls to the same tool also had. Used when those two didn't bring
+ * what is missing: on 30 Dec 2026 the driver put the same topic filter on all 14 searches for an AWS instance type, and
+ * the same searches without it returned the answer every time. Numbers (a result limit) and required inputs stay.
+ */
+export function withoutStuckFilters(next: ToolCall, done: ToolCall[], tool?: McpTool): ToolCall {
+  const last = done.slice(-2);
+  if (last.length < 2 || last.some((c) => c.tool !== next.tool)) return next;
+  const required = new Set((tool?.inputSchema as { required?: string[] } | undefined)?.required ?? []);
+  const text = tool ? textParam(tool) : null;
+  const stuck = (k: string, v: unknown) => !required.has(k) && k !== text && typeof v !== "number" && last.every((c) => JSON.stringify(c.arguments[k]) === JSON.stringify(v));
+  return { tool: next.tool, arguments: Object.fromEntries(Object.entries(next.arguments).filter(([k, v]) => !stuck(k, v))) };
 }
 
 /**
@@ -717,7 +736,7 @@ function openTools(endpoint: string, tools: McpTool[]): McpTool[] {
 }
 
 /** Runs one task against an MCP server and returns the answer to grade. */
-export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }, limits?: LimitOptions, incomplete?: (answer: string) => boolean): Promise<string> {
+export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }, limits?: LimitOptions, missingCount?: (answer: string) => number): Promise<string> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https MCP address`);
   // timing.ms adds up only the server's own time (connect, list, tool calls), not our model choosing tools.
   const timed = async <T>(work: Promise<T>): Promise<T> => {
@@ -756,21 +775,30 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     }
     if (chat === servChat && !servConfigured()) throw new Error(`Choosing ${agent.id}'s tools needs SERV_API_KEY`);
     let reworded = 0;
+    /** How many of the facts asked for no reply so far shows. Only a count: the driver never learns which. */
+    let missing = 0;
+    let stuck = false;
     for (let i = 0; i < MAX_TOOL_CALLS; i++) {
       const offered = fixed ? [fixed] : openTools(agent.endpoint, tools);
-      let next = await nextCall(offered, prompt, calls, chat);
-      if (!next && !calls.length) next = await nextCall(offered, prompt, calls, chat, true);
-      const missing = !next && calls.length > 0 && !!incomplete?.(formatAnswer(calls));
-      if (missing) next = await nextCall(offered, prompt, calls, chat, false, false, false, true);
-      if (next && repeatsCall(next, calls)) {
-        next = await nextCall(offered, prompt, calls, chat, false, true, false, missing);
-        const repeat = next && repeatsCall(next, calls);
+      const fresh = async (pick: ToolCall | null, sentBack: boolean): Promise<ToolCall | null> => {
+        if (pick && stuck) pick = withoutStuckFilters(pick, calls, offered.find((t) => t.name === pick!.tool));
+        if (!pick || !repeatsCall(pick, calls)) return pick;
+        pick = await nextCall(offered, prompt, calls, chat, false, true, false, sentBack);
+        if (pick && stuck) pick = withoutStuckFilters(pick, calls, offered.find((t) => t.name === pick!.tool));
+        const repeat = pick && repeatsCall(pick, calls);
         // The very same call again can only bring the same reply, so the search is over. One that is nearly the same may
         // still differ in the word that matters (SQS for SNS), so a question gets one of those and no more.
-        if (repeat === "same" || (repeat === "close" && ++reworded > 1)) next = null;
-      }
+        return repeat === "same" || (repeat === "close" && ++reworded > 1) ? null : pick;
+      };
+      let next = await nextCall(offered, prompt, calls, chat);
+      if (!next && !calls.length) next = await nextCall(offered, prompt, calls, chat, true);
+      next = await fresh(next, false);
+      if (!next && missing) next = await fresh(await nextCall(offered, prompt, calls, chat, false, false, false, true), true);
       if (!next) break;
       await call(next);
+      const now = missingCount?.(formatAnswer(calls)) ?? 0;
+      stuck = i > 0 && now > 0 && now >= missing;
+      missing = now;
     }
     return formatAnswer(calls);
   } finally {

@@ -46,7 +46,9 @@ function signs(fact: string): RegExp[] {
       const size = /^[kmgt]i?b$/i.test(unit);
       const gap = size ? "[\\s\\-]{0,2}" : "[^\\d]{0,30}?";
       out.push(new RegExp(`${alone}${gap}(?:${stem})`, "iu"));
-      // "vCPUs: 128", and a table heading "Memory (GiB)" with the number under it is left to the judges.
+      // A table cell with just the number: its unit is in the heading above. "1" alone could be anything.
+      if (digits.length > 1) out.push(new RegExp(`⟦${number}⟧`));
+      // "vCPUs: 128".
       if (!size) out.push(new RegExp(`\\b(?:${stem})[^\\d]{0,30}${alone}`, "i"));
     }
   }
@@ -57,7 +59,7 @@ function signs(fact: string): RegExp[] {
 }
 
 /** The answer without what our own driver typed: a question repeated in a search is not a fact the server returned. */
-const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/[\s\u00a0*_`|]+/g, " ");
+const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/\|[\s*]*(\d[\d,.]*)[\s*]*(?=\|)/g, "| ⟦$1⟧ ").replace(/[\s\u00a0*_`|]+/g, " ");
 
 /** The looked-up facts no part of a tool server's answer shows. Empty for other answers and other markings. */
 export function missingFacts(criteria: string, output: string): string[] {
