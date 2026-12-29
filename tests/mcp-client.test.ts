@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { netGuard } from "../src/lib/netGuard";
 import test from "node:test";
 import { formatAnswer, isSafeTool, probeMcp, resultText, runMcpTask, textParam, type McpTool } from "../src/lib/mcpClient";
 import { resetRateLimits } from "../src/lib/rateLimit";
@@ -117,9 +118,12 @@ test("the server's own time is timed, not the model choosing its tools", async (
   ];
   const s = fakeServer(tools, () => "the answer is 7");
   const restore = withFetch(s.handler);
+  // A real name lookup counts as the server's time and can take over 150ms on a busy machine, so this test makes none.
+  const realLookup = netGuard.lookup;
+  netGuard.lookup = async () => [{ address: "93.184.216.34", family: 4 }];
   let step = 0;
   const slowChat = async () => {
-    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => setTimeout(r, 500));
     return ++step === 1 ? '{"tool": "search", "arguments": {"q": "answer"}}' : '{"tool": null}';
   };
   try {
@@ -127,8 +131,9 @@ test("the server's own time is timed, not the model choosing its tools", async (
     await runMcpTask({ id: "d", endpoint: "https://docs.example/mcp" }, "What is the answer?", SIGNAL(), slowChat, timing);
     assert.equal(s.calls.length, 1);
     assert.ok(timing.ms > 0, "some server time was counted");
-    assert.ok(timing.ms < 150, `the model's 300ms of choosing was left out (got ${timing.ms}ms)`);
+    assert.ok(timing.ms < 500, `the model's 1000ms of choosing was left out (got ${timing.ms}ms)`);
   } finally {
+    netGuard.lookup = realLookup;
     restore();
   }
 });
