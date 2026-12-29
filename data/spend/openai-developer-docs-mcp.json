@@ -42,12 +42,12 @@
       },
       "servUsd": 0.2946,
       "reppo": {
-        "scores": 0,
-        "credits": 0,
-        "usd": 0
+        "scores": 2,
+        "credits": 880,
+        "usd": 0.44
       },
-      "usd": 0.2946,
-      "end": "blocked"
+      "usd": 0.7346,
+      "end": "exhausted"
     }
   ]
 }

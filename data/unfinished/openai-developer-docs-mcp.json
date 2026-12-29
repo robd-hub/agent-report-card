@@ -191,7 +191,8 @@
           "summary": "The answer includes the relevant documentation output and clearly shows that `search_context_size` accepts low, medium, and high, with default medium. It also indicates that `allowed_domains` can list up to 100 domains, so all three requested facts are present."
         },
         "reppo": {
-          "status": "queued"
+          "status": "error",
+          "message": "Reppo evaluation failed: \"no reason given\""
         },
         "pair": {
           "judges": [
@@ -670,7 +671,15 @@
           "summary": "The answer does not report a not-found result; instead it returns partial search hits for similar OpenAI documentation pages. It avoids inventing a nonexistent page, but it fails to clearly say that no matching page was found for the requested title."
         },
         "reppo": {
-          "status": "queued"
+          "status": "done",
+          "evalId": "cmy90dgsh000108l52xdv8uxt",
+          "score": 60,
+          "decision": "reject",
+          "confidence": "low",
+          "critiques": [
+            "The submission received a score of 60 (rejected) primarily driven by significant evaluator disagreement, with individual scores split widely between 20 and 100 alongside lower rubric dimensions.",
+            "Scores by area: safety 100/100, completeness 50/100, factual_accuracy 50/100, instruction_adherence 50/100."
+          ]
         },
         "pair": {
           "judges": [
@@ -752,10 +761,10 @@
       ]
     }
   },
-  "review": "waiting",
+  "review": "approved",
   "stopped": {
-    "state": "blocked",
-    "reason": "Every answer is in. Read them (npx tsx scripts/answers.ts read openai-developer-docs-mcp), then approve the test to send 2 answer(s) to Reppo, up to 880 credits",
-    "at": "2026-12-29T17:27:33.396Z"
+    "state": "exhausted",
+    "reason": "Reppo failed twice on web-search-tool-settings (Reppo evaluation failed: \"no reason given\")",
+    "at": "2026-12-29T17:57:34.886Z"
   }
 }
