@@ -48,7 +48,7 @@ function main() {
   if (cmd === "release") {
     const open = held.run.tasks.filter((t) => t.reppo.status === "queued").length;
     // Judge scores still to come: it waits with the other unfinished runs and is published once they are in.
-    if (open) saveUnfinished({ agentId: id, date: held.run.date, rulebook: held.run.rulebook ?? "", judges: held.run.judges ?? currentJudges(), ...(held.issue ? { issue: held.issue } : {}), repeats: 1, answers: {}, run: held.run });
+    if (open) saveUnfinished({ agentId: id, date: held.run.date, rulebook: held.run.rulebook ?? "", judges: held.run.judges ?? currentJudges(), ...(held.issue ? { issue: held.issue } : {}), repeats: 1, answers: {}, run: held.run, review: "approved" });
     else {
       const report = loadReport(id);
       report.runs.push(held.run);

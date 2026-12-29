@@ -30,11 +30,12 @@ interface Practice {
   dir?: string;
   env?: Record<string, string>;
   description?: string;
+  criteria?: string;
 }
 function practice(opts: Practice) {
   const dir = opts.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), "practice-"));
   const put = (f: string, x: unknown) => (fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }), fs.writeFileSync(path.join(dir, f), JSON.stringify(x)));
-  put("agents.json", [{ id: "p", name: "Practice", description: opts.description ?? "Looks things up.", adapter: "mcp", endpoint: "https://practice.example.com/mcp", tasks: ids.map(task) }]);
+  put("agents.json", [{ id: "p", name: "Practice", description: opts.description ?? "Looks things up.", adapter: "mcp", endpoint: "https://practice.example.com/mcp", tasks: ids.map((id) => ({ ...task(id), ...(opts.criteria ? { criteria: opts.criteria } : {}) })) }]);
   if (opts.plan !== false && !opts.dir) put("redo/p.json", { agentId: "p", reason: "Tester fault.", ask: ["made-up"], rejudge: ["long"], run: oldRun });
   if (opts.published) put("results/p.json", { agentId: "p", runs: [opts.published] });
   const log = path.join(dir, "log");
@@ -42,7 +43,7 @@ function practice(opts: Practice) {
   const outcomeFile = path.join(dir, "outcome.json");
   const run = spawnSync("npx", ["tsx", "scripts/grade.ts", ...opts.args], {
     encoding: "utf8",
-    env: { ...process.env, ARC_DATA_DIR: dir, NODE_OPTIONS: `--import ${path.resolve("tests/practice/stand-ins.mjs")}`, NODE_USE_ENV_PROXY: "", SERV_API_KEY: "x", REPPO_API_KEY: "x", GRADE_REPEATS: "3", GRADE_STEP_MS: "50", GRADE_RETRY_MS: "20", GRADE_OUTCOME_FILE: outcomeFile, GRADE_ERRORS_FILE: path.join(dir, "errors"), GITHUB_STEP_SUMMARY: "", ...opts.env, PRACTICE_LOG: log, ...(opts.scores === undefined ? {} : { PRACTICE_REPPO_SCORES: String(opts.scores) }) },
+    env: { ...process.env, ARC_DATA_DIR: dir, NODE_OPTIONS: `--import ${path.resolve("tests/practice/stand-ins.mjs")}`, NODE_USE_ENV_PROXY: "", SERV_API_KEY: "x", REPPO_API_KEY: "x", GRADE_REPEATS: "3", GRADE_STEP_MS: "50", GRADE_RETRY_MS: "20", GRADE_READ_FIRST: "0", GRADE_OUTCOME_FILE: outcomeFile, GRADE_ERRORS_FILE: path.join(dir, "errors"), GITHUB_STEP_SUMMARY: "", ...opts.env, PRACTICE_LOG: log, ...(opts.scores === undefined ? {} : { PRACTICE_REPPO_SCORES: String(opts.scores) }) },
   });
   const calls = fs.readFileSync(log, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const file = path.join(dir, "results/p.json");
@@ -217,6 +218,84 @@ test("a refusal in the written summary is caught after judging, with every score
   const again = practice({ args: ["--resume"], dir: r.dir });
   assert.equal(again.runs[0].grade, "A");
   assert.deepEqual(again.calls.map((c) => c.to), ["summary"]);
+});
+
+/** Runs scripts/answers.ts on a practice folder. */
+const answers = (dir: string, ...args: string[]) => {
+  const r = spawnSync("npx", ["tsx", "scripts/answers.ts", ...args], { encoding: "utf8", env: { ...process.env, ARC_DATA_DIR: dir } });
+  return { code: r.status, log: r.stdout + r.stderr };
+};
+const READ = { GRADE_READ_FIRST: "" };
+
+test("every full test waits for its answers to be read, and Reppo is paid only after they are approved", () => {
+  const first = full({ env: READ });
+  assert.equal(first.code, 3, first.log);
+  assert.equal(first.outcome.review, true);
+  assert.equal(first.unfinished!.review, "waiting");
+  assert.equal(first.runs.length, 0);
+  assert.equal(count(first.calls, "server"), 24);
+  assert.equal(count(first.calls, "reppo"), 0);
+  // Nothing but an approval moves it on.
+  for (const args of [["--watch", "p"], ["--watch"], ["--resume"]]) {
+    const r = practice({ args, dir: first.dir, env: READ });
+    assert.equal(r.calls.length, 0, args.join(" "));
+    assert.equal(r.runs.length, 0);
+    assert.equal(r.unfinished!.review, "waiting");
+  }
+  assert.match(answers(first.dir).log, /p, .*8 answer\(s\) to Reppo, up to 3520 credits/);
+  assert.match(answers(first.dir, "read", "p").log, /Question: Question q1[\s\S]*Marking: Checked right answer/);
+  assert.equal(answers(first.dir, "approve", "p").code, 0);
+  const done = practice({ args: ["--watch", "p"], dir: first.dir, env: READ });
+  assert.equal(done.code, 0, done.log);
+  assert.equal(done.runs[0].grade, "A");
+  assert.equal(count(done.calls, "reppo"), 8);
+  assert.equal(count(done.calls, "server"), 0);
+});
+
+test("a question our tester got wrong is asked again on its own, before Reppo is paid", () => {
+  const first = full({ env: READ });
+  assert.equal(answers(first.dir, "again", "p", "q3").code, 0);
+  const second = practice({ args: ["--resume"], dir: first.dir, env: READ });
+  assert.equal(count(second.calls, "server"), 3, second.log);
+  assert.equal(count(second.calls, "judge"), 6);
+  assert.equal(count(second.calls, "reppo"), 0);
+  assert.equal(second.unfinished!.review, "waiting");
+});
+
+test("a redo waits to be read too, keeps its plan until then, and then takes the old run's place", () => {
+  const first = practice({ args: ["--redo"], published: oldRun, env: READ });
+  assert.equal(count(first.calls, "reppo"), 0, first.log);
+  assert.equal(first.planLeft, true);
+  assert.match(answers(first.dir, "again", "p", "q2").log, /kept from the earlier run/);
+  assert.equal(answers(first.dir, "again", "p", "made-up").code, 0);
+  const again = practice({ args: ["--resume"], dir: first.dir, env: READ });
+  assert.equal(count(again.calls, "server"), 3, again.log);
+  assert.equal(count(again.calls, "judge"), 6);
+  answers(first.dir, "approve", "p");
+  const done = practice({ args: ["--watch", "p"], dir: first.dir, env: READ });
+  assert.equal(done.runs.length, 1, done.log);
+  assert.equal(done.runs[0].redone!.from, oldRun.date);
+  assert.equal(done.planLeft, false);
+  assert.equal(count(done.calls, "reppo"), 3);
+});
+
+test("a poor first answer stops the test after one question, and carrying on keeps it", () => {
+  const first = full({ env: { PRACTICE_SCORE: "20" } });
+  assert.equal(first.code, 3, first.log);
+  assert.match(first.outcome.reason, /first answer \(q1\).*20\/100/);
+  assert.equal(count(first.calls, "server"), 1);
+  assert.equal(count(first.calls, "judge"), 2);
+  assert.equal(count(first.calls, "reppo"), 0);
+  const second = practice({ args: ["--resume"], dir: first.dir });
+  assert.equal(count(second.calls, "server"), 23, second.log);
+  assert.equal(second.runs.length, 1);
+});
+
+test("a question nobody looked up is never asked", () => {
+  const r = full({ criteria: "Names the header." });
+  assert.equal(r.code, 3);
+  assert.match(r.outcome.reason, /Nobody has looked up the right answer to q1/);
+  assert.equal(r.calls.length, 0, "not even the preflight is paid for");
 });
 
 /** The Peek script, on three practice servers. */

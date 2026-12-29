@@ -226,6 +226,21 @@
         "The same rules apply to the Polly Peek and the Deep Peek: a check spoiled by a problem on our side gives the server no result.",
         "Letters, judges and questions are unchanged."
       ]
+    },
+    {
+      "version": "4.7",
+      "from": "2026-12-29",
+      "title": "Questions and answers are checked before the final judges are asked",
+      "changes": [
+        "Every question for a tool server is written from public pages we open first. Plain code must find each fact of the right answer on the page it names, and a second reader who hasn't seen the right answer must come to the same facts. A question that fails is thrown away and another is written.",
+        "When a server works on a test account, the facts come from what that account holds.",
+        "A question for a tool server whose right answer nobody has looked up is no longer asked, so an older set is written again at the next regrade.",
+        "One question goes the whole way first. If its answer is missing, or scores under 50, the test stops so a person can look for a fault on our side before the rest is asked.",
+        "When every answer is in, a person reads them before Reppo scores any and before a grade is published. This checks that the questions were fair. It never changes a score.",
+        "An order from an agent marketplace with a delivery deadline isn't held for that reading.",
+        "Why: on 29 December 2026 three good documentation servers got low grades on questions about things that didn't exist. Those grades were taken back.",
+        "Letters and judges are unchanged."
+      ]
     }
   ]
 }

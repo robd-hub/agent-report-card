@@ -1,0 +1,75 @@
+/**
+ * Every full test stops when its answers are in, so someone reads them before Reppo is paid (rulebook 4.7).
+ *
+ *   npx tsx scripts/answers.ts                        # tests waiting to be read
+ *   npx tsx scripts/answers.ts read <id>              # every question, right answer, answer and cheap score
+ *   npx tsx scripts/answers.ts approve <id> [<id>]    # the test was fair: Reppo may score it and it may be published
+ *   npx tsx scripts/answers.ts again <id> <question>  # our tester was at fault on these questions: ask only them again
+ *
+ * Approve says the test was fair, never that the score is good. On GitHub: "Finish provisional grades" with the agent
+ * ids in "approve" does it, then finishes the grade. After "again", carry on with redo.yml, what: resume.
+ */
+import { REPPO_CREDITS_EACH } from "../src/lib/reppo";
+import { clearRedo, loadRedo } from "../src/lib/redo";
+import { listUnfinished, loadUnfinished, saveUnfinished, type Unfinished } from "../src/lib/unfinished";
+import { judgeView } from "../src/lib/judgeView";
+
+const toPay = (u: Unfinished) => u.run!.tasks.filter((t) => t.reppo.status === "queued").length;
+
+function waiting(id: string): Unfinished {
+  const u = loadUnfinished(id);
+  if (!u?.run || u.review !== "waiting") throw new Error(`${id} has no answers waiting to be read.`);
+  return u;
+}
+
+function main() {
+  const [cmd, ...rest] = process.argv.slice(2);
+  if (!cmd) {
+    const all = listUnfinished().map((id) => loadUnfinished(id)!).filter((u) => u.run && u.review === "waiting");
+    if (!all.length) return console.log("No answers are waiting to be read.");
+    for (const u of all) console.log(`${u.agentId}${u.issue ? ` (#${u.issue})` : ""}, ${u.date.slice(0, 10)}: ${u.run!.score ?? "-"} so far. Approving sends ${toPay(u)} answer(s) to Reppo, up to ${toPay(u) * REPPO_CREDITS_EACH} credits.`);
+    return;
+  }
+  if (!rest.length) throw new Error("Give an agent id.");
+  if (cmd === "read") {
+    const u = waiting(rest[0]);
+    for (const t of u.run!.tasks) {
+      console.log(`\n=== ${t.taskId} (${t.kind ?? "core"})\nQuestion: ${t.prompt}\nMarking: ${t.criteria}\nCheap judges: ${t.pair?.judges.map((j) => `${j.score} (${j.summary})`).join(" | ") || `${t.serv?.score} (${t.serv?.summary})`}\nAll answers scored: ${t.repeats?.scores.join(", ") ?? t.pair?.score ?? t.serv?.score}\nReppo: ${t.reppo.status}\n\n${judgeView(t.output, 6000)}`);
+    }
+    return;
+  }
+  if (cmd === "approve") {
+    // All are checked before any is changed.
+    for (const u of rest.map(waiting)) {
+      u.review = "approved";
+      delete u.stopped;
+      saveUnfinished(u);
+      clearRedo(u.agentId);
+      console.log(`Approved ${u.agentId}: ${toPay(u)} answer(s) may go to Reppo.`);
+    }
+    return;
+  }
+  if (cmd === "again") {
+    const [id, ...questions] = rest;
+    const u = loadUnfinished(id);
+    if (!u || u.review === "approved") throw new Error(`${id} has no answers waiting to be read.`);
+    const plan = u.replaces ? loadRedo(id) : null;
+    if (!questions.length) throw new Error("Name the questions to ask again.");
+    for (const q of questions) if (!u.answers[q]) throw new Error(`${id} has no question ${q}.`);
+    for (const q of questions) if (u.replaces && !plan?.ask.includes(q)) throw new Error(`${q} is kept from the earlier run. Add it to "ask" in data/redo/${id}.json first.`);
+    for (const q of questions) u.answers[q].saved = [];
+    delete u.run;
+    delete u.review;
+    saveUnfinished(u);
+    console.log(`${id}: ${questions.join(", ")} will be asked again when the test carries on. Every other answer is kept.`);
+    return;
+  }
+  throw new Error(`Unknown command ${cmd}: use read, approve or again.`);
+}
+
+try {
+  main();
+} catch (e) {
+  console.error((e as Error).message);
+  process.exitCode = 1;
+}

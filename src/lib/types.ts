@@ -89,6 +89,8 @@ export interface TestTask {
   answerKeys?: string[];
   /** The most words a complete, good answer needs. Used for the length score. */
   wordBudget?: number;
+  /** When and how its right answer was looked up (src/lib/questionCheck.ts, rulebook 4.7). */
+  checked?: { at: string; how: "source" | "account"; sources?: string[] };
   /**
    * The Agent Parrot job this task tests (its data/jobs.json id, such as "research-brief"),
    * set when the task was written for that job, so the site files it there without a hand edit.

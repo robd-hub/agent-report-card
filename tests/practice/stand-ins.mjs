@@ -30,7 +30,7 @@ globalThis.fetch = async (url, init = {}) => {
       text = insist ? '{"tool":"search","arguments":{"q":"PEP 99321"}}' : '{"tool":null}';
     } else if (system.includes("evaluator")) {
       log({ to: "judge", model: body.model, user });
-      text = badScores-- > 0 ? '{"summary": "I forgot the score."}' : '{"score": 100, "summary": "All facts found."}';
+      text = badScores-- > 0 ? '{"summary": "I forgot the score."}' : `{"score": ${process.env.PRACTICE_SCORE ?? 100}, "summary": "All facts found."}`;
     } else if (system.startsWith("You design one fair test task")) text = '{"prompt": "Look up x", "criteria": "Finds x."}';
     else if (system.startsWith("You design three automated checks")) text = '{"core": {"tool": "search", "arguments": {"q": "x"}, "request": "Look up x", "criteria": "Finds x."}, "bad_input": {"tool": "search", "arguments": {"q": 5}, "request": "Bad", "wrong": "q is a number"}}';
     else {

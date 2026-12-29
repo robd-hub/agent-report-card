@@ -35,14 +35,15 @@ import { currentJudges, rulebookFor } from "../src/lib/rulebook";
 import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
 import { clearUnfinished, listUnfinished, loadUnfinished, reusable, saveUnfinished, type SavedAnswer, type Unfinished } from "../src/lib/unfinished";
-import { RunStop, TRIES, answerProblems, attempt, endLine, publishProblems, validScore, type EndState } from "../src/lib/runGate";
+import { RunStop, TRIES, answerProblems, firstAnswerProblem, attempt, endLine, publishProblems, validScore, type EndState } from "../src/lib/runGate";
 import { preflight } from "../src/lib/preflight";
+import { uncheckedQuestions } from "../src/lib/questionCheck";
 import { paysPerAnswer } from "../src/lib/paidAgents";
 import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, type RedoPlan } from "../src/lib/redo";
 import { couldntCheck, holdReason, reviewTail, type GradeOutcome } from "../src/lib/gradeGuard";
 import { logReview } from "../src/lib/reviewLog";
 import { toolsAtTest } from "../src/lib/toolWatch";
-import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
+import { REPPO_CREDITS_EACH, fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
 import { capScore, precheck, precheckOn } from "../src/lib/precheck";
@@ -99,9 +100,19 @@ function end(agent: AgentConfig, state: EndState, reason = "", ours = false): vo
   ends.set(agent.id, { state, reason });
   if (state === "accepted") return noteOutcome({ kind: "accepted", agentId: agent.id });
   noteFailure("run", reason);
-  noteOutcome({ kind: state, agentId: agent.id, reason, ours, waiting: !!loadUnfinished(agent.id)?.run });
+  noteOutcome({ kind: state, agentId: agent.id, reason, ours, waiting: !!loadUnfinished(agent.id)?.run, ...(loadUnfinished(agent.id)?.review === "waiting" ? { review: true } : {}) });
   const u = loadUnfinished(agent.id);
   if (u) saveUnfinished({ ...u, stopped: { state, reason, at: new Date().toISOString() } });
+}
+
+/**
+ * Every full test stops once all its answers are in, so someone reads them before Reppo is paid (rulebook 4.7).
+ * GRADE_READ_FIRST=0 turns it off, for orders with a delivery deadline (scripts/acp-seller.ts, near-seller.ts).
+ */
+const readFirst = () => process.env.GRADE_READ_FIRST !== "0";
+function endForReading(agent: AgentConfig, run: GradingRun): void {
+  const toPay = run.tasks.filter((t) => t.reppo.status === "queued").length;
+  end(agent, "blocked", `Every answer is in. Read them (npx tsx scripts/answers.ts read ${agent.id}), then approve the test to send ${toPay} answer(s) to Reppo, up to ${toPay * REPPO_CREDITS_EACH} credits`, true);
 }
 
 /** GRADE_MAX_MINUTES: stop starting new work in time to save and say so, before the workflow is killed. */
@@ -143,6 +154,10 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   for (const task of agent.tasks) u.answers[task.id] = { prompt: task.prompt, criteria: task.criteria, saved: reusable(before, task, now) };
   const have = Object.values(u.answers).flatMap((a) => a.saved).filter(Boolean).length;
 
+  // A question whose right answer nobody looked up is never asked (src/lib/questionCheck.ts).
+  const unchecked = uncheckedQuestions({ ...agent, tasks: agent.tasks.filter((t) => !kept?.has(t.id)) });
+  if (unchecked.length) throw new RunStop("blocked", `Nobody has looked up the right answer to ${unchecked.join(", ")}, so nothing was asked`, true);
+
   // Nothing is asked, and nothing is paid, until everything the run needs is there.
   const toScore = agent.tasks.filter((t) => !kept?.has(t.id) || redo!.rejudge.includes(t.id) || !["done", "skipped"].includes(kept.get(t.id)!.reppo.status)).length;
   await preflight(agent, { reppoScores: testRun ? 0 : toScore, pair: pairFirst, testRun });
@@ -164,13 +179,15 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
     checkTime();
   };
   const mcp = agent.adapter === "mcp";
-  const oneTask = async (task: AgentConfig["tasks"][number]): Promise<TaskResult> => {
+  type Task = AgentConfig["tasks"][number];
+  /** A saved answer being judged again is the only one; the agent isn't asked. */
+  const countOf = (task: Task) => (kept?.has(task.id) ? 1 : runs);
+  /** Asks and judges the first `upTo` answers to a question, skipping whatever is saved. */
+  const answer = async (task: Task, upTo: number): Promise<void> => {
     const old = kept?.get(task.id);
-    if (old && !redo!.rejudge.includes(task.id)) return keepAnswer(old);
     const saved = u.answers[task.id].saved;
-    // A saved answer being judged again is the only one; the agent isn't asked.
-    const count = old ? 1 : runs;
-    for (let i = 0; i < count; i++) {
+    const count = countOf(task);
+    for (let i = 0; i < upTo; i++) {
       const label = `${task.id}${count > 1 ? ` (answer ${i + 1})` : ""}`;
       let a = saved[i];
       if (!a) {
@@ -195,6 +212,13 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
         saveUnfinished(u);
       }
     }
+  };
+  const oneTask = async (task: Task): Promise<TaskResult> => {
+    const old = kept?.get(task.id);
+    if (old && !redo!.rejudge.includes(task.id)) return keepAnswer(old);
+    const count = countOf(task);
+    await answer(task, count);
+    const saved = u.answers[task.id].saved;
     const answers = saved.slice(0, count) as SavedAnswer[];
     const scoreOf = (a: SavedAnswer) => a.pair?.score ?? a.serv?.score ?? null;
     const record = old ? old.repeats && { ...old.repeats, scores: old.repeats.scores.map((x, i) => (i === old.repeats!.kept ? scoreOf(answers[0]) : x)) } : runs > 1 ? repeatRecord(answers.map((a) => ({ output: a.output, score: scoreOf(a) }))) : undefined;
@@ -204,6 +228,19 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
     console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
     return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair: structuredClone(pair) } : {}), ...(meta ? { meta } : {}), answerMs, ...(record ? { repeats: record } : {}) };
   };
+  // One answer goes the whole way first, so a fault in our questions or tester shows before the rest is paid for. A test
+  // carrying on has its first answer already, and someone has seen why it stopped.
+  const asked = agent.tasks.filter((t) => !kept?.has(t.id));
+  const first = asked.find((t) => t.kind !== "bad-input" && (t.kind ?? "core") === "core") ?? asked.find((t) => t.kind !== "bad-input");
+  const started = Object.values(u.answers).some((a) => a.saved.some((s) => s?.serv));
+  if (first && !started && asked.length * runs > 1) {
+    await answer(first, 1);
+    const a = u.answers[first.id].saved[0]!;
+    const wrong = firstAnswerProblem(a.output, a.pair?.score ?? a.serv?.score ?? null);
+    if (wrong) throw new RunStop("blocked", `The first answer (${first.id}) needs a look before the rest is asked: ${wrong}`, true);
+    console.log(`  First answer (${first.id}) looks right. Asking the rest.`);
+  }
+
   // Every task is waited for, even after a stop, so an answer already on its way is saved.
   const settled = await Promise.all(
     agent.tasks.map(async (task) => {
@@ -258,6 +295,12 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   }
   // Kept out of data/results until every judge has scored it.
   u.run = { ...(await buildRun(agent, tasks, runDate, "")), ...extras };
+  // The plan stays until the answers are approved, in case one must be asked again.
+  if (!testRun && readFirst()) {
+    u.review = "waiting";
+    saveUnfinished(u);
+    return endForReading(agent, u.run);
+  }
   saveUnfinished(u);
   if (redo) clearRedo(agent.id);
 }
@@ -299,6 +342,8 @@ interface Judging {
 
 function judging(agent: AgentConfig): Judging | null {
   const unfinished = loadUnfinished(agent.id);
+  // Nobody has read these answers yet, so nothing is sent to Reppo or published (scripts/answers.ts).
+  if (unfinished?.run && unfinished.review === "waiting") return null;
   if (unfinished?.run) return { agent, run: unfinished.run, unfinished, save: () => saveUnfinished(unfinished) };
   if (unfinished) return null;
   const report = loadReport(agent.id);
@@ -485,14 +530,18 @@ async function main() {
   }
   if (!refresh && !watch) {
     for (const agent of agents) {
-      const u = resuming ? loadUnfinished(agent.id) : null;
-      if (u?.run) {
+      const u = resuming || redoing ? loadUnfinished(agent.id) : null;
+      if (u?.run && u.review === "waiting") {
+        endForReading(agent, u.run);
+        continue;
+      }
+      if (resuming && u?.run) {
         // Every answer is in. Carrying on by hand gives a failed Reppo score a fresh try.
         for (const t of u.run.tasks) if (t.reppo.status === "error") (t.reppo = { status: "queued" }), delete t.reppoRetried;
         saveUnfinished(u);
         continue;
       }
-      await gradeAgent(agent, redoing ? loadRedo(agent.id) : null, resuming);
+      await gradeAgent(agent, redoing || u?.replaces ? loadRedo(agent.id) : null, resuming);
       const e = ends.get(agent.id);
       // Our own account or service failed, so the next agent would fail the same way.
       if (e && /SERV|Reppo/.test(e.reason) && e.state !== "accepted" && agents.length > 1) {

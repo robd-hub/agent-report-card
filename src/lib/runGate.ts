@@ -1,4 +1,5 @@
 import { looksLikeRefusal } from "./refusal";
+import { BLOCKED_LABEL, blockedKind } from "./gradeGuard";
 import { ownFault } from "./ownFault";
 import type { AgentConfig, GradingRun, TaskResult } from "./types";
 import { disagreement } from "./grade";
@@ -97,6 +98,23 @@ export function onlyQueued(output: string): boolean {
     (jobId && /"(status|state)"\s*:\s*"(queued|pending|processing|running|in[_ ]progress|accepted|submitted|scheduled)"/i.test(body)) ||
     /\b(job|request|task|run)\b[^.\n]{0,40}\b(queued|enqueued|accepted for processing|submitted successfully)\b/i.test(body)
   );
+}
+
+/** A first answer scoring under this stops the run before the rest is asked (rulebook 4.7). */
+export const FIRST_ANSWER_LOW = 50;
+
+/**
+ * What looks wrong with the first answer of a test, before the other questions are asked: signs that the question, our
+ * tester or the setup is at fault, not only the agent. Someone reads it, then --resume carries on and keeps the answer.
+ */
+export function firstAnswerProblem(output: string, score: number | null): string | null {
+  if (!output.trim()) return "it came back empty";
+  if (leaked(output)) return "it holds our own error message";
+  if (onlyQueued(output)) return "it only says the job was queued";
+  const blocked = blockedKind(output);
+  if (blocked) return `it ${BLOCKED_LABEL[blocked]}`;
+  if (score !== null && score < FIRST_ANSWER_LOW) return `it scored only ${Math.round(score)}/100, so the question or our tester may be at fault`;
+  return null;
 }
 
 /** Our own error text, or a value that was never filled in, where a sentence belongs. */
