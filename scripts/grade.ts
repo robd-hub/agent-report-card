@@ -383,7 +383,7 @@ async function main() {
   console.log(`${waiting} answer(s) still waiting on Reppo.`);
   // Out of credit with nothing in flight: stop now rather than wait for a top-up.
   while ((watch || redoing) && waiting > 0 && !(outOfCredit && inFlightNow(allAgents) === 0)) {
-    await new Promise((r) => setTimeout(r, 20_000));
+    await new Promise((r) => setTimeout(r, Number(process.env.GRADE_STEP_MS) || 20_000));
     waiting = await stepReppoQueue(allAgents);
     console.log(`${new Date().toISOString()}: ${waiting} answer(s) still waiting on Reppo.`);
   }
