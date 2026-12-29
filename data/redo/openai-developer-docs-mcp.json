@@ -1,7 +1,9 @@
 {
   "agentId": "openai-developer-docs-mcp",
-  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8).",
-  "ask": [],
+  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8). On one more, our tester stopped searching with a fact still missing and the judges gave marks for it, so it is asked again (rulebook 4.11).",
+  "ask": [
+    "web-search-tool-settings"
+  ],
   "rejudge": [
     "nonexistent-doc-page-title"
   ],

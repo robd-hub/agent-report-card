@@ -1,7 +1,10 @@
 {
   "agentId": "google-developer-knowledge-mcp",
-  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8). One Reppo score had also failed and is still to come. On one question our tester spent its lookups on page names it had guessed, so it is asked again (rulebook 4.9).",
-  "ask": ["firestore-and-pubsub-limits"],
+  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8). One Reppo score had also failed and is still to come. On one question our tester spent its lookups on page names it had guessed, so it is asked again (rulebook 4.9). On that one and one more, our tester stopped searching with a fact still missing and the judges gave marks for it (rulebook 4.11).",
+  "ask": [
+    "firestore-and-pubsub-limits",
+    "concurrency-and-document-name"
+  ],
   "rejudge": [
     "android-nonexistent-compose-state-page"
   ],

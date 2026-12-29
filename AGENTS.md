@@ -37,6 +37,7 @@ npm run build
 
 One line each, newest first.
 
+- 30 Dec 2026: judges see the right answer in the marking and can credit it to the server. `src/lib/missingFacts.ts` searches the answer for each fact; read any doubt it raises before believing a high score.
 - 30 Dec 2026: a model says "no call" in many ways ("none", null, a sentence). Accept them, and when a reply can't be read, ask once more and put the reply in the error, or nobody can tell what went wrong.
 - 29 Dec 2026: before quoting the price of a redo, count the answers Reppo skipped too; if the new run could be an A they are all scored (AWS: 6, not 3).
 - 29 Dec 2026: a redo plan holds a copy of the grade; a score that arrives later makes it out of date, and carrying it out would throw that score away.

@@ -1,7 +1,12 @@
 {
   "agentId": "aws-knowledge-mcp",
-  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8). On two questions our tester used all its lookups on nearly the same search, so they are asked again (rulebook 4.9).",
-  "ask": ["ec2-x1e-32xlarge", "s3-express-launch"],
+  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8). On two questions our tester used all its lookups on nearly the same search, so they are asked again (rulebook 4.9). On two more, our tester stopped searching with a fact still missing and the judges gave marks for it, so they are asked again (rulebook 4.11).",
+  "ask": [
+    "ec2-x1e-32xlarge",
+    "s3-express-launch",
+    "lambda-function-quotas",
+    "sqs-message-quotas"
+  ],
   "rejudge": [
     "nonexistent-s3-storage-class"
   ],

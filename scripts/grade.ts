@@ -253,7 +253,8 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   if (first && !started && asked.length * runs > 1) {
     await answer(first, 1);
     const a = u.answers[first.id].saved[0]!;
-    const wrong = firstAnswerProblem(a.output, a.pair?.score ?? a.serv?.score ?? null);
+    // In a redo someone has already looked at this question and asked for it again, so a low score alone doesn't stop it.
+    const wrong = firstAnswerProblem(a.output, redo ? null : (a.pair?.score ?? a.serv?.score ?? null));
     if (wrong) throw new RunStop("blocked", `The first answer (${first.id}) needs a look before the rest is asked: ${wrong}`, true);
     console.log(`  First answer (${first.id}) looks right. Asking the rest.`);
   }

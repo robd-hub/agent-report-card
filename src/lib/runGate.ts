@@ -1,4 +1,5 @@
 import { MAX_TOOL_CALLS } from "./mcpClient";
+import { missingFacts } from "./missingFacts";
 import { looksLikeRefusal } from "./refusal";
 import { BLOCKED_LABEL, blockedKind } from "./gradeGuard";
 import { ownFault } from "./ownFault";
@@ -129,11 +130,13 @@ export function lookupsUnder(rulebook?: string): number {
 }
 
 /** Signs that a low or shaky score is our tester's doing, for whoever reads the answers before the final judges (rulebook 4.9). */
-export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind">, lookups = MAX_TOOL_CALLS): string[] {
+export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind"> & { criteria?: string }, lookups = MAX_TOOL_CALLS): string[] {
   const out: string[] = [];
   const score = t.pair?.score ?? t.serv?.score ?? null;
   const calls = t.output.match(/^Tool `[^`\n]+` called with /gm)?.length ?? 0;
   if (calls >= lookups && score !== null && score < 90 && t.kind !== "bad-input") out.push(`all ${calls} lookups were used and the answer still falls short (${score}/100)`);
+  const gone = missingFacts(t.criteria ?? "", t.output);
+  if (gone.length) out.push(`a text search didn't find ${gone.map((f) => `"${f}"`).join(" or ")}${calls < lookups ? `, and ${lookups - calls} lookup(s) were left` : ""}`);
   const s = (t.repeats?.scores ?? []).filter(validScore);
   if (s.length > 1 && Math.max(...s) - Math.min(...s) >= WIDE_SPREAD) out.push(`the same question scored ${s.join(", ")} on different tries`);
   return out;
