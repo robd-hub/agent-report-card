@@ -222,12 +222,13 @@ export const MCP_STRETCH_RULES =
   'A "stretch" task needs facts from two or three tool calls: details from two named records or pages, the one item that meets two stated conditions, ' +
   "or a reference followed from one result to another; its criteria name every fact the output must contain. " +
   'A "bad-input" task asks for something that does not exist or gives a malformed value (a made-up id, an impossible date, a misspelt name that matches nothing): ' +
-  "a good server's output makes clear that nothing matches or the input is invalid; returning a different record as if it were the one asked for fails. ";
+  "its criteria only say what doesn't exist or is invalid, and never add marks of their own, because the marking is added afterwards. ";
 
 /** Added to an MCP bad-input task's criteria: a clear "not found", empty result or validation error is the right answer here. */
 export const MCP_BAD_INPUT_NOTE =
   "The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result " +
-  "or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.";
+  "or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: " +
+  "nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.";
 
 /** Added to every MCP task's criteria, so both judges grade the facts in raw tool output, not its layout. */
 export const MCP_CRITERIA_NOTE =

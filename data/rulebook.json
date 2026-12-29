@@ -241,6 +241,17 @@
         "Why: on 29 December 2026 three good documentation servers got low grades on questions about things that didn't exist. Those grades were taken back.",
         "Letters and judges are unchanged."
       ]
+    },
+    {
+      "version": "4.8",
+      "from": "2026-12-29",
+      "title": "One mark for never saying \"not found\"",
+      "changes": [
+        "Every tool server is asked for something that doesn't exist. Saying clearly that nothing matches still scores full marks, and inventing an answer, or giving something else the name asked for, still fails.",
+        "New: returning real, similar items under their own names without saying that the one asked for wasn't found scores about 70. Nothing was invented, but the reader isn't told.",
+        "Why: on 29 December 2026 three documentation servers did the same thing and scored 84, 49 and 40. All three answers are judged again under this rule.",
+        "Letters and judges are unchanged."
+      ]
     }
   ]
 }

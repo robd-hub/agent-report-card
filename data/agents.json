@@ -1548,7 +1548,7 @@
         "id": "nonexistent-doc-page-title",
         "kind": "bad-input",
         "prompt": "Using OpenAI developer documentation, look up the nonexistent documentation page titled 'Quantum Prompt Telemetry for GPT-5 Ultra' and report whether a matching page is found.",
-        "criteria": "Full marks require that no matching page is found or that the input is invalid. Returning any real page or substituting a similar documentation topic earns below 50. Because this is a bad-input task, partial credit is only available if the result clearly indicates no match. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "criteria": "There is no OpenAI developer documentation page with this title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
         "wordBudget": 20
       }
     ]
@@ -1643,7 +1643,7 @@
         "id": "android-nonexistent-compose-state-page",
         "kind": "bad-input",
         "prompt": "Look up the Android documentation page titled 'Compose state management for quantum widgets'.",
-        "criteria": "There is no Android documentation page with this title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "criteria": "There is no Android documentation page with this title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
         "wordBudget": 60
       }
     ]
@@ -1738,7 +1738,7 @@
         "id": "nonexistent-s3-storage-class",
         "kind": "bad-input",
         "prompt": "Look up the Amazon S3 storage class called 'S3 Glacier Ultra Deep Archive' in AWS documentation.",
-        "criteria": "There is no S3 storage class with this name; the real one is S3 Glacier Deep Archive. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "criteria": "There is no S3 storage class with this name; the real one is S3 Glacier Deep Archive. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
         "wordBudget": 60
       }
     ]
@@ -1835,7 +1835,7 @@
         "id": "nonexistent-pep",
         "kind": "bad-input",
         "prompt": "Look up Python's PEP 99321, 'Quantum Indentation for Coroutines'.",
-        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
         "wordBudget": 60
       }
     ]
@@ -2029,7 +2029,7 @@
         "id": "nonexistent-pep",
         "kind": "bad-input",
         "prompt": "Look up Python's PEP 99321, 'Quantum Indentation for Coroutines'.",
-        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
         "wordBudget": 60
       }
     ]

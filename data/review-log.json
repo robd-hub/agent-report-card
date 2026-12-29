@@ -32,6 +32,54 @@
       "score": 79,
       "grade": "C",
       "reason": "Two tasks failed because our test driver searched the account's German data with whole English phrases. Empty searches are now tried again with fewer words (rulebook 3.7)."
+    },
+    {
+      "agentId": "oneshot",
+      "action": "withdrawn",
+      "score": 6,
+      "grade": "F",
+      "reason": "Our tester's fault: OneShot answers by starting a job, and we never went back for the finished work, so the grade measured our tester. A reply that only says a job was queued is no longer graded (rulebook 4.6).",
+      "at": "2026-12-29T14:47:16.459Z"
+    },
+    {
+      "agentId": "web-search-serp",
+      "action": "withdrawn",
+      "score": 3,
+      "grade": "F",
+      "reason": "Our tester's fault: this is a search tool, and it was marked as if it should write finished answers, so its search results could not score.",
+      "at": "2026-12-29T14:47:16.851Z"
+    },
+    {
+      "agentId": "near-contract-health-auditor",
+      "action": "withdrawn",
+      "score": 3,
+      "grade": "F",
+      "reason": "Our tester's fault: it checks live NEAR accounts, and our questions gave it made-up figures instead of an account to check.",
+      "at": "2026-12-29T14:47:17.201Z"
+    },
+    {
+      "agentId": "deepwiki-mcp",
+      "action": "withdrawn",
+      "score": 78,
+      "grade": "C",
+      "reason": "Our tester's fault: the model that drives the server stopped before opening the pages the questions asked about, so facts were marked as missing that the server could have given.",
+      "at": "2026-12-29T14:47:17.578Z"
+    },
+    {
+      "agentId": "svelte-mcp",
+      "action": "withdrawn",
+      "score": 72,
+      "grade": "C",
+      "reason": "Our tester's fault: the model that drives the server stopped before opening the pages the questions asked about, so facts were marked as missing that the server could have given.",
+      "at": "2026-12-29T14:47:17.915Z"
+    },
+    {
+      "agentId": "shoplet",
+      "action": "withdrawn",
+      "score": 92,
+      "grade": "B",
+      "reason": "Marked too high: its shop search was not working during the test, and an answer saying so was scored as a good result.",
+      "at": "2026-12-29T14:47:18.255Z"
     }
   ]
 }
