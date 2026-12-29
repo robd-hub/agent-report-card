@@ -47,6 +47,8 @@ import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 import { runOrigin } from "../src/lib/origin";
 import { paysPerAnswer } from "../src/lib/paidAgents";
+import { looksLikeRefusal } from "../src/lib/refusal";
+import { servReady } from "../src/lib/preflight";
 import { ownFault, ownFaultReply } from "../src/lib/ownFault";
 
 const SITE = SITE_URL;
@@ -254,14 +256,7 @@ export function firstSuggestedTask(text: string): string {
   return (lines[0] ?? "").slice(0, 1000);
 }
 
-/**
- * A model's refusal or apology instead of a description. On 18 Dec 2026 the
- * one-line description call answered "I'm sorry, but I can't help with that
- * request." for COMPASS, and it was published as the agent's description.
- */
-export function looksLikeRefusal(line: string): boolean {
-  return /\b(sorry|apologi[sz]e|can[’']?t help|cannot help|unable to|i can[’']?t|i cannot|as an ai)\b/i.test(line);
-}
+export { looksLikeRefusal } from "../src/lib/refusal";
 
 /**
  * Asks SERV Reasoning for fair, text-only test tasks based on the agent's own
@@ -577,6 +572,14 @@ async function main() {
       ? `Your payment of ${payment.amountUsd} ${kitePaid.chain.symbol} arrived on Kite, thank you.`
       : `Your payment of ${payment.amountUsd} USDC arrived, thank you.`;
 
+  // Before anything is written, drawn from the task bank or recorded as paid: can we run and judge a test at all?
+  // The payment isn't recorded yet, so the same request can simply be started again.
+  try {
+    await servReady(true);
+  } catch (e) {
+    return finish("needs-attention", `${received} We haven't started yet because of a problem on our side: ${(e as Error).message.replace(/`/g, "'")}. Nothing was asked of your agent. The maintainer will fix it and start this request again.`);
+  }
+
   if (!agent && endpoint) {
     // Off the marketplace, the requester's own form is all we know about the agent.
     const name = (form["Agent name"] ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 80) || new URL(endpoint.endpoint).hostname;
@@ -804,24 +807,21 @@ async function main() {
   const outcomeFile = path.join(os.tmpdir(), `grade-outcome-${issue}.json`);
   fs.rmSync(outcomeFile, { force: true });
   process.env.GRADE_OUTCOME_FILE = outcomeFile;
+  // A 90-day review queued by surveillance (scripts/surveillance.ts, issue labelled "surveillance") is stamped as one,
+  // so the rating action says so and its Reppo spend counts towards the quarter's cap. Every run is also marked as asked
+  // for or chosen by us (src/lib/origin.ts). Passed to the grader, so a run that finishes later still carries both.
+  const surveillance = free && process.env.SURVEILLANCE_REVIEW === "true";
+  if (surveillance) process.env.GRADE_TRIGGER = "surveillance";
+  process.env.GRADE_ORIGIN = runOrigin({ free, makerAsked: process.env.MAKER_ASKED === "true", surveillance });
   try {
+    // Ends with the grade published, or with the reason it isn't in outcomeFile and exit code 3.
     runGrader([agent.id]);
-    if (loadReport(agent.id).runs.length > runsBefore) runGrader(["--watch"]);
   } catch (e) {
-    console.error(e);
+    if ((e as { status?: number }).status !== 3) console.error(e);
   }
 
   const report = loadReport(agent.id);
   const run = report.runs.length > runsBefore ? report.runs.at(-1)! : null;
-  // A 90-day review queued by surveillance (scripts/surveillance.ts, issue labelled "surveillance") is stamped as one,
-  // so the rating action says so and its Reppo spend counts towards the quarter's cap.
-  const surveillance = free && process.env.SURVEILLANCE_REVIEW === "true";
-  if (run && surveillance) run.trigger = "surveillance";
-  // Asked for, or chosen by us (src/lib/origin.ts): shown beside the grade on Agent Parrot.
-  if (run) {
-    run.origin = runOrigin({ free, makerAsked: process.env.MAKER_ASKED === "true", surveillance });
-    saveReport(report);
-  }
   const page = `${SITE}/agents/${agent.id}/`;
   if (!run && fs.existsSync(outcomeFile)) {
     const outcome = JSON.parse(fs.readFileSync(outcomeFile, "utf8")) as GradeOutcome;
@@ -830,14 +830,8 @@ async function main() {
   // Our own backend failed (out of credit, or down): say so, and never blame the agent.
   const fault = !run && fs.existsSync(errorsFile) ? ownFault(fs.readFileSync(errorsFile, "utf8")) : null;
   if (fault) return finish("needs-attention", `${received} ${ownFaultReply(agent.name, fault)} The maintainer will fix it and reply here, and will retry or refund.`);
-  if (!run) {
-    return finish(
-      "needs-attention",
-      `${received} We tried to grade ${agent.name}, but it didn't answer all of our test tasks ${agent.adapter === "openserv-marketplace" ? "through the OpenServ marketplace" : agent.adapter === "virtuals-acp" ? "through Virtuals" : `at ${agent.endpoint}`} (each was tried twice). ` +
-        "The maintainer will look into it and reply here, and will retry or refund." +
-        (fs.existsSync(errorsFile) ? `\n\nWhat went wrong:\n\n\`\`\`\n${fs.readFileSync(errorsFile, "utf8").split("\n").filter(Boolean).slice(0, 10).join("\n")}\n\`\`\`` : ""),
-    );
-  }
+  // The grader always says how it ended, so with nothing said it crashed. That is ours, never the agent's.
+  if (!run) return finish("needs-attention", `${received} ${ownFaultReply(agent.name, "backend")} The maintainer will look into it and reply here, and will retry or refund.`);
 
   const previous = report.runs.length > 1 ? report.runs.at(-2)! : null;
   const lines = run.tasks.map((t) => {

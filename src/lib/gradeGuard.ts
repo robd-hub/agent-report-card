@@ -184,7 +184,13 @@ export function holdReason(agentName: string, score: number, tail: "low" | "high
 /** A run that was not published, as scripts/grade.ts reports it to the grade request bot (GRADE_OUTCOME_FILE). */
 export type GradeOutcome =
   | ({ kind: "couldnt-check"; agentId: string } & CouldntCheck)
-  | { kind: "held"; agentId: string; score: number | null; reason: string };
+  | { kind: "held"; agentId: string; score: number | null; reason: string }
+  | { kind: "accepted"; agentId: string }
+  /** src/lib/runGate.ts. `ours`: the fault is on our side. `waiting`: every answer is in and only judge scores are missing. */
+  | { kind: "blocked" | "exhausted"; agentId: string; reason: string; ours: boolean; waiting: boolean };
+
+/** In the reply to a request whose grade waits for judges; scripts/finish-provisional.ts looks for it. */
+export const WAITING_MARK = "until every judge score is in";
 
 /** The grade request reply when a run was not published. For a held run it shows no answers: the maintainer reads them first. */
 export function notPublishedReply(agentName: string, outcome: GradeOutcome): string {
@@ -198,6 +204,21 @@ export function notPublishedReply(agentName: string, outcome: GradeOutcome): str
       ...rows,
       "",
       "The maintainer will reply here. Usually the fix is a test account with some data in it, then a free retry.",
+    ].join("\n");
+  }
+  if (outcome.kind === "accepted") return `${agentName}'s grade is published.`;
+  if (outcome.kind === "blocked" || outcome.kind === "exhausted") {
+    const why = outcome.reason.replace(/`/g, "'");
+    return [
+      outcome.waiting
+        ? `**${agentName} answered every question, and the grade isn't finished.** `
+        : outcome.ours
+          ? `**We couldn't finish grading ${agentName} because of a problem on our side.** This says nothing about ${agentName}. No grade was given and nothing was published.`
+          : `**We couldn't finish grading ${agentName}.** No grade was given and nothing was published.`,
+      "",
+      `Why it stopped (${outcome.kind === "blocked" ? "a retry can't fix it" : "it was retried and still failed"}): ${why}`,
+      "",
+      `Every answer so far is saved, so the test carries on from there. Nothing is published ${WAITING_MARK}. The maintainer will reply here.`,
     ].join("\n");
   }
   return [

@@ -1,4 +1,4 @@
-# Finishes grades that are stuck as provisional.
+# Finishes grades that wait on judge scores: unpublished ones (data/unfinished, from rulebook 4.6) and older provisional ones.
 #
 # A grade waits on Reppo after the bot replies. Until now only the next grade
 # request moved Reppo's queue on, so with no new request a grade could stay
@@ -60,12 +60,14 @@ jobs:
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
           OPENSERV_USER_API_KEY: ${{ secrets.OPENSERV_USER_API_KEY }}
-        # A grade that can't finish yet (Reppo still busy, SERV out of credits) is tried again next time.
-        run: timeout 25m npx tsx scripts/grade.ts --watch $IDS || true
+          GRADE_MAX_MINUTES: "25"
+        # Exit code 3 means a grade still can't finish (Blocked or Exhausted); the reason is on the run's page and it is
+        # tried again next time. Any other failure is a real one and shows as failed, after the results are saved.
+        run: npx tsx scripts/grade.ts --watch $IDS || { code=$?; [ "$code" = 3 ] && echo "::warning::A grade could not finish. The reason is in the summary." || exit "$code"; }
 
       - id: save
         name: Save results
-        if: steps.waiting.outputs.ids != ''
+        if: always() && steps.waiting.outputs.ids != ''
         run: |
           git config user.name "agent-report-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

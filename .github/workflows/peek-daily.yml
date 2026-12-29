@@ -33,6 +33,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: peek-batch
@@ -50,10 +51,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # After a day that ended Blocked or Exhausted, look back to the last good run (4 days at most), so the servers it
+      # missed still get their Peek. The daily cap and budget are unchanged.
       - name: List new servers (free)
+        shell: bash
         env:
-          HOURS: ${{ inputs.hours || 26 }}
-        run: npm run peek-batch -- new --hours "$HOURS" --file data/peek-batch/new.json | tee "$RUNNER_TEMP/new.txt"
+          HOURS: ${{ inputs.hours }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$HOURS" ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/peek-daily.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // empty' || true)
+            HOURS=26
+            if [ -n "$last" ]; then HOURS=$(( ($(date +%s) - $(date -d "$last" +%s)) / 3600 + 2 )); fi
+            if [ "$HOURS" -lt 26 ]; then HOURS=26; fi
+            if [ "$HOURS" -gt 98 ]; then HOURS=98; fi
+          fi
+          npm run peek-batch -- new --hours "$HOURS" --file data/peek-batch/new.json | tee "$RUNNER_TEMP/new.txt"
       - name: Free probe
         run: npm run peek-batch -- probe --file data/peek-batch/new.json | tee "$RUNNER_TEMP/probe.txt"
       # shell: bash sets pipefail, so a failed run (such as SERV out of credit)

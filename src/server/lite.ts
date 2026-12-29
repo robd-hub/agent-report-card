@@ -17,6 +17,7 @@
  */
 import { timingSafeEqual } from "node:crypto";
 import { runLite } from "@/lib/lite";
+import { peekOurs } from "@/lib/ownFault";
 import { loadAgents } from "@/lib/data";
 import { findEndpoint, findMarketplaceId, knownEndpointFor } from "@/lib/requests";
 import { json, rateGate, readJsonObject } from "./http";
@@ -70,5 +71,9 @@ export async function POST(request: Request): Promise<Response> {
     name: clean(body.name, 200) || undefined,
     task: clean(body.task, 1000) || undefined,
   });
+  // Our side failed (SERV out of credit or down): never show that as the agent's result.
+  if (peekOurs(result.tasks.filter((t) => t.score === null).map((t) => t.summary))) {
+    return json({ status: "unavailable", error: "The Polly Peek had a problem on our side, so your agent wasn't checked. This says nothing about it. Please try again later." }, 503, NO_STORE);
+  }
   return json({ status: "ok", agent: found.endpoint, adapter: found.adapter, ...result }, 200, NO_STORE, gate.headers);
 }
