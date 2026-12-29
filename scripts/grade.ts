@@ -572,8 +572,9 @@ async function main() {
       }
       await gradeAgent(agent, redoing || u?.replaces ? loadRedo(agent.id) : null, resuming);
       const e = ends.get(agent.id);
-      // Our own account or service failed, so the next agent would fail the same way.
-      if (e && /SERV|Reppo/.test(e.reason) && e.state !== "accepted" && agents.length > 1) {
+      // Our own account or service failed, so the next agent would fail the same way. A test waiting to be read is not a
+      // failure, though its reason names Reppo too: on 30 Dec 2026 that kept two servers from being asked.
+      if (e && /SERV|Reppo/.test(e.reason) && e.state !== "accepted" && loadUnfinished(agent.id)?.review !== "waiting" && agents.length > 1) {
         for (const other of agents) if (!ends.has(other.id) && !loadUnfinished(other.id)?.run) end(other, e.state, `Not started: ${e.reason}`, true);
         break;
       }

@@ -1,0 +1,29 @@
+{
+  "agentId": "aws-knowledge-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T16:14:49.976Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 12,
+          "inputTokens": 33475,
+          "outputTokens": 490
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 1,
+          "inputTokens": 192,
+          "outputTokens": 1
+        }
+      },
+      "servUsd": 0.0369,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0369,
+      "end": "exhausted"
+    }
+  ]
+}

@@ -25,6 +25,8 @@ interface Practice {
   args: string[];
   scores?: number;
   plan?: boolean;
+  /** A second agent, "q", with a plan of its own. */
+  two?: boolean;
   published?: GradingRun;
   /** Carries on in the folder an earlier practice run left behind. */
   dir?: string;
@@ -35,7 +37,9 @@ interface Practice {
 function practice(opts: Practice) {
   const dir = opts.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), "practice-"));
   const put = (f: string, x: unknown) => (fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }), fs.writeFileSync(path.join(dir, f), JSON.stringify(x)));
-  put("agents.json", [{ id: "p", name: "Practice", description: opts.description ?? "Looks things up.", adapter: "mcp", endpoint: "https://practice.example.com/mcp", tasks: ids.map((id) => ({ ...task(id), ...(opts.criteria ? { criteria: opts.criteria } : {}) })) }]);
+  const agent = { id: "p", name: "Practice", description: opts.description ?? "Looks things up.", adapter: "mcp", endpoint: "https://practice.example.com/mcp", tasks: ids.map((id) => ({ ...task(id), ...(opts.criteria ? { criteria: opts.criteria } : {}) })) };
+  put("agents.json", [agent, ...(opts.two ? [{ ...agent, id: "q", name: "Second" }] : [])]);
+  if (opts.two) put("redo/q.json", { agentId: "q", reason: "Tester fault.", ask: ["made-up"], rejudge: ["long"], run: oldRun });
   if (opts.plan !== false && !opts.dir) put("redo/p.json", { agentId: "p", reason: "Tester fault.", ask: ["made-up"], rejudge: ["long"], run: oldRun });
   if (opts.published) put("results/p.json", { agentId: "p", runs: [opts.published] });
   const log = path.join(dir, "log");
@@ -122,6 +126,15 @@ test("a redo plan older than the published scores is refused, and several plans 
   assert.equal(both.calls.length, 0);
   assert.equal(both.code, 1);
   assert.match(both.log, /name the ones to run: p q/);
+});
+
+test("a test waiting to be read doesn't stop the next one, but an empty account does", () => {
+  const { log, dir } = practice({ args: ["--redo", "p", "q"], two: true, env: READ });
+  assert.equal(log.match(/Every answer is in\. Read them/g)?.length, 2, log);
+  assert.doesNotMatch(log, /Not started/);
+  assert.ok(fs.existsSync(path.join(dir, "unfinished/q.json")));
+  const empty = practice({ args: ["--redo", "p", "q"], two: true, env: { PRACTICE_SERV_CALLS: "0" } });
+  assert.match(empty.log, /Second: Not started: .*SERV/);
 });
 
 test("with no plan, --redo does and spends nothing", () => {
