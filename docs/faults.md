@@ -8,6 +8,19 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-30: Questions and right answers readable before the test
+
+**What were the faults?**
+- On 29 December the hand-checked questions and right answers for six servers were saved in `data/agents.json`, in this public repo, before their tests. Exa's could be read for 14 hours. Questions written for a test that then stopped before asking anything were saved there too.
+
+**What do we learn from this?**
+- The private task bank only covered the two honesty tasks of ordinary agents. Nobody asked where every other question waits.
+
+**How do we prevent it?**
+- Built: hand-written questions and redo plans wait in the private task bank and come out when the test starts (`src/lib/privateQuestions.ts`).
+- Built: when a test stops before anything is asked, its questions go back there before results are saved.
+- Not built: a test stopped halfway still shows its remaining questions here until it is carried on.
+
 ## 2026-12-30: AWS's launch page was found and never opened, and our check said nothing was missing
 
 **What were the faults?**

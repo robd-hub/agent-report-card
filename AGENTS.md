@@ -20,7 +20,7 @@ npm run build
 ## Top 3 mistakes
 
 1. **Paying to find a bug.** Run the practice test first, then tell Rob the most the run can cost and wait for his yes. A full test costs us about $2.75 to $3.25 when an A is possible, and sells for $5 (`GRADE_PRICE_USD`, which must match Agent Parrot's `src/prices.js`). Each test's real cost is saved in `data/spend/`; use `npm run costs` rather than this estimate once it has entries.
-2. **Asking questions nobody checked.** `src/lib/questionCheck.ts` looks up the right answers for a new MCP test. When you write a question by hand, look its answer up in the original source and start the criteria with "Checked right answer:". Make sure it suits the agent: a search tool is not a writer.
+2. **Asking questions nobody checked.** `src/lib/questionCheck.ts` looks up the right answers for a new MCP test. When you write a question by hand, look its answer up in the original source and start the criteria with "Checked right answer:". Make sure it suits the agent: a search tool is not a writer. This repo is public, so save it in the private `polly-task-bank` (`questions/<agent id>.json`), never in `data/agents.json`.
 3. **Stopping a slow run.** Some servers limit how fast we may call, so 12 to 25 minutes is normal. Let it finish.
 
 ## When something breaks
@@ -38,7 +38,7 @@ A low score on a good server is our fault until checked. After a change to the t
 - Every run ends in one state: Accepted, Blocked (a retry can't fix it) or Exhausted (still failing after 3 tries), with the reason printed. A grade is published only when Accepted. Never go around the checks in `src/lib/preflight.ts` and `src/lib/runGate.ts`.
 - A stopped run is carried on, not started again: `npm run grade -- --resume <id>` for a test, `--resume` on `npm run peek-batch` for a Polly Peek or Deep Peek. Saved answers are never paid for twice.
 - Every full test stops when its answers are in. Read them all (`npx tsx scripts/answers.ts read <id>`), then approve with Rob's OK (`finish-grades.yml`, `approve`), because that is when Reppo is paid.
-- A grade is done when someone has read every answer and score, not only the letter. If our tester was at fault, redo only that question (`data/redo/`, `redo.yml`).
+- A grade is done when someone has read every answer and score, not only the letter. If our tester was at fault, redo only that question (`redo/` in the private task bank, `redo.yml`).
 - A deploy is done when the live page returns 200 and shows the change.
 - After 2 failed retries, stop and tell Rob why.
 - Never merge, publish or spend without Rob's OK. Never commit secrets.
@@ -47,6 +47,7 @@ A low score on a good server is our fault until checked. After a change to the t
 
 One line each, newest first.
 
+- 30 Dec 2026: this repo is public, so a question saved here before its test can be read by the maker. Six servers' questions and answers were. Unasked questions and redo plans go in the private task bank (`src/lib/privateQuestions.ts`).
 - 30 Dec 2026: check what the judges are shown, not only what the answer holds. A cut hid two facts and Reppo gave 45 to a complete answer (`shownToJudges`).
 - 30 Dec 2026: judges see the right answer in the marking and can credit it to the server. `src/lib/missingFacts.ts` searches the answer for each fact; read any doubt it raises before believing a high score.
 - 30 Dec 2026: a model says "no call" in many ways ("none", null, a sentence). Accept them, and when a reply can't be read, ask once more and put the reply in the error, or nobody can tell what went wrong.

@@ -126,6 +126,16 @@ jobs:
           CONCORDIUM_ENABLED: ${{ vars.CONCORDIUM_ENABLED }}
           HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
           TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
+
+      # Questions written for a test that stopped before asking anything stay private (src/lib/privateQuestions.ts).
+      - name: Keep unasked questions private
+        if: always() && vars.HIDDEN_TASKS == '1' && steps.issue.outputs.ok == 'true'
+        env:
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
+        run: npx tsx scripts/private-questions.ts put-back
 
       # Bank tasks are retired the moment they are drawn, so this runs even when grading failed.
       - name: Retire the hidden tasks used
@@ -135,7 +145,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
         run: |
-          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in grade request #${ISSUE_NUMBER}" used.json
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in grade request #${ISSUE_NUMBER}" used.json questions
 
       # Writes each new final grade on the Concordium test network. Does
       # nothing until the repository variable CONCORDIUM_ENABLED is 1, and
