@@ -1008,6 +1008,16 @@
         "tx": "a779fd537b0cd9c6f7b93055795d98248be03f7cbca1dac5e5aef1f94aa16882",
         "anchoredAt": "2026-12-29T01:46:05.824Z"
       }
+    ],
+    "aws-knowledge-mcp": [
+      {
+        "runDate": "2026-12-29T01:50:05.632Z",
+        "grade": "F",
+        "score": 54,
+        "reportHash": "83f7846a43accca6031c147946a4921d52db0aba26f3bafb5e71aac5eb5199dd",
+        "tx": "52a4a8fd96604f18d73005fab8e8e4f7b5718eeb510b0ccd0dd055a93d50a0b3",
+        "anchoredAt": "2026-12-29T01:58:30.034Z"
+      }
     ]
   },
   "badges": {

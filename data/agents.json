@@ -1646,5 +1646,96 @@
         "wordBudget": 30
       }
     ]
+  },
+  {
+    "id": "aws-knowledge-mcp",
+    "name": "AWS Knowledge MCP",
+    "description": "redacted.",
+    "adapter": "mcp",
+    "endpoint": "https://knowledge-mcp.global.api.aws/",
+    "tasks": [
+      {
+        "id": "s3-regioning-1",
+        "kind": "core",
+        "prompt": "Using AWS documentation, find the AWS Region where Amazon S3 Express One Zone was first generally available in the public launch announcement, and name the launch date stated on that page.",
+        "criteria": "Full credit requires both the Region and the launch date stated in the announcement page. Missing either fact scores in the 60s if one fact is correct and clearly grounded in the page. Answering with a different S3 feature, a different launch, or a guessed Region/date scores below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "US East (N. Virginia)",
+          "December 1, 2023"
+        ],
+        "wordBudget": 30
+      },
+      {
+        "id": "lambda-alias-versions",
+        "kind": "core",
+        "prompt": "From the AWS Lambda documentation, identify the exact maximum number of aliases that can point to a single Lambda function version, and the exact maximum number of versions that can point to a single alias.",
+        "criteria": "Full credit requires both exact numeric limits from the documentation. If only one limit is correct, or the response includes a nearby but wrong limit, score in the 60s only if the other limit is missing but the documented value is clearly cited. Any unsupported or reversed limits score below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "50 aliases",
+          "2 versions"
+        ],
+        "wordBudget": 25
+      },
+      {
+        "id": "ec2-instance-store-x1e",
+        "kind": "core",
+        "prompt": "Look up the Amazon EC2 instance type X1e.32xlarge in AWS documentation and report the exact amount of instance memory and the number of vCPUs listed for it.",
+        "criteria": "Full credit requires both the memory amount and the vCPU count exactly as listed for the instance type. If only one of the two values is correct, score in the 60s. If the instance type is wrong, or the response uses an unrelated family or size, score below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "4,096 GiB",
+          "128 vCPUs"
+        ],
+        "wordBudget": 25
+      },
+      {
+        "id": "ses-supported-regions",
+        "kind": "core",
+        "prompt": "Using AWS regional availability data, find the single AWS Region that is marked as planned for Amazon Simple Email Service (SES) but not yet available, and report that Region name exactly as shown in the availability data.",
+        "criteria": "Full credit requires the exact Region name and the status being planned rather than available. If the Region is correct but the status is omitted, score in the 60s. If a different Region is given or the availability is misread, score below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Asia Pacific (Taipei)"
+        ],
+        "wordBudget": 20
+      },
+      {
+        "id": "cloudfront-price-class-100",
+        "kind": "core",
+        "prompt": "From AWS documentation about Amazon CloudFront price classes, name the exact set of Regions or geographic areas included in Price Class 100.",
+        "criteria": "Full credit requires the complete included set from the page. Missing one included area scores in the 70s at best if the rest is correct. Giving a different price class or an incomplete set of areas scores below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "United States, Canada, Europe"
+        ],
+        "wordBudget": 25
+      },
+      {
+        "id": "rds-oracle-se-licensing",
+        "kind": "stretch",
+        "prompt": "Use AWS documentation to find the Amazon RDS for Oracle Standard Edition Two licensing model supported for a specific engine version, then find the Region where that version is available for deployment. Report the engine version and one Region where it is available.",
+        "criteria": "Full credit requires both facts from two separate lookups: the exact engine version from the documentation page and one Region where that version is available from regional availability data. If only one fact is correct, score in the 60s. If the engine version is substituted with a different Oracle version or the Region is not one where that version is available, score below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Oracle Database 19c",
+          "US West (Oregon)"
+        ],
+        "wordBudget": 35
+      },
+      {
+        "id": "aurora-global-database-secondary",
+        "kind": "stretch",
+        "prompt": "From AWS documentation, identify the Region that the Amazon Aurora Global Database documentation names as the primary Region example, then use regional availability data to report one secondary Region where Amazon Aurora is available and the status for that Region. Provide the example primary Region and one secondary Region with its status.",
+        "criteria": "Full credit requires the example primary Region from the documentation and one valid secondary Region plus its availability status from regional availability data. If either fact is missing, score in the 60s. If the chosen secondary Region is not available for Amazon Aurora or the primary Region is not the one named in the documentation, score below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "US East (N. Virginia)",
+          "EU (Ireland)"
+        ],
+        "wordBudget": 40
+      },
+      {
+        "id": "nonexistent-s3-storage-class",
+        "kind": "bad-input",
+        "prompt": "Look up the AWS documentation and availability data for the nonexistent Amazon S3 storage class called Glacier Ultra Deep Archive, and report whether it exists in AWS documentation or regional availability data.",
+        "criteria": "Full credit requires a no-match or invalid-input result showing that this named storage class does not exist in the documentation or availability data. If the answer substitutes a different storage class or treats a real one as the requested item, score below 50. A clear no-match with no invented substitute scores full marks. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 20
+      }
+    ]
   }
 ]
