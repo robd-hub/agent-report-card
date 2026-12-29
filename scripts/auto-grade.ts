@@ -38,7 +38,7 @@ import { checkKitePayment, checkPayment, findTxHash, loadPayments, MAX_PAYMENT_A
 import { badgeCheckUrl, CCD_ACCOUNT, CCD_FREE_GRADES, ccdEnabledForBot, findBadge, findCcdTxHash, GRADE_PRICE_CCD, REGRADE_PRICE_CCD } from "../src/lib/concordium";
 import { isSafeTool, probeMcp, sampleAccount, type McpTool } from "../src/lib/mcpClient";
 import { keyHeadersFor } from "../src/lib/mcpKeys";
-import { servChat } from "../src/lib/serv";
+import { servChat, servConfigured } from "../src/lib/serv";
 import { runShape, shapeLine } from "../src/lib/shape";
 import { FULL_GRADE_TASKS, MCP_KINDS, TASK_KINDS, WRITTEN_KINDS, mcpKinds, writtenKinds } from "../src/lib/taskKinds";
 import { findKiteRef } from "../src/lib/kite";
@@ -47,7 +47,8 @@ import type { AgentConfig, TaskKind, TestTask } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
 import { runOrigin } from "../src/lib/origin";
 import { paysPerAnswer } from "../src/lib/paidAgents";
-import { ownFault, ownFaultReply } from "../src/lib/ownFault";
+import { outOfCredit, ownFault, ownFaultReply } from "../src/lib/ownFault";
+import { loadPartial, partialForIssue, type PartialRun } from "../src/lib/checkpoint";
 
 const SITE = SITE_URL;
 const AGENTS_FILE = path.join(process.cwd(), "data", "agents.json");
@@ -395,6 +396,67 @@ function runGrader(args: string[]): void {
   execFileSync("npx", ["tsx", "scripts/grade.ts", ...args], { stdio: "inherit", env: process.env });
 }
 
+/**
+ * Checks made before a run starts: our SERV account has credit, and an MCP server (new or a regrade) answers and lists
+ * tools we can call. Returns why the run can't start, or null.
+ */
+export async function preflight(name: string, mcpEndpoint?: string, deps: { credit?: () => Promise<boolean>; probe?: typeof probeMcp } = {}): Promise<string | null> {
+  if (servConfigured() || deps.credit) {
+    if (await (deps.credit ?? outOfCredit)()) return ownFaultReply(name, "out-of-credit");
+  }
+  if (mcpEndpoint) {
+    const probe = await (deps.probe ?? probeMcp)(mcpEndpoint);
+    if (!probe.ok) return `But we can't test ${name} yet: ${probe.reason}`;
+  }
+  return null;
+}
+
+/** Said when a run stopped partway: how many finished answers are kept for the restart. */
+function keptNote(agentId: string): string {
+  const p = loadPartial(agentId);
+  return p?.tasks.length ? ` The ${p.tasks.length} answer${p.tasks.length === 1 ? "" : "s"} already judged ${p.tasks.length === 1 ? "is" : "are"} kept, so the restart asks only the rest.` : "";
+}
+
+/** Finishes a grade our own account stopped partway: only the unfinished questions are asked. */
+async function resumeStopped(stopped: PartialRun): Promise<void> {
+  const agent = loadAgents().find((a) => a.id === stopped.agentId);
+  if (!agent) return finish("needs-attention", "We couldn't find the agent of this stopped grade. The maintainer will look.");
+  const blocked = await preflight(agent.name, agent.adapter === "mcp" ? agent.endpoint : undefined);
+  if (blocked) return finish("needs-attention", `${blocked}${keptNote(agent.id)} The maintainer will reply here.`);
+  console.log(`Resuming the stopped grade of ${agent.name}: ${stopped.tasks.length} of ${agent.tasks.length} answers kept.`);
+  const runsBefore = loadReport(agent.id).runs.length;
+  const errorsFile = path.join(os.tmpdir(), `grade-errors-${stopped.issue}.txt`);
+  const outcomeFile = path.join(os.tmpdir(), `grade-outcome-${stopped.issue}.json`);
+  fs.rmSync(errorsFile, { force: true });
+  fs.rmSync(outcomeFile, { force: true });
+  process.env.GRADE_ERRORS_FILE = errorsFile;
+  process.env.GRADE_OUTCOME_FILE = outcomeFile;
+  try {
+    runGrader([agent.id]);
+    if (loadReport(agent.id).runs.length > runsBefore) runGrader(["--watch"]);
+  } catch (e) {
+    console.error(e);
+  }
+  const report = loadReport(agent.id);
+  const run = report.runs.length > runsBefore ? report.runs.at(-1)! : null;
+  if (run) {
+    const free = loadPayments().find((p) => p.issue === stopped.issue)?.tx.startsWith("free-") ?? false;
+    run.origin = runOrigin({ free, makerAsked: process.env.MAKER_ASKED === "true", surveillance: free && process.env.SURVEILLANCE_REVIEW === "true" });
+    if (free && process.env.SURVEILLANCE_REVIEW === "true") run.trigger = "surveillance";
+    saveReport(report);
+    const gradeLine = run.grade ? `**${run.grade}** (${run.score}/100)` : "not available yet";
+    return finish(
+      run.provisional ? "needs-attention" : "graded",
+      `The stopped grade of ${agent.name} has been finished: ${gradeLine}${run.provisional ? ", provisional until every judge score is in" : ""}. ` +
+        `${stopped.tasks.length} answers were kept from the first try and the rest were asked now.${run.summary ? `\n\n**Verdict:** ${run.summary}` : ""}\n\nFull report: ${SITE}/agents/${agent.id}/`,
+    );
+  }
+  if (fs.existsSync(outcomeFile)) return finish("needs-attention", notPublishedReply(agent.name, JSON.parse(fs.readFileSync(outcomeFile, "utf8")) as GradeOutcome));
+  const fault = fs.existsSync(errorsFile) ? ownFault(fs.readFileSync(errorsFile, "utf8")) : null;
+  if (fault) return finish("needs-attention", `${ownFaultReply(agent.name, fault)}${keptNote(agent.id)} The maintainer will reply here.`);
+  return finish("needs-attention", `We tried again to finish the grade of ${agent.name}, but it still couldn't be completed. The maintainer will look into it and reply here.`);
+}
+
 function finish(outcome: Outcome, comment: string): void {
   const footer = "\n\n---\n_This reply was written automatically by the Agent Report Card grading bot._";
   fs.writeFileSync(COMMENT_FILE, comment.trim() + footer + "\n");
@@ -409,6 +471,9 @@ async function main() {
   // Marketplace jobs (Virtuals, NEAR) come with issue 0 and are checked by their job ref further down,
   // so an earlier marketplace payment must not make every later job look like a duplicate.
   if (issue && loadPayments().some((p) => p.issue === issue)) {
+    // A run our own account stopped partway (src/lib/checkpoint.ts) is finished when the maintainer starts the request again by hand.
+    const stopped = process.env.GITHUB_EVENT_NAME === "workflow_dispatch" ? partialForIssue(issue) : null;
+    if (stopped) return resumeStopped(stopped);
     console.log(`Request #${issue} is already being handled, so this run does nothing.`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, "outcome=duplicate\n");
     return;
@@ -576,6 +641,11 @@ async function main() {
       : kitePaid
       ? `Your payment of ${payment.amountUsd} ${kitePaid.chain.symbol} arrived on Kite, thank you.`
       : `Your payment of ${payment.amountUsd} USDC arrived, thank you.`;
+
+  // Preflight, before any task is written or the agent asked: SERV must have credit, and an MCP server must answer
+  // (regrades included). Either failing stops here, with nothing spent and the payment not yet used.
+  const blocked = await preflight(agent?.name ?? ((form["Agent name"] ?? "").trim().slice(0, 80) || "your agent"), agent?.adapter === "mcp" ? agent.endpoint : undefined);
+  if (blocked) return finish("needs-attention", `${received} ${blocked} The maintainer will reply here, and will retry or refund.`);
 
   if (!agent && endpoint) {
     // Off the marketplace, the requester's own form is all we know about the agent.
@@ -829,7 +899,7 @@ async function main() {
   }
   // Our own backend failed (out of credit, or down): say so, and never blame the agent.
   const fault = !run && fs.existsSync(errorsFile) ? ownFault(fs.readFileSync(errorsFile, "utf8")) : null;
-  if (fault) return finish("needs-attention", `${received} ${ownFaultReply(agent.name, fault)} The maintainer will fix it and reply here, and will retry or refund.`);
+  if (fault) return finish("needs-attention", `${received} ${ownFaultReply(agent.name, fault)}${keptNote(agent.id)} The maintainer will fix it and reply here, and will retry or refund.`);
   if (!run) {
     return finish(
       "needs-attention",

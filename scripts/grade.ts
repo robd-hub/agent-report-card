@@ -37,6 +37,8 @@ import { toolsAtTest } from "../src/lib/toolWatch";
 import { fetchEvaluation, reppoConfigured, submitEvaluation } from "../src/lib/reppo";
 import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
+import { clearPartial, enoughAnswers, finalGate, loadPartial, noRetry, ownHardStop, refusedSummary, resumable, savePartial, type PartialRun } from "../src/lib/checkpoint";
+import { outOfCredit as servOutOfCredit } from "../src/lib/ownFault";
 import { capScore, precheck, precheckOn } from "../src/lib/precheck";
 import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
@@ -89,8 +91,10 @@ async function runWithRetry(agent: AgentConfig, prompt: string): Promise<AgentRe
   try {
     return await timedRun(agent, prompt);
   } catch (e) {
+    // A 401, 402 or 403 (ours or the agent's) gets the same answer ten seconds later, so it isn't asked twice (src/lib/checkpoint.ts).
+    if (noRetry((e as Error).message)) throw e;
     console.log(`  retrying after: ${(e as Error).message}`);
-    await new Promise((r) => setTimeout(r, 10_000));
+    await new Promise((r) => setTimeout(r, Number(process.env.GRADE_RETRY_MS) || 10_000));
     return timedRun(agent, prompt);
   }
 }
@@ -101,9 +105,29 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
   // the tasks run side by side, so parallel tasks don't each create one.
   await prepareAgent(agent);
   let failed = false;
-  const runDate = new Date().toISOString();
   // A test run (GRADE_TEST_RUN=1) uses the cheap judge pair and never Reppo.
   const testRun = testRunOn();
+  // Every finished answer is checkpointed in data/partial/, so a run stopped by our own account (out of credit) keeps
+  // its paid work, and the next run of the same questions asks only the rest (src/lib/checkpoint.ts).
+  const saving = !redo && !testRun;
+  const prior = saving ? loadPartial(agent.id) : null;
+  const resumed = saving ? resumable(agent, prior) : new Map<string, TaskResult>();
+  const runDate = resumed.size ? prior!.date : new Date().toISOString();
+  if (resumed.size) console.log(`  Resuming the stopped run of ${runDate}: keeping ${resumed.size} finished answer(s), asking the rest.`);
+  const issue = Number(process.env.ISSUE_NUMBER) || prior?.issue;
+  const partial: PartialRun = { agentId: agent.id, date: runDate, ...(issue ? { issue } : {}), tasks: [...resumed.values()] };
+  const checkpoint = (t: TaskResult) => {
+    if (!saving) return;
+    partial.tasks = [...partial.tasks.filter((x) => x.taskId !== t.taskId), t];
+    savePartial(partial);
+  };
+  /** Set by the first error from our own account that no retry can fix: every task stops asking and judging. */
+  let stopped: string | null = null;
+  const stopOn = (message: string) => {
+    if (!ownHardStop(message)) return false;
+    stopped ??= message;
+    return true;
+  };
   if (testRun) console.log("  Test run: cheap judges only, nothing goes to Reppo.");
   const pairFirst = pairFirstOn() && servConfigured() && (reppoConfigured() || testRun);
   const runs = repeatsFor(agent);
@@ -115,6 +139,8 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
   if (runs > 1) console.log(`  Answering each task ${runs} times; the middle answer is kept (repeat runs).`);
   const tasks: TaskResult[] = await Promise.all(
     agent.tasks.map(async (task) => {
+      const done = resumed.get(task.id);
+      if (done) return keepAnswer(done);
       const old = kept?.get(task.id);
       if (old && !redo!.rejudge.includes(task.id)) return keepAnswer(old);
       // Each answer is judged by the cheap judges; with repeat runs the middle one is kept.
@@ -122,6 +148,7 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
       const errors: string[] = [];
       // A saved answer being judged again is the only one; the agent isn't asked.
       for (let i = 0; i < (old ? 1 : runs); i++) {
+        if (stopped) break;
         let output = "";
         let meta: TaskResult["meta"];
         let answerMs = 0;
@@ -130,11 +157,30 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
           ({ answer: output, meta, answerMs } = await runWithRetry(agent, task.prompt));
         } catch (e) {
           errors.push((e as Error).message);
+          if (stopOn((e as Error).message)) break;
           continue;
         }
-        const serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output, { mcp: agent.adapter === "mcp" }) : null;
-        const pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun, agent.adapter === "mcp") : undefined;
+        let serv: TaskResult["serv"] = null;
+        let pair: PairCheck | undefined;
+        try {
+          serv = servConfigured() ? await servJudge(task.prompt, task.criteria, output, { mcp: agent.adapter === "mcp" }) : null;
+          pair = pairFirst && serv ? await cheapPair(task.prompt, task.criteria, output, serv, `${agent.id}:${task.id}:${runDate}`, runDate, testRun, agent.adapter === "mcp") : undefined;
+        } catch (e) {
+          // An answer with no score can't be graded: it counts as a try that failed.
+          errors.push(`Judging failed: ${(e as Error).message}`);
+          if (stopOn((e as Error).message)) break;
+          continue;
+        }
         answers.push({ output, meta, answerMs, serv, pair, score: pair?.score ?? serv?.score ?? null });
+      }
+      // Stopped by our own account: this question is asked again when the run is resumed.
+      if (stopped) return null as unknown as TaskResult;
+      // With repeat answers, most tries must answer; one answer out of three is too thin to grade on.
+      if (answers.length && !old && !enoughAnswers(answers.length, runs)) {
+        console.log(`  ${task.id}: only ${answers.length} of ${runs} tries answered (${errors.at(-1)})`);
+        noteFailure(task.id, `only ${answers.length} of ${runs} tries answered: ${errors.at(-1) ?? "unknown error"}`);
+        failed = true;
+        return null as unknown as TaskResult;
       }
       if (!answers.length) {
         console.log(`  ${task.id}: could not run (${errors.at(-1)})`);
@@ -147,11 +193,39 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
       let reppo: ReppoResult = testRun ? { status: "skipped", reason: TEST_RUN_REPPO_NOTE } : reppoConfigured() ? { status: "queued" } : { status: "unconfigured" };
       if (pair && !pair.escalate && !testRun) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
       console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
-      return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}), answerMs, ...(record ? { repeats: record } : {}) };
+      const result: TaskResult = { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair } : {}), ...(meta ? { meta } : {}), answerMs, ...(record ? { repeats: record } : {}) };
+      checkpoint(result);
+      return result;
     }),
   );
-  // A grade with a missing task wouldn't be fair, so don't save a partial run.
+  const stop = (message: string) => {
+    console.log(`  Stopped: ${message.slice(0, 200)}`);
+    console.log(`  ${partial.tasks.length} finished answer(s) kept in data/partial/${agent.id}.json. Fix the account, then run this agent again: only the rest are asked.`);
+    noteFailure("stopped", message);
+    if (saving) savePartial({ ...partial, stopped: message.replace(/[A-Za-z0-9_\-]{32,}/g, "[hidden]").slice(0, 300) });
+  };
+  if (stopped) return stop(stopped);
+  // A grade with a missing task wouldn't be fair, so don't save a partial run. Finished answers stay in the checkpoint.
   if (failed) return;
+  // The last check (src/lib/checkpoint.ts): every question answered by a real call to the server, and every answer scored.
+  const problems = finalGate(agent, tasks, servConfigured());
+  if (problems.length) {
+    console.log(`  Not saved, the run is incomplete: ${problems.join("; ")}`);
+    noteFailure("final-check", `the run is incomplete: ${problems.join("; ")}`);
+    return;
+  }
+  // The report card summary is the last SERV call; if our account runs dry there, every answer is already checkpointed.
+  try {
+    await saveGraded(agent, tasks, runDate, { redo, testRun, pairFirst, tools });
+  } catch (e) {
+    if (ownHardStop((e as Error).message)) return stop((e as Error).message);
+    throw e;
+  }
+}
+
+/** The rest of a run once every answer is in and checked: couldn't check, held for review, or saved. */
+async function saveGraded(agent: AgentConfig, tasks: TaskResult[], runDate: string, o: { redo: RedoPlan | null; testRun: boolean; pairFirst: boolean; tools: GradingRun["tools"] }): Promise<void> {
+  const { redo, testRun, pairFirst, tools } = o;
   // Mostly "not found", empty or "unauthorized" replies test our setup, not the agent: no grade at all,
   // and nothing goes to Reppo (src/lib/gradeGuard.ts).
   // A bad-input task is meant to come back "not found", so it never counts as a blocked answer.
@@ -160,6 +234,7 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
     console.log(`  Couldn't check: ${blocked.reason} Nothing saved, no Reppo credits spent.`);
     noteOutcome({ kind: "couldnt-check", agentId: agent.id, ...blocked });
     if (!testRun) logReview({ agentId: agent.id, action: "couldnt-check", ...issueRef(), reason: blocked.reason });
+    clearPartial(agent.id);
     return;
   }
   // A very low or very high score from a server that works on an account waits for the maintainer before Reppo or publishing.
@@ -172,6 +247,7 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
     saveHeld({ agentId: agent.id, ...(issue ? { issue } : {}), reason, heldAt: new Date().toISOString(), run: { ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}) } });
     noteOutcome({ kind: "held", agentId: agent.id, score: early, reason });
     logReview({ agentId: agent.id, action: "held", ...issueRef(), score: early, reason });
+    clearPartial(agent.id);
     return;
   }
   if (pairFirst && !testRun) {
@@ -184,6 +260,7 @@ async function gradeAgent(agent: AgentConfig, redo: RedoPlan | null = null): Pro
   report.runs.push({ ...(await buildRun(agent, tasks, runDate)), ...(tools ? { tools } : {}), ...(redo?.run.origin ? { origin: redo.run.origin } : {}), ...(redo ? { redone: { reason: redo.reason, from: redo.run.date, asked: redo.ask, rejudged: redo.rejudge } } : {}) });
   saveReport(report);
   if (redo) clearRedo(agent.id);
+  clearPartial(agent.id);
 }
 
 /**
@@ -207,6 +284,8 @@ async function cheapPair(prompt: string, criteria: string, output: string, serv:
       date,
     };
   } catch (e) {
+    // Our own account out of credit is not "unavailable": the run stops rather than quietly paying Reppo instead.
+    if (ownHardStop((e as Error).message)) throw e;
     console.log(`  cheap judge pair unavailable (${(e as Error).message}); sending to Reppo`);
     return undefined;
   }
@@ -286,7 +365,8 @@ const inFlightNow = (agents: AgentConfig[]) => agents.flatMap((a) => loadReport(
 async function finish(item: { agent: AgentConfig; report: ReturnType<typeof loadReport>; run: GradingRun }) {
   // Find the run by date: an earlier finish() in the same step may already have replaced the object.
   const idx = item.report.runs.findIndex((r) => r.date === item.run.date);
-  const rebuilt = await buildRun(item.agent, item.run.tasks, item.run.date);
+  // If SERV can't write a new summary now, the run keeps the one it has: Reppo's scores are still saved.
+  const rebuilt = await buildRun(item.agent, item.run.tasks, item.run.date, item.report.runs[idx]?.summary ?? item.run.summary ?? "");
   // Keep why the run happened (a 90-day review by surveillance) when Reppo finishes it later.
   const trigger = item.report.runs[idx]?.trigger ?? item.run.trigger;
   // And whether it was asked for (src/lib/origin.ts).
@@ -299,8 +379,16 @@ async function finish(item: { agent: AgentConfig; report: ReturnType<typeof load
   saveReport(item.report);
 }
 
-async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date().toISOString()): Promise<GradingRun> {
+async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date().toISOString(), keepSummary?: string): Promise<GradingRun> {
   const { score, grade, aWithheld } = gradeRun(tasks, date);
+  let summary: string;
+  try {
+    summary = await writeSummary(agent, tasks);
+  } catch (e) {
+    if (keepSummary === undefined) throw e;
+    console.log(`  Couldn't write a new summary (${(e as Error).message.slice(0, 120)}); keeping the old one.`);
+    summary = keepSummary;
+  }
   return {
     date,
     tasks,
@@ -308,7 +396,7 @@ async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date
     grade,
     ...(aWithheld ? { aWithheld } : {}),
     provisional: isProvisional(tasks),
-    summary: await writeSummary(agent, tasks),
+    summary,
     // Which rules and judges made this grade, so it can be compared with others (src/lib/rulebook.ts).
     rulebook: rulebookFor(date).version,
     judges: currentJudges(),
@@ -324,10 +412,18 @@ async function writeSummary(agent: AgentConfig, tasks: TaskResult[]): Promise<st
       return `Task ${t.taskId}: automatic check: ${t.serv?.summary ?? "n/a"}. Human critiques: ${critiques}.`;
     })
     .join("\n");
-  return servChat(
-    "You write short, plain-English report cards for AI agents. Two to three sentences: one strength, the biggest weakness, and what would most improve the grade.",
-    `Agent: ${agent.name}\n${notes}`,
-  );
+  const ask = () =>
+    servChat(
+      "You write short, plain-English report cards for AI agents. Two to three sentences: one strength, the biggest weakness, and what would most improve the grade.",
+      `Agent: ${agent.name}\n${notes}`,
+    );
+  // A refusal or apology is never published as the verdict: ask once more, then leave it blank (src/lib/checkpoint.ts).
+  for (let i = 0; i < 2; i++) {
+    const text = await ask();
+    if (!refusedSummary(text)) return text;
+    console.log("  The summary came back as a refusal; " + (i ? "leaving it blank." : "asking once more."));
+  }
+  return "";
 }
 
 /** Prints every task in the latest grades where the two judges are far apart, biggest gap first. */
@@ -373,7 +469,16 @@ async function main() {
     }
     return;
   }
-  if (!refresh && !watch) for (const agent of agents) await gradeAgent(agent, redoing ? loadRedo(agent.id) : null);
+  if (!refresh && !watch) {
+    // Before anything is asked: an empty SERV account stops the run here, with nothing spent on the agent.
+    if (agents.length && servConfigured() && (await servOutOfCredit())) {
+      const why = "SERV Reasoning returned 402: our SERV account is out of credit, so no run was started";
+      console.log(`Blocked: ${why}.`);
+      noteFailure("preflight", why);
+      return;
+    }
+    for (const agent of agents) await gradeAgent(agent, redoing ? loadRedo(agent.id) : null);
+  }
   if (!reppoConfigured()) return;
   // With agent ids given (as the weekly self-grade does), only move those
   // agents' answers through Reppo, so a scheduled run never spends credits on

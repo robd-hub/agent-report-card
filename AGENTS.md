@@ -33,5 +33,6 @@ npm run build
 
 One line each, newest first.
 
+- 29 Dec 2026: check SERV credit before grading, never retry a 402, and count a run as done only when every question called the server and has a score; finished answers wait in `data/partial/` for the restart.
 - 29 Dec 2026: a changed price must also change where the card button goes; a fixed Stripe link keeps charging the old amount.
 - 29 Dec 2026: check what the judges were shown before trusting a low score; a cut answer hid a correct fact.

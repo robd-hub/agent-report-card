@@ -659,6 +659,8 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     for (let i = 0; i < MAX_TOOL_CALLS; i++) {
       let next = await nextCall(fixed ? [fixed] : tools, prompt, calls, chat);
       if (!next && !calls.length) next = await nextCall(fixed ? [fixed] : tools, prompt, calls, chat, true);
+      // Still no call even when told it must: the server was never asked, so there is nothing to grade (src/lib/checkpoint.ts).
+      if (!next && !calls.length) throw new Error("The test driver made no call, so the server was never asked");
       if (!next) break;
       await call(next);
     }

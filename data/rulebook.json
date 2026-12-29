@@ -212,6 +212,18 @@
         "When our own tester gets a question wrong, only that question is done again. Every other answer and score from the run is kept.",
         "Letters, judges and questions are unchanged."
       ]
+    },
+    {
+      "version": "4.6",
+      "from": "2026-12-29",
+      "title": "A grade needs every question asked and scored",
+      "changes": [
+        "A question counts only when the server was really called. If the AI that drives the test still makes no call, that question has no answer and no grade is given.",
+        "When each question is asked three times, at least two of the three must answer. Before, one answer out of three was enough.",
+        "A refused key, payment or permission is not asked again ten seconds later.",
+        "When our own account runs out of credit partway, the run stops at once and every answer already judged is kept, so the restart asks only the rest.",
+        "Letters, judges and questions are unchanged."
+      ]
     }
   ]
 }

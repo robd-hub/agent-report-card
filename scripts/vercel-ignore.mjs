@@ -18,6 +18,7 @@ export const SKIP = [
   /^data\/review-log\.json$/,
   /^data\/tool-watch\.json$/,
   /^data\/withdrawn\//,
+  /^data\/partial\//,
   /^data\/(graph|pair)-replay[^/]*\.json$/,
   // Bot and maintenance scripts; the build runs only prepare-server.ts and badges.ts, and this file decides.
   /^scripts\/(?!prepare-server\.ts$|badges\.ts$|vercel-ignore\.mjs$)/,
