@@ -19,6 +19,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { loadAgents, loadReport, saveReport } from "../src/lib/data";
+import { loadUnfinished } from "../src/lib/unfinished";
 import { SITE_URL } from "../src/lib/links";
 import type { AgentConfig, GradingRun } from "../src/lib/types";
 
@@ -83,7 +84,12 @@ export function describe(agent: AgentConfig, c: Check): string | null {
 }
 
 function grader(args: string[]): void {
-  execFileSync("npx", ["tsx", "scripts/grade.ts", ...args], { stdio: "inherit", env: process.env });
+  try {
+    execFileSync("npx", ["tsx", "scripts/grade.ts", ...args], { stdio: "inherit", env: process.env });
+  } catch (e) {
+    // 3: a run ended Blocked or Exhausted. The check below then finds no new grade and says so.
+    if ((e as { status?: number }).status !== 3) throw e;
+  }
 }
 
 function setOutput(name: string, value: string): void {
@@ -98,7 +104,7 @@ async function main() {
     console.log("No agents are marked for scheduled grading.");
     return;
   }
-  const before = new Map(agents.map((a) => [a.id, loadReport(a.id).runs.length - (checkOnly || finish ? 1 : 0)]));
+  const before = new Map(agents.map((a) => [a.id, loadReport(a.id).runs.length - (checkOnly || (finish && !loadUnfinished(a.id)) ? 1 : 0)]));
   if (finish) {
     // Send last week's unjudged answers to Reppo again (for example after a
     // credit top-up). Reppo only charges for evaluations that complete.
@@ -114,10 +120,10 @@ async function main() {
       }
       saveReport(report);
     }
+    grader(["--resume", ...agents.map((a) => a.id)]);
     grader(["--watch", ...agents.map((a) => a.id)]);
   } else if (!checkOnly) {
     for (const a of agents) grader([a.id]);
-    grader(["--watch", ...agents.map((a) => a.id)]);
   }
 
   const notes: string[] = [];

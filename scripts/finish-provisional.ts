@@ -23,11 +23,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { latestRun, loadReport } from "../src/lib/data";
+import { WAITING_MARK } from "../src/lib/gradeGuard";
 import { SITE_URL } from "../src/lib/links";
 import type { GradingRun } from "../src/lib/types";
 
 /** The phrase the bot's grade reply uses while a grade is provisional (scripts/auto-grade.ts). */
-export const PROVISIONAL_MARK = "provisional until every judge score is in";
+export const PROVISIONAL_MARK = WAITING_MARK;
 /** Added to the final reply, so a request is never told twice. */
 export const FINAL_MARK = "<!-- final-grade -->";
 

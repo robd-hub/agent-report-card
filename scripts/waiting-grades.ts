@@ -11,6 +11,13 @@ import fs from "node:fs";
 import path from "node:path";
 import type { GradingRun } from "../src/lib/types";
 
+/** A test not published yet (data/unfinished) whose answers are all in: only judge scores, or the summary, are missing. */
+export function isUnfinishedJudging(u: { run?: GradingRun }): boolean {
+  if (!u.run) return false;
+  const failed = u.run.tasks.some((t) => t.reppo.status === "error" && t.reppoRetried);
+  return isWaiting(u.run) || !failed;
+}
+
 /** True when a run is provisional and has answers Reppo can still score. */
 export function isWaiting(run: GradingRun | undefined): boolean {
   if (!run?.provisional) return false;
@@ -24,15 +31,22 @@ export function isWaiting(run: GradingRun | undefined): boolean {
 
 export function waitingAgents(dataDir: string): string[] {
   const dir = path.join(dataDir, "results");
-  if (!fs.existsSync(dir)) return [];
-  return fs
+  const unfinished = path.join(dataDir, "unfinished");
+  const started = fs.existsSync(unfinished)
+    ? fs.readdirSync(unfinished).filter((f) => f.endsWith(".json")).flatMap((f) => {
+        const u = JSON.parse(fs.readFileSync(path.join(unfinished, f), "utf8")) as { agentId: string; run?: GradingRun };
+        return isUnfinishedJudging(u) ? [u.agentId] : [];
+      })
+    : [];
+  if (!fs.existsSync(dir)) return started.sort();
+  const published = fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
     .flatMap((f) => {
       const report = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { agentId: string; runs: GradingRun[] };
       return isWaiting(report.runs.at(-1)) ? [report.agentId] : [];
-    })
-    .sort();
+    });
+  return [...new Set([...started, ...published])].sort();
 }
 
 if (process.argv[1]?.endsWith("waiting-grades.ts")) {

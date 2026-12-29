@@ -3,6 +3,9 @@ import { scoringRules } from "./grade";
 import { checkedFacts, judgeView } from "./judgeView";
 const SERV_URL = "https://inference-api.openserv.ai/v1/chat/completions";
 
+/** Longest one SERV call may take. */
+const SERV_TIMEOUT_MS = 180_000;
+
 export function servConfigured(): boolean {
   return Boolean(process.env.SERV_API_KEY);
 }
@@ -23,7 +26,7 @@ export interface ServChatOptions {
 export async function servChat(system: string, user: string, model = process.env.SERV_MODEL || "gpt-5.4-mini", opts: ServChatOptions = {}): Promise<string> {
   const key = process.env.SERV_API_KEY;
   if (!key) throw new Error("SERV_API_KEY is not set");
-  const request = () =>
+  const send = () =>
     fetch(SERV_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -35,13 +38,17 @@ export async function servChat(system: string, user: string, model = process.env
           { role: "user", content: user },
         ],
       }),
-    });
-  // SERV sometimes returns a brief upstream 5xx; retry a few times before giving up.
-  let res = await request();
-  for (let attempt = 1; attempt <= 3 && res.status >= 500; attempt++) {
-    await new Promise((r) => setTimeout(r, attempt * 5000));
-    res = await request();
+      // Without a limit, one lost reply would hang the whole run until the job is killed.
+      signal: AbortSignal.timeout(SERV_TIMEOUT_MS),
+    }).catch((e: Error & { cause?: { code?: string } }) => new Error(`SERV Reasoning could not be reached: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}`));
+  // SERV sometimes returns a brief upstream 5xx, asks us to slow down, or drops a call; try a few more times before giving up.
+  const passing = (r: Response | Error) => r instanceof Error || r.status === 429 || r.status >= 500;
+  let res = await send();
+  for (let n = 1; n <= 3 && passing(res); n++) {
+    await new Promise((r) => setTimeout(r, n * (Number(process.env.GRADE_RETRY_MS) || 5000)));
+    res = await send();
   }
+  if (res instanceof Error) throw res;
   if (!res.ok) throw new Error(`SERV Reasoning returned ${res.status}: ${await res.text()}`);
   const body = (await res.json()) as { choices: { message: { content: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
   opts.onUsage?.({ inputTokens: Number(body.usage?.prompt_tokens) || 0, outputTokens: Number(body.usage?.completion_tokens) || 0 });
@@ -57,6 +64,13 @@ export async function servCheck(prompt: string, criteria: string, output: string
   const text = await servChat(system, user, model, opts);
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new Error(`SERV check did not return JSON: ${text}`);
-  const parsed = JSON.parse(match[0]) as { score: number; summary: string };
-  return { score: Math.max(0, Math.min(100, Math.round(parsed.score))), summary: parsed.summary };
+  let parsed: { score: number; summary: string };
+  try {
+    parsed = JSON.parse(match[0]);
+  } catch {
+    throw new Error("SERV check did not return JSON we can read");
+  }
+  // A score that isn't a number was saved as "null" and quietly left out of the average.
+  if (typeof parsed.score !== "number" || !Number.isFinite(parsed.score)) throw new Error("SERV check did not return JSON with a score");
+  return { score: Math.max(0, Math.min(100, Math.round(parsed.score))), summary: String(parsed.summary ?? "") };
 }
