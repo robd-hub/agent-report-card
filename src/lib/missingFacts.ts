@@ -1,0 +1,80 @@
+/**
+ * Which looked-up facts are nowhere in a tool server's answer (rulebook 4.11).
+ *
+ * On 30 Dec 2026 Google's docs server returned nothing about Firestore's size limit, and one judge still gave 100, "1 MiB"
+ * and all: it had read the right answer in the marking and taken it for the server's. A text search can't be fooled that
+ * way. It only ever warns: a fact may be written in a form this doesn't know, so the judges still decide.
+ */
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** The numbered facts of a "Checked right answer: (1) ...; (2) ..." marking. Empty for any other marking. */
+export function listedFacts(criteria: string): string[] {
+  const list = criteria.match(/^Checked right answer:([\s\S]*?)\.?\s*Full marks/)?.[1];
+  return list ? list.split(/;?\s*\(\d{1,2}\)\s+/).map((f) => f.trim()).filter(Boolean) : [];
+}
+
+/** Patterns of which one is enough to say the fact is there. Empty when it has nothing a text search can look for. */
+function signs(fact: string): RegExp[] {
+  const out: RegExp[] = [];
+  let rest = fact;
+  // Dates, in the ways pages write them. The day and month must be there, not only the year.
+  const month = `(${MONTHS.join("|")})`;
+  rest = rest.replace(new RegExp(`(?:(\\d{1,2})\\s+)?${month}(?:\\s+(\\d{1,2}),)?\\s+(\\d{4})`, "gi"), (_m, before, name, after, year) => {
+    const m = MONTHS.indexOf(String(name).toLowerCase()) + 1;
+    const day = Number(before ?? after) || 0;
+    const mm = String(m).padStart(2, "0");
+    const word = `${MONTHS[m - 1].slice(0, 3)}[a-z]*\\.?`;
+    if (day) {
+      const d = `0?${day}(?:st|nd|rd|th)?`;
+      out.push(new RegExp(`\\b${d}\\s+(?:of\\s+)?${word},?\\s+${year}`, "i"), new RegExp(`\\b${word}\\s+${d},?\\s+${year}`, "i"), new RegExp(`${year}[-/.]?${mm}[-/.]?${String(day).padStart(2, "0")}`), new RegExp(`\\b0?(?:${m}[/.]0?${day}|${day}[/.]0?${m})[/.]${year}`));
+    } else out.push(new RegExp(`\\b${word},?\\s+(?:\\d{1,2},?\\s+)?${year}`, "i"), new RegExp(`${year}[-/.]${mm}`));
+    return " ";
+  });
+  // Codes such as ap-southeast-7.
+  rest = rest.replace(/\b[a-z]+(?:-[a-z]+)+-\d+\b/g, (code) => (out.push(new RegExp(esc(code), "i")), " "));
+  // Numbers, with the word after them when they are short: "6 KiB", "31 days". Digits inside names (S3, HTTP/3) say nothing.
+  for (const m of rest.matchAll(/(?<![\p{L}\d/.,=-])(\d[\d,.]*\d|\d)(?:x(\d+))?\s*(\p{L}+)?/gu)) {
+    const [, n, by, unit] = m;
+    const digits = n.replace(/,/g, "");
+    const number = /^\d+$/.test(digits) ? digits.replace(/\B(?=(\d{3})+$)/g, "[,\\s]?") : esc(n);
+    const alone = `(?<![\\d.,])${number}(?!\\d|[.,]\\d)`;
+    if (by) out.push(new RegExp(`(?<!\\d)${n}\\s*(?:x|×|\\*)\\s*${by}(?!\\d)`, "i"));
+    else if (digits.length > 3 || /\./.test(n) || !unit) out.push(new RegExp(alone));
+    else {
+      const stem = /^[kmgt]i?b$/i.test(unit) ? `${unit[0]}i?b(?!\\p{L})|${{ k: "kilo|kibi", m: "mega|mebi", g: "giga|gibi", t: "tera|tebi" }[unit[0].toLowerCase()]}` : esc(unit.slice(0, 3));
+      const size = /^[kmgt]i?b$/i.test(unit);
+      const gap = size ? "[\\s\\-]{0,2}" : "[^\\d]{0,30}?";
+      out.push(new RegExp(`${alone}${gap}(?:${stem})`, "iu"));
+      // "vCPUs: 128", and a table heading "Memory (GiB)" with the number under it is left to the judges.
+      if (!size) out.push(new RegExp(`\\b(?:${stem})[^\\d]{0,30}${alone}`, "i"));
+    }
+  }
+  if (out.length) return out;
+  // Names: any one of them will do.
+  for (const m of fact.matchAll(/(?<!\p{L})\p{Lu}[\p{L}]{3,}/gu)) out.push(new RegExp(esc(m[0]), "i"));
+  return out;
+}
+
+/** The answer without what our own driver typed: a question repeated in a search is not a fact the server returned. */
+const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/[\s\u00a0*_`|]+/g, " ");
+
+/** The looked-up facts no part of a tool server's answer shows. Empty for other answers and other markings. */
+export function missingFacts(criteria: string, output: string): string[] {
+  if (!output.startsWith("Tool `")) return [];
+  const text = returned(output);
+  return listedFacts(criteria).filter((f) => {
+    const s = signs(f);
+    return s.length > 0 && !s.some((r) => r.test(text));
+  });
+}
+
+/** Said to every judge after the answer, when a fact wasn't found. */
+export function missingNote(criteria: string, output: string): string {
+  const gone = missingFacts(criteria, output);
+  if (!gone.length) return "";
+  return (
+    `\n\n[Note from the grader, not part of the answer: a text search of the whole answer, cut parts included, did not find ${gone.map((f) => `"${f}"`).join(" or ")}. ` +
+    "You know the right answer only because the marking gives it. Count a fact as returned only if you can point to the words in the answer that say it, in whatever form. Otherwise it is missing.]"
+  );
+}

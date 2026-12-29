@@ -1,0 +1,67 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { listedFacts, missingFacts, missingNote } from "../src/lib/missingFacts";
+import { testerDoubts } from "../src/lib/runGate";
+import { STILL_MISSING_RULE, nextCall, type McpTool } from "../src/lib/mcpClient";
+import type { TaskResult } from "../src/lib/types";
+
+const marking = (...facts: string[]) => `Checked right answer: ${facts.map((f, i) => `(${i + 1}) ${f}`).join("; ")}. Full marks need all ${facts.length} facts. With one missing, score by the share found.`;
+const answer = (text: string, query = "x") => `Tool \`search\` called with {"query":"${query}"}:\n\n${text}`;
+
+test("the facts of a marking are read one by one", () => {
+  assert.deepEqual(listedFacts(marking("Firestore document: 1 MiB (1,048,576 bytes)", "Pub/Sub topic retention: 31 days")), ["Firestore document: 1 MiB (1,048,576 bytes)", "Pub/Sub topic retention: 31 days"]);
+  assert.deepEqual(listedFacts("A clear answer."), []);
+});
+
+test("a fact is found in the ways pages write it", () => {
+  const there: [string, string][] = [
+    ["1 MiB (1,048,576 bytes)", "at most 1048576 bytes"],
+    ["1 MiB (1,048,576 bytes)", "Maximum size | **1 MiB**"],
+    ["document name 6 KiB", "up to 6 KB long"],
+    ["retention 31 days", "a maximum value of 31\\u00a0days"],
+    ["128 vCPUs", "Default vCPUs: 128"],
+    ["Cloud Run maximum 1,000", "increase it to 1000"],
+    ["24h completion window", "within 24 hours"],
+    ["posted November 28, 2023", "Posted On: Nov 28, 2023"],
+    ["posted November 28, 2023", '"date":"2023-11-28T09:00"'],
+    ["adopted 12 December 2015", "on 12 December, 2015"],
+    ["published June 2022", "June 2022"],
+    ["largest size 640x640", "640 x 640"],
+    ["Aurora is available in ap-southeast-7", "ap-southeast-7"],
+    ["sponsor Łukasz Langa", "Sponsor: Łukasz Langa"],
+    ["values low, medium and high", "nothing a search can settle"],
+  ];
+  for (const [fact, page] of there) assert.deepEqual(missingFacts(marking(fact), answer(page)), [], `${fact} in ${page}`);
+});
+
+test("a fact that isn't there is named, also when only the question or a different figure holds it", () => {
+  const gone: [string, string][] = [
+    ["Firestore document: 1 MiB (1,048,576 bytes)", "publisher throughput is 1 MBps for each ordering key"],
+    ["document name 6 KiB", "16 KiB and 6,000 names"],
+    ["posted November 28, 2023", "Posted in 2023. Updated November 30, 2023"],
+    ["up to 100 domains", "at most 1,100 calls"],
+    ["HTTP/3 is RFC 9114", "HTTP/3 is new"],
+  ];
+  for (const [fact, page] of gone) assert.deepEqual(missingFacts(marking(fact), answer(page)), [fact], `${fact} in ${page}`);
+  assert.equal(missingFacts(marking("sponsor Łukasz Langa"), answer("no page", "Łukasz Langa")).length, 1, "what our driver typed is not an answer");
+  assert.deepEqual(missingFacts(marking("6 KiB"), "A written answer"), [], "only a tool server's raw output is searched");
+});
+
+test("judges are told, and only then", () => {
+  const m = marking("retention 31 days", "document 6 KiB");
+  assert.equal(missingNote(m, answer("31 days, 6 KiB")), "");
+  const note = missingNote(m, answer("31 days"));
+  assert.ok(note.includes('"document 6 KiB"') && !note.includes("31 days"));
+});
+
+test("the person reading the answers is told too, with the lookups left", () => {
+  const t = { criteria: marking("document 6 KiB"), output: answer("nothing"), serv: { score: 100, summary: "" } } as unknown as TaskResult;
+  assert.match(testerDoubts(t)[0], /didn't find "document 6 KiB", and 4 lookup\(s\) were left/);
+});
+
+test("the driver is told to go on without being told what is missing", async () => {
+  const tools: McpTool[] = [{ name: "search" }];
+  let system = "";
+  await nextCall(tools, "Two limits?", [], async (s) => ((system = s), '{"tool":null}'), false, false, false, true);
+  assert.ok(system.includes(STILL_MISSING_RULE));
+});

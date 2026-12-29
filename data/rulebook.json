@@ -276,6 +276,17 @@
         "Why: on 29 December 2026 one of Google's tools refused every question, and each refusal used up a lookup.",
         "Letters, judges and the rules for an A are unchanged."
       ]
+    },
+    {
+      "version": "4.11",
+      "from": "2026-12-30",
+      "title": "No marks for facts that aren't there",
+      "changes": [
+        "Every judge is now told when a text search of the whole answer didn't find one of the looked-up facts, and may count that fact only by pointing to the words that say it.",
+        "When the neutral model wants to stop with lookups left and a fact is still missing, it is asked once to look for the part it hasn't found. It isn't told which part, and never sees the right answer.",
+        "Why: on 30 December 2026 we found six answers from AWS, Google and OpenAI where a fact was missing and a judge still gave full or nearly full marks, because the right answer is in the marking. Those questions are asked again.",
+        "Letters, judges and the rules for an A are unchanged."
+      ]
     }
   ]
 }

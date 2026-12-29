@@ -1,6 +1,7 @@
 import type { ReppoResult } from "./types";
 import { scoringRules } from "./grade";
 import { checkedFacts, judgeView } from "./judgeView";
+import { missingNote } from "./missingFacts";
 
 /**
  * Client for the Reppo Evaluation API (https://eval.reppo.xyz/api/v1).
@@ -45,7 +46,7 @@ export async function submitEvaluation(input: { prompt: string; criteria: string
       `User prompt: ${input.prompt}\n\n` +
       `What a good answer looks like: ${input.criteria}\n\n` +
       `${scoringRules()}\n\n` +
-      `AI response: ${judgeView(input.output, undefined, checkedFacts(input.criteria)) || "(empty answer)"}`;
+      `AI response: ${judgeView(input.output, undefined, checkedFacts(input.criteria)) || "(empty answer)"}${missingNote(input.criteria, input.output)}`;
     const res = await fetch(`${baseUrl()}/agents/evals`, {
       method: "POST",
       headers: headers(),

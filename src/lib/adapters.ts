@@ -93,11 +93,13 @@ async function runX402(agent: AgentConfig, prompt: string): Promise<AgentReply> 
  */
 async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   const { runMcpTask, taskClock } = await import("./mcpClient");
+  const { missingFacts } = await import("./missingFacts");
+  const criteria = agent.tasks.find((t) => t.prompt === prompt)?.criteria ?? "";
   const timing = { ms: 0 };
   const clock = taskClock(ENDPOINT_TIMEOUT_MS);
   let answer: string;
   try {
-    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock });
+    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length > 0);
   } finally {
     clock.stop();
   }

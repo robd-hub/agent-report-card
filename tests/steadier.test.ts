@@ -222,3 +222,19 @@ test("the driver may say it is done in its own words, and one unreadable reply i
   await assert.rejects(say("I am thinking."), /didn't choose a tool as JSON: "I am thinking\."/);
   await assert.rejects(say('{"tool":"google_it"}'), /doesn't offer: google_it/);
 });
+
+test("a driver that stops with something missing is sent back once, and its own stop then stands", async () => {
+  await withServer([lookup("search"), lookup("read")], (_n, a) => text(String(a.q).includes("firestore") ? "1 MiB" : "31 days"), async () => {
+    const agent = { id: "x", endpoint: "https://missing.example.com/mcp" };
+    const both = { tool: "search", arguments: { q: "pubsub limits" } };
+    const one = { tool: "search", arguments: { q: "firestore size" } };
+    const incomplete = (a: string) => !a.includes("1 MiB");
+    const go = answers(both, { tool: null }, one, { tool: null });
+    const out = await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), go.chat, undefined, undefined, incomplete);
+    assert.equal(made(out).length, 2);
+    assert.equal(go.seen.length, 4);
+    const stop = answers(both, { tool: null });
+    assert.equal(made(await runMcpTask(agent, "Two limits?", AbortSignal.timeout(5000), stop.chat, undefined, undefined, incomplete)).length, 1);
+    assert.equal(stop.seen.length, 3);
+  });
+});

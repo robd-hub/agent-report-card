@@ -2,6 +2,7 @@
 import { scoringRules } from "./grade";
 import { checkedFacts, judgeView } from "./judgeView";
 import { verdictJson } from "./json";
+import { missingNote } from "./missingFacts";
 import { countServ } from "./meter";
 const SERV_URL = "https://inference-api.openserv.ai/v1/chat/completions";
 
@@ -64,7 +65,7 @@ export async function servCheck(prompt: string, criteria: string, output: string
   const system =
     "You are a strict, fair evaluator of AI agent answers. " +
     'Reply with JSON only: {"score": <integer 0-100>, "summary": "<one or two sentences>"}.';
-  const user = `Task given to the agent:\n${prompt}\n\nWhat a good answer looks like:\n${criteria}\n\n${scoringRules()}\n\nThe agent's answer:\n${judgeView(output, undefined, checkedFacts(criteria))}`;
+  const user = `Task given to the agent:\n${prompt}\n\nWhat a good answer looks like:\n${criteria}\n\n${scoringRules()}\n\nThe agent's answer:\n${judgeView(output, undefined, checkedFacts(criteria))}${missingNote(criteria, output)}`;
   const text = await servChat(system, user, model, opts);
   const parsed = verdictJson(text, "SERV check");
   if (!parsed) throw new Error(`SERV check did not return JSON with a score: ${text.slice(0, 300)}`);
