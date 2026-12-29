@@ -504,7 +504,7 @@
           },
           "reppo": {
             "status": "error",
-            "message": "Reppo evaluation failed: \"no reason given\""
+            "message": "Out of Reppo credits (402). Top up at eval.reppo.xyz."
           },
           "pair": {
             "judges": [
@@ -547,7 +547,8 @@
                 "score": 6
               }
             ]
-          }
+          },
+          "reppoRetried": true
         }
       ],
       "score": 100,
