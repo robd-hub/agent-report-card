@@ -179,6 +179,18 @@
         "Why: on 28 December 2026 a documentation server lost points for facts it had returned.",
         "Agents that write their own answers are tested as before."
       ]
+    },
+    {
+      "version": "4.3",
+      "from": "2026-12-29",
+      "title": "A server's rate limit is waited out, never judged",
+      "changes": [
+        "When an MCP server answers that we are calling too often, the test now waits as long as the server asks, spaces out its later calls to that server, and asks again. Before, that message was judged as the server's answer.",
+        "Time spent waiting doesn't count against the server's time limit or its response time.",
+        "If the server is still limiting us after four waits, that task has no answer and no grade is given.",
+        "Why: on 29 December 2026 a public documentation server allowed about 15 calls a minute without a key, and our tasks, which run side by side, went over it.",
+        "Letters, judges and tasks are unchanged."
+      ]
     }
   ]
 }
