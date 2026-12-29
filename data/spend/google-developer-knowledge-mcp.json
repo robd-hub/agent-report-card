@@ -1,0 +1,17 @@
+{
+  "agentId": "google-developer-knowledge-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T02:14:21.237Z",
+      "what": "test",
+      "serv": {},
+      "servUsd": 0,
+      "reppo": {
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
+      },
+      "usd": 0.22
+    }
+  ]
+}

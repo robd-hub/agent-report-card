@@ -1,0 +1,24 @@
+{
+  "agentId": "firecrawl-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T09:00:49.354Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 1,
+          "inputTokens": 1519,
+          "outputTokens": 64
+        }
+      },
+      "servUsd": 0.0019,
+      "reppo": {
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
+      },
+      "usd": 0.2219,
+      "end": "accepted"
+    }
+  ]
+}
