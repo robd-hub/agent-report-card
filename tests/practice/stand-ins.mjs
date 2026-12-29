@@ -37,7 +37,7 @@ globalThis.fetch = async (url, init = {}) => {
       log({ to: "summary" });
       text = summary;
     }
-    return json({ choices: [{ message: { content: text } }] });
+    return json({ choices: [{ message: { content: text } }], usage: { prompt_tokens: 1000, completion_tokens: 100 } });
   }
   if (href === "https://eval.reppo.xyz/api/mcp") {
     if (body.id === undefined) return new Response(null, { status: 202 });

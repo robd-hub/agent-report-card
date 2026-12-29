@@ -55,7 +55,7 @@ function practice(opts: Practice) {
 const count = (calls: { to: string }[], to: string) => calls.filter((c) => c.to === to).length;
 
 test("a redo asks only the planned question, judges only what changed, and finishes the grade", () => {
-  const { calls, runs, planLeft } = practice({ args: ["--redo"], published: oldRun });
+  const { calls, runs, planLeft, dir, log } = practice({ args: ["--redo"], published: oldRun });
   assert.equal(runs.length, 1, "takes the place of the run it corrects");
   const run = runs[0];
   assert.equal(run.provisional, false);
@@ -71,6 +71,17 @@ test("a redo asks only the planned question, judges only what changed, and finis
   assert.equal(count(calls, "reppo"), 3);
   assert.equal(run.tasks[1].output, "Answer q2");
   assert.equal(planLeft, false);
+  // What it cost: every SERV call and every Reppo score, against the test's own date.
+  const { tests } = JSON.parse(fs.readFileSync(path.join(dir, "spend/p.json"), "utf8"));
+  assert.equal(tests.length, 1);
+  const [cost] = tests;
+  assert.equal(cost.date, run.date);
+  assert.equal(cost.end, "accepted");
+  assert.deepEqual(cost.reppo, { scores: 3, credits: 1320, usd: 0.66 });
+  assert.equal(cost.serv["gemini-3.1-pro-preview"].calls, 4 + 1, "the second judge and its preflight call");
+  assert.equal(cost.serv["gpt-5.4-mini"].calls, count(calls, "driver") + 4 + count(calls, "summary") + 1);
+  assert.equal(cost.usd, Math.round((cost.servUsd + 0.66) * 1e4) / 1e4);
+  assert.match(log, /Cost so far: p, test of .*Reppo \$0\.66 for 3 scores\), accepted/);
 });
 
 test("every judge sees a looked-up fact that sat in the part that was cut", () => {
@@ -88,6 +99,8 @@ test("running out of Reppo credit publishes nothing, loses nothing, and picks up
   assert.match(first.outcome.reason, /Reppo is out of credit/);
   const run = first.unfinished!.run!;
   assert.equal(run.tasks.filter((t) => t.reppo.status === "queued").length, 2);
+  const paid = JSON.parse(fs.readFileSync(path.join(first.dir, "spend/p.json"), "utf8")).tests[0];
+  assert.deepEqual([paid.end, paid.reppo.scores, paid.usd > 0.22], ["blocked", 1, true], "a test that stopped still cost something");
   assert.ok(run.tasks.every((t) => !t.reppoRetried));
   const later = practice({ args: ["--watch", "p"], dir: first.dir });
   assert.equal(count(later.calls, "reppo"), 2);

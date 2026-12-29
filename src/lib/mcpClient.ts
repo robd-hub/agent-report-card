@@ -19,6 +19,7 @@
  * name says they send, write, pay or delete something, are never offered to
  * the model, unless the server marks them readOnlyHint.
  */
+import { firstJson } from "./json";
 import { isPublicHttpsUrl } from "./adapters";
 import { assertResolvesPublic } from "./netGuard";
 import { MCP_SERVER } from "./mcp";
@@ -599,14 +600,8 @@ export async function nextCall(tools: McpTool[], prompt: string, done: CallRecor
     : "";
   const user = `Tools:\n${toolSummary(tools)}\n\nUser's request:\n"""\n${prompt.slice(0, 8000)}\n"""${history}\n\nReply with JSON only.`;
   const text = await chat(system, user);
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) throw new Error("The test driver didn't choose a tool as JSON");
-  let parsed: { tool?: unknown; arguments?: unknown };
-  try {
-    parsed = JSON.parse(match[0]);
-  } catch {
-    throw new Error("The test driver didn't choose a tool as JSON");
-  }
+  const parsed = firstJson(text, "tool");
+  if (!parsed) throw new Error("The test driver didn't choose a tool as JSON");
   if (parsed.tool === null || parsed.tool === undefined || parsed.tool === "") return null;
   const tool = tools.find((t) => t.name === parsed.tool);
   if (!tool) throw new Error(`The test driver chose a tool the server doesn't offer: ${String(parsed.tool).slice(0, 80)}`);

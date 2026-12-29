@@ -40,6 +40,7 @@ import {
 import type { Candidate, Market } from "../src/lib/mysteryShop";
 import type { AgentConfig } from "../src/lib/types";
 import { writeTasks } from "./auto-grade";
+import { bankSpend } from "../src/lib/spend";
 import { bazaarCandidates, nearCandidates } from "./mystery-shop";
 
 const OUT = path.join(process.cwd(), "data", "market-seed");
@@ -100,6 +101,7 @@ async function main() {
       );
       const id = seedAgentId(c.name, p.market, taken);
       taken.add(id);
+      bankSpend(id, new Date().toISOString(), { what: "questions" });
       added.push(seedAgentConfig(p, id, written.description, researchTasks(written.tasks, focus)));
     } catch (e) {
       console.error(`${c.name}: couldn't write a task (${(e as Error).message}); left out, nothing paid.`);
