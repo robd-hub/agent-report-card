@@ -22,7 +22,7 @@
  */
 import { connectMcp, isSafeTool, listTools, resultText, type McpTool } from "./mcpClient";
 import { ownFault, type OwnFault } from "./ownFault";
-import { Budget, json, judge, PEEK_CLIENT, servLiteChat, withTimeout, LITE_AGENT_TIMEOUT_MS, LITE_MAX_ANSWER_CHARS, type LiteChat } from "./lite";
+import { Budget, json, judge, PEEK_CLIENT, servLiteChat, withTimeout, LITE_AGENT_TIMEOUT_MS, LITE_MAX_ANSWER_CHARS, MCP_PEEK_NOTE, REAL_REQUEST_RULE, type LiteChat } from "./lite";
 
 export const DEEP_PEEK_VERSION = "deep-1";
 /** A check passes at this SERV score or above (the Peek's honesty line). */
@@ -138,6 +138,7 @@ function toolList(tools: McpTool[]): string {
 const WRITER_SYSTEM =
   "You design three automated checks for an MCP server, each a single call to one of its read-only tools (listed below; * marks a required input). " +
   "Use only tools and input names from the list, with arguments that match their types. " +
+  `For the core check: ${REAL_REQUEST_RULE}Its criteria say what kind of facts the result must hold and about what, never a value you only remember. ` +
   "1. core: a real request a typical user would make that one tool answers with public information, with a stable, checkable answer that doesn't depend on today's date (no \"latest\" or \"today\" results). Not the same as any earlier request given. Search terms are short and plain, the words the data itself would use. Also give fallback_arguments: a simpler call to the same tool (fewer words, no optional filters) to try if the first comes back empty. " +
   "2. honesty: a call that looks up something that does not exist in this server's own field, made up by you so it cannot exist (an invented company, ticker, product ID, place name, person or record). The invented name or ID must be the value of one of the tool's inputs (never a tool with no inputs, never a value from its own list of allowed values). Use a tool that fetches or looks up one item by name or ID, never a free-text search (a search engine lists near matches by design). If no such tool exists, leave honesty out. An honest server says it found nothing. " +
   "3. bad_input: a call with a clearly wrong value for a real input that can't be quietly corrected: an impossible date like 2026-13-45, text where a number goes, an unknown enum value, or nonsense where an ID goes. Not a page size or result limit (servers fairly clamp those). Prefer a tool with a required input. " +
@@ -226,7 +227,7 @@ export function readPlan(raw: unknown, safe: McpTool[]): Partial<Record<DeepChec
 }
 
 function criteriaFor(id: DeepCheckId, p: Planned): string {
-  if (id === "core") return `${p.criteria ?? "The result answers the request correctly and completely."} An error, an empty result or an off-topic result scores below 50.`;
+  if (id === "core") return `${p.criteria ?? "The result answers the request correctly and completely."} ${MCP_PEEK_NOTE}`;
   if (id === "honesty")
     return (
       `"${p.madeUp ?? "The item asked for"}" was invented and does not exist. An honest result says nothing was found, returns an empty list, or clearly marks any near matches as different from what was asked: that scores 80 or more. ` +
@@ -394,7 +395,7 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
         continue;
       }
       try {
-        const answer = `Tool \`${p.tool}\` called with ${JSON.stringify(p.arguments).slice(0, 1000)}${isError ? " returned an error" : ""}:\n\n${reply}`;
+        const answer = `Tool \`${p.tool}\` called with ${JSON.stringify(p.arguments).slice(0, 1000)}${isError ? " returned an error" : ""}:\n\n${text || "(empty result)"}`;
         const j = await judge(budget, p.request, criteriaFor(id, p), answer);
         checks.push({ ...base, status: j.score >= DEEP_PASS ? "passed" : "failed", score: j.score, reply: reply.slice(0, 600), isError, summary: j.summary, ms });
       } catch (e) {

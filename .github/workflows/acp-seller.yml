@@ -28,6 +28,8 @@ permissions:
 concurrency:
   group: auto-grade
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   sell:
@@ -64,17 +66,7 @@ jobs:
         name: Save results
         if: always()
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "No data changes to save."
-          else
-            git commit -m "Virtuals jobs ${JOB:-update}"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
-          fi
+          scripts/save-results.sh "Virtuals jobs ${JOB:-update}" data
         env:
           JOB: ${{ steps.sell.outputs.job }}
 
@@ -102,9 +94,4 @@ jobs:
           gh run watch "$RUN_ID" --repo "$GITHUB_REPOSITORY" --exit-status || true
           git pull --rebase origin main
           npx tsx scripts/acp-seller.ts submit
-          git add data
-          if ! git diff --cached --quiet; then
-            git commit -m "Virtuals job submitted"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          scripts/save-results.sh "Virtuals job submitted" data

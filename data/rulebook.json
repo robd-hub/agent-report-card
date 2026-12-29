@@ -252,6 +252,18 @@
         "Why: on 29 December 2026 three documentation servers did the same thing and scored 84, 49 and 40. All three answers are judged again under this rule.",
         "Letters and judges are unchanged."
       ]
+    },
+    {
+      "version": "4.9",
+      "from": "2026-12-29",
+      "title": "Less luck, and new questions for every retest",
+      "changes": [
+        "The neutral model that uses a tool server's tools now has up to five lookups per question, was three. It is told to open the pages a search finds, and stopped from making the same search twice.",
+        "A retest of a tool server now gets a whole new set of questions, each with its right answer looked up first. The old ones are published with the grade, so a builder could have prepared for them.",
+        "Before the final judges score a test, the person reading the answers is shown first where the fault may be ours: every lookup used without finding the answer, or tries at one question 30 points or more apart.",
+        "Why: on 29 December 2026 our model made nearly the same search three times on one AWS question and the server lost the marks. The questions where that happened are asked again.",
+        "Letters, judges and the rules for an A are unchanged."
+      ]
     }
   ]
 }

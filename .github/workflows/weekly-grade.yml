@@ -30,6 +30,8 @@ permissions:
 concurrency:
   group: auto-grade
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   grade:
@@ -74,17 +76,7 @@ jobs:
         id: save
         if: always()
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "No data changes to save."
-          else
-            git commit -m "Self-grade $(date -u +%Y-%m-%d)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
-          fi
+          scripts/save-results.sh "Self-grade $(date -u +%Y-%m-%d)" data
 
       - name: Open an issue if it needs a look
         if: always() && (steps.grade.outputs.alert == 'true' || steps.grade.outcome == 'failure')

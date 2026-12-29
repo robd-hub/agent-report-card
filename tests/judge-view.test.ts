@@ -21,5 +21,6 @@ test("a long search doesn't hide the page fetched after it", () => {
 test("repeated calls are shown once, and written answers are cut as before", () => {
   const page = call("fetch", "p".repeat(25_000));
   assert.equal(judgeView(join(page, page)), page);
-  assert.equal(judgeView("a".repeat(50_000)), "a".repeat(JUDGE_VIEW_CHARS));
+  const long = judgeView("a".repeat(50_000));
+  assert.ok(long.length <= JUDGE_VIEW_CHARS && /more characters of this result were returned but are not shown/.test(long));
 });

@@ -188,6 +188,14 @@ export function isChecked(task: Pick<TestTask, "checked" | "criteria" | "kind">)
   return task.kind === "bad-input" || !!task.checked || /^Checked right answer:/.test(task.criteria);
 }
 
+/**
+ * Whether an MCP server's retest needs a new set of questions (rulebook 4.9): a question was asked before, so its wording
+ * and right answer are public with the grade, or nobody looked its answer up. A checked set that was never asked is used.
+ */
+export function needsNewQuestions(agent: Pick<AgentConfig, "adapter" | "tasks">, asked: string[]): boolean {
+  return agent.adapter === "mcp" && (uncheckedQuestions(agent).length > 0 || agent.tasks.some((t) => asked.includes(t.prompt)));
+}
+
 /** The questions of an MCP server's test whose right answer nobody has looked up. Other agents get the facts in the question. */
 export function uncheckedQuestions(agent: Pick<AgentConfig, "adapter" | "tasks">): string[] {
   return agent.adapter === "mcp" ? agent.tasks.filter((t) => !isChecked(t)).map((t) => t.id) : [];

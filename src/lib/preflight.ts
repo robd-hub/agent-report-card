@@ -19,19 +19,23 @@ export async function servReady(pair: boolean): Promise<void> {
 export async function preflight(agent: AgentConfig, need: { reppoScores: number; pair: boolean; testRun: boolean }): Promise<void> {
   // The free checks first.
   if (agent.adapter === "mcp" && agent.endpoint) {
-    const { connectMcp, isSafeTool, listTools, withinRateLimit } = await import("./mcpClient");
+    const { LOCKED_REASON, connectMcp, isSafeTool, listTools, lockedOut, withinRateLimit } = await import("./mcpClient");
     await attempt(`Preflight, ${agent.name}`, async () => {
       let usable = 0;
+      let locked = false;
       await withinRateLimit(agent.endpoint!, async () => {
         const conn = await connectMcp(agent.endpoint!, AbortSignal.timeout(30_000));
         try {
-          usable = (await listTools(conn)).filter(isSafeTool).length;
+          const tools = await listTools(conn);
+          usable = tools.filter(isSafeTool).length;
+          locked = await lockedOut(conn, tools);
         } finally {
           await conn.close();
         }
         return { text: "", isError: false, view: "" };
       });
       if (!usable) throw new RunStop("blocked", `Preflight, ${agent.name}: the server lists no read-only tools we can call`, false);
+      if (locked) throw new RunStop("blocked", `Preflight, ${agent.name}: ${LOCKED_REASON}`, false);
     });
   } else if (agent.endpoint) {
     // Any reply means it is up: most agents only answer a POST, so a 404 or 405 to this is normal.
