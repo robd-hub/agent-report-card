@@ -1,8 +1,10 @@
 {
   "agentId": "google-developer-knowledge-mcp",
-  "reason": "One Reppo score failed and is still to come.",
+  "reason": "The question about a page that doesn't exist was marked unevenly. Returning similar pages without saying \"not found\" now scores about 70 for every server (rulebook 4.8). One Reppo score had also failed and is still to come.",
   "ask": [],
-  "rejudge": [],
+  "rejudge": [
+    "android-nonexistent-compose-state-page"
+  ],
   "run": {
     "date": "2026-12-29T02:14:21.237Z",
     "tasks": [
