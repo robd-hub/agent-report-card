@@ -48,6 +48,30 @@
       },
       "usd": 0.9564,
       "end": "accepted"
+    },
+    {
+      "date": "2026-12-29T18:38:12.902Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 2,
+          "inputTokens": 8586,
+          "outputTokens": 67
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 2,
+          "inputTokens": 9670,
+          "outputTokens": 85
+        }
+      },
+      "servUsd": 0.0345,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0345,
+      "end": "blocked"
     }
   ]
 }
