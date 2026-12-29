@@ -58,6 +58,18 @@ function signs(fact: string): RegExp[] {
   return out;
 }
 
+/**
+ * A range needs both its ends. "128 MB to 10,240 MB" of memory once passed on the 10,240 MB of /tmp storage alone, so our
+ * tester stopped looking and AWS's Lambda answer went on without its memory (30 Dec 2026).
+ */
+function ends(fact: string): RegExp[][] {
+  const range = fact.match(/(\d[\d,.]*\s*\p{L}*)\s+to\s+(\d[\d,.]*\s*\p{L}*)/u);
+  if (!range) return [signs(fact)];
+  // "between 512 and 10,240 MB": the first number goes without its unit.
+  const [low, high] = [range[1], range[2]].map((r) => esc(r.match(/\d[\d,.]*/)![0]).replace(/,/g, ",?"));
+  return [[...signs(range[1]), new RegExp(`(?<![\\d.,])${low}\\s?(?:\\p{L}{1,4}\\s)?\\D{1,8}${high}(?!\\d)`, "u")], signs(range[2])];
+}
+
 const COMMON = /^(the|and|for|with|from|values?|defaults?|maximum|minimum|largest|smallest|title|name|each|also|right|some|are|not)$/i;
 
 /**
@@ -94,10 +106,7 @@ const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with
 export function missingFacts(criteria: string, output: string): string[] {
   if (!output.startsWith("Tool `")) return [];
   const text = returned(output);
-  return listedFacts(criteria).filter((f) => {
-    const s = signs(f);
-    return s.length > 0 && !s.some((r) => r.test(text));
-  });
+  return listedFacts(criteria).filter((f) => ends(f).some((s) => s.length > 0 && !s.some((r) => r.test(text))));
 }
 
 /** Said to every judge after the answer, when a fact wasn't found. */

@@ -8,6 +8,19 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-30: A range passed on one of its two numbers
+
+**What were the faults?**
+- AWS's Lambda question asks for memory (128 MB to 10,240 MB) and /tmp storage (512 MB to 10,240 MB). Our text search took the 10,240 of /tmp for the memory too, said nothing was missing, and the tester stopped looking. One judge gave 100 for an answer without the memory, the other 67.
+
+**What do we learn from this?**
+- The check that decides when to stop has faults of its own. When two judges differ by 30 points or more, look up each fact by hand before trusting either.
+
+**How do we prevent it?**
+- Built: a range needs both its ends (`ends` in `src/lib/missingFacts.ts`), tried on every saved answer with no false alarm.
+- Built: this question's lookups are now among those `npm run tester-replay` plays against the live server.
+- Built: reading every answer before Reppo caught it, so no credit was spent.
+
 ## 2026-12-30: A grade known to be unfair was finished with another one
 
 **What were the faults?**

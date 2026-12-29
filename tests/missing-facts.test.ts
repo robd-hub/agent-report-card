@@ -14,6 +14,14 @@ test("the facts of a marking are read one by one", () => {
   assert.deepEqual(listedFacts("A clear answer."), []);
 });
 
+test("a range needs both its ends", () => {
+  const memory = marking("memory from 128 MB to 10,240 MB");
+  assert.deepEqual(missingFacts(memory, answer("/tmp can be any whole number between 512 and 10,240 MB")), ["memory from 128 MB to 10,240 MB"]);
+  for (const page of ["128 MB to 10,240 MB, in 1-MB increments", "between 128 MB and 10,240 MB", "between 128 and 10240 MB", "minimum 128 MB. Maximum: 10,240 MB"]) assert.deepEqual(missingFacts(memory, answer(page)), [], page);
+  assert.deepEqual(missingFacts(marking("S3 part size: 5 MiB to 5 GiB"), answer("5 MiB to 5 GiB")), []);
+  assert.equal(missingFacts(marking("S3 part size: 5 MiB to 5 GiB"), answer("objects up to 5 GiB")).length, 1);
+});
+
 test("a fact is found in the ways pages write it", () => {
   const there: [string, string][] = [
     ["1 MiB (1,048,576 bytes)", "at most 1048576 bytes"],

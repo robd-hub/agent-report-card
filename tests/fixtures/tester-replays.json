@@ -316,6 +316,53 @@
      }
     }
    ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory smallest largest /tmp directory storage container image size",
+      "topics": [
+       "reference_documentation"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory size minimum maximum /tmp storage container image size",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas container image size",
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory allocated smallest largest /tmp storage container image size",
+      "topics": [
+       "reference_documentation"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
