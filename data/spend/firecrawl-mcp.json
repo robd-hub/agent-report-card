@@ -25,9 +25,9 @@
       "what": "test",
       "serv": {
         "gpt-5.4-mini": {
-          "calls": 2,
-          "inputTokens": 9691,
-          "outputTokens": 83
+          "calls": 3,
+          "inputTokens": 11220,
+          "outputTokens": 134
         },
         "gemini-3.1-pro-preview": {
           "calls": 2,
@@ -35,14 +35,14 @@
           "outputTokens": 68
         }
       },
-      "servUsd": 0.0386,
+      "servUsd": 0.0404,
       "reppo": {
-        "scores": 0,
-        "credits": 0,
-        "usd": 0
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
       },
-      "usd": 0.0386,
-      "end": "blocked"
+      "usd": 0.2604,
+      "end": "accepted"
     }
   ]
 }
