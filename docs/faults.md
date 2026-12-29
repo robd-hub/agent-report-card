@@ -8,6 +8,22 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-30: Facts cut before the judges saw them, and searches that ran out of lookups
+
+**What were the faults?**
+- OpenAI's answer held all three facts in 217,000 characters. We cut it to 40,000 and dropped the passage with two of them, so Reppo gave 45 to a complete answer. One Firecrawl answer lost a date the same way.
+- Our search for a fact in the cut parts skipped short words and numbers, such as "100 domains" or "low, medium and high".
+- On AWS's SQS question our plain searches shared the driver's five lookups, and ran out before reaching the message size.
+
+**What do we learn from this?**
+- We checked that the answer held each fact, never that the judges were shown it. Check what the next step receives, not only what we have.
+- The cheap judges gave full marks for text they said was cut. A high score isn't proof they saw the fact.
+
+**How do we prevent it?**
+- Built: every looked-up fact an answer holds is shown to the judges word for word (`shownToJudges`), and `answers.ts read` warns if one ever isn't.
+- Built: our plain searches come after the driver's lookups, one for each part of the question.
+- Built: the check before Reppo stopped the AWS answer before any credit was spent on it.
+
 ## 2026-12-30: AWS, Google and OpenAI marked wrongly by our tester
 
 **What were the faults?**

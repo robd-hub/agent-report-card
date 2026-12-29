@@ -351,9 +351,20 @@
     }
   },
   "replaces": "2026-12-29T02:24:07.274Z",
+  "facts": {
+    "sqs-message-quotas": {
+      "held": [
+        "maximum message size 1,048,576 bytes (1 MiB)",
+        "default retention 4 days",
+        "maximum retention 14 days",
+        "maximum visibility timeout 12 hours"
+      ],
+      "notFound": []
+    }
+  },
   "stopped": {
     "state": "blocked",
     "reason": "Every answer is in. Read them (npx tsx scripts/answers.ts read aws-knowledge-mcp), then approve the test to send 8 answer(s) to Reppo, up to 3520 credits",
-    "at": "2026-12-29T18:00:39.308Z"
+    "at": "2026-12-29T18:18:20.529Z"
   }
 }
