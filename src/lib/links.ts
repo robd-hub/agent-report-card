@@ -31,11 +31,11 @@ export const MCPRUSH_URL = "https://mcprush.com/to/agent-report-card-mcp?ref=bad
 export const PAY_ADDRESS = "0x57dE743368Ef3cf200ea6295Ab4981C8784a1054";
 export const PAY_URL = `https://basescan.org/address/${PAY_ADDRESS}`;
 /**
- * Launch price (Rob, 18 Dec 2026): a Full Polly Test is sold at about cost (Reppo judging is ~$1.76 for an MCP
- * server, ~$2.20 for a 10-task test) so builders use it, and goes up once there is demand. Change it here only;
+ * Rob, 29 Dec 2026: $5, up from $2.50, because a test that might earn an A costs about $2.75 to $3.25 to run (Reppo
+ * $1.76 for an MCP server, $2.20 for a 10-task test, plus about $1 to $1.50 of SERV). Change it here only;
  * Agent Parrot's src/prices.js must say the same, or its request form refuses the quote.
  */
-export const GRADE_PRICE_USD = 2.5;
+export const GRADE_PRICE_USD = 5;
 /** A retest costs the same as a first grade (Rob, 11 Dec 2026): it is the same work, and the price never depends on the grade. */
 export const REGRADE_PRICE_USD = GRADE_PRICE_USD;
 /** "$2.50", "$10": cents only when there are some. */
@@ -43,6 +43,10 @@ export const usd = (n: number): string => `$${Number.isInteger(n) ? n : n.toFixe
 /** "2.50", "10": the same without the dollar sign, for "2.50 USDC". */
 export const amount = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-/** Stripe Payment Links (set at build time); empty until card payments are switched on. */
-export const CARD_LINK = process.env.NEXT_PUBLIC_CARD_LINK || "";
+/**
+ * Where a card buyer goes; empty until card payments are switched on (CARD_PAYMENT_LINK). It is Agent Parrot's own
+ * checkout, which always charges GRADE_PRICE_USD: a Stripe Payment Link has a fixed amount, so after a price change
+ * it would take the old price and the grade would then be refused.
+ */
+export const CARD_LINK = process.env.NEXT_PUBLIC_CARD_LINK ? `${PARROT_URL}/request` : "";
 export const CARD_LINK_REGRADE = process.env.NEXT_PUBLIC_CARD_LINK_REGRADE || "";
