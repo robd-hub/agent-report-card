@@ -183,5 +183,24 @@
     "state": "submitted",
     "testRun": true,
     "updated": "2026-12-30T23:28:19.206Z"
+  },
+  {
+    "ref": "near-3e79020e-6d71-4dfa-9566-87700415b3c5",
+    "assignmentId": "3e79020e-6d71-4dfa-9566-87700415b3c5",
+    "state": "declined",
+    "updated": "2026-12-30T23:34:40.568Z"
+  },
+  {
+    "ref": "near-6d0cff4f-b346-447c-b42d-c585b4308346",
+    "assignmentId": "6d0cff4f-b346-447c-b42d-c585b4308346",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:35:37.253Z"
+  },
+  {
+    "ref": "near-081fc9ed-a1bd-447a-a82d-322a6dcbd353",
+    "assignmentId": "081fc9ed-a1bd-447a-a82d-322a6dcbd353",
+    "state": "declined",
+    "updated": "2026-12-30T23:35:39.140Z"
   }
 ]
