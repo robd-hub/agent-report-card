@@ -208,5 +208,12 @@
     "assignmentId": "ef35de78-7c7d-4679-b5cc-028762f430d1",
     "state": "declined",
     "updated": "2026-12-30T23:36:30.466Z"
+  },
+  {
+    "ref": "near-d41bd0aa-52dc-47e2-a30f-2a5b18a90dce",
+    "assignmentId": "d41bd0aa-52dc-47e2-a30f-2a5b18a90dce",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:39:27.066Z"
   }
 ]
