@@ -446,6 +446,21 @@
      }
     }
    ]
+  },
+  {
+   "agent": "firecrawl-mcp",
+   "question": "pep-703-facts",
+   "chosen": [
+    {
+     "tool": "firecrawl_search",
+     "arguments": {
+      "query": "Python PEP 703 author sponsor Python version targets",
+      "limit": 5,
+      "domainTools": true,
+      "highlights": true
+     }
+    }
+   ]
   }
  ]
 }

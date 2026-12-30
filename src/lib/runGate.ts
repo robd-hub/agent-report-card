@@ -1,10 +1,10 @@
-import { MAX_TOOL_CALLS } from "./mcpClient";
+import { MAX_TOOL_CALLS, MULTI_PAGE_CALLS } from "./mcpClient";
 import { shownToJudges } from "./judgeView";
 import { missingFacts } from "./missingFacts";
 import { looksLikeRefusal } from "./refusal";
 import { BLOCKED_LABEL, blockedKind } from "./gradeGuard";
 import { ownFault } from "./ownFault";
-import type { AgentConfig, GradingRun, TaskResult } from "./types";
+import type { AgentConfig, GradingRun, TaskKind, TaskResult } from "./types";
 import { disagreement } from "./grade";
 
 /**
@@ -123,22 +123,27 @@ export function firstAnswerProblem(output: string, score: number | null): string
 /** Tries at one question this many points apart say as much about our tester as about the agent. */
 export const WIDE_SPREAD = 30;
 
+/** The most lookups one question gets: more when its facts stand on several pages (rulebook 5.0). */
+export const lookupsFor = (kind?: TaskKind) => (kind === "multi-page" || kind === "changed" ? MULTI_PAGE_CALLS : MAX_TOOL_CALLS);
+
 /** The most lookups one question had under a rulebook: three before 4.9. */
-export function lookupsUnder(rulebook?: string): number {
-  if (!rulebook) return MAX_TOOL_CALLS;
+export function lookupsUnder(rulebook?: string, kind?: TaskKind): number {
+  if (!rulebook) return lookupsFor(kind);
   const [major, minor] = rulebook.split(".").map(Number);
-  return major < 4 || (major === 4 && minor < 9) ? 3 : MAX_TOOL_CALLS;
+  return major < 4 || (major === 4 && minor < 9) ? 3 : lookupsFor(kind);
 }
 
 /** Signs that a low or shaky score is our tester's doing, for whoever reads the answers before the final judges (rulebook 4.9). */
-export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind"> & { criteria?: string; prompt?: string }, lookups = MAX_TOOL_CALLS): string[] {
+export function testerDoubts(t: Pick<TaskResult, "output" | "pair" | "serv" | "repeats" | "kind" | "shown"> & { criteria?: string; prompt?: string }, lookups = lookupsFor(t.kind)): string[] {
   const out: string[] = [];
   const score = t.pair?.score ?? t.serv?.score ?? null;
   const calls = t.output.match(/^Tool `[^`\n]+` called with /gm)?.length ?? 0;
-  if (calls >= lookups && score !== null && score < 90 && t.kind !== "bad-input") out.push(`all ${calls} lookups were used and the answer still falls short (${score}/100)`);
-  const gone = missingFacts(t.criteria ?? "", t.output);
+  if (calls >= lookups && score !== null && score < 90 && t.kind !== "bad-input" && t.kind !== "retired") out.push(`all ${calls} lookups were used and the answer still falls short (${score}/100)`);
+  const gone = missingFacts(t.criteria ?? "", t.output).filter((f) => !t.shown?.some((s) => s.fact === f));
   if (gone.length) out.push(`a text search didn't find ${gone.map((f) => `"${f}"`).join(" or ")}${calls < lookups ? `, and ${lookups - calls} lookup(s) were left` : ""}`);
-  const shown = missingFacts(t.criteria ?? "", shownToJudges(t.prompt ?? "", t.criteria ?? "", t.output)).filter((f) => !gone.includes(f));
+  const seen = shownToJudges(t.prompt ?? "", t.criteria ?? "", t.output);
+  // A fact someone found under other words was shown to the judges when those words were.
+  const shown = missingFacts(t.criteria ?? "", seen).filter((f) => !gone.includes(f) && !t.shown?.some((s) => s.fact === f && seen.includes(s.words)));
   if (shown.length) out.push(`the judges weren't shown ${shown.map((f) => `"${f}"`).join(" or ")}, although the answer holds it`);
   const s = (t.repeats?.scores ?? []).filter(validScore);
   if (s.length > 1 && Math.max(...s) - Math.min(...s) >= WIDE_SPREAD) out.push(`the same question scored ${s.join(", ")} on different tries`);

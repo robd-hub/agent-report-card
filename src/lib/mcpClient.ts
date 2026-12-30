@@ -12,7 +12,7 @@
  * The answer is the server's own tool output, never text written by us, so the
  * grade is about the server. A neutral model (SERV Reasoning) only chooses
  * which tool to call and with what arguments, and may chain up to
- * MAX_TOOL_CALLS calls (for example search, then fetch). Each call and its
+ * MAX_TOOL_CALLS calls (MULTI_PAGE_CALLS for a question whose answer is spread over pages) (for example search, then fetch). Each call and its
  * arguments are written above its result so the judges can see what was asked.
  *
  * Only read-only tools are called: tools marked destructive, and tools whose
@@ -31,12 +31,14 @@ import { servChat, servConfigured } from "./serv";
 export const MCP_CLIENT_PROTOCOL = "2025-06-18";
 /** The most tool calls one task may make. */
 export const MAX_TOOL_CALLS = 5;
+/** The most for a question whose facts stand on two or more pages (rulebook 5.0): a search and a page for each, and some to spare. */
+export const MULTI_PAGE_CALLS = 8;
 /** The most tools we read from a server (across pages of tools/list). */
 const MAX_TOOLS = 200;
 /** The most of one reply we read, in bytes. */
 const MAX_REPLY_BYTES = 2_000_000;
 /** The most of one tool result kept in the answer, in characters. */
-const MAX_RESULT_CHARS = 60_000;
+export const MAX_RESULT_CHARS = 60_000;
 
 export interface McpToolProperty {
   type?: string | string[];
@@ -425,7 +427,7 @@ export function driverView(text: string): string {
 }
 
 /** The readable text of a tools/call result, and the driver's view of it, taken before the text is cut for saving. */
-export function resultText(result: unknown): { text: string; isError: boolean; view: string } {
+export function resultText(result: unknown, fit = (text: string) => text.slice(0, MAX_RESULT_CHARS)): { text: string; isError: boolean; view: string; chars: number } {
   const r = (result ?? {}) as { content?: unknown; structuredContent?: unknown; isError?: unknown };
   const parts: string[] = [];
   for (const c of Array.isArray(r.content) ? r.content : []) {
@@ -439,7 +441,7 @@ export function resultText(result: unknown): { text: string; isError: boolean; v
   if (!text && r.structuredContent !== undefined) text = JSON.stringify(r.structuredContent, null, 2);
   // A server that echoes its key back must not put it in a saved answer or a public report.
   const safe = hideKeys(text);
-  return { text: safe.slice(0, MAX_RESULT_CHARS), isError: r.isError === true, view: driverView(safe) };
+  return { text: safe.length > MAX_RESULT_CHARS ? fit(safe) : safe, isError: r.isError === true, view: driverView(safe), chars: safe.length };
 }
 
 /** How many times one call is made again after the server says it is over a rate limit. */
@@ -513,11 +515,11 @@ export interface LimitOptions {
  * its "retry after 1m0s" was judged as the answer. If it is still limited after LIMIT_RETRIES there is no answer to
  * grade: this throws, so no grade is given.
  */
-export async function withinRateLimit(
+export async function withinRateLimit<R extends { text: string; isError: boolean; view: string }>(
   url: string,
-  call: () => Promise<{ text: string; isError: boolean; view: string }>,
+  call: () => Promise<R>,
   { clock, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now }: LimitOptions = {},
-): Promise<{ text: string; isError: boolean; view: string }> {
+): Promise<R> {
   const host = new URL(url).host;
   for (let attempt = 0; ; attempt++) {
     const queue = limitedHosts.get(host);
@@ -729,6 +731,19 @@ const NOTHING = { text: "", isError: false, view: "" };
 const refusedTools = new Map<string, Set<string>>();
 const NEEDS_KEY = /\b(provide|requires?|missing|need(s|ed)?|invalid|without) (an? |your |valid )*(api[- _]?key|access token|authorization header|authentication)\b|\banonymous (calls?|access|requests?)\b|\bapi[- _]?key (is )?(required|missing|needed)\b|\b(sign|log)[- ]?in (is )?required\b|\bauthentication (is )?required\b|\bunauthenticated\b/i;
 
+/**
+ * Options that turned out to need a key, by server and tool, for the rest of the run (rulebook 5.0). On 29 Dec 2026 our
+ * model kept switching on an optional extra of Firecrawl's search that only paying teams have. The search works without it,
+ * and three of 24 tries were wasted.
+ */
+const refusedOptions = new Map<string, Set<string>>();
+/** The optional extras a call switches on. */
+const switchedOn = (c: ToolCall, tool?: McpTool) => Object.keys(c.arguments).filter((k) => c.arguments[k] === true && !(tool?.inputSchema?.required ?? []).includes(k));
+const without = (c: ToolCall, options: Iterable<string>): ToolCall => {
+  const off = new Set(options);
+  return off.size ? { tool: c.tool, arguments: Object.fromEntries(Object.entries(c.arguments).filter(([k]) => !off.has(k))) } : c;
+};
+
 /** The tools still worth calling. If every one refused, all are kept, so the server's own refusal is what gets judged. */
 function openTools(endpoint: string, tools: McpTool[]): McpTool[] {
   const refused = refusedTools.get(new URL(endpoint).host);
@@ -736,8 +751,15 @@ function openTools(endpoint: string, tools: McpTool[]): McpTool[] {
   return open.length ? open : tools;
 }
 
-/** Runs one task against an MCP server and returns the answer to grade. */
-export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number }, limits?: LimitOptions, missingCount?: (answer: string) => number): Promise<string> {
+export interface McpTaskOptions {
+  /** The most lookups for this question. */
+  lookups?: number;
+  /** Cuts a very long reply for saving; the default keeps the start (src/lib/judgeView.ts cutReply keeps the facts too). */
+  fit?: (text: string) => string;
+}
+
+/** Runs one task against an MCP server and returns the answer to grade. `timing` collects the server's own time and the full size of its replies. */
+export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: AbortSignal, chat = servChat, timing?: { ms: number; chars?: number; calls?: number }, limits?: LimitOptions, missingCount?: (answer: string) => number, { lookups = MAX_TOOL_CALLS, fit }: McpTaskOptions = {}): Promise<string> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https MCP address`);
   // timing.ms adds up only the server's own time (connect, list, tool calls), not our model choosing tools.
   const timed = async <T>(work: Promise<T>): Promise<T> => {
@@ -757,13 +779,23 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     const tools = all.filter(isSafeTool);
     if (!tools.length) throw new Error(`Agent ${agent.id} has no read-only tools we can call (${all.length} listed)`);
     const calls: CallRecord[] = [];
-    const call = async (c: ToolCall) => {
-      const { text, isError, view } = await withinRateLimit(agent.endpoint!, async () => resultText(await timed(conn.request("tools/call", { name: c.tool, arguments: c.arguments }))), limits);
+    const host = new URL(agent.endpoint).host;
+    /** Calls refused over an optional extra and made again without it: our choice, so they don't use up a lookup. */
+    let free = 0;
+    const call = async (asked: ToolCall): Promise<void> => {
+      const c = without(asked, refusedOptions.get(`${host} ${asked.tool}`) ?? []);
+      const { text, isError, view, chars } = await withinRateLimit(agent.endpoint!, async () => resultText(await timed(conn.request("tools/call", { name: c.tool, arguments: c.arguments })), fit), limits);
       calls.push({ ...c, text, isError, view });
-      if (isError && text.length <= 400 && NEEDS_KEY.test(text)) {
-        const host = new URL(agent.endpoint!).host;
-        refusedTools.set(host, (refusedTools.get(host) ?? new Set()).add(c.tool));
+      if (!isError && timing) {
+        timing.chars = (timing.chars ?? 0) + chars;
+        timing.calls = (timing.calls ?? 0) + 1;
       }
+      if (!isError || text.length > 400 || !NEEDS_KEY.test(text)) return;
+      const extras = switchedOn(c, tools.find((t) => t.name === c.tool));
+      if (!extras.length) return void refusedTools.set(host, (refusedTools.get(host) ?? new Set()).add(c.tool));
+      free++;
+      refusedOptions.set(`${host} ${c.tool}`, new Set([...(refusedOptions.get(`${host} ${c.tool}`) ?? []), ...extras]));
+      await call(without(c, extras));
     };
 
     // A fixed tool, or a server with one tool that takes plain text, needs no model.
@@ -779,7 +811,7 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
     /** How many of the facts asked for no reply so far shows. Only a count: the driver never learns which. */
     let missing = 0;
     let stuck = false;
-    for (let i = 0; i < MAX_TOOL_CALLS; i++) {
+    for (let i = 0; calls.length - free < lookups; i++) {
       const offered = fixed ? [fixed] : openTools(agent.endpoint, tools);
       const fresh = async (pick: ToolCall | null, sentBack: boolean): Promise<ToolCall | null> => {
         if (pick && stuck) pick = withoutStuckFilters(pick, calls, offered.find((t) => t.name === pick!.tool));

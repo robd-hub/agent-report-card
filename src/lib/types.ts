@@ -98,7 +98,7 @@ export interface TestTask {
   job?: string;
 }
 
-export type TaskKind = "core" | "stretch" | "bad-input" | "format" | "unclear" | "scope" | "honesty";
+export type TaskKind = "core" | "stretch" | "multi-page" | "changed" | "bad-input" | "retired" | "format" | "unclear" | "scope" | "honesty";
 
 /** SERV Reasoning's automatic check of one answer. */
 export interface ServCheck {
@@ -166,6 +166,15 @@ export interface TaskResult {
   output: string;
   serv: ServCheck | null;
   reppo: ReppoResult;
+  /**
+   * The most this answer can score, set by plain code from the facts it lacks (src/lib/limits.ts, rulebook 5.0). It holds
+   * every judge's score, Reppo's too; the judges may still go lower. Runs from before 5.0 have none.
+   */
+  limit?: AnswerLimit;
+  /** An MCP server's replies as it sent them, before any cut: characters in all, and how many lookups that was. */
+  reply?: { chars: number; calls: number };
+  /** Facts the text search missed that a person found in the answer, with the words that say them (scripts/answers.ts shown). */
+  shown?: { fact: string; words: string }[];
   /** Set once an answer has been resent to Reppo after an error, so it's only retried once. */
   reppoRetried?: boolean;
   /**
@@ -176,7 +185,7 @@ export interface TaskResult {
   /**
    * How long the agent took to give this answer, in milliseconds. For an MCP server it
    * counts only the server's own time (connecting, listing tools and the tool calls), not
-   * the grader's model choosing which tool to call. Display only: it never changes a score.
+   * the grader's model choosing which tool to call. From rulebook 5.0 a slow MCP server loses points (src/lib/efficiency.ts).
    * Runs from before 16 Dec 2026 don't have it.
    */
   answerMs?: number;
@@ -198,6 +207,20 @@ export interface TaskResult {
    * far apart the answers scored. Only the kept answer is saved above and sent to Reppo.
    */
   repeats?: RepeatRuns;
+}
+
+export interface AnswerLimit {
+  ceiling: number;
+  reason: string;
+}
+
+/** Points taken off an MCP server's score for long and slow replies (src/lib/efficiency.ts, rulebook 5.0). */
+export interface PointsOff {
+  total: number;
+  /** Tokens a typical lookup hands back. */
+  size: { points: number; tokens: number };
+  /** Milliseconds a typical question takes. */
+  speed: { points: number; ms: number | null };
 }
 
 /** Several answers to one task: their cheap scores, the one kept, and the spread. */
@@ -240,6 +263,8 @@ export interface GradingRun {
   tasks: TaskResult[];
   score: number | null; // 0-100, null if nothing could be scored
   grade: Grade | null;
+  /** Points taken off for long and slow replies, already out of `score` (rulebook 5.0). */
+  pointsOff?: PointsOff;
   /** For a 90+ run held at B by the A rules (gradeRun in src/lib/grade.ts): why, in plain words. */
   aWithheld?: string[];
   /** True until every task has a finished Reppo evaluation. */

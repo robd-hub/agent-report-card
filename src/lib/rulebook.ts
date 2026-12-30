@@ -10,9 +10,10 @@
  * add a version here in the same change. tests/rulebook.test.ts checks the dates against the constants.
  */
 import book from "../../data/rulebook.json";
+import { HARDER_FROM, harderRules, isToolOutput } from "./efficiency";
 import { PAIR_MODEL_B } from "./pair";
 import { TIEBREAK_MODEL } from "./tiebreak";
-import type { RunJudges } from "./types";
+import type { RunJudges, TaskKind } from "./types";
 
 export interface RulebookVersion {
   version: string;
@@ -34,6 +35,12 @@ export function rulebookFor(date: string): RulebookVersion {
   let found = RULEBOOK[0];
   for (const v of RULEBOOK) if (v.from <= day) found = v;
   return found;
+}
+
+/** The version a run's marking follows. An earlier test of a tool server, partly redone, keeps the last version before the harder one. */
+export function rulebookOf(tasks: { kind?: TaskKind; output: string }[], date: string): string {
+  if (harderRules(date, tasks) || date.slice(0, 10) < HARDER_FROM || !tasks.some((t) => isToolOutput(t.output))) return rulebookFor(date).version;
+  return RULEBOOK.filter((v) => v.from < HARDER_FROM).at(-1)!.version;
 }
 
 /** The judge models a new run uses, saved beside the rulebook version. Reppo is an outside network with no model name. */

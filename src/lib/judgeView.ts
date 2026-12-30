@@ -1,3 +1,4 @@
+import { MAX_RESULT_CHARS } from "./mcpClient";
 import { factPlaces, listedFacts } from "./missingFacts";
 
 /**
@@ -89,4 +90,13 @@ export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[
 export function shownToJudges(prompt: string, criteria: string, output: string): string {
   if (output.length <= JUDGE_VIEW_CHARS) return output;
   return judgeView(output, undefined, checkedFacts(criteria), listedFacts(criteria).map((f) => factPlaces(f, prompt, output)));
+}
+
+/**
+ * One very long reply as it is saved: the start, and the passages that hold a looked-up fact (rulebook 5.0). Until 30 Dec
+ * 2026 everything after 60,000 characters was thrown away unseen, 12 of 21 OpenAI answers among them, so a fact there
+ * counted as missing.
+ */
+export function cutReply(prompt: string, criteria: string, text: string): string {
+  return judgeView(text, MAX_RESULT_CHARS, checkedFacts(criteria), listedFacts(criteria).map((f) => factPlaces(f, prompt, text)));
 }

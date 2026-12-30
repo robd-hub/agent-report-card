@@ -31,14 +31,14 @@ import { prepareAgent, runAgent, type AgentReply } from "../src/lib/adapters";
 import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, TEST_RUN_REPPO_NOTE, disagreement, gradeRun, isProvisional, pairFirstOn, taskScore, testRunOn } from "../src/lib/grade";
 import { PAIR_AUDIT_ONE_IN, PAIR_MODEL_A, PAIR_MODEL_B, inAudit, pairVerdict } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
-import { currentJudges, rulebookFor } from "../src/lib/rulebook";
+import { currentJudges, rulebookFor, rulebookOf } from "../src/lib/rulebook";
 import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
 import { clearUnfinished, listUnfinished, loadUnfinished, reusable, saveUnfinished, type SavedAnswer, type Unfinished } from "../src/lib/unfinished";
 import { RunStop, TRIES, answerProblems, firstAnswerProblem, attempt, endLine, publishProblems, validScore, type EndState } from "../src/lib/runGate";
 import { preflight } from "../src/lib/preflight";
 import { bankSpend, loadSpend, spendLine } from "../src/lib/spend";
-import { uncheckedQuestions } from "../src/lib/questionCheck";
+import { movedFacts, uncheckedQuestions } from "../src/lib/questionCheck";
 import { paysPerAnswer } from "../src/lib/paidAgents";
 import { noteAsked } from "../src/lib/privateQuestions";
 import { clearRedo, keepAnswer, keptAnswers, listRedo, loadRedo, newerScores, type RedoPlan } from "../src/lib/redo";
@@ -50,6 +50,9 @@ import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
 import { ourGaps, probeFacts, type FactCheck } from "../src/lib/factProbe";
 import { missingFacts } from "../src/lib/missingFacts";
+import { harderRules } from "../src/lib/efficiency";
+import { answerLimit, held } from "../src/lib/limits";
+import { TRAP_KINDS } from "../src/lib/taskKinds";
 import { capScore, precheck, precheckOn } from "../src/lib/precheck";
 import type { AgentConfig, GradingRun, PairCheck, ReppoResult, TaskResult } from "../src/lib/types";
 import { taskWording } from "../src/lib/types";
@@ -82,7 +85,7 @@ function noteOutcome(outcome: GradeOutcome): void {
 
 /** A task's score before Reppo: the cheap pair's average where it has one, otherwise the usual score (SERV alone until Reppo is in). */
 function earlyScore(t: TaskResult): number | null {
-  return t.pair?.score ?? taskScore(t);
+  return held(t.pair?.score ?? null, t.limit) ?? taskScore(t);
 }
 
 function earlyRunScore(tasks: TaskResult[]): number | null {
@@ -175,6 +178,10 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   const unchecked = uncheckedQuestions({ ...agent, tasks: agent.tasks.filter((t) => !kept?.has(t.id)) });
   if (unchecked.length) throw new RunStop("blocked", `Nobody has looked up the right answer to ${unchecked.join(", ")}, so nothing was asked`, true);
 
+  // A right answer that has changed since it was looked up would mark every server down (rulebook 5.0). Free.
+  const moved = await movedFacts(agent.tasks.filter((t) => !kept?.has(t.id) && !u.answers[t.id].saved.some(Boolean)));
+  if (moved.length) throw new RunStop("blocked", `The right answer may have changed since we looked it up, so nothing was asked: ${moved.join("; ")}`, true);
+
   // Nothing is asked, and nothing is paid, until everything the run needs is there.
   // A kept answer Reppo skipped still counts: if the new run could be an A, Reppo confirms every task (confirmPossibleA).
   const toScore = agent.tasks.filter((t) => !kept?.has(t.id) || redo!.rejudge.includes(t.id) || kept.get(t.id)!.reppo.status !== "done").length;
@@ -213,6 +220,7 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
     checkTime();
   };
   const mcp = agent.adapter === "mcp";
+  const harder = mcp && harderRules(runDate, agent.tasks);
   type Task = AgentConfig["tasks"][number];
   /** A saved answer being judged again is the only one; the agent isn't asked. */
   const countOf = (task: Task) => (kept?.has(task.id) ? 1 : runs);
@@ -226,11 +234,11 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
       let a = saved[i];
       if (!a) {
         goOn();
-        if (old) a = { output: old.output, ...(old.meta ? { meta: old.meta } : {}), answerMs: old.answerMs ?? 0 };
+        if (old) a = { output: old.output, ...(old.meta ? { meta: old.meta } : {}), answerMs: old.answerMs ?? 0, ...(old.reply ? { reply: old.reply } : {}) };
         else {
           // An agent we pay for each answer is asked at most twice.
           const r = await attempt(label, () => timedRun(agent, task.prompt), paysPerAnswer(agent) ? 2 : TRIES);
-          a = { output: r.answer, ...(r.meta ? { meta: r.meta } : {}), answerMs: r.answerMs };
+          a = { output: r.answer, ...(r.meta ? { meta: r.meta } : {}), answerMs: r.answerMs, ...(r.reply ? { reply: r.reply } : {}) };
         }
         saved[i] = a;
         saveUnfinished(u);
@@ -251,23 +259,32 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   };
   const oneTask = async (task: Task): Promise<TaskResult> => {
     const old = kept?.get(task.id);
-    if (old && !redo!.rejudge.includes(task.id)) return keepAnswer(old);
+    if (old && !redo!.rejudge.includes(task.id)) {
+      const t = keepAnswer(old);
+      const limit = harder ? answerLimit(t) : null;
+      if (limit) t.limit = limit;
+      else delete t.limit;
+      return t;
+    }
     const count = countOf(task);
     await answer(task, count);
     const saved = u.answers[task.id].saved;
     const answers = saved.slice(0, count) as SavedAnswer[];
-    const scoreOf = (a: SavedAnswer) => a.pair?.score ?? a.serv?.score ?? null;
+    // Plain code's limit counts here too, so the middle answer is the middle one of what they can really score (rulebook 5.0).
+    const limitOf = (a: SavedAnswer) => (harder ? answerLimit({ output: a.output, criteria: task.criteria, kind: task.kind, pair: a.pair, ...(old?.shown ? { shown: old.shown } : {}) }) : null);
+    const scoreOf = (a: SavedAnswer) => held(a.pair?.score ?? a.serv?.score ?? null, limitOf(a));
     const record = old ? old.repeats && { ...old.repeats, scores: old.repeats.scores.map((x, i) => (i === old.repeats!.kept ? scoreOf(answers[0]) : x)) } : runs > 1 ? repeatRecord(answers.map((a) => ({ output: a.output, score: scoreOf(a) }))) : undefined;
-    const { output, meta, answerMs, serv = null, pair } = answers[old ? 0 : (record?.kept ?? 0)];
+    const { output, meta, answerMs, reply, serv = null, pair } = answers[old ? 0 : (record?.kept ?? 0)];
+    const limit = limitOf(answers[old ? 0 : (record?.kept ?? 0)]);
     let reppo: ReppoResult = testRun ? { status: "skipped", reason: TEST_RUN_REPPO_NOTE } : { status: "queued" };
     if (pair && !pair.escalate && !testRun) reppo = { status: "skipped", reason: "The cheap judge pair agreed clearly." };
-    console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
-    return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair: structuredClone(pair) } : {}), ...(meta ? { meta } : {}), answerMs, ...(record ? { repeats: record } : {}) };
+    console.log(`  ${task.id}: SERV ${serv ? serv.score : "skipped"}${pair ? `, pair ${pair.score ?? "-"}${pair.escalate ? " (to Reppo)" : ""}` : ""}, Reppo ${reppo.status}${limit ? `, ${limit.ceiling} at most` : ""}${record ? `, answers ${record.scores.map((x) => x ?? "-").join("/")} (spread ${record.spread})` : ""}`);
+    return { taskId: task.id, prompt: task.prompt, criteria: task.criteria, ...(task.kind ? { kind: task.kind } : {}), ...(task.answerKeys?.length ? { answerKeys: task.answerKeys } : {}), ...(task.wordBudget ? { wordBudget: task.wordBudget } : {}), output, serv, reppo, ...(pair ? { pair: structuredClone(pair) } : {}), ...(meta ? { meta } : {}), answerMs, ...(reply ? { reply } : {}), ...(limit ? { limit } : {}), ...(old?.shown ? { shown: old.shown } : {}), ...(record ? { repeats: record } : {}) };
   };
   // One answer goes the whole way first, so a fault in our questions or tester shows before the rest is paid for. A test
   // carrying on has its first answer already, and someone has seen why it stopped.
   const asked = agent.tasks.filter((t) => !kept?.has(t.id));
-  const first = asked.find((t) => t.kind !== "bad-input" && (t.kind ?? "core") === "core") ?? asked.find((t) => t.kind !== "bad-input");
+  const first = asked.find((t) => (t.kind ?? "core") === "core") ?? asked.find((t) => !TRAP_KINDS.includes(t.kind));
   const started = Object.values(u.answers).some((a) => a.saved.some((s) => s?.serv));
   if (first && !started && asked.length * runs > 1) {
     await answer(first, 1);
@@ -297,8 +314,8 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
 
   // Mostly "not found", empty or "unauthorized" replies test our setup, not the agent: no grade at all,
   // and nothing goes to Reppo (src/lib/gradeGuard.ts).
-  // A bad-input task is meant to come back "not found", so it never counts as a blocked answer.
-  const blocked = couldntCheck(tasks.filter((t) => t.kind !== "bad-input").map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
+  // A trap question can rightly come back "not found", so it never counts as a blocked answer.
+  const blocked = couldntCheck(tasks.filter((t) => !TRAP_KINDS.includes(t.kind)).map((t) => ({ taskId: t.taskId, output: t.output, score: earlyScore(t) })));
   if (blocked) {
     console.log(`  Couldn't check: ${blocked.reason} Nothing published, no Reppo credits spent.`);
     clearUnfinished(agent.id);
@@ -329,7 +346,7 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
     return;
   }
   if (pairFirst && !testRun) {
-    const sent = confirmPossibleA(tasks);
+    const sent = confirmPossibleA(tasks, runDate);
     if (sent) console.log(`  Could be an A: sending ${sent} more task(s) to Reppo to confirm.`);
   }
   // Kept out of data/results until every judge has scored it.
@@ -501,17 +518,18 @@ function publish(j: Judging, run: GradingRun): void {
 }
 
 async function buildRun(agent: AgentConfig, tasks: TaskResult[], date = new Date().toISOString(), summary?: string): Promise<GradingRun> {
-  const { score, grade, aWithheld } = gradeRun(tasks, date);
+  const { score, grade, aWithheld, pointsOff } = gradeRun(tasks, date);
   return {
     date,
     tasks,
     score,
     grade,
+    ...(pointsOff ? { pointsOff } : {}),
     ...(aWithheld ? { aWithheld } : {}),
     provisional: isProvisional(tasks),
     summary: summary ?? (await writeSummary(agent, tasks)),
     // Which rules and judges made this grade, so it can be compared with others (src/lib/rulebook.ts).
-    rulebook: rulebookFor(date).version,
+    rulebook: rulebookOf(tasks, date),
     judges: currentJudges(),
     ...(consistencyOf(tasks) ? { consistency: consistencyOf(tasks) } : {}),
   };

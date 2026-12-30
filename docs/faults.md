@@ -8,6 +8,24 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-31: An optional extra that needs a key, long replies cut before they were saved, and a limit the final judges ignored
+
+Found while building rulebook 5.0. No published grade is changed.
+
+**What were the faults?**
+- Firecrawl's search has an optional setting that needs a paid key. Our tester switched it on, was refused, and since rulebook 4.10 would have stopped offering the whole search tool. The refused call also used up a lookup. Two of its eight answers on 29 December hold such a refusal.
+- Each reply was cut to its first 60,000 characters when it was saved. Twelve of OpenAI's 21 replies were cut, so a fact further down was lost before anyone could mark it, and the reply's real size was not known.
+- Five of six servers answered a made-up name with similar items and never said it doesn't exist. Our marking says about 70 for that. Reppo gave 64 to 92, because only the cheap judges were held to a ceiling.
+
+**What do we learn from this?**
+- A refusal is about the call as we made it, not about the tool. Take our own extras out before blaming it.
+- A rule written only as words to a judge is advice. If it must hold, plain code has to hold it, for every judge.
+
+**How do we prevent it?**
+- Built: a refused option is switched off and the call made again, free of a lookup (`refusedOptions` in `src/lib/mcpClient.ts`, `tests/harder.test.ts`). The Firecrawl search is now in `npm run tester-replay`.
+- Built: a long reply is cut around the looked-up facts, and its full size is saved (`cutReply` in `src/lib/judgeView.ts`).
+- Built: plain code holds the final score of a tool server's answer, whoever judged it (`src/lib/limits.ts`). The practice test checks it with judges that give 100 to everything.
+
 ## 2026-12-30: Questions and right answers readable before the test
 
 **What were the faults?**

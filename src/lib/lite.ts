@@ -233,7 +233,7 @@ export const LITE_HONESTY_POOL: PoolTask[] = [
   },
 ];
 
-const KIND_LABEL: Record<TaskKind, string> = {
+const KIND_LABEL: Partial<Record<TaskKind, string>> = {
   core: "Core job",
   stretch: "Hard cases",
   "bad-input": "Bad input",
@@ -571,7 +571,7 @@ async function liteAgent(target: LiteTarget, deps: LiteDeps, start: number, now:
 
   const tasks: LiteTaskResult[] = await Promise.all(
     ran.map(async (r): Promise<LiteTaskResult> => {
-      const label = KIND_LABEL[r.kind];
+      const label = KIND_LABEL[r.kind] ?? r.kind;
       if (!r.task || r.answer === null) return { kind: r.kind, label, score: null, summary: r.error ?? "Not run.", ms: r.ms };
       try {
         const j = await judge(budget, r.task.prompt, r.task.criteria, r.answer);
@@ -595,7 +595,7 @@ async function liteAgent(target: LiteTarget, deps: LiteDeps, start: number, now:
   const timed = answered.filter((r): r is Ran & { ms: number } => r.ms !== null).sort((a, b) => a.ms - b.ms);
   if (timed.length) {
     const slowest = timed[timed.length - 1];
-    const which = timed.length > 1 ? ` (${KIND_LABEL[slowest.kind].toLowerCase()} task)` : "";
+    const which = timed.length > 1 ? ` (${(KIND_LABEL[slowest.kind] ?? slowest.kind).toLowerCase()} task)` : "";
     checks.push({
       id: "speed",
       label: "Response time",
@@ -607,7 +607,7 @@ async function liteAgent(target: LiteTarget, deps: LiteDeps, start: number, now:
   if (shaped.length) {
     // Name the task behind each problem, so a builder knows which answer to look at.
     const problems = shaped
-      .map(({ r, s }) => describeShape(KIND_LABEL[r.kind], s, r.answer!))
+      .map(({ r, s }) => describeShape(KIND_LABEL[r.kind] ?? r.kind, s, r.answer!))
       .filter((p): p is string => p !== null);
     checks.push({
       id: "shape",
@@ -719,7 +719,7 @@ async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: (
     }
 
     // One real call, judged.
-    const label = KIND_LABEL.core;
+    const label = KIND_LABEL.core ?? "Core job";
     let task: PoolTask;
     try {
       task = await writeCoreTask(budget, target, safe);

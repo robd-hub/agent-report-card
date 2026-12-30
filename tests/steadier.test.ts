@@ -65,7 +65,8 @@ test("one open tool, a missing input or a slow reply is not a lock", async () =>
 
 test("a retest of a tool server never asks a published question again", () => {
   const q = (prompt: string): TestTask => ({ id: prompt, prompt, criteria: "Checked right answer: (1) x: y. Full marks need this fact." });
-  const agent = { adapter: "mcp" as const, tasks: [q("one"), q("two")] };
+  const agent = { adapter: "mcp" as const, tasks: [q("one"), { ...q("two"), kind: "multi-page" as const }] };
+  assert.equal(needsNewQuestions({ ...agent, tasks: [q("one"), q("two")] }, []), true, "a set from the easier test is written again");
   assert.equal(needsNewQuestions(agent, []), false, "a checked set nobody has seen is used");
   assert.equal(needsNewQuestions(agent, ["two"]), true);
   assert.equal(needsNewQuestions({ ...agent, tasks: [{ ...q("one"), criteria: "Something remembered" }] }, []), true);

@@ -7,6 +7,8 @@ export interface AgentReply {
   meta?: TaskResult["meta"];
   /** The agent's own time, when the adapter can tell it apart from the grader's (MCP). */
   agentMs?: number;
+  /** The full size of an MCP server's replies, before any cut. */
+  reply?: TaskResult["reply"];
 }
 
 /** Send a task to the agent under test and return its answer. */
@@ -94,17 +96,20 @@ async function runX402(agent: AgentConfig, prompt: string): Promise<AgentReply> 
 async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   const { runMcpTask, taskClock } = await import("./mcpClient");
   const { missingFacts } = await import("./missingFacts");
-  const criteria = agent.tasks.find((t) => t.prompt === prompt)?.criteria ?? "";
-  const timing = { ms: 0 };
+  const { cutReply } = await import("./judgeView");
+  const { lookupsFor } = await import("./runGate");
+  const task = agent.tasks.find((t) => t.prompt === prompt);
+  const criteria = task?.criteria ?? "";
+  const timing = { ms: 0, chars: 0, calls: 0 };
   const clock = taskClock(ENDPOINT_TIMEOUT_MS);
   let answer: string;
   try {
-    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length);
+    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length, { lookups: lookupsFor(task?.kind), fit: (text) => cutReply(prompt, criteria, text) });
   } finally {
     clock.stop();
   }
   if (!answer.trim()) throw new Error(`Agent ${agent.id} returned no answer we could read`);
-  return { answer, agentMs: Math.round(timing.ms) };
+  return { answer, agentMs: Math.round(timing.ms), ...(timing.calls ? { reply: { chars: timing.chars, calls: timing.calls } } : {}) };
 }
 
 /** How long an agent's own server may take to answer one task. */

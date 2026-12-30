@@ -16,6 +16,7 @@ export interface SavedAnswer {
   output: string;
   meta?: TaskResult["meta"];
   answerMs: number;
+  reply?: TaskResult["reply"];
   serv?: ServCheck | null;
   pair?: PairCheck;
 }
@@ -77,5 +78,5 @@ export function reusable(u: Unfinished | null, task: AgentConfig["tasks"][number
   const a = u?.answers[task.id];
   if (!u || !a || a.prompt !== task.prompt || u.repeats !== now.repeats) return [];
   const sameRules = a.criteria === task.criteria && u.rulebook === now.rulebook && JSON.stringify(u.judges) === JSON.stringify(now.judges);
-  return a.saved.map((s) => (s && !sameRules ? { output: s.output, ...(s.meta ? { meta: s.meta } : {}), answerMs: s.answerMs } : s));
+  return a.saved.map((s) => (s && !sameRules ? { output: s.output, ...(s.meta ? { meta: s.meta } : {}), answerMs: s.answerMs, ...(s.reply ? { reply: s.reply } : {}) } : s));
 }
