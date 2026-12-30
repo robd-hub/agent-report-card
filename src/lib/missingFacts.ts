@@ -24,7 +24,7 @@ const SHARED = /^(north|south|east|west|central|northeast|northwest|southeast|so
 function signs(fact: string): RegExp[] {
   const out: RegExp[] = [];
   let rest = fact;
-  // Dates, in the ways pages write them. The day and month must be there, not only the year.
+  // Dates, in the ways pages write them, "11-Jan-2021" too. The day and month must be there, not only the year.
   const month = `(${MONTHS.join("|")})`;
   rest = rest.replace(new RegExp(`(?:(\\d{1,2})\\s+)?${month}(?:\\s+(\\d{1,2}),)?\\s+(\\d{4})`, "gi"), (_m, before, name, after, year) => {
     const m = MONTHS.indexOf(String(name).toLowerCase()) + 1;
@@ -33,7 +33,7 @@ function signs(fact: string): RegExp[] {
     const word = `${MONTHS[m - 1].slice(0, 3)}[a-z]*\\.?`;
     if (day) {
       const d = `0?${day}(?:st|nd|rd|th)?`;
-      out.push(new RegExp(`\\b${d}\\s+(?:of\\s+)?${word},?\\s+${year}`, "i"), new RegExp(`\\b${word}\\s+${d},?\\s+${year}`, "i"), new RegExp(`${year}[-/.]?${mm}[-/.]?${String(day).padStart(2, "0")}`), new RegExp(`\\b0?(?:${m}[/.]0?${day}|${day}[/.]0?${m})[/.]${year}`));
+      out.push(new RegExp(`\\b${d}[\\s-]+(?:of\\s+)?${word},?[\\s-]+${year}`, "i"), new RegExp(`\\b${word}[\\s-]+${d},?[\\s-]+${year}`, "i"), new RegExp(`${year}[-/.]?${mm}[-/.]?${String(day).padStart(2, "0")}`), new RegExp(`\\b0?(?:${m}[/.]0?${day}|${day}[/.]0?${m})[/.]${year}`));
     } else out.push(new RegExp(`\\b${word},?\\s+(?:\\d{1,2},?\\s+)?${year}`, "i"), new RegExp(`${year}[-/.]${mm}`));
     return " ";
   });

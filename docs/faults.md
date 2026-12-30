@@ -16,6 +16,7 @@ Found while building rulebook 5.0. No published grade is changed.
 - Firecrawl's search has an optional setting that needs a paid key. Our tester switched it on, was refused, and since rulebook 4.10 would have stopped offering the whole search tool. The refused call also used up a lookup. Two of its eight answers on 29 December hold such a refusal.
 - Each reply was cut to its first 60,000 characters when it was saved. Twelve of OpenAI's 21 replies were cut, so a fact further down was lost before anyone could mark it, and the reply's real size was not known.
 - Five of six servers answered a made-up name with similar items and never said it doesn't exist. Our marking says about 70 for that. Reppo gave 64 to 92, because only the cheap judges were held to a ceiling.
+- Our text search didn't know a date written with dashes, "11-Jan-2021", as every Python PEP writes it. Under 5.0 that would have held a right answer to 70.
 
 **What do we learn from this?**
 - A refusal is about the call as we made it, not about the tool. Take our own extras out before blaming it.
@@ -24,6 +25,7 @@ Found while building rulebook 5.0. No published grade is changed.
 **How do we prevent it?**
 - Built: a refused option is switched off and the call made again, free of a lookup (`refusedOptions` in `src/lib/mcpClient.ts`, `tests/harder.test.ts`). The Firecrawl search is now in `npm run tester-replay`.
 - Built: a long reply is cut around the looked-up facts, and its full size is saved (`cutReply` in `src/lib/judgeView.ts`).
+- Built: dates with dashes are found (`tests/missing-facts.test.ts`), and `movedFacts` looks for every fact on its own source page before a test, so a form the search doesn't know stops the test free.
 - Built: plain code holds the final score of a tool server's answer, whoever judged it (`src/lib/limits.ts`). The practice test checks it with judges that give 100 to everything.
 
 ## 2026-12-30: Questions and right answers readable before the test
