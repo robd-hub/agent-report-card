@@ -169,5 +169,19 @@
     "state": "submitted",
     "testRun": true,
     "updated": "2026-12-30T23:21:01.420Z"
+  },
+  {
+    "ref": "near-6c33e3b9-1280-484d-9d6f-4b5588a1de0c",
+    "assignmentId": "6c33e3b9-1280-484d-9d6f-4b5588a1de0c",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:27:18.479Z"
+  },
+  {
+    "ref": "near-6d7f24c5-7e32-4611-a014-a196afe82945",
+    "assignmentId": "6d7f24c5-7e32-4611-a014-a196afe82945",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:28:19.206Z"
   }
 ]
