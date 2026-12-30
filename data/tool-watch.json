@@ -16,16 +16,6 @@
       "c267ddf9c5354bd6": "760930cd9a0c68a2"
     }
   },
-  "svelte-mcp": {
-    "testedAt": "2026-12-07T20:34:44.778Z",
-    "baseline": "first-reading",
-    "tools": {
-      "5c13dffa5a5972ef": "1e11113fe52f8f5f",
-      "7807a806f3ecad66": "bc6acdb752fc5a6c",
-      "860aae2a1d6356ab": "e59d9e425ff7fe89",
-      "dff781ec8228a3ed": "603cb0bb2c310b95"
-    }
-  },
   "wikipedia-mcp-faceabot": {
     "testedAt": "2026-12-07T20:43:06.895Z",
     "baseline": "first-reading",
@@ -33,15 +23,6 @@
       "0542d2245de5b653": "e5267dbf7ca27b9c",
       "4c19993cb3229536": "b25bddfd07fe89ca",
       "c95fd42385562069": "4388e14facb75f11"
-    }
-  },
-  "deepwiki-mcp": {
-    "testedAt": "2026-12-07T20:54:45.668Z",
-    "baseline": "first-reading",
-    "tools": {
-      "073cec475d9ad62e": "102caed179eef0e4",
-      "58c9dc137ed601ba": "13e09e0935841880",
-      "d6ff61921c357a82": "32162f37700d0299"
     }
   },
   "ithy-research-library": {
@@ -53,7 +34,7 @@
     }
   },
   "openai-developer-docs-mcp": {
-    "testedAt": "2026-12-29T02:05:17.858Z",
+    "testedAt": "2026-12-29T18:38:12.902Z",
     "baseline": "test",
     "tools": {
       "0f456804a500ad5c": "223e68184547516e",
@@ -64,7 +45,7 @@
     }
   },
   "google-developer-knowledge-mcp": {
-    "testedAt": "2026-12-29T02:14:21.237Z",
+    "testedAt": "2026-12-29T17:27:33.420Z",
     "baseline": "test",
     "tools": {
       "08f9d5f3604c3969": "bb54f2d0e9d08646",
@@ -73,7 +54,7 @@
     }
   },
   "aws-knowledge-mcp": {
-    "testedAt": "2026-12-29T02:24:07.274Z",
+    "testedAt": "2026-12-29T17:28:43.235Z",
     "baseline": "test",
     "tools": {
       "381aad2bbeb33abf": "1fff157b6e64805d",
@@ -81,6 +62,31 @@
       "4b0b1511f38d02b1": "d95e34d890b7455a",
       "520a726b7e94b6f6": "470ed47b86e71189",
       "8d92d22b52aad107": "1b46c39998b21044"
+    }
+  },
+  "exa-mcp": {
+    "testedAt": "2026-12-29T16:50:28.459Z",
+    "baseline": "test",
+    "tools": {
+      "245d01666097f975": "865b23f2cdfb6453",
+      "ee5e92c9c7e189ee": "61c0551632886581"
+    }
+  },
+  "firecrawl-mcp": {
+    "testedAt": "2026-12-29T19:38:20.501Z",
+    "baseline": "test",
+    "tools": {
+      "28e1b99b032dd642": "3777b86493979463",
+      "75a58b67f6cf917d": "a3f4cfb801e70896",
+      "fef18585698fd1a5": "4e6d578e276574ce"
+    }
+  },
+  "parallel-search-mcp": {
+    "testedAt": "2026-12-29T16:51:39.816Z",
+    "baseline": "test",
+    "tools": {
+      "2a71962642386c35": "00007bc1673b3153",
+      "3f2690ac7303c43f": "5c62e63ebfb07c83"
     }
   }
 }
