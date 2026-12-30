@@ -146,5 +146,13 @@
     "testRun": true,
     "agentId": "svelte-mcp",
     "updated": "2026-12-28T13:20:17.615Z"
+  },
+  {
+    "ref": "near-6c26a21b-c239-457c-9843-b7544d1f47de",
+    "assignmentId": "6c26a21b-c239-457c-9843-b7544d1f47de",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "microsoft-learn-mcp",
+    "updated": "2026-12-30T22:47:14.476Z"
   }
 ]
