@@ -202,5 +202,11 @@
     "assignmentId": "081fc9ed-a1bd-447a-a82d-322a6dcbd353",
     "state": "declined",
     "updated": "2026-12-30T23:35:39.140Z"
+  },
+  {
+    "ref": "near-ef35de78-7c7d-4679-b5cc-028762f430d1",
+    "assignmentId": "ef35de78-7c7d-4679-b5cc-028762f430d1",
+    "state": "declined",
+    "updated": "2026-12-30T23:36:30.466Z"
   }
 ]
