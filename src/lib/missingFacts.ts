@@ -20,6 +20,12 @@ export function listedFacts(criteria: string): string[] {
  */
 const SHARED = /^(north|south|east|west|central|northeast|northwest|southeast|southwest|europe|asia|pacific|africa|america|middle|canada|region|point|http|https|html|json|cloud|service)$/i;
 
+/**
+ * A number and its word must stand in one sentence. "...can access files. `maxItems: 500`" about something else once passed
+ * for a limit of 500 files, and both judges gave full marks for a fact that wasn't there (1 Jan 2027).
+ */
+const SAME_SENTENCE = "(?:(?![.;!?]\\s)[^\\d])";
+
 /** Patterns of which one is enough to say the fact is there. Empty when it has nothing a text search can look for. */
 function signs(fact: string): RegExp[] {
   const out: RegExp[] = [];
@@ -50,12 +56,12 @@ function signs(fact: string): RegExp[] {
     else {
       const stem = /^[kmgt]i?b$/i.test(unit) ? `${unit[0]}i?b(?!\\p{L})|${{ k: "kilo|kibi", m: "mega|mebi", g: "giga|gibi", t: "tera|tebi" }[unit[0].toLowerCase()]}` : esc(unit.slice(0, 3));
       const size = /^[kmgt]i?b$/i.test(unit);
-      const gap = size ? "[\\s\\-]{0,2}" : "[^\\d]{0,30}?";
+      const gap = size ? "[\\s\\-]{0,2}" : `${SAME_SENTENCE}{0,30}?`;
       out.push(new RegExp(`${alone}${gap}(?:${stem})`, "iu"));
       // A table cell with just the number: its unit is in the heading above. "1" alone could be anything.
       if (digits.length > 1) out.push(new RegExp(`⟦${number}⟧`));
       // "vCPUs: 128".
-      if (!size) out.push(new RegExp(`\\b(?:${stem})[^\\d]{0,30}${alone}`, "i"));
+      if (!size) out.push(new RegExp(`\\b(?:${stem})${SAME_SENTENCE}{0,30}${alone}`, "i"));
     }
   }
   if (out.length) return out;
