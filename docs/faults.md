@@ -27,7 +27,7 @@ Found by reading all 24 answers of the first shopping test (AgentShopping, $1.35
 - Built: the rule for the model that picks the searches says one thing and one country at a time (`SEARCH_WELL_RULE`). It has not been tried with the model yet, because that costs money.
 - Built: "matched" counts as saying nothing was found (`src/lib/limits.ts`).
 - Built: the free check before a test uses the same short searches, and a time-out no longer ends it (`src/lib/factProbe.ts`).
-- Built: this server is in the free replay (`npm run tester-replay`), with a question written for it.
+- Built: this server is in the free replay (`npm run tester-replay`), with a question written for it that the old tester fails and this one passes.
 
 ## 2027-01-01: £529 and £529.00 were read as two different prices
 

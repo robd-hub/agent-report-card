@@ -76,7 +76,7 @@ export function shortSearches(prompt: string): string[] {
     const named = joins || (/^\p{Lu}/u.test(word) && !(OPENER.test(word) && !run.length)) || (run.length > 0 && /^\p{L}*\d[\p{L}\d./-]*$/u.test(word));
     if (named && !ADDRESS.test(word)) run.push(word);
     else if (run.length) runs.push([]);
-    if (/[)?!,;:]["”]?$/.test(raw) && runs[runs.length - 1].length) runs.push([]);
+    if (/[)?!.,;:]["”]?$/.test(raw) && runs[runs.length - 1].length) runs.push([]);
   }
   const names = [...new Set(runs.map((r) => r.filter((w, i) => !/^[+&]$/.test(w) || (i > 0 && i < r.length - 1)).join(" ")).filter((n) => n.length > 2))];
   return names.filter((n) => n.includes(" ")).slice(0, MAX_PARTS);

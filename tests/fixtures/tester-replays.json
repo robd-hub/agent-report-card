@@ -519,17 +519,17 @@
   {
    "agent": "agentshopping",
    "endpoint": "https://agentshopping.net/mcp",
-   "question": "three-rackets-one-search",
+   "question": "five-rackets-one-search",
    "task": {
     "kind": "multi-page",
-    "prompt": "Which article numbers does Padel Specialist in Sweden use in its links for these three rackets: the Babolat Technical Viper Soft 3.0, the NOX AT10 Genius Ultralight, and the HEAD Speed Motion 2023?",
-    "criteria": "Checked right answer: (1) Technical Viper Soft: BA150179; (2) AT10 Genius Ultralight: PATULTLIG26; (3) Speed Motion 2023: 221023. Full marks need all 3 facts."
+    "prompt": "For a padel club in Sweden, give the item number that PadelXpert.se uses in its links for each of these: the light Adidas Metalbone Carbon racket, the plain Wilson Bela Tour White racket, the hard NOX AT10 Genius Attack 18K racket, the older HEAD Extreme Pro 2025 racket and the new HEAD Speed Motion 2027 racket, all in Sweden before delivery.",
+    "criteria": "Checked right answer: (1) Metalbone Carbon: 2256640000; (2) Bela Tour White: 2211830000; (3) AT10 Genius Attack 18K: 2254530000; (4) Extreme Pro 2025: 2248470000; (5) Speed Motion 2027: 2271610000. Full marks need all 5 facts."
    },
    "chosen": [
     {
      "tool": "search_offers",
      "arguments": {
-      "q": "Babolat Technical Viper Nox AT10 Genius Head Speed Motion padel rackets",
+      "q": "PadelXpert Adidas Metalbone Carbon Wilson Bela Tour White NOX AT10 Genius Attack HEAD Extreme Pro HEAD Speed Motion",
       "country": "SE"
      }
     }
