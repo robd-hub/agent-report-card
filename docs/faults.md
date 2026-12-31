@@ -8,6 +8,22 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: A server that said "obsoleted by" was marked as if it hadn't told us
+
+Found by reading the eight answers of the trap trial (Exa and Parallel, $0.33, nothing published).
+
+**What were the faults?**
+- One trap asks for something that has since been replaced. Parallel's answer says more than once that the old one is obsoleted, names what replaced it and gives the date. Our code held it to 40, "shown as if it were still current".
+- The code looks for words such as "deprecated", "removed" and "obsolete". It took "obsolete" only as a whole word, so "obsoleted" and "obsoletes" didn't count. "Renamed" and "supersedes" were missing too.
+
+**What do we learn from this?**
+- The word list was tried on words we thought of ourselves, not on how standards bodies and changelogs write.
+- Both judges had it right (84 and 100). When the code overrules both judges, that is the answer to read first.
+
+**How do we prevent it?**
+- Built: every form of "obsolete" and "supersede" counts, and "renamed" (`RETIRED` in `src/lib/limits.ts`, `tests/harder.test.ts`). The saved answer was marked again with the fix, for free: no limit applies any more.
+- No published grade used this rule on such an answer.
+
 ## 2027-01-01: £529 and £529.00 were read as two different prices
 
 Found while preparing the first shopping test, before anything was asked or paid.

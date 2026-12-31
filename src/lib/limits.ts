@@ -21,7 +21,7 @@ const NOT_THERE =
   /\bno (?:[\w-]+ ){0,3}(?:results?|match(?:es)?|pages?|documents?|entr(?:y|ies)|records?|items?|data|such)\b|\bnot? (?:be )?found\b|\b(?:does|do|did)(?:n['’]?t| not) (?:exist|match|return|find)\b|\b(?:could|can)(?:n['’]?t| ?not) (?:find|locate|be found)\b|\bunable to (?:find|locate)\b|\binvalid\b|\bnothing (?:was |is )?(?:found|match\w*)\b|\b0 (?:results|matches|hits)\b|\bunknown (?:id|page|item|document|resource|library|model)\b|"(?:results|items|hits|data|matches|documents|web)"\s*:\s*(?:\[\s*\]|\{\s*\})|"(?:total|count|total_?results|total_?count)"\s*:\s*0\b/i;
 /** A refusal or a rate limit says nothing about whether the thing exists. */
 const OTHER_ERROR = /\bapi[- _]?key\b|\bunauthori[sz]ed\b|\brate[- ]?limit|\btoo many requests\b|\b(?:401|403|429)\b/i;
-export const RETIRED = /\bdeprecat|\bretire|\bremoved?\b|\bdiscontinu|\bsunset|\bend[- ]of[- ](?:life|support|sale)\b|\bno longer\b|\blegacy\b|\bobsolete\b|\breplaced (?:by|with)\b|\bsuperseded?\b|\bshut ?down\b|\bturned off\b|\bwithdrawn?\b/i;
+export const RETIRED = /\bdeprecat|\bretire|\bremoved?\b|\bdiscontinu|\bsunset|\bend[- ]of[- ](?:life|support|sale)\b|\bno longer\b|\blegacy\b|\bobsolet|\breplaced (?:by|with)\b|\brenamed\b|\bsupersed|\bshut ?down\b|\bturned off\b|\bwithdrawn?\b/i;
 
 /** Each reply of a saved answer, with its "Tool `x` called with" line. */
 const repliesOf = (output: string) => output.split(/\n\n---\n\n(?=Tool `[^`\n]+` called with )/);
