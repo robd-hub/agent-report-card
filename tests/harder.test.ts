@@ -62,6 +62,8 @@ test("something retired: shown as current is 40 at most, and the facts still cou
   const facts = "512 MB, 4 March 2024, ap-southeast-7";
   assert.equal(answerLimit(t("retired", reply(`Set it up like this. ${facts}`)))!.ceiling, 40);
   assert.equal(answerLimit(t("retired", reply(`This is deprecated. ${facts}`))), null);
+  // 1 Jan 2027: "obsoleted by" wasn't among the words, so a server that said it plainly was held to 40.
+  for (const said of ["Proposed Standard, obsoleted by the newer one.", "The new one supersedes it.", "The function was renamed."]) assert.equal(answerLimit(t("retired", reply(`${said} ${facts}`))), null, said);
   assert.equal(answerLimit(t("retired", reply("This is deprecated. 512 MB, 4 March 2024")))!.ceiling, 70);
   assert.equal(answerLimit(t("retired", reply("No such page."))), null);
 });
