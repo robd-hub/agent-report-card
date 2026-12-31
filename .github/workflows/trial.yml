@@ -11,6 +11,9 @@ on:
         type: choice
         options: [check, run]
         default: check
+      bank_branch:
+        description: The branch of the private task bank that holds the questions. Results are saved to the same branch.
+        default: main
 
 permissions:
   contents: read
@@ -32,6 +35,7 @@ jobs:
           repository: robd-hub/polly-task-bank
           token: ${{ secrets.TASK_BANK_TOKEN }}
           path: .task-bank
+          ref: ${{ inputs.bank_branch }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -58,5 +62,6 @@ jobs:
         working-directory: .task-bank
         env:
           WHAT: ${{ inputs.what }}
+          SAVE_TO: ${{ inputs.bank_branch }}
         run: |
           "$GITHUB_WORKSPACE/scripts/save-results.sh" "Trial $GITHUB_RUN_ID ($WHAT)" trial
