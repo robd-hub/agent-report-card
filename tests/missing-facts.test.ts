@@ -173,3 +173,9 @@ test("a number and its word must stand in one sentence (1 Jan 2027)", () => {
   assert.deepEqual(missingFacts(fact, answer("A shelf holds 500. Parcels go below.")), ["batch: 500 parcels"]);
   for (const page of ["up to 500 parcels", "Parcels: 500", "500 small parcels", "Parcels per batch | 500"]) assert.deepEqual(missingFacts(fact, answer(page)), [], page);
 });
+
+test("a whole price with or without .00 is one price (1 Jan 2027)", () => {
+  assert.deepEqual(missingFacts(marking("price at the shop: £529"), answer("Shop £529.00 (in stock)")), []);
+  assert.deepEqual(missingFacts(marking("price at the shop: 129"), answer('"price":"129.00","currency":"NOK"')), []);
+  for (const other of ["£529.99", "£1,529.00", "£529.001", "£5290"]) assert.equal(missingFacts(marking("price at the shop: £529"), answer(`Shop ${other}`)).length, 1, other);
+});

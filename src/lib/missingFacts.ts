@@ -50,7 +50,8 @@ function signs(fact: string): RegExp[] {
     const [, n, by, unit] = m;
     const digits = n.replace(/,/g, "");
     const number = /^\d+$/.test(digits) ? digits.replace(/\B(?=(\d{3})+$)/g, "[,\\s]?") : esc(n);
-    const alone = `(?<![\\d.,])${number}(?!\\d|[.,]\\d)`;
+    // "£529" and "£529.00" are one price, so a whole number may end in .00, on the page or in the answer (1 Jan 2027).
+    const alone = `(?<![\\d.,])${number}(?!\\d|[.,](?!00(?!\\d))\\d)`;
     if (by) out.push(new RegExp(`(?<!\\d)${n}\\s*(?:x|×|\\*)\\s*${by}(?!\\d)`, "i"));
     else if (digits.length > 3 || /\./.test(n) || !unit) out.push(new RegExp(alone));
     else {

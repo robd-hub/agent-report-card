@@ -8,6 +8,19 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: £529 and £529.00 were read as two different prices
+
+Found while preparing the first shopping test, before anything was asked or paid.
+
+**What were the faults?**
+- The text search for a looked-up fact did not find "£529" in an answer that says "£529.00". Shops write the first and price servers send the second, so a right price would have been marked as missing.
+
+**What do we learn from this?**
+- The search was built on dates, limits and version numbers. A new kind of question needs its facts tried against real answers before the test.
+
+**How do we prevent it?**
+- Built: a whole number may end in .00, on the page or in the answer, and £529.99 still doesn't count (`src/lib/missingFacts.ts`, `tests/missing-facts.test.ts`).
+
 ## 2027-01-01: A question with two right answers, and full marks for a fact that wasn't there
 
 Found by reading the three OpenAI answers that were asked again ($0.45, nothing published). Both judges gave 100 to all three. Two deserve it. The third can't be scored.
