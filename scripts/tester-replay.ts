@@ -20,6 +20,8 @@ interface Case {
   agent: string;
   question: string;
   chosen: ToolCall[];
+  /** For a server that has no grade yet, so isn't in data/agents.json. */
+  endpoint?: string;
   /** For a question that isn't in data/agents.json: one written for this replay, never one from the private task bank. */
   task?: Pick<TestTask, "prompt" | "criteria" | "kind">;
 }
@@ -34,8 +36,8 @@ async function main() {
   await Promise.all(
     [...new Set(cases.map((c) => c.agent))].map(async (id) => {
       for (const c of cases.filter((x) => x.agent === id)) {
-        const agent = agents.find((a) => a.id === id);
-        const task = c.task ?? agent?.tasks.find((t) => t.id === c.question);
+        const agent = agents.find((a) => a.id === id) ?? (c.endpoint ? { id, endpoint: c.endpoint } : undefined);
+        const task = c.task ?? agents.find((a) => a.id === id)?.tasks.find((t) => t.id === c.question);
         if (!agent || !task) {
           say(`GONE     ${id} ${c.question}: no longer in data/agents.json`);
           continue;
