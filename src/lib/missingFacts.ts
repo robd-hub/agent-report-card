@@ -26,8 +26,32 @@ const SHARED = /^(north|south|east|west|central|northeast|northwest|southeast|so
  */
 const SAME_SENTENCE = "(?:(?![.;!?]\\s)[^\\d])";
 
+/** How shops write each currency beside a price. */
+const MONEY: Record<string, string> = { SEK: "kr|:-|,-", NOK: "kr|:-|,-", DKK: "kr|:-|,-", EUR: "€", GBP: "£", USD: "\\$", AUD: "\\$", PLN: "zł" };
+
+/**
+ * A price, "one tube, in SEK: 89", needs its currency beside it. On 1 Jan 2027 an 89 that was a price difference and a 75
+ * inside a picture's address passed for two prices a shopping server hadn't shown, so our tester stopped looking.
+ */
+function priceSigns(fact: string): RegExp[] | null {
+  const [, code, n] = fact.match(/\bin ([A-Z]{3}): (\d[\d,.]*\d|\d)$/) ?? [];
+  if (!code || !(code in MONEY)) return null;
+  const [whole, part] = n.replace(/,/g, "").split(".");
+  const number = whole.replace(/\B(?=(\d{3})+$)/g, "[,.\\s]?") + (part ? `[.,]${part.replace(/0+$/, "")}0*` : "(?:[.,]00?)?");
+  const alone = `(?<![\\d.,])${number}(?!\\d|[.,]\\d)`;
+  const mark = `(?:${code}|${MONEY[code]})`;
+  return [
+    new RegExp(`${alone}\\s?${mark}`, "i"),
+    new RegExp(`(?:${code}|${MONEY[code]})\\.?\\s?${alone}`, "i"),
+    // "price":89,"currency":"SEK", and never one whose own currency is another.
+    new RegExp(`"(?:item_?|unit_?|sale_?|regular_?|low_?)?(?:price|amount|value)"\\s?:\\s?"?${alone}"?(?![^{}]{0,60}"[a-z_]*currency"\\s?:\\s?"(?!${code}))`, "i"),
+  ];
+}
+
 /** Patterns of which one is enough to say the fact is there. Empty when it has nothing a text search can look for. */
 function signs(fact: string): RegExp[] {
+  const price = priceSigns(fact);
+  if (price) return price;
   const out: RegExp[] = [];
   let rest = fact;
   // Dates, in the ways pages write them, "11-Jan-2021" too. The day and month must be there, not only the year.

@@ -179,3 +179,13 @@ test("a whole price with or without .00 is one price (1 Jan 2027)", () => {
   assert.deepEqual(missingFacts(marking("price at the shop: 129"), answer('"price":"129.00","currency":"NOK"')), []);
   for (const other of ["£529.99", "£1,529.00", "£529.001", "£5290"]) assert.equal(missingFacts(marking("price at the shop: £529"), answer(`Shop ${other}`)).length, 1, other);
 });
+
+test("a price needs its currency beside it, so a price difference or a picture's address is no price (1 Jan 2027)", () => {
+  const marking = "Checked right answer: (1) Zorb tube, in SEK: 89; (2) Zorb box, in AUD: 1,079.90. Full marks need all 2 facts.";
+  const gone = (text: string) => missingFacts(marking, `Tool \`x\` called with {}:\n\n${text}`).map((f) => f.slice(0, 9));
+  assert.deepEqual(gone('{"image":"https://a.example/75/89/x.jpg","price_difference":89,"savings_amount":89,"price_rows":[]}'), ["Zorb tube", "Zorb box,"]);
+  assert.deepEqual(gone('{"total":89,"price":89,"currency":"DKK"} 1079.90 GBP'), ["Zorb tube", "Zorb box,"], "another currency is another price");
+  for (const ok of ['{"price":89,"currency":"SEK"}', '{"currency":"SEK","price":"89.00"}', "89 SEK incl. shipping", "89 kr", "kr 89", "89,00 kr", "89:-", "SEK 89"]) assert.deepEqual(gone(ok), ["Zorb box,"], ok);
+  for (const ok of ["$1,079.90", "A$1079.9", '{"amount":1079.90,"currency":"AUD"}', "1 079,90 AUD"]) assert.deepEqual(gone(ok), ["Zorb tube"], ok);
+  assert.deepEqual(gone("189 SEK, 89.50 SEK, 890 kr"), ["Zorb tube", "Zorb box,"]);
+});

@@ -82,23 +82,44 @@ export function shortSearches(prompt: string): string[] {
   return names.filter((n) => n.includes(" ")).slice(0, MAX_PARTS);
 }
 
+/** Results asked for when the first few held no answer. */
+const MORE = 20;
+
+/** The countries a question speaks of, "Norwegian" or "Norway", among the codes a tool's own list offers. */
+function countriesIn(prompt: string, codes: unknown[]): string[] {
+  const names = new Intl.DisplayNames(["en"], { type: "region" });
+  const words = prompt.toLowerCase();
+  return codes.filter((c): c is string => typeof c === "string" && /^[A-Z]{2}$/.test(c)).filter((c) => {
+    const name = names.of(c)?.toLowerCase() ?? c;
+    return name !== c.toLowerCase() && name.length > 4 && words.includes(name.slice(0, 4)) && new RegExp(`\\b${name.slice(0, 4)}`).test(words);
+  });
+}
+
 /**
- * The short searches as calls, each with a filter our driver itself picked from a fixed list, such as a country, and once
- * without. Only one value from the server's own list is kept: free text or a set of topics can hide the answer.
+ * The short searches as calls, each with a filter our driver itself picked from a fixed list, or a country the question
+ * names, and once without. Only one value from the server's own list is kept: free text or a set of topics can hide the
+ * answer. Last, more results of each: a shop server shows its first five, and a single tube can stand after the boxes.
  */
 export function shortCalls(tools: McpTool[], prompt: string, done: { tool: string; arguments: Record<string, unknown> }[]): { tool: string; arguments: Record<string, unknown> }[] {
+  const more: { tool: string; arguments: Record<string, unknown> }[] = [];
   const perName = shortSearches(prompt)
     .flatMap((words) => searchCalls(tools, words).slice(0, 1))
     .map((c) => {
-      const props = (tools.find((t) => t.name === c.tool)?.inputSchema?.properties ?? {}) as Record<string, { type?: unknown; enum?: unknown }>;
+      const props = (tools.find((t) => t.name === c.tool)?.inputSchema?.properties ?? {}) as Record<string, { type?: unknown; enum?: unknown; maximum?: unknown }>;
       const picked = done
         .filter((d) => d.tool === c.tool)
         .map((d) => Object.fromEntries(Object.entries(d.arguments).filter(([k, v]) => typeof v === "string" && !(k in c.arguments) && Array.isArray(props[k]?.enum) && (props[k].enum as unknown[]).includes(v))));
-      const filters = [...new Map([...picked, {}].map((f) => [JSON.stringify(f), f])).values()].slice(-4);
+      const named = Object.entries(props).flatMap(([k, p]) => (/country|region|market/i.test(k) && Array.isArray(p?.enum) ? countriesIn(prompt, p.enum).map((v) => ({ [k]: v })) : []));
+      const filters = [...new Map([...named, ...picked, {}].map((f) => [JSON.stringify(f), f])).values()].slice(0, 4);
+      if (props.limit?.type === "integer" && !("limit" in c.arguments)) {
+        const limit = Math.min(MORE, typeof props.limit.maximum === "number" ? props.limit.maximum : MORE);
+        more.push({ tool: c.tool, arguments: { ...c.arguments, ...filters[0], limit } });
+      }
       return filters.map((f) => ({ tool: c.tool, arguments: { ...c.arguments, ...f } }));
     });
-  // Every name once before any name twice.
-  return [0, 1, 2, 3].flatMap((round) => perName.flatMap((calls) => calls.slice(round, round + 1)));
+  // Every name once, then more results for each, before any name a second time.
+  const round = (n: number) => perName.flatMap((calls) => calls.slice(n, n + 1));
+  return [...round(0), ...more, ...[1, 2, 3].flatMap(round)];
 }
 
 /** The parts of a question, the one the results so far say least about first. */

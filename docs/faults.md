@@ -8,6 +8,23 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Two prices we thought we had read were a price difference and part of a picture's address
+
+Found by reading the 18 answers of the second try on AgentShopping ($1.55, nothing published). Four of the six questions came back complete. Two lacked one price each, on all three tries.
+
+**What were the faults?**
+- Our text search looked for the number alone. An 89 that was a price difference and a 75 inside a picture's address passed for prices, so our tester stopped looking, and the limit of 70 wasn't applied.
+- The free replay before the second try used the same text search, so it said that every price had been found.
+- The server shows five results unless asked for more. The two prices stood further down.
+- On one try the tester looked in "all countries" only, though the question named Norway and Sweden.
+
+**What do we learn from this?**
+- A check that shares its tool with the thing it checks can't catch that tool's mistakes. Read a replay's answers too, not only its "found" line.
+
+**How do we prevent it?**
+- Built: a price counts only with its own currency beside it (`src/lib/missingFacts.ts`). On the 24 saved answers it finds exactly the gaps a person found.
+- Built: when a price is still missing, the tester asks for 20 results and looks in each country the question names (`shortCalls` in `src/lib/partSearch.ts`). Replayed free on the live server from the tester's own first searches, all three questions that had gaps come back complete.
+
 ## 2027-01-01: A server that said "obsoleted by" was marked as if it hadn't told us
 
 Found by reading the eight answers of the trap trial (Exa and Parallel, $0.33, nothing published).
