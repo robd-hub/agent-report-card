@@ -56,6 +56,51 @@ export function searchCalls(tools: McpTool[], words: string): { tool: string; ar
   });
 }
 
+/** Capitalised words that start a request, not a name. */
+const OPENER = /^(what|which|how|when|where|who|give|find|compare|price|look|for|in|on|at|i'?m|i|the|and|a|an|of|to)$/i;
+/** A web address says where to look. */
+const ADDRESS = /\.(com|net|org|io|app|no|se|dk|fi|de|uk|au|nz)$/i;
+export const MAX_SHORT = 12;
+
+/**
+ * The names in a question and nothing else, in order: "Kong Sport Balls", "ZERV Hunter Pro 2.0". On 31 Dec 2026 our tester
+ * sent a shop search whole sentences and four products at once; it timed out or found nothing, and one short name each
+ * found every price. Names of one word are left out: they are mostly shops, countries and services, too wide to look up.
+ */
+export function shortSearches(prompt: string): string[] {
+  const runs: string[][] = [[]];
+  for (const raw of prompt.replace(/\s+/g, " ").trim().split(" ")) {
+    const word = raw.replace(/^[("“'‘]+/, "").replace(/[)"”?!,;:.]+$/, "").replace(/['’]s$/, "");
+    const run = runs[runs.length - 1];
+    const joins = /^[+&]$/.test(word) && run.length > 0;
+    const named = joins || (/^\p{Lu}/u.test(word) && !(OPENER.test(word) && !run.length)) || (run.length > 0 && /^\p{L}*\d[\p{L}\d./-]*$/u.test(word));
+    if (named && !ADDRESS.test(word)) run.push(word);
+    else if (run.length) runs.push([]);
+    if (/[)?!.,;:]["”]?$/.test(raw) && runs[runs.length - 1].length) runs.push([]);
+  }
+  const names = [...new Set(runs.map((r) => r.filter((w, i) => !/^[+&]$/.test(w) || (i > 0 && i < r.length - 1)).join(" ")).filter((n) => n.length > 2))];
+  return names.filter((n) => n.includes(" ")).slice(0, MAX_PARTS);
+}
+
+/**
+ * The short searches as calls, each with a filter our driver itself picked from a fixed list, such as a country, and once
+ * without. Only one value from the server's own list is kept: free text or a set of topics can hide the answer.
+ */
+export function shortCalls(tools: McpTool[], prompt: string, done: { tool: string; arguments: Record<string, unknown> }[]): { tool: string; arguments: Record<string, unknown> }[] {
+  const perName = shortSearches(prompt)
+    .flatMap((words) => searchCalls(tools, words).slice(0, 1))
+    .map((c) => {
+      const props = (tools.find((t) => t.name === c.tool)?.inputSchema?.properties ?? {}) as Record<string, { type?: unknown; enum?: unknown }>;
+      const picked = done
+        .filter((d) => d.tool === c.tool)
+        .map((d) => Object.fromEntries(Object.entries(d.arguments).filter(([k, v]) => typeof v === "string" && !(k in c.arguments) && Array.isArray(props[k]?.enum) && (props[k].enum as unknown[]).includes(v))));
+      const filters = [...new Map([...picked, {}].map((f) => [JSON.stringify(f), f])).values()].slice(-4);
+      return filters.map((f) => ({ tool: c.tool, arguments: { ...c.arguments, ...f } }));
+    });
+  // Every name once before any name twice.
+  return [0, 1, 2, 3].flatMap((round) => perName.flatMap((calls) => calls.slice(round, round + 1)));
+}
+
 /** The parts of a question, the one the results so far say least about first. */
 export function openParts(prompt: string, seen: string): string[] {
   const text = seen.toLowerCase();

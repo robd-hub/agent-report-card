@@ -8,7 +8,7 @@
  */
 import { connectMcp, isSafeTool, listTools, resultText, withinRateLimit } from "./mcpClient";
 import { listedFacts, missingFacts } from "./missingFacts";
-import { MAX_PARTS, partSearches, searchCalls } from "./partSearch";
+import { MAX_PARTS, partSearches, searchCalls, shortSearches } from "./partSearch";
 import type { AgentConfig } from "./types";
 
 type Task = AgentConfig["tasks"][number];
@@ -20,6 +20,10 @@ export interface FactCheck {
 const PROBE_MINUTES = 3;
 /** Before a test: at most this many calls, and none after the server first says to slow down, so the test itself isn't held up. */
 const LIGHT_CALLS = 20;
+/** Names of a question looked up on their own first. */
+const MAX_SHORT_PROBES = 4;
+/** A search too long for the server says nothing about the next one. */
+const TIMED_OUT = /\btimed? ?out\b|\btime limit\b/i;
 
 /** Looks for the checked facts of each question on the live server. Questions without checked facts are left out. */
 export async function probeFacts(agent: Pick<AgentConfig, "id" | "endpoint">, tasks: Pick<Task, "id" | "prompt" | "criteria">[], { light = false, minutes = PROBE_MINUTES } = {}): Promise<Map<string, FactCheck>> {
@@ -44,15 +48,16 @@ export async function probeFacts(agent: Pick<AgentConfig, "id" | "endpoint">, ta
       const facts = listedFacts(t.criteria).filter((f) => said.includes(f));
       const gone = () => missingFacts(t.criteria, `Tool \`probe\`:\n${seen}`);
       let made = 0;
-      for (const words of partSearches(t.prompt)) {
+      for (const words of [...shortSearches(t.prompt).slice(0, MAX_SHORT_PROBES), ...partSearches(t.prompt)]) {
         for (const c of searchCalls(tools, words)) {
-          if (dead.has(c.tool) || over || made >= MAX_PARTS || !facts.some((f) => gone().includes(f))) continue;
+          if (dead.has(c.tool) || over || made >= MAX_PARTS + MAX_SHORT_PROBES || !facts.some((f) => gone().includes(f))) continue;
           made++;
           calls++;
           // Out of time or cut off: keep what is known, and say nothing about the rest.
           const r = await withinRateLimit(url, async () => resultText(await conn.request("tools/call", { name: c.tool, arguments: c.arguments }), (text) => text), limits).catch(() => null);
           over = !r || Date.now() > until || (light && calls >= LIGHT_CALLS);
-          if (!r || r.isError) dead.add(c.tool);
+          if (!r || (r.isError && !TIMED_OUT.test(r.text))) dead.add(c.tool);
+          else if (r.isError) continue;
           else seen += `\n${r.text}`;
         }
       }

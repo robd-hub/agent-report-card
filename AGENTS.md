@@ -48,6 +48,7 @@ A low score on a good server is our fault until checked. After a change to the t
 One line each, newest first.
 
 - 1 Jan 2027: when a limit in code overrules both judges, read that answer first. "Obsoleted by" wasn't in our word list, and a server that said it plainly was held to 40.
+- 1 Jan 2027: a free check that finds none of the facts is a warning about our tester. Before a paid test, find out why. On the first shopping server we went on, and most of the low scores were our searches: four products in one.
 - 1 Jan 2027: look a limit up in the guide and in the API reference before asking about it. OpenAI's own pages gave two different numbers for one, and both judges credited the one that wasn't in the answer.
 - 31 Dec 2026: before believing a low score on a multi-page question, look at which pages the server listed and whether our tester opened them. In the first trial it had left three unopened.
 - 31 Dec 2026: a refused call is not a refused tool: switch off our own optional extras and call again first. And a marking rule that must hold is held in code for every judge (`src/lib/limits.ts`), not only asked of them.

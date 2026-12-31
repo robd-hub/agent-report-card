@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ourGaps, probeFacts } from "../src/lib/factProbe";
-import { openParts, partSearches, searchCalls } from "../src/lib/partSearch";
-import type { McpTool } from "../src/lib/mcpClient";
+import { openParts, partSearches, searchCalls, shortCalls, shortSearches } from "../src/lib/partSearch";
+import { runMcpTask, type McpTool } from "../src/lib/mcpClient";
+import { answerLimit } from "../src/lib/limits";
+import { missingFacts } from "../src/lib/missingFacts";
 
 const sqs = "In the Amazon SQS message quotas documentation, find the maximum message size, the default and maximum message retention periods, and the maximum visibility timeout.";
 const two = "Find in Google's documentation the default concurrency when deploying from the Google Cloud console, and the maximum size of a Cloud Firestore document name.";
@@ -68,4 +70,38 @@ test("a fact the question spells out proves nothing about the server", async () 
     const found = await probeFacts({ id: "x", endpoint: "https://echo.example.com/mcp" }, [{ id: "q", prompt: "Find the regions, and whether it runs in ap-southeast-7", criteria: "Checked right answer: (1) available in ap-southeast-7; (2) 33 regions. Full marks need all 2 facts." }]);
     assert.deepEqual(found.get("q"), { held: [], notFound: ["33 regions"] });
   });
+});
+
+const shop: McpTool = { name: "search_offers", annotations: { readOnlyHint: true }, inputSchema: { type: "object", properties: { q: { type: "string" }, country: { type: "string", enum: ["NO", "SE"] }, topics: { type: "array" } } } };
+const basket = "What does Acmeshop.no in Norway charge for each of these: the Zorb Red Ball, the Zorb Mega Rope 2.0, and the Zorb Pro+ in size L?";
+const prices = "Checked right answer: (1) Red Ball, in NOK: 129; (2) Mega Rope, in NOK: 309; (3) Pro+, in NOK: 89. Full marks need all 3 facts.";
+
+test("each thing a question names is searched for on its own (1 Jan 2027)", () => {
+  assert.deepEqual(shortSearches(basket), ["Zorb Red Ball", "Zorb Mega Rope 2.0", "Zorb Pro+"]);
+  assert.deepEqual(shortSearches("What is the size limit in Firestore?"), [], "one word is too wide to look up");
+  assert.deepEqual(shortSearches("Look up the Zorb Pro Max. What does it cost?"), ["Zorb Pro Max"], "a name ends with its sentence");
+  const done = [{ tool: "search_offers", arguments: { q: "all of them", country: "NO", topics: ["toys"] } }];
+  const calls = shortCalls([shop], basket, done).map((c) => c.arguments);
+  assert.deepEqual(calls.slice(0, 3).map((a) => a.country), ["NO", "NO", "NO"], "the driver's own country, never its free choice of topics");
+  assert.deepEqual(calls[3], { q: "Zorb Red Ball" }, "then once more without it");
+  assert.ok(!JSON.stringify(calls).includes("toys"));
+});
+
+test("a server that times out on one long search still gives every price to short ones (1 Jan 2027)", async () => {
+  const stock: Record<string, string> = { "Zorb Red Ball": "Red Ball 129.00 delivery 89", "Zorb Mega Rope 2.0": "Mega Rope 309.00", "Zorb Pro+": "Pro+ 89.00" };
+  const reply = (a: Record<string, unknown>) => (stock[String(a.q)] ? { text: a.country === "NO" ? stock[String(a.q)] : "Danish offers" } : { text: "Could not answer within its time limit of ten seconds", isError: true });
+  await live([shop, { ...shop, name: "get_thing" }], reply, async () => {
+    let turn = 0;
+    const chat = async () => (turn++ ? '{"tool": null}' : JSON.stringify({ tool: "search_offers", arguments: { q: "Acmeshop.no Zorb Red Ball Zorb Mega Rope 2.0 Zorb Pro+", country: "NO" } }));
+    const answer = await runMcpTask({ id: "x", endpoint: "https://shop.example.com/mcp" }, basket, AbortSignal.timeout(20_000), chat, undefined, undefined, (o) => missingFacts(prices, o).length);
+    for (const name of Object.keys(stock)) assert.ok(answer.includes(`"q":"${name}","country":"NO"`), name);
+    const found = await probeFacts({ id: "x", endpoint: "https://shop.example.com/mcp" }, [{ id: "q", prompt: basket, criteria: prices }]);
+    assert.ok(found.has("q"), "a time-out doesn't end the free check");
+  });
+});
+
+test("\"No product matched\" says that nothing was found (1 Jan 2027)", () => {
+  const said = (text: string) => answerLimit({ kind: "bad-input", criteria: "It doesn't exist", output: `Tool \`search_offers\` called with {"q":"x"}:\n\n${text}` } as Parameters<typeof answerLimit>[0]);
+  assert.equal(said("No product matched enough of the search words, so the answer is empty."), null);
+  assert.equal(said("Zorb Red Ball, 129 NOK")?.ceiling, 70);
 });
