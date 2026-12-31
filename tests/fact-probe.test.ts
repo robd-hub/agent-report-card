@@ -78,7 +78,7 @@ const prices = "Checked right answer: (1) Red Ball, in NOK: 129; (2) Mega Rope, 
 
 test("each thing a question names is searched for on its own (1 Jan 2027)", () => {
   assert.deepEqual(shortSearches(basket), ["Zorb Red Ball", "Zorb Mega Rope 2.0", "Zorb Pro+"]);
-  assert.deepEqual(shortSearches("What is the size limit in Firestore?"), ["Firestore"]);
+  assert.deepEqual(shortSearches("What is the size limit in Firestore?"), [], "one word is too wide to look up");
   const done = [{ tool: "search_offers", arguments: { q: "all of them", country: "NO", topics: ["toys"] } }];
   const calls = shortCalls([shop], basket, done).map((c) => c.arguments);
   assert.deepEqual(calls.slice(0, 3).map((a) => a.country), ["NO", "NO", "NO"], "the driver's own country, never its free choice of topics");

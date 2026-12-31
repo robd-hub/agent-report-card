@@ -65,7 +65,7 @@ export const MAX_SHORT = 12;
 /**
  * The names in a question and nothing else, in order: "Kong Sport Balls", "ZERV Hunter Pro 2.0". On 31 Dec 2026 our tester
  * sent a shop search whole sentences and four products at once; it timed out or found nothing, and one short name each
- * found every price. Names of one word are left out when there are longer ones: they are mostly shops and countries.
+ * found every price. Names of one word are left out: they are mostly shops, countries and services, too wide to look up.
  */
 export function shortSearches(prompt: string): string[] {
   const runs: string[][] = [[]];
@@ -79,8 +79,7 @@ export function shortSearches(prompt: string): string[] {
     if (/[)?!,;:]["”]?$/.test(raw) && runs[runs.length - 1].length) runs.push([]);
   }
   const names = [...new Set(runs.map((r) => r.filter((w, i) => !/^[+&]$/.test(w) || (i > 0 && i < r.length - 1)).join(" ")).filter((n) => n.length > 2))];
-  const long = names.filter((n) => n.includes(" "));
-  return (long.length ? long : names).slice(0, MAX_PARTS);
+  return names.filter((n) => n.includes(" ")).slice(0, MAX_PARTS);
 }
 
 /**
