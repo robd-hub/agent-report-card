@@ -17,6 +17,9 @@ function names(prompt: string): string[] {
   return [...new Set(seen.map((w) => w.replace(/[.'-]+$/, "")).filter((w) => w.length > 1 && !/^(In|On|The|Find|From|Two|Three|How|What|When|Which|Look|Its?|GiB|MiB|KiB|Regions?)$/.test(w)))];
 }
 
+/** Whether these words name a place to look and nothing to look for. */
+const onlyWhere = (part: string) => names(part).reduce((left, n) => left.replace(n, " "), part).replace(/['’]s?(?!\p{L})|\b(API|models?|developers?|reference|help|cent(er|re)|site|website)\b/giu, " ").trim() === "";
+
 /**
  * Searches for a question, best first: each part of it with the names it hangs on, then the whole. Made from the question
  * alone, never from the right answer, so a server that repeats our words back can't pass.
@@ -25,6 +28,8 @@ export function partSearches(prompt: string): string[] {
   const body = prompt.replace(/\s+/g, " ").trim();
   const subject = names(body.split(/[,:]/)[0]).slice(0, 4);
   const parts = body.split(/,\s*(?:and\s+)?|:\s+|;\s+|\s+and\s+(?=the\b|how\b|its\b|for\b|of\b)/i).map(tidy).filter((p) => p.split(" ").length > 1);
+  // "In OpenAI's API docs," says where to look. Searched on its own it finds anything at all.
+  if (parts.length > 1 && /^(in|on|from|using)\s/i.test(body) && onlyWhere(parts[0])) parts.shift();
   const out = parts.map((p) => {
     const own = names(p);
     // A part that names its own subject ("Cloud Firestore document name") must not drag the other one along.
@@ -98,6 +103,83 @@ export function bestPage(tools: McpTool[], prompt: string, calls: { arguments: u
     .sort((a, b) => b.shared - a.shared || a.extra - b.extra || a.i - b.i);
   for (const { u } of scored.slice(0, 1)) for (const t of tools) {
     const c = openCall(t, u);
+    if (c) return c;
+  }
+  return null;
+}
+
+/** Words for matching a page to a question: "GPT-5.1" keeps its version, and "webhooks" and "webhook" are one. */
+const matchWords = (s: string) =>
+  new Set((s.toLowerCase().match(/[\p{L}\d]+(?:\.\d+)*/gu) ?? []).filter((w) => w.length > 1 || /\d/.test(w)).map((w) => (w.length > 3 && !w.endsWith("ss") ? w.replace(/s$/, "") : w)));
+
+/** The most a listed page's own title and snippet may add, in characters. */
+const ABOUT_CHARS = 3_000;
+
+interface ListedPage {
+  url: string;
+  about: string;
+}
+
+/** Every page the replies list, with the words they list it by: a search hit's title and snippet, or a link's text. */
+function listedPages(calls: { arguments: unknown; text: string }[]): ListedPage[] {
+  const found = new Map<string, string>();
+  const note = (raw: string, about: string, base?: string) => {
+    if (!URL.canParse(raw, base)) return;
+    const u = new URL(raw, base);
+    // An API's own address in a code sample is not a page.
+    if (u.protocol !== "https:" || u.hostname.startsWith("api.")) return;
+    u.hash = "";
+    const key = u.toString().replace(/[.,;:]+$/, "");
+    if (/\.(png|jpe?g|gif|svg|webp|ico|css|js|mp4|zip)$/i.test(u.pathname)) return;
+    found.set(key, `${found.get(key) ?? ""} ${about}`.slice(0, ABOUT_CHARS));
+  };
+  const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
+  const walk = (v: unknown): void => {
+    if (!v || typeof v !== "object") return;
+    const url = (v as { url?: unknown }).url;
+    if (!Array.isArray(v) && typeof url === "string") note(url, strings(v).filter((s) => !/^https?:/.test(s)).join(" ").replace(/<[^>]*>/g, ""));
+    Object.values(v).forEach(walk);
+  };
+  for (const c of calls) {
+    // Where a relative link on an opened page leads.
+    const base = JSON.stringify(c.arguments).match(/https:\/\/[^"\\]+/)?.[0];
+    try {
+      walk(JSON.parse(c.text));
+    } catch {
+      // Not JSON: the links in the text are all there is.
+    }
+    for (const m of c.text.matchAll(/\[([^\]\n]{1,200})\]\(([^)\s]+)\)/g)) note(m[2], m[1], base);
+    for (const u of c.text.match(/https:\/\/[^\s"'<>\\)\]|`]+/g) ?? []) note(u, "");
+  }
+  return [...found].map(([url, about]) => ({ url, about }));
+}
+
+const plainUrl = (u: string) => u.replace(/#.*$/, "").replace(/\.md$|\/$/, "");
+
+/**
+ * Opens the listed page that fits one part of the question best. In the trial of 31 Dec 2026 OpenAI's server listed the
+ * page for every fact it was marked down for, and our tester opened none of them. Words that few listed pages share weigh
+ * the most, and words in a page's address and names count more. Only addresses the server returned are used.
+ */
+export function pageForPart(tools: McpTool[], part: string, calls: { arguments: unknown; text: string }[]): { tool: string; arguments: Record<string, unknown> } | null {
+  const opened = new Set(calls.flatMap((c) => JSON.stringify(c.arguments).match(/https:\/\/[^"\\]+/g) ?? []).map(plainUrl));
+  const pages = listedPages(calls).filter((p) => !opened.has(plainUrl(p.url))).map((p) => ({ ...p, path: matchWords(new URL(p.url).pathname), said: matchWords(p.about) }));
+  const asked = [...matchWords(tidy(part.replace(/\blook up\b/gi, " ")))];
+  const named = matchWords(names(part).join(" "));
+  const numbers = asked.filter((w) => /\d/.test(w));
+  // Asked about GPT-5.1, a page addressed gpt-5.2 is the wrong one, however well the rest fits.
+  const other = (p: { path: Set<string> }) => numbers.length > 0 && !numbers.some((n) => p.path.has(n)) && [...p.path].some((w) => /^\d+\.\d+$/.test(w));
+  // Nothing listed names GPT-5.1 at all: a page that lists everything leads to it.
+  const unlisted = numbers.some((n) => /\./.test(n) && !pages.some((p) => p.path.has(n) || p.said.has(n)));
+  const index = unlisted ? pages.find((p) => /\/(all|index)(\.\w+)?$/i.test(new URL(p.url).pathname) || /^\s*(all|full|complete) [\w -]{2,30}$/i.test(p.about.trim())) : undefined;
+  const weight = new Map(asked.map((w) => [w, Math.log((pages.length + 1) / (pages.filter((p) => p.path.has(w) || p.said.has(w)).length || 1)) * (named.has(w) ? 2 : 1)]));
+  const best = index ?? pages
+    .filter((p) => !other(p))
+    .map((p, i) => ({ url: p.url, i, extra: p.path.size, score: asked.reduce((n, w) => n + weight.get(w)! * (p.path.has(w) ? 3 : p.said.has(w) ? 1 : 0), 0) }))
+    .filter((p) => p.score > 0)
+    .sort((a, b) => b.score - a.score || a.extra - b.extra || a.i - b.i)[0];
+  if (best) for (const t of tools) {
+    const c = openCall(t, best.url);
     if (c) return c;
   }
   return null;

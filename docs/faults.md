@@ -8,6 +8,27 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2026-12-31: Our tester left listed pages unopened in the first trial of the harder questions
+
+Found by reading all 12 answers of the trial (Exa and OpenAI, $0.65, nothing published). Exa lost marks on one question, fairly. OpenAI lost marks on five, and three of those were our fault.
+
+**What were the faults?**
+- OpenAI's server listed the page for each missing fact, or a list that leads to it, and our tester never opened it. Once it opened the page of the wrong model version instead.
+- Our own fallback searched for the words that only say where to look, such as the name of the docs, and got results about anything at all.
+- The free check before the trial said nothing when a source page didn't open. One question's pages didn't open later that day, and only the test's own log showed it.
+- When an answer to a trap question was simply no use, the reason given was that something had been passed off as something else.
+
+**What do we learn from this?**
+- The rule that opens a listed page was built for one AWS page. It wanted three words of the whole question in the address, which a question over several pages rarely gives.
+- Harder questions test our tester as much as the server. Without reading the answers, OpenAI would have been given an F it didn't earn.
+
+**How do we prevent it?**
+- Built: with a fact still missing, the tester opens the listed page that fits each part of the question, by its address, title and snippet, and never one for another version (`pageForPart` in `src/lib/partSearch.ts`, `tests/missing-facts.test.ts`).
+- Built: words that only say where to look are never searched for alone.
+- Built: `trial.ts check` fails and says so when a source page doesn't open.
+- Built: the reason for the limit now says only that both first judges marked it under 50.
+- Built: two questions of the same shape are in `npm run tester-replay`, against the live server.
+
 ## 2026-12-31: An optional extra that needs a key, long replies cut before they were saved, and a limit the final judges ignored
 
 Found while building rulebook 5.0. No published grade is changed.

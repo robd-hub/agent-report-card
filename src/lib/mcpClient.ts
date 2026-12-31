@@ -19,7 +19,7 @@
  * name says they send, write, pay or delete something, are never offered to
  * the model, unless the server marks them readOnlyHint.
  */
-import { bestPage, openParts, searchCalls } from "./partSearch";
+import { bestPage, openParts, pageForPart, searchCalls } from "./partSearch";
 import { blockedKind } from "./gradeGuard";
 import { firstJson } from "./json";
 import { isPublicHttpsUrl } from "./adapters";
@@ -850,6 +850,12 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
         if (!(missing = missingCount!(formatAnswer(calls)))) break;
       }
       await open();
+      // Then the page that fits each part, twice round: a page such as a list of all models may only lead to the right one.
+      for (let round = 0; round < 2 && missing; round++) for (const part of openParts(prompt, "")) {
+        const page = pageForPart(offered, part, calls);
+        if (page) await call(page);
+        if (!(missing = missingCount!(formatAnswer(calls)))) break;
+      }
     }
     return formatAnswer(calls);
   } finally {

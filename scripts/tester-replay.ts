@@ -14,11 +14,14 @@ import { loadAgents } from "../src/lib/data";
 import { runMcpTask, type ToolCall } from "../src/lib/mcpClient";
 import { missingFacts } from "../src/lib/missingFacts";
 import { lookupsFor } from "../src/lib/runGate";
+import type { TestTask } from "../src/lib/types";
 
 interface Case {
   agent: string;
   question: string;
   chosen: ToolCall[];
+  /** For a question that isn't in data/agents.json: one written for this replay, never one from the private task bank. */
+  task?: Pick<TestTask, "prompt" | "criteria" | "kind">;
 }
 
 async function main() {
@@ -32,7 +35,7 @@ async function main() {
     [...new Set(cases.map((c) => c.agent))].map(async (id) => {
       for (const c of cases.filter((x) => x.agent === id)) {
         const agent = agents.find((a) => a.id === id);
-        const task = agent?.tasks.find((t) => t.id === c.question);
+        const task = c.task ?? agent?.tasks.find((t) => t.id === c.question);
         if (!agent || !task) {
           say(`GONE     ${id} ${c.question}: no longer in data/agents.json`);
           continue;
