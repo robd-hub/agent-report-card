@@ -378,5 +378,14 @@
     "from": "",
     "date": "2026-12-29T09:11:47.966Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-251",
+    "issue": 251,
+    "agentId": "agentshopping",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-31T21:53:49.083Z",
+    "requester": "robd-hub"
   }
 ]

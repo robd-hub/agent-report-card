@@ -1,0 +1,52 @@
+{
+  "agentId": "agentshopping",
+  "tests": [
+    {
+      "date": "2026-12-31T21:53:49.084Z",
+      "what": "questions",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 1,
+          "inputTokens": 196,
+          "outputTokens": 4
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 1,
+          "inputTokens": 192,
+          "outputTokens": 1
+        }
+      },
+      "servUsd": 0.0007,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0007
+    },
+    {
+      "date": "2026-12-31T21:53:49.610Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 166,
+          "inputTokens": 824823,
+          "outputTokens": 8080
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 25,
+          "inputTokens": 179465,
+          "outputTokens": 1674
+        }
+      },
+      "servUsd": 1.3487,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 1.3487,
+      "end": "blocked"
+    }
+  ]
+}

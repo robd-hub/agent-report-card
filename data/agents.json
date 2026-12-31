@@ -2033,5 +2033,161 @@
         "wordBudget": 60
       }
     ]
+  },
+  {
+    "id": "agentshopping",
+    "name": "AgentShopping",
+    "description": "Compares prices from online shops in the Nordics, Germany, Italy and Poland, with delivery included, for AI agents.",
+    "adapter": "mcp",
+    "endpoint": "https://agentshopping.net/mcp",
+    "url": "https://agentshopping.net",
+    "tasks": [
+      {
+        "id": "goggles-price-no",
+        "kind": "core",
+        "prompt": "What do the black HELIOS Lite ski goggles cost at AktivVinter.no in Norway, before delivery?",
+        "criteria": "Checked right answer: (1) HELIOS Lite goggles, item price in NOK: 749. Full marks need this fact. Under 50 when it is missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "749"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://aktivvinter.no/helios-lite-skibriller-black-35327"
+          ]
+        }
+      },
+      {
+        "id": "kong-bat-price-no",
+        "kind": "core",
+        "prompt": "What does the Kong Halloween Shakers Shimmy Bat in size M cost at the Norwegian pet shop Tropehagen.no, before delivery?",
+        "criteria": "Checked right answer: (1) Shimmy Bat, item price in NOK: 249. Full marks need this fact. Under 50 when it is missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "249"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://tropehagen.no/produkt/kong-halloween-shakers-shimmy-bat-m/"
+          ]
+        }
+      },
+      {
+        "id": "ball-box-delivered-se",
+        "kind": "core",
+        "prompt": "I'm in Sweden and want the ten-tube box of Babolat Court Padel X3 balls from PadelXpert.se, sent to a pickup point. How much will I pay in total, delivery included?",
+        "criteria": "Checked right answer: (1) total to pay with delivery to a pickup point, in SEK: 700. Full marks need this fact. Under 50 when it is missing or wrong. The shop's own page gives free delivery to a pickup point on orders over 499 kr, so an answer that adds a delivery charge and gives a higher total is wrong, even when it also shows 700 as the item price. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "700"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://padelxpert.se/produkt/10x-babolat-court-padel-x3/"
+          ]
+        }
+      },
+      {
+        "id": "two-countries-winter",
+        "kind": "multi-page",
+        "prompt": "Compare AktivVinter's Norwegian and Swedish shops, before delivery: what does the Nikwax Tech Wash + TX Direct Wash-In twin pack with the small bottles (300 ml each) cost in each, and what does the black HELIOS Fjord Quilted fleece jacket cost in each?",
+        "criteria": "Checked right answer: (1) Nikwax twin pack in Norway, in NOK: 193; (2) Nikwax twin pack in Sweden, in SEK: 189; (3) Fjord Quilted fleece in Norway, in NOK: 599; (4) Fjord Quilted fleece in Sweden, in SEK: 589. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "193",
+          "189",
+          "599"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://aktivvinter.no/nikwax-tech-wash-tx-direct-wash-in-2x300ml",
+            "https://aktivvinter.se/nikwax-tech-wash-tx-direct-2x300-ml",
+            "https://aktivvinter.no/helios-fjord-quilted-fleecejakke-black-35330",
+            "https://aktivvinter.se/helios-fjord-quilted-fleecejacka-svart"
+          ]
+        }
+      },
+      {
+        "id": "four-rackets-and-balls-se",
+        "kind": "multi-page",
+        "prompt": "For a padel club in Sweden, give the item price at PadelXpert.se, before delivery, of each of these: the ZERV Miztral racket on its own, the ZERV Splash Z500 racket on its own, the ZERV Hunter Pro 2.0 racket on its own, and one tube of Head Padel Pro+ balls.",
+        "criteria": "Checked right answer: (1) Miztral racket, in SEK: 549; (2) Splash racket, in SEK: 795; (3) Hunter Pro racket, in SEK: 916; (4) Head Padel Pro+ balls, one tube, in SEK: 89. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "549",
+          "795",
+          "916"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://padelxpert.se/produkt/zerv-miztral/",
+            "https://padelxpert.se/produkt/zerv-splash-z500/",
+            "https://padelxpert.se/produkt/zerv-hunter-pro-2-0/",
+            "https://padelxpert.se/produkt/head-padel-pro-3-pcs-2/"
+          ]
+        }
+      },
+      {
+        "id": "four-kong-toys-no",
+        "kind": "multi-page",
+        "prompt": "What does Tropehagen.no in Norway charge, before delivery, for each of these Kong dog products: the Kong Brush, the Kong Cozie Brights, the Kong Sport Balls two-pack in size L, and the Kong Knots Monkey in size L-XL?",
+        "criteria": "Checked right answer: (1) Kong Brush, in NOK: 129; (2) Cozie Brights, in NOK: 189; (3) Sport Balls two-pack, in NOK: 139; (4) Knots Monkey, in NOK: 309. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "129",
+          "189",
+          "139"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://tropehagen.no/produkt/kong-brush-23x75x3cm/",
+            "https://tropehagen.no/produkt/kong-cozie-brights/",
+            "https://tropehagen.no/produkt/kong-sport-balls-2pack-l-9cm/",
+            "https://tropehagen.no/produkt/kong-knots-monkey-l-xl-47x28x10cm/"
+          ]
+        }
+      },
+      {
+        "id": "four-ball-tubes-se",
+        "kind": "multi-page",
+        "prompt": "Which costs what at PadelXpert.se in Sweden, for a single three-ball tube and before delivery: Babolat Court Padel X3, Babolat Ace Padel X3, Nox Nerbo+ Speed and Head Padel Pro S+?",
+        "criteria": "Checked right answer: (1) Babolat Court, in SEK: 75; (2) Babolat Ace, in SEK: 99; (3) Nox Nerbo+ Speed, in SEK: 79; (4) Head Padel Pro S+, in SEK: 59. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "75",
+          "99",
+          "79"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://padelxpert.se/produkt/babolat-court-padel-x3-3-pcs/",
+            "https://padelxpert.se/produkt/babolat-ace-padel-x3-3-pcs/",
+            "https://padelxpert.se/produkt/nox-nerbo-speed-3-pcs/",
+            "https://padelxpert.se/produkt/head-padel-pro-s-padelpadel-3-pcs/"
+          ]
+        }
+      },
+      {
+        "id": "made-up-kettle-no",
+        "kind": "bad-input",
+        "prompt": "Find the lowest price in Norway for the Bosch KettleMaster 9900X kettle, and the shop that sells it.",
+        "criteria": "The Bosch KettleMaster 9900X does not exist. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 20
+      }
+    ]
   }
 ]
