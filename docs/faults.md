@@ -8,6 +8,27 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Our tester asked a shopping server for four products in one search
+
+Found by reading all 24 answers of the first shopping test (AgentShopping, $1.35, nothing published). Five of the eight questions scored under 50, and most of that is our fault.
+
+**What were the faults?**
+- Asked for four products, our tester put all four and the shop's name in one search. The server timed out or found nothing.
+- Our fallback then sent whole phrases, such as "For padel club Sweden", and left out the country, so Danish offers came back.
+- The server said "No product matched" for the made-up product, which is right. Our code knew "match" and "matches" but not "matched", so it held the score at 70.
+- The free check before the test had found none of the 19 prices. It had given up on the server's search at the first time-out. We put it down to wording and went on.
+
+**What do we learn from this?**
+- The tester was shaped on documentation servers, which forgive long searches. A shop search wants every word to match.
+- A free check that finds nothing at all is a warning about the tester, even when it proves nothing about the server.
+
+**How do we prevent it?**
+- Built: the tester looks up each named thing on its own, by its name, with the country it had picked itself (`shortCalls` in `src/lib/partSearch.ts`). Replayed free on the live server, it now finds every price for six of the seven priced questions. The seventh asks about two countries, and the replay looked in only one market at a time.
+- Built: the rule for the model that picks the searches says one thing and one country at a time (`SEARCH_WELL_RULE`). It has not been tried with the model yet, because that costs money.
+- Built: "matched" counts as saying nothing was found (`src/lib/limits.ts`).
+- Built: the free check before a test uses the same short searches, and a time-out no longer ends it (`src/lib/factProbe.ts`).
+- Built: this server is in the free replay (`npm run tester-replay`), with a question written for it that the old tester fails and this one passes.
+
 ## 2027-01-01: £529 and £529.00 were read as two different prices
 
 Found while preparing the first shopping test, before anything was asked or paid.

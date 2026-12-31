@@ -515,6 +515,25 @@
     "prompt": "In OpenAI's model docs, find the context window and the knowledge cutoff date of GPT-4o and of GPT-5.2.",
     "criteria": "Checked right answer: (1) older model's window: 128,000 tokens; (2) older model's cutoff: 1 October 2023; (3) newer model's window: 400,000 tokens; (4) newer model's cutoff: 31 August 2025. Full marks need all 4 facts."
    }
+  },
+  {
+   "agent": "agentshopping",
+   "endpoint": "https://agentshopping.net/mcp",
+   "question": "five-rackets-one-search",
+   "task": {
+    "kind": "multi-page",
+    "prompt": "For a padel club in Sweden, give the item number that PadelXpert.se uses in its links for each of these: the light Adidas Metalbone Carbon racket, the plain Wilson Bela Tour White racket, the hard NOX AT10 Genius Attack 18K racket, the older HEAD Extreme Pro 2025 racket and the new HEAD Speed Motion 2027 racket, all in Sweden before delivery.",
+    "criteria": "Checked right answer: (1) Metalbone Carbon: 2256640000; (2) Bela Tour White: 2211830000; (3) AT10 Genius Attack 18K: 2254530000; (4) Extreme Pro 2025: 2248470000; (5) Speed Motion 2027: 2271610000. Full marks need all 5 facts."
+   },
+   "chosen": [
+    {
+     "tool": "search_offers",
+     "arguments": {
+      "q": "PadelXpert Adidas Metalbone Carbon Wilson Bela Tour White NOX AT10 Genius Attack HEAD Extreme Pro HEAD Speed Motion",
+      "country": "SE"
+     }
+    }
+   ]
   }
  ]
 }

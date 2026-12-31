@@ -19,7 +19,7 @@
  * name says they send, write, pay or delete something, are never offered to
  * the model, unless the server marks them readOnlyHint.
  */
-import { bestPage, openParts, pageForPart, searchCalls } from "./partSearch";
+import { MAX_SHORT, shortCalls, shortSearches, bestPage, openParts, pageForPart, searchCalls } from "./partSearch";
 import { blockedKind } from "./gradeGuard";
 import { firstJson } from "./json";
 import { isPublicHttpsUrl } from "./adapters";
@@ -576,7 +576,7 @@ function toolSummary(tools: McpTool[]): string {
  * was marked down for records it did hold.
  */
 export const EMPTY_RETRY_RULE =
-  "If a search or filtered call returned an empty result, try once more before giving up: use only one or two key words, an id or a number from the request, " +
+  "If a search or filtered call returned an empty result or timed out, try once more before giving up: use only one or two key words, an id or a number from the request, " +
   "words in the language the server's own data uses, or drop optional filters such as status. Don't repeat a call with the same arguments. ";
 
 /**
@@ -591,6 +591,7 @@ export const MUST_CALL_RULE =
  * the same search with the same filter, and the server lost the marks. Said to the driver in every test, for every server.
  */
 export const SEARCH_WELL_RULE =
+  "When the request names several things, look each one up with a call of its own, by its name alone, never all of them in one search, and each country or version asked about likewise. " +
   "The request may ask for several facts: keep going while one is still missing from the results and another call could find it. When a search result names the page or record that should hold the answer, open it " +
   "with the tool that reads one, using its address or id exactly as the result gave it. When a call returned results without the answer, change what you do: another tool, a different subject word, or no filter. " +
   "Rewording the same search gives the same results. ";
@@ -844,6 +845,18 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
         missing = missingCount!(formatAnswer(calls));
       };
       await open();
+      // The names alone, one at a time, before whole phrases: a search that wants every word to match finds nothing else.
+      // A number such as 89 can stand in a reply about something else, so every name is looked up once even when no fact
+      // seems to be missing any more.
+      let short = 0;
+      const names = shortSearches(prompt).length;
+      if (missing) for (const [i, next] of shortCalls(offered, prompt, calls).entries()) {
+        if (short >= MAX_SHORT || (!missing && i >= names)) break;
+        if (repeatsCall(next, calls) === "same") continue;
+        short++;
+        await call(next);
+        missing = missingCount!(formatAnswer(calls));
+      }
       if (missing) for (const part of openParts(prompt, calls.map((c) => c.text).join("\n"))) {
         const next = searchCalls(offered, part).find((c) => repeatsCall(c, calls) !== "same");
         if (next) await call(next);
