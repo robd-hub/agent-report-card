@@ -166,3 +166,10 @@ test("the place to look is never a search of its own (31 Dec 2026)", () => {
   assert.ok(!partSearches("In Acme's API docs, find the size limit, and the retry window.").some((p) => /^Acme's API$/.test(p)));
   assert.ok(partSearches("For Acme's self-serve tuning API, find the date it shut down, and the cutoff.").some((p) => /self-serve tuning/.test(p)));
 });
+
+test("a number and its word must stand in one sentence (1 Jan 2027)", () => {
+  const fact = marking("batch: 500 parcels");
+  assert.deepEqual(missingFacts(fact, answer("Tools that can read parcels. `maxItems: 500`")), ["batch: 500 parcels"]);
+  assert.deepEqual(missingFacts(fact, answer("A shelf holds 500. Parcels go below.")), ["batch: 500 parcels"]);
+  for (const page of ["up to 500 parcels", "Parcels: 500", "500 small parcels", "Parcels per batch | 500"]) assert.deepEqual(missingFacts(fact, answer(page)), [], page);
+});

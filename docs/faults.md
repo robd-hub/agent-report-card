@@ -8,6 +8,24 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: A question with two right answers, and full marks for a fact that wasn't there
+
+Found by reading the three OpenAI answers that were asked again ($0.45, nothing published). Both judges gave 100 to all three. Two deserve it. The third can't be scored.
+
+**What were the faults?**
+- One limit we asked for stands differently on two of OpenAI's own pages: the guide gives one number and the API reference another. We had checked only the guide. The server returned the reference's number.
+- Both judges still wrote that the guide's number was in the answer. It isn't. They had read it in the marking.
+- The text search that should have warned them was fooled: the same number stood right after a sentence that ended with the word it looks for, about something else.
+
+**What do we learn from this?**
+- A right answer checked on one page is not checked when the same site can say something else elsewhere.
+- A warning to the judges is worth only as much as the search behind it. When that search is wrong, nothing else stops them.
+
+**How do we prevent it?**
+- Built: the text search wants a number and its word in one sentence (`SAME_SENTENCE` in `src/lib/missingFacts.ts`, `tests/missing-facts.test.ts`).
+- Built as a rule: a limit is looked up in the guide and in the reference before it becomes a question (AGENTS.md).
+- Not built: a check that finds by itself when two pages of one site disagree. Until then a person reads every answer, which is how this was found.
+
 ## 2026-12-31: Our tester left listed pages unopened in the first trial of the harder questions
 
 Found by reading all 12 answers of the trial (Exa and OpenAI, $0.65, nothing published). Exa lost marks on one question, fairly. OpenAI lost marks on five, and three of those were our fault.
