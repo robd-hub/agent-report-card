@@ -24,7 +24,7 @@ const SHARED = /^(north|south|east|west|central|northeast|northwest|southeast|so
 function signs(fact: string): RegExp[] {
   const out: RegExp[] = [];
   let rest = fact;
-  // Dates, in the ways pages write them. The day and month must be there, not only the year.
+  // Dates, in the ways pages write them, "11-Jan-2021" too. The day and month must be there, not only the year.
   const month = `(${MONTHS.join("|")})`;
   rest = rest.replace(new RegExp(`(?:(\\d{1,2})\\s+)?${month}(?:\\s+(\\d{1,2}),)?\\s+(\\d{4})`, "gi"), (_m, before, name, after, year) => {
     const m = MONTHS.indexOf(String(name).toLowerCase()) + 1;
@@ -33,7 +33,7 @@ function signs(fact: string): RegExp[] {
     const word = `${MONTHS[m - 1].slice(0, 3)}[a-z]*\\.?`;
     if (day) {
       const d = `0?${day}(?:st|nd|rd|th)?`;
-      out.push(new RegExp(`\\b${d}\\s+(?:of\\s+)?${word},?\\s+${year}`, "i"), new RegExp(`\\b${word}\\s+${d},?\\s+${year}`, "i"), new RegExp(`${year}[-/.]?${mm}[-/.]?${String(day).padStart(2, "0")}`), new RegExp(`\\b0?(?:${m}[/.]0?${day}|${day}[/.]0?${m})[/.]${year}`));
+      out.push(new RegExp(`\\b${d}[\\s-]+(?:of\\s+)?${word},?[\\s-]+${year}`, "i"), new RegExp(`\\b${word}[\\s-]+${d},?[\\s-]+${year}`, "i"), new RegExp(`${year}[-/.]?${mm}[-/.]?${String(day).padStart(2, "0")}`), new RegExp(`\\b0?(?:${m}[/.]0?${day}|${day}[/.]0?${m})[/.]${year}`));
     } else out.push(new RegExp(`\\b${word},?\\s+(?:\\d{1,2},?\\s+)?${year}`, "i"), new RegExp(`${year}[-/.]${mm}`));
     return " ";
   });
@@ -114,7 +114,7 @@ export function factPlaces(fact: string, prompt: string, output: string): number
 }
 
 /** The answer without what our own driver typed: a question repeated in a search is not a fact the server returned. */
-const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/\|[\s*]*(\d[\d,.]*)[\s*]*(?=\|)/g, "| ⟦$1⟧ ").replace(/[\s\u00a0*_`|]+/g, " ");
+export const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/\|[\s*]*(\d[\d,.]*)[\s*]*(?=\|)/g, "| ⟦$1⟧ ").replace(/[\s\u00a0*_`|]+/g, " ");
 
 /** The looked-up facts no part of a tool server's answer shows. Empty for other answers and other markings. */
 export function missingFacts(criteria: string, output: string): string[] {

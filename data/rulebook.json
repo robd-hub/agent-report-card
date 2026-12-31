@@ -287,6 +287,21 @@
         "Why: on 30 December 2026 we found six answers from AWS, Google and OpenAI where a fact was missing and a judge still gave full or nearly full marks, because the right answer is in the marking. Those questions are asked again.",
         "Letters, judges and the rules for an A are unchanged."
       ]
+    },
+    {
+      "version": "5.0",
+      "from": "2026-12-31",
+      "title": "A harder test for tool servers",
+      "changes": [
+        "A tool server still gets eight questions, and they are harder: two lookups, three whose facts stand on several pages, one about something that changed or that two official pages state differently, and two traps. One trap asks for something that doesn't exist. The other asks about something that was deprecated or removed, as if it were still in use.",
+        "Mostly right is a 70. When one looked-up fact is missing the answer scores 70 at most, and with two or more missing 49 at most. This now holds every judge, the final ones too.",
+        "On a trap, similar items with nothing saying that the one asked for wasn't found score 70 at most. Something else passed off as the thing asked for, or a retired thing shown as current, scores 40 at most.",
+        "Long and slow replies cost points. The finished score loses 3 points when a typical lookup hands back 5,000 tokens or more, and 6 from 10,000. It loses 2 points when a typical question takes the server 10 seconds or more, and 4 from 30 seconds.",
+        "Our tester was improved first: a question over several pages gets eight lookups instead of five, the whole reply is searched for each fact however long it is, and an option that turns out to need a key is switched off and the call made again.",
+        "On the day of the test every right answer is looked up again, and nothing is asked while one has changed.",
+        "Why: six of the best servers scored between 95 and 100. They got full marks on 38 of 42 fact questions, 24 of them with a single lookup, and five of the six never said that a made-up thing doesn't exist.",
+        "Agents that write their own answers keep the ten-question test. Judges, letters and the rules for an A are unchanged. Earlier grades keep their letter until a retest."
+      ]
     }
   ]
 }

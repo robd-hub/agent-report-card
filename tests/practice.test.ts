@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { THREE_QUESTIONS } from "../src/lib/faults";
-import type { GradingRun, TaskResult } from "../src/lib/types";
+import type { GradingRun, TaskKind, TaskResult } from "../src/lib/types";
 import type { Unfinished } from "../src/lib/unfinished";
 
 /**
@@ -34,11 +34,13 @@ interface Practice {
   env?: Record<string, string>;
   description?: string;
   criteria?: string;
+  /** The kind of each of the eight questions. */
+  kinds?: TaskKind[];
 }
 function practice(opts: Practice) {
   const dir = opts.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), "practice-"));
   const put = (f: string, x: unknown) => (fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }), fs.writeFileSync(path.join(dir, f), JSON.stringify(x)));
-  const agent = { id: "p", name: "Practice", description: opts.description ?? "Looks things up.", adapter: "mcp", endpoint: "https://practice.example.com/mcp", tasks: ids.map((id) => ({ ...task(id), ...(opts.criteria ? { criteria: opts.criteria } : {}) })) };
+  const agent = { id: "p", name: "Practice", description: opts.description ?? "Looks things up.", adapter: "mcp", endpoint: "https://practice.example.com/mcp", tasks: ids.map((id, i) => ({ ...task(id), ...(opts.kinds ? { kind: opts.kinds[i] } : {}), ...(opts.criteria ? { criteria: opts.criteria } : {}) })) };
   put("agents.json", [agent, ...(opts.two ? [{ ...agent, id: "q", name: "Second" }] : [])]);
   if (opts.two) put("redo/q.json", { agentId: "q", reason: "Tester fault.", ask: ["made-up"], rejudge: ["long"], run: oldRun });
   if (opts.plan !== false && !opts.dir) put("redo/p.json", { agentId: "p", reason: "Tester fault.", ask: ["made-up"], rejudge: ["long"], run: oldRun });
@@ -160,6 +162,42 @@ test("a full test ends Accepted: 24 answers, two judges each, Reppo on all 8, on
   assert.equal(count(r.calls, "judge"), 48);
   assert.equal(count(r.calls, "reppo"), 8);
   assert.equal(count(r.calls, "summary"), 1);
+});
+
+const HARDER: TaskKind[] = ["core", "core", "multi-page", "multi-page", "multi-page", "changed", "bad-input", "retired"];
+const harder = (env: Record<string, string> = {}) => full({ kinds: HARDER, env: { PRACTICE_NOW: "2027-01-05T09:00:00Z", ...env } });
+
+test("under rulebook 5.0 plain code holds every judge, the final ones too", () => {
+  const r = harder();
+  assert.equal(r.code, 0, r.log);
+  const run = r.runs[0];
+  assert.equal(run.rulebook, "5.0");
+  assert.equal(count(r.calls, "reppo"), 8, "it could be an A, so Reppo is asked about every answer");
+  // Both traps were answered as if nothing was wrong, and every judge gave 100.
+  assert.deepEqual(run.tasks.map((t) => t.limit?.ceiling ?? 100), [100, 100, 100, 100, 100, 100, 70, 40]);
+  assert.equal(run.score, 89);
+  assert.equal(run.grade, "B");
+  assert.equal(run.pointsOff!.total, 0);
+  // The same questions a day earlier are marked as before.
+  assert.equal(harder({ PRACTICE_NOW: "2026-12-30T09:00:00Z" }).runs[0].score, 100);
+});
+
+test("a fact after the first 60,000 characters still counts, and the size of the whole reply costs points", () => {
+  const r = harder({ PRACTICE_ANSWER: `${"ab ".repeat(25_000)}arXiv 1706.03762` });
+  const run = r.runs[0];
+  assert.equal(r.code, 0, r.log);
+  assert.equal(run.tasks[0].limit, undefined);
+  assert.ok(run.tasks[0].output.length < 62_000);
+  assert.deepEqual(run.pointsOff!.size, { points: 6, tokens: 18_754 });
+  assert.equal(run.score, 83);
+});
+
+test("a new kind of trial asks each question once and never asks Reppo", () => {
+  const r = harder({ GRADE_TEST_RUN: "1", GRADE_REPEATS: "1", REPPO_API_KEY: "" });
+  assert.equal(r.code, 0, r.log);
+  assert.equal(count(r.calls, "server"), 8);
+  assert.equal(count(r.calls, "judge"), 16);
+  assert.equal(count(r.calls, "reppo"), 0);
 });
 
 for (const [name, env, why] of [

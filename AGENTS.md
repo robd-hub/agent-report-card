@@ -47,6 +47,7 @@ A low score on a good server is our fault until checked. After a change to the t
 
 One line each, newest first.
 
+- 31 Dec 2026: a refused call is not a refused tool: switch off our own optional extras and call again first. And a marking rule that must hold is held in code for every judge (`src/lib/limits.ts`), not only asked of them.
 - 30 Dec 2026: this repo is public, so a question saved here before its test can be read by the maker. Six servers' questions and answers were. Unasked questions and redo plans go in the private task bank (`src/lib/privateQuestions.ts`).
 - 30 Dec 2026: check what the judges are shown, not only what the answer holds. A cut hid two facts and Reppo gave 45 to a complete answer (`shownToJudges`).
 - 30 Dec 2026: judges see the right answer in the marking and can credit it to the server. `src/lib/missingFacts.ts` searches the answer for each fact; read any doubt it raises before believing a high score.

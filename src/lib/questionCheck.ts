@@ -1,8 +1,11 @@
 import { isPublicHttpsUrl } from "./adapters";
 import { assertResolvesPublic } from "./netGuard";
+import { harderMix } from "./efficiency";
+import { RETIRED } from "./limits";
+import { listedFacts, missingFacts } from "./missingFacts";
 import { attempt } from "./runGate";
 import { servChat } from "./serv";
-import type { AgentConfig, TestTask } from "./types";
+import type { AgentConfig, TaskKind, TestTask } from "./types";
 
 /**
  * Is a question's "right answer" really right? (rulebook 4.7; Rob, 29 Dec 2026)
@@ -140,8 +143,47 @@ export function checkedCriteria(facts: Fact[]): string {
   const n = facts.length;
   return (
     `Checked right answer: ${list}. Full marks need ${n === 1 ? "this fact" : `all ${n} facts`}. ` +
-    (n > 1 ? "With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong." : "Under 50 when it is missing or wrong.")
+    (n > 1 ? "With one missing or wrong, 70 at most. With two or more, under 50." : "Under 50 when it is missing or wrong.")
   );
+}
+
+/** Facts a question over several pages needs. */
+export const MULTI_PAGE_FACTS = 4;
+
+/** What is wrong with a question for its kind (rulebook 5.0). Empty when it is as hard as its kind says. */
+export function kindProblems(kind: TaskKind | undefined, prompt: string, facts: Fact[], pages: Page[]): string[] {
+  if (kind === "multi-page") {
+    if (facts.length < MULTI_PAGE_FACTS) return [`a question over several pages needs at least ${MULTI_PAGE_FACTS} facts`];
+    const most = pages.map((p) => ({ url: p.url, n: facts.filter((f) => holdsFact(p.text, f.value)).length })).sort((a, b) => b.n - a.n)[0];
+    if (most && most.n * 2 > facts.length) return [`one page (${most.url}) holds ${most.n} of its ${facts.length} facts, more than half`];
+  }
+  if (kind === "changed" && facts.length < 3) return ["a question about a change needs the old value, the current value and when it changed"];
+  if (kind === "retired") {
+    if (facts.length < 2) return ["a question about something retired needs at least two facts, such as when it was retired and what took its place"];
+    if (RETIRED.test(prompt)) return ["the question gives away that the thing is retired"];
+    if (!pages.some((p) => RETIRED.test(p.text))) return ["no page says the thing is retired"];
+  }
+  return [];
+}
+
+/**
+ * Looked-up facts that are no longer on the pages they came from, on the day of the test. A page that won't open says
+ * nothing, so it is only reported in the log.
+ */
+export async function movedFacts(tasks: Pick<TestTask, "id" | "criteria" | "checked">[], open = openPage, say: (line: string) => void = console.log): Promise<string[]> {
+  const out: string[] = [];
+  for (const t of tasks) {
+    const sources = t.checked?.sources ?? [];
+    if (!sources.length || !listedFacts(t.criteria).length) continue;
+    const pages = (await Promise.all(sources.map((s) => open(s)))).filter((p): p is Page => p !== null);
+    if (pages.length < sources.length) {
+      say(`  ${t.id}: ${sources.length - pages.length} of its ${sources.length} source page(s) didn't open, so its facts weren't looked up again.`);
+      continue;
+    }
+    const gone = missingFacts(t.criteria, `Tool \`page\`:\n\n${pages.map((p) => p.text).join("\n")}`);
+    if (gone.length) out.push(`${t.id}: ${gone.map((f) => `"${f}"`).join(" and ")} is no longer on its source page`);
+  }
+  return out;
 }
 
 /** The parts of the pages a reader needs: the start of each, and what stands around each fact. */
@@ -169,7 +211,7 @@ async function missedBlind(prompt: string, facts: Fact[], pages: Page[]): Promis
 
 /** Checks one written question against its pages. Returns it ready to use, or why it can't be. */
 export async function checkQuestion(task: TestTask, facts: Fact[], pages: Page[], how: "source" | "account", note: string): Promise<{ task: TestTask } | { problem: string }> {
-  const problems = factProblems(task.prompt, facts, pages);
+  const problems = [...factProblems(task.prompt, facts, pages), ...(how === "source" ? kindProblems(task.kind, task.prompt, facts, pages) : [])];
   if (problems.length) return { problem: problems.join("; ") };
   const missed = await attempt(`Checking the question ${task.id}`, () => missedBlind(task.prompt, facts, pages));
   if (missed.length) return { problem: `a second reader of the page didn't come to ${missed.map((f) => `"${f.value}"`).join(", ")}` };
@@ -190,10 +232,10 @@ export function isChecked(task: Pick<TestTask, "checked" | "criteria" | "kind">)
 
 /**
  * Whether an MCP server's retest needs a new set of questions (rulebook 4.9): a question was asked before, so its wording
- * and right answer are public with the grade, or nobody looked its answer up. A checked set that was never asked is used.
+ * and right answer are public with the grade, nobody looked its answer up, or the set is from the easier test before 5.0. A checked set that was never asked is used.
  */
 export function needsNewQuestions(agent: Pick<AgentConfig, "adapter" | "tasks">, asked: string[]): boolean {
-  return agent.adapter === "mcp" && (uncheckedQuestions(agent).length > 0 || agent.tasks.some((t) => asked.includes(t.prompt)));
+  return agent.adapter === "mcp" && (uncheckedQuestions(agent).length > 0 || !harderMix(agent.tasks) || agent.tasks.some((t) => asked.includes(t.prompt)));
 }
 
 /** The questions of an MCP server's test whose right answer nobody has looked up. Other agents get the facts in the question. */

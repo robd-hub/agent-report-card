@@ -46,6 +46,12 @@ test("a fact is found in the ways pages write it", () => {
   for (const [fact, page] of there) assert.deepEqual(missingFacts(marking(fact), answer(page)), [], `${fact} in ${page}`);
 });
 
+test("a date with dashes, as Python's PEPs write it, is found", () => {
+  const criteria = "Checked right answer: (1) created: 11 January 2021. Full marks need this fact.";
+  for (const page of ["Created: 11-Jan-2021", "Created 11-January-2021", "Jan 11, 2021"]) assert.deepEqual(missingFacts(criteria, `Tool \`x\` called with {}:\n\n${page}`), [], page);
+  assert.equal(missingFacts(criteria, "Tool `x` called with {}:\n\nCreated: 12-Jan-2021").length, 1);
+});
+
 test("a fact that isn't there is named, also when only the question or a different figure holds it", () => {
   const gone: [string, string][] = [
     ["Firestore document: 1 MiB (1,048,576 bytes)", "publisher throughput is 1 MBps for each ordering key"],

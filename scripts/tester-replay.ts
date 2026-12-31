@@ -13,6 +13,7 @@ import fs from "node:fs";
 import { loadAgents } from "../src/lib/data";
 import { runMcpTask, type ToolCall } from "../src/lib/mcpClient";
 import { missingFacts } from "../src/lib/missingFacts";
+import { lookupsFor } from "../src/lib/runGate";
 
 interface Case {
   agent: string;
@@ -39,7 +40,7 @@ async function main() {
         let turn = 0;
         const chat = async () => JSON.stringify(c.chosen[turn++] ?? { tool: null });
         try {
-          const out = await runMcpTask(agent, task.prompt, AbortSignal.timeout(240_000), chat, undefined, undefined, (o) => missingFacts(task.criteria, o).length);
+          const out = await runMcpTask(agent, task.prompt, AbortSignal.timeout(240_000), chat, undefined, undefined, (o) => missingFacts(task.criteria, o).length, { lookups: lookupsFor(task.kind) });
           const gone = missingFacts(task.criteria, out);
           if (gone.length) bad++;
           say(`${gone.length ? "MISSING " : "ok      "} ${id} ${c.question}${gone.length ? `: ${gone.join("; ")}` : ""}`);

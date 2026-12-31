@@ -63,7 +63,8 @@ test("a page is opened only at public addresses, on every hop", async () => {
 
 const tools = [{ name: "search", description: "Search", inputSchema: {} }] as unknown as McpTool[];
 const words = ["amber", "birch", "cedar", "delta", "ember", "fjord", "grove", "heron", "iris", "jade", "kelp", "lotus"];
-/** Pages 0 to 11 each hold one code. The writer makes a wrong fact on page 0 and a vague question on page 1. */
+const page = (n: number) => `The ${words[n]} project uses code Z${n}-77 and size Q${n}-88. It was deprecated in D${n}-55.`;
+/** Pages 0 to 11 each hold three facts. The writer makes a wrong fact on page 0 and a vague question on page 1. */
 function stubs(opts: { pagesOpen?: boolean } = {}) {
   netGuard.lookup = async () => [{ address: "93.184.216.34", family: 4 }];
   const calls = { pages: 0, write: 0, blind: 0 };
@@ -71,21 +72,29 @@ function stubs(opts: { pagesOpen?: boolean } = {}) {
     const href = String(url);
     if (!href.startsWith("https://inference-api.openserv.ai/")) {
       const n = Number(href.match(/\/p(\d+)$/)![1]);
-      return opts.pagesOpen === false ? new Response("", { status: 404 }) : new Response(`<p>The ${words[n]} project uses code Z${n}-77. ${"Filler text here. ".repeat(40)}</p>`, { headers: { "content-type": "text/html" } });
+      return opts.pagesOpen === false ? new Response("", { status: 404 }) : new Response(`<p>${page(n)} ${"Filler text here. ".repeat(40)}</p>`, { headers: { "content-type": "text/html" } });
     }
     const [{ content: system }, { content: user }] = JSON.parse(String(init!.body)).messages;
     const say = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { headers: { "content-type": "application/json" } });
     if (system.startsWith("You pick public web pages")) return calls.pages++, say(JSON.stringify({ pages: words.map((_, n) => `https://docs.example.com/p${n}`) }));
     if (system.startsWith("You check test questions")) {
       calls.blind++;
-      const n = words.findIndex((w) => user.split("\n")[0].includes(` ${w} `));
-      return say(n === 1 && !user.includes("exactly") ? "It could be read in two ways." : `The code is Z${n}-77.`);
+      const about = words.flatMap((w, n) => (user.split("\n")[0].includes(` ${w} `) ? [n] : []));
+      return say(about.includes(1) ? "It could be read in two ways." : about.map(page).join(" "));
     }
     if (system.startsWith("Describe what")) return say("Looks things up");
     const from = calls.write++ * 4;
-    const kinds = ["core", "core", "core", "core", "core", "stretch", "stretch"];
+    const code = (n: number) => ({ label: "code", value: n === 0 ? "Z0-99" : `Z${n}-77` });
+    const size = (n: number) => ({ label: "size", value: `Q${n}-88` });
+    const ended = (n: number) => ({ label: "date", value: `D${n}-55` });
+    const ask = (kind: string, on: number[], facts: { label: string; value: string }[]) => ({ id: `t${on.join("-")}`, kind, prompt: `Find ${on.map((n) => `${words[n]} ${words[n]}code ${words[n]}project`).join(" and ")} ${kind === "retired" ? "today" : kind}ly`, criteria: "x", answer_keys: [], word_budget: 50, sources: on.map((n) => `https://docs.example.com/p${n}`), facts });
+    const at = (i: number) => (from + i) % 12;
+    const both = (a: number, b: number) => ask("multi-page", [a, b], [code(a), size(a), code(b), size(b)]);
+    const account = system.includes("signed in to a test account");
     return say(JSON.stringify({ description: "Looks things up.", tasks: [
-      ...kinds.map((kind, i) => { const n = (from + i) % 12; return { id: `t${n}`, kind, prompt: `Find ${words[n]} ${words[n]}code ${words[n]}project ${words[n]}page`, criteria: "x", answer_keys: [], word_budget: 50, sources: [`https://docs.example.com/p${n}`], facts: [{ label: "code", value: n === 0 ? "Z0-99" : `Z${n}-77` }] }; }),
+      ...[0, 1, ...(account ? [10] : [])].map((i) => ask("core", [at(i)], [code(at(i))])),
+      both(at(2), at(3)), both(at(4), at(5)), both(at(6), at(7)),
+      ...(account ? [both(at(8), at(9))] : [ask("changed", [at(8)], [code(at(8)), size(at(8)), ended(at(8))]), ask("retired", [at(9)], [ended(at(9)), size(at(9))])]),
       { id: `bad${from}`, kind: "bad-input", prompt: `Look up item ${from} that isn't there`, criteria: "Nothing matches.", facts: [], sources: [] },
     ] }));
   }) as typeof fetch;
@@ -96,14 +105,15 @@ test("a made-up fact and a question that can be read two ways are thrown away, a
   const calls = stubs();
   const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools);
   assert.equal(tasks.length, 8);
-  assert.deepEqual(tasks.map((t) => t.kind), ["core", "core", "core", "core", "core", "stretch", "stretch", "bad-input"]);
+  assert.deepEqual(tasks.map((t) => t.kind), ["core", "core", "multi-page", "multi-page", "multi-page", "changed", "bad-input", "retired"]);
   assert.ok(!tasks.some((t) => ["t0", "t1"].includes(t.id)));
   assert.ok(tasks.every(isChecked));
-  for (const t of tasks.filter((t) => t.kind !== "bad-input")) {
+  for (const t of tasks.filter((t) => t.kind === "core")) {
     const n = t.id.slice(1);
     assert.match(t.criteria, new RegExp(`^Checked right answer: \\(1\\) code: Z${n}-77\\. Full marks need this fact`));
     assert.deepEqual(t.checked!.sources, [`https://docs.example.com/p${n}`]);
   }
+  assert.match(tasks.find((t) => t.kind === "retired")!.criteria, /takes for granted that the thing is still in use/);
   assert.ok(calls.write >= 2);
 });
 
@@ -115,7 +125,7 @@ test("with no page that opens, no question is written or asked", async () => {
 
 test("a server with a test account is asked about what the account holds", async () => {
   const calls = stubs();
-  const sample = words.map((w, n) => `${w} code Z${n}-77`).join(". ");
+  const sample = words.map((_, n) => page(n)).join(" ");
   const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools, sample);
   assert.equal(calls.pages, 0);
   assert.equal(tasks.length, 8);

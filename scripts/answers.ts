@@ -6,12 +6,17 @@
  *   npx tsx scripts/answers.ts approve <id> [<id>]    # the test was fair: Reppo may score it and it may be published
  *   ... approve <id> --fair                           # the same, although the server holds a fact an answer lacks
  *   npx tsx scripts/answers.ts again <id> <question>  # our tester was at fault on these questions: ask only them again
+ *   npx tsx scripts/answers.ts shown <id> <question> <fact number> "<words>"  # the text search missed a fact the answer does hold
  *   npx tsx scripts/answers.ts hold <id>              # an approved test turned out unfair: nothing more is paid or published
  *
  * Approve says the test was fair, never that the score is good. On GitHub: "Finish provisional grades" with the agent
  * ids in "approve" does it, then finishes the grade. After "again", carry on with redo.yml, what: resume.
  */
 import { REPPO_CREDITS_EACH } from "../src/lib/reppo";
+import { gradeRun } from "../src/lib/grade";
+import { harderRules } from "../src/lib/efficiency";
+import { answerLimit } from "../src/lib/limits";
+import { listedFacts, missingFacts, returned } from "../src/lib/missingFacts";
 import { ourGaps } from "../src/lib/factProbe";
 import { faultNotWritten, readFaults } from "../src/lib/faults";
 import { clearRedo, loadRedo } from "../src/lib/redo";
@@ -47,11 +52,13 @@ function main() {
     const u = waiting(rest[0]);
     // An answer kept from the earlier run had the lookups of that run's rulebook.
     const plan = u.replaces ? loadRedo(u.agentId) : null;
-    const look = u.run!.tasks.flatMap((t) => testerDoubts(t, lookupsUnder(plan && !plan.ask.includes(t.taskId) ? plan.run.rulebook : u.rulebook)).map((d) => `- ${t.taskId}: ${d}`));
+    const look = u.run!.tasks.flatMap((t) => testerDoubts(t, lookupsUnder(plan && !plan.ask.includes(t.taskId) ? plan.run.rulebook : u.rulebook, t.kind)).map((d) => `- ${t.taskId}: ${d}`));
     look.unshift(...gapsOf(u).map((g) => `- ${g}`));
     console.log(look.length ? `Look at these first, because the fault may be ours:\n${look.join("\n")}` : "Nothing points at a fault of ours, but read every answer all the same.");
+    const off = u.run!.pointsOff;
+    if (off) console.log(`\nPoints off: ${off.total} (size ${off.size.points}, about ${off.size.tokens} tokens a lookup; speed ${off.speed.points}, about ${Math.round((off.speed.ms ?? 0) / 100) / 10} s a question)`);
     for (const t of u.run!.tasks) {
-      console.log(`\n=== ${t.taskId} (${t.kind ?? "core"})\nQuestion: ${t.prompt}\nMarking: ${t.criteria}\nCheap judges: ${t.pair?.judges.map((j) => `${j.score} (${j.summary})`).join(" | ") || `${t.serv?.score} (${t.serv?.summary})`}\nAll answers scored: ${t.repeats?.scores.join(", ") ?? t.pair?.score ?? t.serv?.score}\nReppo: ${t.reppo.status}\n\n${judgeView(t.output, 6000)}`);
+      console.log(`\n=== ${t.taskId} (${t.kind ?? "core"})\nQuestion: ${t.prompt}\nMarking: ${t.criteria}\nCheap judges: ${t.pair?.judges.map((j) => `${j.score} (${j.summary})`).join(" | ") || `${t.serv?.score} (${t.serv?.summary})`}\nAll answers scored: ${t.repeats?.scores.join(", ") ?? t.pair?.score ?? t.serv?.score}${t.limit ? `\nCan score ${t.limit.ceiling} at most: ${t.limit.reason}` : ""}\nReppo: ${t.reppo.status}\n\n${judgeView(t.output, 6000)}`);
     }
     return;
   }
@@ -68,6 +75,26 @@ function main() {
       clearRedo(u.agentId);
       console.log(`Approved ${u.agentId}: ${toPay(u)} answer(s) may go to Reppo.`);
     }
+    return;
+  }
+  if (cmd === "shown") {
+    const [id, question, n, ...said] = rest;
+    const u = waiting(id);
+    const t = u.run!.tasks.find((x) => x.taskId === question);
+    if (!t) throw new Error(`${id} has no question ${question}.`);
+    const fact = listedFacts(t.criteria ?? "")[Number(n) - 1];
+    if (!fact || !missingFacts(t.criteria ?? "", t.output).includes(fact)) throw new Error(`Fact ${n} of ${question} isn't one the text search missed.`);
+    const words = said.join(" ").replace(/\s+/g, " ").trim();
+    if (words.length < 3 || !returned(t.output).includes(words)) throw new Error("Give the words exactly as the server returned them. They aren't in this answer.");
+    t.shown = [...(t.shown ?? []).filter((s) => s.fact !== fact), { fact, words }];
+    const limit = harderRules(u.date, u.run!.tasks) ? answerLimit(t) : null;
+    if (limit) t.limit = limit;
+    else delete t.limit;
+    const { aWithheld, ...now } = gradeRun(u.run!.tasks, u.run!.date);
+    delete u.run!.aWithheld;
+    Object.assign(u.run!, now, aWithheld ? { aWithheld } : {});
+    saveUnfinished(u);
+    console.log(`${question}: "${fact}" counts as returned ("${words}"). ${limit ? `It can still score ${limit.ceiling} at most: ${limit.reason}.` : "No limit is left on it."}`);
     return;
   }
   if (cmd === "hold") {
@@ -95,7 +122,7 @@ function main() {
     console.log(`${id}: ${questions.join(", ")} will be asked again when the test carries on. Every other answer is kept.`);
     return;
   }
-  throw new Error(`Unknown command ${cmd}: use read, approve, hold or again.`);
+  throw new Error(`Unknown command ${cmd}: use read, approve, shown, hold or again.`);
 }
 
 try {

@@ -5,6 +5,19 @@ const log = (x) => fs.appendFileSync(process.env.PRACTICE_LOG, JSON.stringify(x)
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 let credit = Number(process.env.PRACTICE_REPPO_SCORES ?? 1e9);
 let evals = 0;
+// A run on another day, for rules that start on a date.
+if (process.env.PRACTICE_NOW) {
+  const Real = Date;
+  const shift = Real.parse(process.env.PRACTICE_NOW) - Real.now();
+  globalThis.Date = class extends Real {
+    constructor(...a) {
+      super(...(a.length ? a : [Real.now() + shift]));
+    }
+    static now() {
+      return Real.now() + shift;
+    }
+  };
+}
 // Ways a run can go wrong, each switched on by its own test.
 let served = 0;
 let servLeft = Number(process.env.PRACTICE_SERV_CALLS ?? 1e9);

@@ -50,7 +50,7 @@ export async function probeFacts(agent: Pick<AgentConfig, "id" | "endpoint">, ta
           made++;
           calls++;
           // Out of time or cut off: keep what is known, and say nothing about the rest.
-          const r = await withinRateLimit(url, async () => resultText(await conn.request("tools/call", { name: c.tool, arguments: c.arguments })), limits).catch(() => null);
+          const r = await withinRateLimit(url, async () => resultText(await conn.request("tools/call", { name: c.tool, arguments: c.arguments }), (text) => text), limits).catch(() => null);
           over = !r || Date.now() > until || (light && calls >= LIGHT_CALLS);
           if (!r || r.isError) dead.add(c.tool);
           else seen += `\n${r.text}`;

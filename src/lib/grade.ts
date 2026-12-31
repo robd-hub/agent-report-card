@@ -1,4 +1,5 @@
-import type { Grade, TaskResult } from "./types";
+import { pointsOff } from "./efficiency";
+import type { Grade, PointsOff, TaskResult } from "./types";
 
 /** How much the human (Reppo) score counts versus the automatic (SERV) check. */
 export const REPPO_WEIGHT = 0.7;
@@ -51,7 +52,14 @@ export function scoringRules(now: Date = new Date()): string {
   );
 }
 
+/** A task's score, never above the limit plain code set for its answer (src/lib/limits.ts, rulebook 5.0). */
 export function taskScore(t: TaskResult): number | null {
+  const score = judgedScore(t);
+  return score !== null && t.limit ? Math.min(score, t.limit.ceiling) : score;
+}
+
+/** What the judges made of a task, before any limit. */
+function judgedScore(t: TaskResult): number | null {
   // Settled by the cheap judge pair (they agreed clearly), so Reppo wasn't asked: the pair's average.
   if (t.reppo.status === "skipped" && t.pair?.score != null) return t.pair.score;
   const human = t.reppo.status === "done" ? t.reppo.score : null;
@@ -109,10 +117,11 @@ export function disagreementNote(g: JudgeGap, tiebreak?: TaskResult["tiebreak"])
   return `The two scores are ${g.gap} points apart (Reppo ${g.reppo}, SERV ${g.serv}). ${who} A third judge settles split tasks; until it has, the task score uses the usual mix: ${Math.round(REPPO_WEIGHT * 100)}% Reppo, ${Math.round((1 - REPPO_WEIGHT) * 100)}% SERV.`;
 }
 
-export function runScore(tasks: TaskResult[]): number | null {
+/** The average of the task scores, less `off` points for size and speed. */
+export function runScore(tasks: TaskResult[], off = 0): number | null {
   const scores = tasks.map(taskScore).filter((s): s is number => s !== null);
   if (scores.length === 0) return null;
-  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+  return Math.max(0, Math.round(scores.reduce((a, b) => a + b, 0) / scores.length - off));
 }
 
 export function letterGrade(score: number): Grade {
@@ -147,14 +156,16 @@ export function aGateMisses(tasks: TaskResult[]): string[] {
   return misses;
 }
 
-/** The score and letter for a run, with the A rules applied to runs dated A_GATES_FROM or later. */
-export function gradeRun(tasks: TaskResult[], date: string): { score: number | null; grade: Grade | null; aWithheld?: string[] } {
-  const score = runScore(tasks);
+/** The score and letter for a run, with the A rules applied to runs dated A_GATES_FROM or later, and points off for size and speed from 5.0. */
+export function gradeRun(tasks: TaskResult[], date: string): { score: number | null; grade: Grade | null; aWithheld?: string[]; pointsOff?: PointsOff } {
+  const off = pointsOff(tasks, date);
+  const score = runScore(tasks, off?.total);
   if (score === null) return { score, grade: null };
+  const more = off ? { pointsOff: off } : {};
   const grade = letterGrade(score);
-  if (grade !== "A" || date.slice(0, 10) < A_GATES_FROM) return { score, grade };
+  if (grade !== "A" || date.slice(0, 10) < A_GATES_FROM) return { score, grade, ...more };
   const misses = aGateMisses(tasks);
-  return misses.length ? { score, grade: "B", aWithheld: misses } : { score, grade };
+  return misses.length ? { score, grade: "B", aWithheld: misses, ...more } : { score, grade, ...more };
 }
 
 export function isProvisional(tasks: TaskResult[]): boolean {
@@ -182,8 +193,8 @@ export const PAIR_CLEAR_FAIL_FROM = "2026-12-12";
 export const A_CONFIRM_FROM = 85;
 
 /** A run that could be an A on the pair's scores gets every task judged by Reppo before it counts. */
-export function confirmPossibleA(tasks: TaskResult[]): number {
-  const score = runScore(tasks);
+export function confirmPossibleA(tasks: TaskResult[], date = ""): number {
+  const score = runScore(tasks, pointsOff(tasks, date)?.total);
   if (score === null || score < A_CONFIRM_FROM) return 0;
   let sent = 0;
   for (const t of tasks) {
