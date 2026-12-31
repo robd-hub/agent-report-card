@@ -39,16 +39,17 @@ export function waitingTrials(dir: string): AgentConfig[] {
 async function check(agents: AgentConfig[], dir: string): Promise<void> {
   await Promise.all(
     agents.map(async (a) => {
-      const moved = await movedFacts(a.tasks, undefined, () => {});
+      const unopened: string[] = [];
+      const moved = await movedFacts(a.tasks, undefined, (line) => void unopened.push(line.trim()));
       const held = await probeFacts(a, a.tasks);
       const facts = [...held.values()];
       const found = facts.flatMap((f) => f.held).length;
       const gone = facts.flatMap((f) => f.notFound).length;
-      if (moved.length) process.exitCode = 1;
+      if (moved.length || unopened.length) process.exitCode = 1;
       const out = path.join(dir, "results", a.id);
       fs.mkdirSync(out, { recursive: true });
-      fs.writeFileSync(path.join(out, "check.json"), JSON.stringify({ at: new Date().toISOString(), moved, facts: Object.fromEntries(held) }, null, 2) + "\n");
-      console.log(`${a.id}: ${moved.length} question(s) with a fact no longer on its page; plain searches found ${found} of the ${found + gone} facts looked for on the server.`);
+      fs.writeFileSync(path.join(out, "check.json"), JSON.stringify({ at: new Date().toISOString(), moved, unopened, facts: Object.fromEntries(held) }, null, 2) + "\n");
+      console.log(`${a.id}: ${moved.length} question(s) with a fact no longer on its page; ${unopened.length} whose pages didn't all open, so a person must look; plain searches found ${found} of the ${found + gone} facts looked for on the server.`);
     }),
   );
 }

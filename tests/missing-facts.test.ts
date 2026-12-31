@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { shownToJudges } from "../src/lib/judgeView";
-import { bestPage, partSearches } from "../src/lib/partSearch";
+import { bestPage, pageForPart, partSearches } from "../src/lib/partSearch";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { listedFacts, missingFacts, missingNote } from "../src/lib/missingFacts";
@@ -141,4 +141,28 @@ test("the page that fits the question is opened, from the server's own addresses
   assert.notDeepEqual(bestPage([one], prompt, [...calls, { arguments: { url: page }, text: "" }])?.arguments, { url: page }, "never twice");
   assert.equal(bestPage([one], prompt, [{ arguments: {}, text: "https://aws.example/faqs/" }]), null);
   assert.equal(bestPage([{ name: "search" }], prompt, calls), null);
+});
+
+test("the page listed for one part of a question is opened (31 Dec 2026)", () => {
+  const fetch = [{ name: "fetch_doc", inputSchema: { properties: { url: { type: "string" } }, required: ["url"] } } as unknown as McpTool];
+  const at = "https://docs.example/api/guides";
+  const search = {
+    arguments: { query: "x" },
+    text: JSON.stringify({ hits: [{ url: `${at}/latest-model`, title: "Using the API" }, { url: `${at}/speech-to-text#longer-inputs`, snippet: "The <b>Transcriptions</b> API <b>accepts</b> files" }, { url: `${at}/webhooks#creating`, title: "Webhooks" }, { url: `${at}/images`, title: "Images" }] }),
+  };
+  const open = (part: string, calls: { arguments: unknown; text: string }[] = [search]) => pageForPart(fetch, part, calls)?.arguments.url;
+  assert.equal(open("largest audio file the Transcriptions API accepts"), `${at}/speech-to-text`);
+  assert.equal(open("how long a failed webhook delivery is tried again"), `${at}/webhooks`);
+  assert.notEqual(open("how long a failed webhook delivery is tried again", [search, { arguments: { url: `${at}/webhooks.md` }, text: "" }]), `${at}/webhooks`, "never twice");
+  assert.equal(pageForPart([{ name: "search" }], "webhook delivery", [search]), null);
+
+  // The wrong version is never opened. A list of everything leads to the right one.
+  const models = { arguments: { url: "https://docs.example/api/models" }, text: "[Alpha-5.2](/api/models/alpha-5.2.md) and [all models](/api/models/all.md)" };
+  assert.equal(open("Alpha-5.1 context window", [models]), "https://docs.example/api/models/all.md");
+  assert.equal(open("Alpha-5.1 context window", [models, { arguments: { url: "https://docs.example/api/models/all.md" }, text: "[Alpha-5.1](/api/models/alpha-5.1.md)" }]), "https://docs.example/api/models/alpha-5.1.md");
+});
+
+test("the place to look is never a search of its own (31 Dec 2026)", () => {
+  assert.ok(!partSearches("In Acme's API docs, find the size limit, and the retry window.").some((p) => /^Acme's API$/.test(p)));
+  assert.ok(partSearches("For Acme's self-serve tuning API, find the date it shut down, and the cutoff.").some((p) => /self-serve tuning/.test(p)));
 });

@@ -461,6 +461,60 @@
      }
     }
    ]
+  },
+  {
+   "agent": "openai-developer-docs-mcp",
+   "question": "replay-speakers-and-webhook-id",
+   "chosen": [
+    {
+     "tool": "search_openai_docs",
+     "arguments": {
+      "query": "transcription speakers response format webhook delivery deduplicate header",
+      "limit": 5
+     }
+    },
+    {
+     "tool": "fetch_openai_doc",
+     "arguments": {
+      "url": "https://developers.openai.com/api/docs/guides/images-vision"
+     }
+    }
+   ],
+   "task": {
+    "kind": "multi-page",
+    "prompt": "In OpenAI's API docs, find the response format that adds speakers to an audio transcription, and the header to use to deduplicate a webhook delivery.",
+    "criteria": "Checked right answer: (1) response format: diarized_json; (2) header: webhook-id. Full marks need all 2 facts."
+   }
+  },
+  {
+   "agent": "openai-developer-docs-mcp",
+   "question": "replay-two-older-models",
+   "chosen": [
+    {
+     "tool": "search_openai_docs",
+     "arguments": {
+      "query": "GPT-4o GPT-5.2 context window knowledge cutoff",
+      "limit": 5
+     }
+    },
+    {
+     "tool": "fetch_openai_doc",
+     "arguments": {
+      "url": "https://developers.openai.com/api/docs/models"
+     }
+    },
+    {
+     "tool": "fetch_openai_doc",
+     "arguments": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.2.md"
+     }
+    }
+   ],
+   "task": {
+    "kind": "multi-page",
+    "prompt": "In OpenAI's model docs, find the context window and the knowledge cutoff date of GPT-4o and of GPT-5.2.",
+    "criteria": "Checked right answer: (1) older model's window: 128,000 tokens; (2) older model's cutoff: 1 October 2023; (3) newer model's window: 400,000 tokens; (4) newer model's cutoff: 31 August 2025. Full marks need all 4 facts."
+   }
   }
  ]
 }

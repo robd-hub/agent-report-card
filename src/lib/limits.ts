@@ -40,8 +40,8 @@ function saysNotThere(reply: string): boolean {
 export function answerLimit(t: Pick<TaskResult, "output" | "criteria" | "kind" | "shown" | "pair">): AnswerLimit | null {
   if (!isToolOutput(t.output)) return null;
   const replies = repliesOf(t.output);
-  // Both cheap judges fail a trap: something was passed off as the thing asked for, and no later judge lifts that.
-  if (TRAP_KINDS.includes(t.kind) && t.pair && t.pair.judges.length > 1 && t.pair.judges.every((j) => j.score < 50)) return { ceiling: PASSED_OFF, reason: "Both first judges found something else passed off as what we asked for" };
+  // Both cheap judges fail a trap: no later judge lifts that. The reason says only what is sure: an answer can also fail by saying nothing of use.
+  if (TRAP_KINDS.includes(t.kind) && t.pair && t.pair.judges.length > 1 && t.pair.judges.every((j) => j.score < 50)) return { ceiling: PASSED_OFF, reason: "Both first judges marked it under 50" };
   if (t.kind === "bad-input") return replies.some(saysNotThere) ? null : { ceiling: NOT_TOLD, reason: "It returned similar items and never said that what we asked for wasn't found" };
   if (t.kind === "retired") {
     if (replies.every(saysNotThere)) return null;
