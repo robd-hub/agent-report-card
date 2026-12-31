@@ -10,7 +10,7 @@ Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) re
 
 ## 2027-01-01: Two prices we thought we had read were a price difference and part of a picture's address
 
-Found by reading the 18 answers of the second try on AgentShopping ($1.55, nothing published). Four of the six questions came back complete. Two lacked one price each, on all three tries.
+Found by reading the 18 answers of the second try on AgentShopping ($1.55, nothing published). Three of the six questions came back complete, and one was a real miss by the server. Two lacked one price each, on all three tries.
 
 **What were the faults?**
 - Our text search looked for the number alone. An 89 that was a price difference and a 75 inside a picture's address passed for prices, so our tester stopped looking, and the limit of 70 wasn't applied.
