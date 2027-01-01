@@ -6,6 +6,7 @@
  *   npx tsx scripts/answers.ts approve <id> [<id>]    # the test was fair: Reppo may score it and it may be published
  *   ... approve <id> --fair                           # the same, although the server holds a fact an answer lacks
  *   npx tsx scripts/answers.ts again <id> <question>  # our tester was at fault on these questions: ask only them again
+ *   ... again <id> --limit                            # only the tries where the server's daily limit was reached
  *   npx tsx scripts/answers.ts shown <id> <question> <fact number> "<words>"  # the text search missed a fact the answer does hold
  *   npx tsx scripts/answers.ts hold <id>              # an approved test turned out unfair: nothing more is paid or published
  *
@@ -22,6 +23,7 @@ import { faultNotWritten, readFaults } from "../src/lib/faults";
 import { clearRedo, loadRedo } from "../src/lib/redo";
 import { listUnfinished, loadUnfinished, saveUnfinished, type Unfinished } from "../src/lib/unfinished";
 import { judgeView } from "../src/lib/judgeView";
+import { hitDayLimit } from "../src/lib/mcpClient";
 import { lookupsUnder, testerDoubts } from "../src/lib/runGate";
 
 const toPay = (u: Unfinished) => u.run!.tasks.filter((t) => t.reppo.status === "queued").length;
@@ -110,12 +112,15 @@ function main() {
     const u = loadUnfinished(id);
     if (!u || u.review === "approved") throw new Error(`${id} has no answers waiting to be read.`);
     const plan = u.replaces ? loadRedo(id) : null;
-    if (!questions.length) throw new Error("Name the questions to ask again.");
+    const limitOnly = questions.length === 1 && questions[0] === "--limit";
+    const spoiled = (s: Unfinished["answers"][string]["saved"][number]) => !!s && hitDayLimit(s.output);
+    if (limitOnly) questions.splice(0, 1, ...Object.keys(u.answers).filter((q) => u.answers[q].saved.some(spoiled)));
+    if (!questions.length) throw new Error(limitOnly ? `No answer of ${id} met a daily limit.` : "Name the questions to ask again.");
     const unwritten = faultNotWritten(readFaults());
     if (unwritten) throw new Error(unwritten);
     for (const q of questions) if (!u.answers[q]) throw new Error(`${id} has no question ${q}.`);
     for (const q of questions) if (u.replaces && !plan?.ask.includes(q)) throw new Error(`${q} is kept from the earlier run. Add it to "ask" in data/redo/${id}.json first.`);
-    for (const q of questions) u.answers[q].saved = [];
+    for (const q of questions) u.answers[q].saved = limitOnly ? u.answers[q].saved.map((s) => (spoiled(s) ? null : s)) : [];
     delete u.run;
     delete u.review;
     saveUnfinished(u);

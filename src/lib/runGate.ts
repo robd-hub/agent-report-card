@@ -47,7 +47,7 @@ function messageOf(e: unknown): string {
 
 const OURS = /SERV Reasoning|SERV_API_KEY|SERV check|The test driver|judge graph|The two judges must/;
 const DOWN = /\b(ENOTFOUND|ECONNREFUSED|EHOSTUNREACH|CERT_|DEPTH_ZERO|ERR_TLS)/;
-const SETUP = /needs an? (public https|endpoint|Virtuals|NEAR|x402)|is not set|must be set|has no read-only tools|no longer offers|Spending cap|private address/i;
+const SETUP = /daily limit was reached|needs an? (public https|endpoint|Virtuals|NEAR|x402)|is not set|must be set|has no read-only tools|no longer offers|Spending cap|private address/i;
 
 /** Sorts an error into one that ends the run at once and one worth another try. */
 export function faultOf(e: unknown): Fault {

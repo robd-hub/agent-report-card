@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LIMIT_RETRIES, LIMIT_SPACING_MS, rateLimitWait, runMcpTask, taskClock, withinRateLimit } from "../src/lib/mcpClient";
+import { dayLimitReached, hitDayLimit, LIMIT_RETRIES, LIMIT_SPACING_MS, rateLimitWait, runMcpTask, taskClock, withinRateLimit } from "../src/lib/mcpClient";
+import { faultOf } from "../src/lib/runGate";
 
 const GOOGLE = "Rate limit exceeded for unauthenticated access to SearchDocumentChunks. Please retry after 1m0s or provide an API key. See https://g.dev/cloud/dk-api-auth to set up authentication.";
 const limited = { text: GOOGLE, isError: true, view: GOOGLE };
@@ -86,4 +87,22 @@ test("a rate limit while connecting or listing tools is waited out too", async (
   } finally {
     globalThis.fetch = real;
   }
+});
+
+const FIRECRAWL = "Firecrawl's daily limit without an account was reached.\n\nFix: Create an API key at https://example.com/k/x and then start a new session.";
+
+test("a used-up daily limit is recognised, and a page about one is not", () => {
+  for (const t of [FIRECRAWL, "You have exceeded your monthly quota", "Limit of 50 calls per day reached", "Free quota for today is used up"]) assert.ok(dayLimitReached(t, true), t);
+  for (const t of [GOOGLE, "Too many requests, retry in 30 seconds", "Page not found", "limit must be between 1 and 10"]) assert.equal(dayLimitReached(t, true), false, t);
+  assert.equal(dayLimitReached(FIRECRAWL, false), false);
+  assert.ok(hitDayLimit(`Tool \`s\` called with {"q":"a"}:\n\nfound\n\n---\n\nTool \`s\` called with {"q":"b"} returned an error:\n\n${FIRECRAWL}`));
+  assert.equal(hitDayLimit(`Tool \`s\` called with {"q":"a"}:\n\n${FIRECRAWL}`), false);
+});
+
+test("a used-up daily limit ends the task at once, with no waiting and no answer to grade", async () => {
+  const time = fakeTime();
+  let n = 0;
+  await assert.rejects(withinRateLimit("https://e.example/mcp", async () => (n++, { text: FIRECRAWL, isError: true, view: FIRECRAWL }), time), (e) => /daily limit was reached/.test((e as Error).message) && faultOf(e).kind === "hard" && !faultOf(e).ours);
+  assert.equal(n, 1);
+  assert.deepEqual(time.waits, []);
 });
