@@ -232,6 +232,21 @@ test("SERV running dry partway ends Blocked, and carrying on asks and pays for o
   assert.equal(count(first.calls, "judge") + count(second.calls, "judge"), 48, "no saved score is paid for again");
 });
 
+test("a server's daily limit ends the run Blocked, never as an answer, and carrying on asks only what is missing", () => {
+  const first = full({ env: { PRACTICE_DAY_CALLS: "10" } });
+  assert.equal(first.code, 3, first.log);
+  assert.equal(first.outcome.kind, "blocked");
+  assert.equal(first.outcome.ours, false);
+  assert.match(first.outcome.reason, /daily limit was reached/);
+  const kept = answersIn(first.unfinished);
+  assert.ok(kept > 0 && kept <= 10, `${kept} answers kept`);
+  assert.doesNotMatch(JSON.stringify(first.unfinished!.answers), /daily limit/);
+  const second = practice({ args: ["--resume"], dir: first.dir });
+  assert.equal(second.code, 0, second.log);
+  assert.equal(second.runs[0].grade, "A");
+  assert.equal(count(second.calls, "server"), 24 - kept);
+});
+
 test("a run killed halfway keeps every answer it had, and carries on from there", () => {
   const first = full({ env: { PRACTICE_CRASH_AFTER: "70" } });
   assert.equal(first.runs.length, 0);

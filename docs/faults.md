@@ -8,6 +8,25 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Firecrawl's daily limit was marked as its answer
+
+Found by reading all 24 answers of Firecrawl's re-grade under rulebook 5.0 (request #256, $1.15, nothing sent to Reppo, nothing published).
+
+**What were the faults?**
+- We test Firecrawl without an account, and it gives each address a number of free calls a day. Partway through the test they ran out.
+- The reply says "daily limit without an account was reached". Our tester only knew "rate limit" and "too many requests", so it took the reply for an answer. Nine of the 24 answers hold it, and most were scored 0.
+- The question about four spacecraft had no fair answer at all. The other seven had at least one.
+- The tester went on asking for the whole test after the first such reply, and we paid judges to mark the refusals.
+
+**What do we learn from this?**
+- The 5.0 questions need more calls than the older ones, up to 12 an answer and three answers a question, so free allowances that were enough before no longer are.
+- A limit for the day is not a limit for the minute. Waiting a minute can't help, so it needs its own rule: stop, keep every answer, and carry on when it resets.
+
+**How do we prevent it?**
+- Built: a reply that says the day's or month's free calls are used up is never an answer. The run stops at once as Blocked and keeps what it has (`dayLimitReached` in `src/lib/mcpClient.ts`, `tests/rate-limit.test.ts`), and carrying on asks only what is missing (`tests/practice.test.ts`).
+- Built: `scripts/answers.ts again <id> --limit` asks again only the tries that met the limit, so the other answers aren't paid for twice. Used on this test: nine tries are asked again and 15 are kept.
+- Not done: knowing a server's free allowance before the test starts. Firecrawl's pages don't give the number.
+
 ## 2027-01-01: The judges saw a price without the product it belonged to
 
 Found by reading the nine answers of the third try on AgentShopping ($1.02, nothing published), before Reppo was paid. Every price was there, yet the second judge called one of them missing on all three tries.

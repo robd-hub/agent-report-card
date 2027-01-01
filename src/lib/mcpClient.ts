@@ -464,6 +464,27 @@ export function rateLimitWait(text: string, isError: boolean): number | null {
   return ms > 0 ? Math.min(ms, MAX_LIMIT_WAIT_MS) : LIMIT_WAIT_MS;
 }
 
+const DAY = "(?:daily|monthly|per[- ]day|per[- ]month|for today|for the day|a day|a month|each day)";
+const CAP = "(?:limit|quota|allowance)";
+const USED_UP = new RegExp(`\\b${DAY}\\b[^\\n]{0,60}\\b${CAP}\\b|\\b${CAP}\\b[^\\n]{0,40}\\b${DAY}\\b`, "i");
+
+/**
+ * Whether an error reply says the day's (or month's) free calls are used up. Waiting a minute can't help, and it says
+ * nothing about how good the server is: on 1 Jan 2027 Firecrawl's "daily limit without an account was reached" was
+ * judged as the answer to 9 of 24 questions.
+ */
+export const dayLimitReached = (text: string, isError: boolean): boolean => isError && text.length <= 1000 && USED_UP.test(text);
+
+/** src/lib/runGate.ts stops the whole run on this, so every question not asked yet waits for the limit to reset. */
+const DAY_LIMIT_STOP = "The server's daily limit was reached, so this task could not be run. Carry the test on after it resets";
+
+/** Whether a saved answer holds such a reply. */
+export const hitDayLimit = (output: string): boolean =>
+  output.split(/\n\n---\n\n(?=Tool `[^`\n]+` called with )/).some((r) => {
+    const [head, ...rest] = r.split(/:\n\n/);
+    return dayLimitReached(rest.join(":\n\n").trim(), / returned an error$/.test(head));
+  });
+
 /** One queue per server that has rate limited us, shared by the tasks that run side by side. */
 const limitedHosts = new Map<string, { nextAt: number }>();
 
@@ -533,10 +554,12 @@ export async function withinRateLimit<R extends { text: string; isError: boolean
     let wait: number | null;
     try {
       const reply = await call();
+      if (dayLimitReached(reply.text, reply.isError)) throw new Error(DAY_LIMIT_STOP);
       wait = rateLimitWait(reply.text, reply.isError);
       if (wait === null) return reply;
     } catch (e) {
       if (!(e instanceof TransportError)) throw e;
+      if (dayLimitReached(e.message, true)) throw new Error(DAY_LIMIT_STOP);
       wait = e.status === 429 ? LIMIT_WAIT_MS : rateLimitWait(e.message, true);
       if (wait === null) throw e;
     }
