@@ -8,11 +8,14 @@
  *     never grades on them.
  *   - a Kite payment (kite:<tx>, or kite-testnet:<tx> which is never graded),
  *     read from the Kite chain the same way (checkKitePayment, src/lib/kite.ts).
+ *   - credits a builder holds on Agent Parrot, as a cr_... reference.
+ *     Agent Parrot is asked whether that reference is paid, for which agent
+ *     and how much (checkCreditPayment). We learn nothing about balances.
  * Either way it must be recent and not already used for another request.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { amount, PAY_ADDRESS, usd } from "./links";
+import { amount, PARROT_URL, PAY_ADDRESS, usd } from "./links";
 import { getSession, isTestSession, testAllowed } from "./stripe";
 import { findKiteRef, kiteConfig } from "./kite";
 
@@ -60,10 +63,43 @@ export function findTxHash(text: string): string | null {
   const m = text.match(/0x[0-9a-fA-F]{64}/);
   if (m) return m[0].toLowerCase();
   const card = text.match(/\bcs_(?:live|test)_[A-Za-z0-9]{10,200}\b/);
-  return card ? card[0] : null;
+  if (card) return card[0];
+  const credit = text.match(/\bcr_[A-Za-z0-9]{24}\b/);
+  return credit ? credit[0] : null;
 }
 
 export const isCardPayment = (ref: string) => ref.startsWith("cs_");
+/** A test paid from a builder's credits on Agent Parrot (its src/credits.js). */
+export const isCreditPayment = (ref: string) => /^cr_[A-Za-z0-9]{24}$/.test(ref);
+
+/** The same agent link, whatever its case, spacing or last slash. */
+const sameLink = (a: string, b: string) => a.trim().replace(/\/+$/, "").toLowerCase() === b.trim().replace(/\/+$/, "").toLowerCase();
+
+/**
+ * Asks Agent Parrot whether a credit reference is paid. Grade requests are
+ * public, so a reference can be copied: it only pays for the agent it was
+ * bought for.
+ */
+export async function checkCreditPayment(ref: string, minUsd: number, agentLink: string, now = new Date(), base = PARROT_URL): Promise<PaymentCheck> {
+  let res: Response;
+  try {
+    res = await fetch(`${base}/api/credits/payment/${encodeURIComponent(ref)}`, { headers: { Accept: "application/json", "User-Agent": "agent-report-card" }, signal: AbortSignal.timeout(15000) });
+  } catch {
+    return { ok: false, needsMaintainer: true, reason: "We couldn't reach Agent Parrot to check this payment. The maintainer will look at it." };
+  }
+  if (res.status === 404) return { ok: false, reason: "Agent Parrot doesn't know that payment reference." };
+  const body = res.ok ? ((await res.json().catch(() => null)) as Record<string, unknown> | null) : null;
+  if (!body || typeof body.status !== "string") return { ok: false, needsMaintainer: true, reason: "Agent Parrot didn't answer properly about this payment. The maintainer will look at it." };
+  if (body.status !== "paid") return { ok: false, reason: "That payment went back to the builder's credits." };
+  if (body.currency !== "usd") return { ok: false, reason: "That payment wasn't in US dollars." };
+  const amountUsd = Number(body.amountUsd);
+  if (!(amountUsd + 1e-9 >= minUsd)) return { ok: false, reason: `That payment was ${usd(amountUsd || 0)}, but this request costs ${usd(minUsd)}.` };
+  if (!agentLink || !sameLink(String(body.agent ?? ""), agentLink)) return { ok: false, reason: "That payment was made for a different agent." };
+  const paidAt = new Date(String(body.paidAt ?? ""));
+  if (Number.isNaN(paidAt.getTime())) return { ok: false, reason: "Agent Parrot gave no date for that payment." };
+  if ((now.getTime() - paidAt.getTime()) / 86_400_000 > MAX_PAYMENT_AGE_DAYS) return { ok: false, reason: `That payment is more than ${MAX_PAYMENT_AGE_DAYS} days old.` };
+  return { ok: true, amountUsd, from: "credits", paidAt, ...(body.test === true ? { test: true } : {}) };
+}
 
 /** Confirms a Stripe checkout was paid, in US dollars, for at least the price. */
 async function checkCardPayment(id: string, minUsd: number, now: Date): Promise<PaymentCheck> {
@@ -114,11 +150,12 @@ export function baseRpc(url = process.env.BASE_RPC_URL || "https://mainnet.base.
 
 const topicAddress = (topic: string) => "0x" + topic.slice(-40).toLowerCase();
 
-/** Verifies the payment. `minUsd` is the price for this request. */
-export async function checkPayment(tx: string, minUsd: number, rpc: Rpc = baseRpc(), now = new Date()): Promise<PaymentCheck> {
+/** Verifies the payment. `minUsd` is the price for this request; `agentLink` is the agent it is for (credit payments need it). */
+export async function checkPayment(tx: string, minUsd: number, rpc: Rpc = baseRpc(), now = new Date(), agentLink = ""): Promise<PaymentCheck> {
   const used = loadPayments().find((p) => p.tx === tx);
   if (used) return { ok: false, alreadyUsed: true, reason: `This payment was already used for request #${used.issue}.` };
   if (isCardPayment(tx)) return checkCardPayment(tx, minUsd, now);
+  if (isCreditPayment(tx)) return checkCreditPayment(tx, minUsd, agentLink, now);
 
   return checkTokenPayment(tx, minUsd, rpc, now, { chain: "Base", token: USDC_BASE, symbol: "USDC", decimals: 6, payTo: PAY_ADDRESS });
 }
