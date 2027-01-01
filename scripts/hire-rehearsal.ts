@@ -25,7 +25,7 @@ export const NEAR_CASES = [
   "Agent: https://mcp.svelte.dev/mcp / Name: Svelte MCP / About: Svelte and SvelteKit documentation",
 ];
 /** Stops before the next server once this much is spent. */
-const MAX_USD = 0.22;
+const MAX_USD = Number(process.env.MAX_USD) || 0.5;
 
 /** Prints the start of every reply the model gives. Without it a log says "no facts" and not what came instead. */
 function showReplies() {
@@ -43,10 +43,13 @@ function showReplies() {
 async function main() {
   showReplies();
   const times = Math.min(3, Number(process.argv[2]) || 1);
+  // The servers named in ONLY, or all five.
+  const words = (process.env.ONLY ?? "").split(/\s+/).filter(Boolean);
+  const cases = NEAR_CASES.filter((c) => !words.length || words.some((w) => c.includes(w)));
   let usd = 0;
   let ready = 0;
   for (let n = 0; n < times; n++)
-    for (const brief of NEAR_CASES) {
+    for (const brief of cases) {
       if (usd >= MAX_USD) throw new Error(`Stopped: $${usd.toFixed(2)} spent, and the limit is $${MAX_USD}.`);
       const req = parseBrief(brief);
       const started = Date.now();
@@ -77,7 +80,7 @@ async function main() {
       // One that isn't ready settles it, so nothing more is spent.
       if (process.exitCode) return;
     }
-  console.log(`\n${ready} of ${times * NEAR_CASES.length} ready, $${usd.toFixed(2)} of SERV in all.`);
+  console.log(`\n${ready} of ${times * cases.length} ready, $${usd.toFixed(2)} of SERV in all.`);
 }
 
 if (/hire-rehearsal\.ts$/.test(process.argv[1] ?? ""))

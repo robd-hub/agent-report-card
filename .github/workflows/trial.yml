@@ -14,6 +14,9 @@ on:
       bank_branch:
         description: The branch of the private task bank that holds the questions. Results are saved to the same branch.
         default: main
+      only:
+        description: "write: only the servers whose address holds one of these words, such as: svelte wikipedia. Empty: all five"
+        default: ""
 
 permissions:
   contents: read
@@ -61,6 +64,7 @@ jobs:
         if: inputs.what == 'write'
         env:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          ONLY: ${{ inputs.only }}
         run: npx tsx scripts/hire-rehearsal.ts
 
       - name: Save to the private task bank
