@@ -41,3 +41,10 @@ test("when a price stands at several shops, the shop asked about is shown first 
   const [first] = factPlaces("Zorb Rope, in SEK: 75", "What does the Zorb Rope cost at ZorbXpert.se?", text);
   assert.ok(text.slice(first - 60, first).includes("ZorbXpert.se"));
 });
+
+test("the last line of a long result is shown, where a server says it found nothing (Svelte, 1 Jan 2027)", () => {
+  const list = "- a page\n".repeat(4500);
+  const view = shownToJudges("Look up statee", "It doesn't exist.", `Tool \`list\` called with {}:\n\n${list}\n\n---\n\nTool \`get\` called with {"section":"statee"}:\n\n${list}\n\n---\n\nSection not found: "statee".`);
+  assert.ok(view.length <= JUDGE_VIEW_CHARS);
+  assert.ok(view.endsWith('Section not found: "statee".'));
+});

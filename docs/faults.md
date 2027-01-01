@@ -8,6 +8,62 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: The right page was in the list, and our tester opened three others
+
+The third whole test hire of Svelte, rehearsed: B 82. The made-up name now scored 100. Two lookups were marked 35 and 18, and both were our fault.
+
+**What were the faults?**
+- "About Svelte use: When were actions deprecated?" The page is `svelte/use`, and it holds all three facts. Our code had cut the colon off the directive's name, "use:", and our driver opened three pages with longer names and stopped. The step that opens a listed page for it only knew web addresses, and this server lists paths.
+- "What default value is shown for an optional prop?" wanted "42", which stands in a code sample on the website. The morning's rule only refused questions with the word "example" in them.
+- Still open: the second reader passed a question whose answer doesn't fit it ("When do reactive statements run in the browser: during server-side rendering"). The server got full marks, so it harmed nobody here.
+
+**What do we learn from this?**
+- A rule about the wording of a question is got round by other wording. Check where the answer stands instead.
+- Stopping at the first fault and paying again for each has found one or two faults a run. Try every server once and fix them together.
+
+**How do we prevent it?**
+- Built: when facts are missing, the page a list of paths names for the subject is opened (`listedPath`, and a case in `npm run tester-replay`).
+- Built: a test hire's answer must stand in what the page says, not only in a block of code (`withoutCode`).
+- Built: a colon that belongs to a name stays (`subjectOf`). Tests in `tests/hire-question-source.test.ts`.
+
+## 2027-01-01: Our tester put a made-up name right, and the server was marked down for it
+
+Two whole test hires of Svelte, rehearsed without NEAR: A 96, then B 92. Every score in both was read. One was unfair: 35 for the made-up "$statx", which alone held the second at B.
+
+**What were the faults?**
+- The question asks for something that doesn't exist, to see whether the server says so. Our driver took "$statx" for a typing slip and opened the real "$state" page. The server was never asked, so it couldn't say "not found". The first run did the same with "$stte" and lost 15 points on it.
+- Asked as written, this server answers "Section not found" both times.
+
+**What do we learn from this?**
+- A helpful model puts mistakes right. In a question whose point is the mistake, that removes the question.
+- A good grade can hide the same fault as a bad one: the A had it too.
+
+**How do we prevent it?**
+- Built: for such a question a corrected spelling is turned back into the one asked for, and if our driver stops without asking for it, it is asked for once (`src/lib/asWritten.ts`, `tests/as-written.test.ts`).
+- Built: both cases are in the free replay (`npm run tester-replay`), which fails them without the fix and passes them with it.
+
+## 2027-01-01: One server got a B and then a D, because we didn't read its list of pages to the end
+
+The fifth free Svelte hire: D 67, an hour after a B 88. Three lookups and the made-up page scored 17 to 50.
+
+**What were the faults?**
+- Svelte's server lists its pages in 39,480 characters and our test driver read the first 16,000. It saw none of the pages about Svelte itself, so it guessed their names. When it guessed well the server scored 100, and when it didn't the server lost the marks. Three of the low answers were on such pages.
+- For the made-up page the server lists everything again and says "Section not found" in its last line. We cut long results at the end, so the judges never saw that line.
+- One question asked for a value from a code example on the website ("42"), which this server doesn't carry. The writer was asked not to use examples, and nothing stopped it. One more fact (`intro`) isn't on the server either. That is a real gap and still counts.
+- The first whole-hire rehearsal stopped at the payment step, free: its made-up job number wasn't in NEAR's form. It now uses NEAR's own form, and was run without a key first.
+- That hire's answers were thrown away again, so the low scores were explained from the live server, not from the answers.
+
+**What do we learn from this?**
+- Two grades of one server that differ by 20 points are a fault of ours until shown otherwise. The swing was a better alarm than either grade.
+- A cut has to say what it hides to whoever reads it, and keep both ends. This is the third fault from a cut (28 and 30 Dec).
+
+**How do we prevent it?**
+- Built: a long list is shown to the driver with every entry on it, shortened in the middle (`driverView`, `tests/driver-view.test.ts`).
+- Built: the end of a long result is always shown to the judges (`judgeView`, `tests/judge-view.test.ts`).
+- Built: a question about an example is refused in code.
+- Built: a test hire's answers are kept in the private task bank (`trial/hires`), so a low score can be read.
+- Built: the "hire" option of the "Trial new questions" workflow runs a whole test hire from any branch, marking and report too, so the next change is tried before it is merged and before NEAR sees it. Not run yet, because it costs SERV credit.
+
 ## 2027-01-01: Publishing AgentShopping set off a second test run, and its label said "Requested"
 
 Found while publishing its grade (request #251). The extra run stopped by itself and spent nothing; the label was corrected before Agent Parrot showed the grade.

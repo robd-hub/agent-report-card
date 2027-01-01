@@ -55,7 +55,7 @@ import { looksLikeRefusal } from "../src/lib/refusal";
 import { servReady } from "../src/lib/preflight";
 import { RunStop } from "../src/lib/runGate";
 import { askedBefore } from "../src/lib/asked";
-import { FACTS_MAX, MULTI_PAGE_FACTS, checkQuestion, factProblems, needsNewQuestions, openPage, type Fact, type Page } from "../src/lib/questionCheck";
+import { FACTS_MAX, MULTI_PAGE_FACTS, checkQuestion, factProblems, holdsFact, needsNewQuestions, openPage, type Fact, type Page } from "../src/lib/questionCheck";
 import { ownFault, ownFaultReply } from "../src/lib/ownFault";
 
 const SITE = SITE_URL;
@@ -520,6 +520,13 @@ export function pairsOf(raw: Record<string, unknown>): Fact[] {
   return (numbered.some(([q]) => q) ? numbered : listed).map(([q, v]) => ({ label: text(q).replace(/[?.;,:\s]+$/, ""), value: text(v) })).filter((f) => f.label && f.value);
 }
 
+/** A subject without the full stop or colon a sentence ends with. A colon the page writes as part of the name stays: Svelte's "use:" is not "use". */
+export function subjectOf(raw: string, page: string): string {
+  const subject = raw.trim().replace(/[.;\s]+$/, "");
+  const last = subject.split(/\s+/).at(-1) ?? "";
+  return /^[\w$@-]+:$/.test(last) && page.split(last).length > 3 ? subject : subject.replace(/[.:;\s]+$/, "");
+}
+
 /** One question from one page, or what was wrong with it. Told once what was wrong, the writer tries again. */
 async function questionFrom(page: Page, part: number, agent: MarketplaceAgent, tools: McpTool[], suggested: string, id: string): Promise<{ task: TestTask } | { problem: string }> {
   const system =
@@ -543,7 +550,7 @@ async function questionFrom(page: Page, part: number, agent: MarketplaceAgent, t
   for (let n = 0; n < 2; n++) {
     const text = await servChat(system, about + (problem ? `\n\nYour last question couldn't be used: ${problem}. Write a better one.` : ""));
     const raw = firstJson(text, "subject");
-    const subject = typeof raw?.subject === "string" ? raw.subject.trim().replace(/[.:;\s]+$/, "") : "";
+    const subject = typeof raw?.subject === "string" ? subjectOf(raw.subject, page.text) : "";
     const pairs = raw ? pairsOf(raw) : [];
     if (!subject || !pairs.length) {
       problem = `the reply held no subject with its questions and answers (${text.replace(/\s+/g, " ").slice(0, 120)})`;
@@ -551,7 +558,7 @@ async function questionFrom(page: Page, part: number, agent: MarketplaceAgent, t
     }
     // A fact that fails is left out, and the question stands on the others.
     const asked = `${subject} ${pairs.map((f) => f.label).join(" ")}`;
-    const wrong = pairs.map((f) => (CHANGES.test(f.label) ? `"${f.label}" changes with time` : factProblems(asked, [f], [page])[0]));
+    const wrong = pairs.map((f) => (CHANGES.test(f.label) ? `"${f.label}" changes with time` : /\bexamples?\b/i.test(f.label) ? `"${f.label}" is about an example, not a fact` : page.prose !== undefined && holdsFact(page.text, f.value) && !holdsFact(page.prose, f.value) ? `"${f.value}" stands only in a code sample, not in what the page says` : factProblems(asked, [f], [page])[0]));
     const facts = pairs.filter((_, i) => !wrong[i]).filter((f, i, all) => all.findIndex((x) => x.value.toLowerCase() === f.value.toLowerCase()) === i);
     if (facts.length < HIRE_FACTS_MIN) {
       problem = wrong.filter(Boolean).join("; ") || "two of its answers are the same";

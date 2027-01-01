@@ -1,3 +1,4 @@
+import { madeUpName } from "./asWritten";
 import { prepareMarketplaceAgent, runMarketplaceAgent } from "./openserv";
 import type { AgentConfig, TaskResult } from "./types";
 import { assertResolvesPublic } from "./netGuard";
@@ -104,7 +105,7 @@ async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   const clock = taskClock(ENDPOINT_TIMEOUT_MS);
   let answer: string;
   try {
-    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length, { lookups: lookupsFor(task?.kind), fit: (text) => cutReply(prompt, criteria, text) });
+    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length, { lookups: lookupsFor(task?.kind), madeUp: task?.kind === "bad-input" ? madeUpName(prompt) : null, fit: (text) => cutReply(prompt, criteria, text) });
   } finally {
     clock.stop();
   }

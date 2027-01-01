@@ -9,8 +9,10 @@
  * server moved or was busy: look before merging. It never runs on its own and never blocks a pull request, because live
  * servers change and have bad days. Add a case whenever our tester is found at fault (docs/faults.md).
  */
+import { madeUpName } from "../src/lib/asWritten";
 import fs from "node:fs";
 import { loadAgents } from "../src/lib/data";
+import { answerLimit } from "../src/lib/limits";
 import { runMcpTask, type ToolCall } from "../src/lib/mcpClient";
 import { missingFacts } from "../src/lib/missingFacts";
 import { lookupsFor } from "../src/lib/runGate";
@@ -45,8 +47,10 @@ async function main() {
         let turn = 0;
         const chat = async () => JSON.stringify(c.chosen[turn++] ?? { tool: null });
         try {
-          const out = await runMcpTask(agent, task.prompt, AbortSignal.timeout(240_000), chat, undefined, undefined, (o) => missingFacts(task.criteria, o).length, { lookups: lookupsFor(task.kind) });
-          const gone = missingFacts(task.criteria, out);
+          const out = await runMcpTask(agent, task.prompt, AbortSignal.timeout(240_000), chat, undefined, undefined, (o) => missingFacts(task.criteria, o).length, { lookups: lookupsFor(task.kind), madeUp: task.kind === "bad-input" ? madeUpName(task.prompt) : null });
+          // For something made up there is no fact to find: the server must have been asked, and have said it isn't there.
+          const limit = task.kind === "bad-input" ? answerLimit({ output: out, criteria: task.criteria, kind: task.kind }) : null;
+          const gone = limit ? [limit.reason] : missingFacts(task.criteria, out);
           if (gone.length) bad++;
           say(`${gone.length ? "MISSING " : "ok      "} ${id} ${c.question}${gone.length ? `: ${gone.join("; ")}` : ""}`);
         } catch (e) {

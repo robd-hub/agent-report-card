@@ -47,6 +47,8 @@ A low score on a good server is our fault until checked. After a change to the t
 
 One line each, newest first.
 
+- 1 Jan 2027: check where a question's answer stands, not how the question is worded. We refused questions that said "example", and the next one asked for the same sample value as "the default shown" (`withoutCode`).
+- 1 Jan 2027: a question about something made up must reach the server as it is written. Our driver put "$statx" right to "$state", so the server never got to say "not found" and was marked 35 (`src/lib/asWritten.ts`).
 - 1 Jan 2027: a script run by hand starts workflows that the same script in a workflow never does. Taking "needs-attention" off an open request starts a paid test: close the request first. What a paused test must still know when it goes on is saved with it (`src/lib/unfinished.ts`).
 - 1 Jan 2027: a part that depends on a model gets its own rehearsal with the real model before merging (`scripts/hire-rehearsal.ts`). We tried three merged fixes on live hires, and each showed only the next thing that broke.
 - 1 Jan 2027: a server's daily limit is not its answer. Firecrawl's free calls ran out mid-test and nine refusals were marked. The run now stops and is carried on after the reset (`dayLimitReached`).

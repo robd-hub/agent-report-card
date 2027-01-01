@@ -220,6 +220,33 @@ function listedPages(calls: { arguments: unknown; text: string }[]): ListedPage[
   return [...found].map(([url, about]) => ({ url, about }));
 }
 
+/**
+ * Opens the page the question is about from a list that gives paths and no addresses ("title: use:, ... path: svelte/use").
+ * On 1 Jan 2027 our driver read such a list, opened three pages with longer names and stopped. Chosen by the subject
+ * before the question's first colon: every word of the path's last part must be in it. Null when none fits.
+ */
+export function listedPath(tools: McpTool[], prompt: string, calls: { arguments: unknown; text: string; isError?: boolean }[]): { tool: string; arguments: Record<string, unknown> } | null {
+  const subject = prompt.match(/^(?:In [^:]*?, )?about ([^?]{2,120}?):\s/i)?.[1];
+  if (!subject) return null;
+  const asked = matchWords(subject);
+  const opened = new Set(calls.flatMap((c) => JSON.stringify(c.arguments).match(/[^"\\\[\],]+/g) ?? []));
+  const paths = [...new Set(calls.filter((c) => !c.isError).flatMap((c) => [...c.text.matchAll(/^.*\btitle: .*\bpath: ([\w$@.\/-]+)\s*$/gm)].map((m) => m[1])))];
+  const best = paths
+    .filter((p) => !opened.has(p))
+    .map((p, i) => {
+      const words = [...matchWords(p)];
+      return { p, i, last: [...matchWords(p.split("/").at(-1)!)], shared: words.filter((w) => asked.has(w)).length, extra: words.filter((w) => !asked.has(w)).length };
+    })
+    .filter((x) => x.last.length > 0 && x.last.every((w) => asked.has(w)))
+    .sort((a, b) => b.shared - a.shared || a.extra - b.extra || a.i - b.i)[0];
+  if (!best) return null;
+  for (const t of tools) {
+    const needed = (t.inputSchema?.required ?? []).filter((r) => typeof r === "string");
+    if (needed.length === 1 && /^(section|path|page|slug|topic|doc(ument)?)s?$/i.test(needed[0])) return { tool: t.name, arguments: { [needed[0]]: t.inputSchema?.properties?.[needed[0]]?.type === "array" ? [best.p] : best.p } };
+  }
+  return null;
+}
+
 const plainUrl = (u: string) => u.replace(/#.*$/, "").replace(/\.md$|\/$/, "");
 
 /**

@@ -18,6 +18,9 @@ const CALL_BREAK = /\n\n---\n\n(?=Tool `[^`\n]+` called with )/;
 const cutNote = (hidden: number) =>
   `\n\n[Cut here by the grader to save space: ${hidden} more characters of this result were returned but are not shown. This is not a fault in the answer.]`;
 
+/** Characters kept from the end of a long result. */
+const END_CHARS = 400;
+
 /** Characters shown around a checked fact found in a part that was cut. */
 const FACT_WINDOW = 400;
 /** Places shown per fact, and in all. */
@@ -99,7 +102,10 @@ export function judgeView(output: string, max = JUDGE_VIEW_CHARS, facts: string[
   return parts
     .map((p, i) => {
       const take = share.get(i)!;
-      return take < p.length ? p.slice(0, take) + cutNote(p.length - take) : p;
+      if (take >= p.length) return p;
+      // The end stays too: Svelte's server lists all its pages first and says "Section not found" in its last line (1 Jan 2027).
+      const end = Math.min(END_CHARS, Math.floor(take / 4));
+      return `${p.slice(0, take - end)}${cutNote(p.length - take)}\n\n${p.slice(-end)}`;
     })
     .join("\n\n---\n\n");
 }

@@ -7,15 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "check: free, looks up every fact again. run: asks the questions (SERV credit, no Reppo). write: only writes the questions of a free test hire for five NEAR cases (SERV credit)"
+        description: "check: free, looks up every fact again. run: asks the questions (SERV credit, no Reppo). write: only writes the questions of a free test hire for five NEAR cases (SERV credit). hire: a whole free test hire for each, without NEAR (about $0.60 of SERV each)"
         type: choice
-        options: [check, run, write]
+        options: [check, run, write, hire]
         default: check
       bank_branch:
         description: The branch of the private task bank that holds the questions. Results are saved to the same branch.
         default: main
       only:
-        description: "write: only the servers whose address holds one of these words, such as: svelte wikipedia. Empty: all five"
+        description: "write and hire: only the servers whose address holds one of these words, such as: svelte wikipedia. Empty: all five"
         default: ""
 
 permissions:
@@ -65,6 +65,16 @@ jobs:
         env:
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           ONLY: ${{ inputs.only }}
+        run: npx tsx scripts/hire-rehearsal.ts
+
+      - name: Rehearse whole test hires, without NEAR
+        if: inputs.what == 'hire'
+        env:
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          ONLY: ${{ inputs.only }}
+          HIRE: "1"
         run: npx tsx scripts/hire-rehearsal.ts
 
       - name: Save to the private task bank

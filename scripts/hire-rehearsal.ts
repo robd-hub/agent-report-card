@@ -4,6 +4,7 @@
  * it really cost, so only after Rob has agreed the price.
  *
  *   npx tsx scripts/hire-rehearsal.ts [times]
+ *   HIRE=1 npx tsx scripts/hire-rehearsal.ts     # the whole hire: questions, answers, marking and report, about $0.60 each
  *
  * Started by .github/workflows/trial.yml ("write"), from any branch, so a change to the question writer is tried before it
  * is merged. It prints the questions: a test hire's are written fresh each time and never used for a published grade.
@@ -14,7 +15,7 @@ import { takeMeter } from "../src/lib/meter";
 import { listedFacts } from "../src/lib/missingFacts";
 import { servUsd } from "../src/lib/spend";
 import { writeHireTasks } from "./auto-grade";
-import { parseBrief } from "./near-seller";
+import { gradeTestRun, nearRef, parseBrief } from "./near-seller";
 
 /** The positive cases of our Verified submission, word for word. */
 export const NEAR_CASES = [
@@ -40,12 +41,27 @@ function showReplies() {
   };
 }
 
+/** The whole of a free test hire for each server, as NEAR's buyer would get it, from any branch. Stops at the first without a grade. */
+function rehearseHires(cases: string[]) {
+  for (const brief of cases) {
+    const req = parseBrief(brief);
+    console.log(`\n== ${req.link}`);
+    const { text, agentId } = gradeTestRun(`rehearsal-${new URL(req.link).hostname}`, nearRef(crypto.randomUUID()), req);
+    console.log(text);
+    if (agentId && /^# Grade: [A-F]/.test(text)) continue;
+    console.log("NOT READY: no grade");
+    process.exitCode = 1;
+    return;
+  }
+}
+
 async function main() {
-  showReplies();
+  if (!process.env.HIRE) showReplies();
   const times = Math.min(3, Number(process.argv[2]) || 1);
   // The servers named in ONLY, or all five.
   const words = (process.env.ONLY ?? "").split(/\s+/).filter(Boolean);
   const cases = NEAR_CASES.filter((c) => !words.length || words.some((w) => c.includes(w)));
+  if (process.env.HIRE) return rehearseHires(cases);
   let usd = 0;
   let ready = 0;
   for (let n = 0; n < times; n++)

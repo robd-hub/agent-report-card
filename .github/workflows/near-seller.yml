@@ -87,7 +87,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
         run: |
-          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in NEAR job ${JOB:-grade}" used.json questions
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in NEAR job ${JOB:-grade}" used.json trial questions
 
       - id: save
         name: Save results
