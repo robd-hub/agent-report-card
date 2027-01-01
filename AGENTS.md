@@ -47,6 +47,7 @@ A low score on a good server is our fault until checked. After a change to the t
 
 One line each, newest first.
 
+- 1 Jan 2027: a rule given to a model is a request, not a check. The Peek's writer was told not to use example.com, and nothing stopped it. Hold such a rule in code (`src/lib/peekRequest.ts`), and read the whole prompt for a line that says the opposite.
 - 1 Jan 2027: before building a fix from a log, check which rulebook it was made under. We fixed the question writer from logs older than rulebook 5.0, and the first try on the new rules failed.
 - 1 Jan 2027: one pass is not proof. Look at how close it came to failing, and try every case the buyer will. Our one test hire needed three of four rounds for its questions; then five of NEAR's six got no grade.
 - 1 Jan 2027: when a limit in code overrules both judges, read that answer first. "Obsoleted by" wasn't in our word list, and a server that said it plainly was held to 40.

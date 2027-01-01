@@ -8,6 +8,26 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Peeks asked unfair questions and marked raw tool output down
+
+Found by checking the Peek code against the faults listed on 29 Dec, and replaying December's saved Deep Peek questions through the new checks (free, no server called).
+
+**What were the faults?**
+- The judges were told that raw tool output is the right form, and, in the same prompt, that the wrong format scores below 50 and that they were marking an AI agent's answer. About 65 failed core checks in December complain of raw output.
+- The writer was told not to use example.com, but nothing checked. 13 failed core checks had asked about it. It was never told today's date, so it asked for a hotel stay that was over.
+- The writer was told not to mark by a value it remembers, but nothing checked that either. The task writer graph, when switched on, wasn't told at all.
+- When a Deep Peek's first search came back empty and the simpler one worked, the judge was shown the reply beside the first search.
+
+**What do we learn from this?**
+- The 29 Dec fix added sentences to the prompts. We tested that the sentences were there, not that a bad question is stopped.
+- We added a rule without reading the rest of the prompt, which said the opposite.
+
+**How do we prevent it?**
+- Built: plain code reads every request before it is sent (`src/lib/peekRequest.ts`). An unfair one is written again once, then not asked.
+- Built: a tool's reply has its own scoring rules, with no rule on format, and a remembered figure or name is taken out of the marking.
+- Built: a free practice run of both Peeks with a judge that dislikes raw output and a writer that uses example.com (`tests/peek-practice.test.ts`). Its stand-ins import nothing from `src/`. All 14 scenes fail on the old code.
+- Not done: a try with the real model, which costs SERV credit. Read the first ten results of the next daily run.
+
 ## 2027-01-01: The question writer can't write the harder kinds for Svelte, so the first fix didn't help
 
 Found by one free test hire on the merged fix, before placing the other four. It stopped at three confirmed questions of eight after six rounds, so the report again had no grade.
