@@ -1,0 +1,13 @@
+{
+  "name": "invoice-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks a supplier invoice before it is paid: changed bank details, duplicates, VAT sums, prices above the quote. Plain code decides; SERV graphs only read messy invoices and write the reason.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "cases": "node scripts/run-cases.mjs",
+    "live": "node scripts/run-cases.mjs --live"
+  }
+}

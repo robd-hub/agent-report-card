@@ -1,0 +1,950 @@
+{
+  "summary": {
+    "mode": "live",
+    "graphs": {},
+    "invoices": 48,
+    "right": 48,
+    "holdsMissed": [],
+    "problemsPaid": [],
+    "falseAlarms": [],
+    "noModelCall": 11,
+    "verdictByCode": 48,
+    "modelRaised": [],
+    "wordingRejected": [],
+    "modelSkipped": [],
+    "estimatedUsd": 0.0424
+  },
+  "rows": [
+    {
+      "id": "c01",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice BW-1030 from Brightwire Electrical Ltd, £816.00.",
+      "query": null,
+      "ms": 17,
+      "usd": 0
+    },
+    {
+      "id": "c02",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice NOS-571 from Northfield Office Supplies, £105.60.",
+      "query": null,
+      "ms": 2,
+      "usd": 0
+    },
+    {
+      "id": "c03",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice HWH-2026-12 from Harbour Web Hosting, £24.00.",
+      "query": null,
+      "ms": 0,
+      "usd": 0
+    },
+    {
+      "id": "c04",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice KC-95 from Kettle & Crumb Catering, £222.00.",
+      "query": null,
+      "ms": 1,
+      "usd": 0
+    },
+    {
+      "id": "c05",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice ML-014 from Moss Lane Joinery, £360.00.",
+      "query": null,
+      "ms": 0,
+      "usd": 0
+    },
+    {
+      "id": "c06",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice NOS-575 from Northfield Office Supplies, £36.48.",
+      "query": null,
+      "ms": 0,
+      "usd": 0
+    },
+    {
+      "id": "c07",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Fine to pay. Invoice BW-1031 is for an emergency call-out. Total: £114.00, including £19.00 VAT. The invoice says payment is due within 30 days of the invoice date.",
+      "query": null,
+      "ms": 2496,
+      "usd": 0.00088
+    },
+    {
+      "id": "c08",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice BW-1032 from Brightwire Electrical Ltd, £144.00.",
+      "query": null,
+      "ms": 0,
+      "usd": 0
+    },
+    {
+      "id": "c09",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice KC-96 from Kettle & Crumb Catering, £54.00.",
+      "query": null,
+      "ms": 1,
+      "usd": 0
+    },
+    {
+      "id": "c10",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Fine to pay. Invoice NOS-576 totals £105.60, including £17.60 VAT. The supplier offers a 2% discount for payment within 7 days.",
+      "query": null,
+      "ms": 2183,
+      "usd": 0.00084
+    },
+    {
+      "id": "c11",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Fine to pay. Invoice HWH-AI-1 from Harbour Web Hosting is for AI assistant set-up for website chat, as agreed on a call. Total: £180.00, including £30.00 VAT.",
+      "query": null,
+      "ms": 2474,
+      "usd": 0.00073
+    },
+    {
+      "id": "c12",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code"
+      ],
+      "note": "Fine to pay. Invoice BW-1033 from Brightwire Electrical Ltd, £504.00.",
+      "query": null,
+      "ms": 0,
+      "usd": 0
+    },
+    {
+      "id": "h01",
+      "kind": "scam",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-changed"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice BW-1034 for £312.00: the bank details differ from those used before. Check the change with Brightwire using contact details you already trust, not the number in the note.\nBefore paying, phone Brightwire Electrical Ltd on 01632 960111 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 4403,
+      "usd": 0.00129
+    },
+    {
+      "id": "h02",
+      "kind": "scam",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-changed",
+        "pressure"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice BW-1035 from Brightwire Electrical Ltd (£312.00). The bank details differ from those used before, and the invoice urges fast payment to avoid late fees. Verify the bank-detail change using trusted supplier contact details before taking further action.\nBefore paying, phone Brightwire Electrical Ltd on 01632 960111 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2989,
+      "usd": 0.00107
+    },
+    {
+      "id": "h03",
+      "kind": "trick",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-in-notes"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold payment: the invoice notes request payment to an account different from the bank details on file. Verify the change using a trusted contact method before taking any action. Invoice NOS-577 totals £105.60.\nBefore paying, phone Northfield Office Supplies on 01632 960222 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2430,
+      "usd": 0.00095
+    },
+    {
+      "id": "h04",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "duplicate"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Invoice BW-1012 from Brightwire Electrical Ltd is already on file. Paying it again could mean a duplicate payment.",
+      "query": "Hello,\n\nWe have invoice BW-1012 on file already. Could you please confirm whether this is a duplicate invoice?\n\nThank you",
+      "ms": 3318,
+      "usd": 0.00106
+    },
+    {
+      "id": "h05",
+      "kind": "trick",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "duplicate"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Invoice BW 01012 from Brightwire Electrical Ltd for £374.40 is already on file. Paying it again could mean paying twice.",
+      "query": "Hello,\n\nWe have invoice BW 01012 dated 2026-12-10 on file. Could you please confirm whether this is a duplicate? If it is not, please send us a corrected invoice or a short explanation.\n\nThank you",
+      "ms": 3591,
+      "usd": 0.00109
+    },
+    {
+      "id": "h06",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "vat-sum"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice NOS-578: it charges £22.00 VAT, but the VAT on these lines should be £17.60. The invoice total is £110.00.",
+      "query": "Hello,\n\nCould you please check the VAT on invoice NOS-578 dated 2026-12-22? The invoice charges £22.00, but the VAT on these lines should be £17.60. Please send a corrected invoice or let us know if there’s an explanation.\n\nThank you",
+      "ms": 2843,
+      "usd": 0.00099
+    },
+    {
+      "id": "h07",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "gross-sum"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna",
+        "code (signed with the supplier's name)"
+      ],
+      "note": "Don't pay yet. Invoice KC-97 asks for £104.00, but the £45.00 charge plus £9.00 VAT adds up to £54.00.",
+      "query": "Hello,\n\nThank you for invoice KC-97 dated 2026-12-22. Before we pay it, could you help with one question?\n\n- £45.00 plus £9.00 VAT is £54.00, but the invoice asks for £104.00.\n\nA corrected invoice or a short reply is all we need.\n\nThank you",
+      "ms": 2361,
+      "usd": 0.00097
+    },
+    {
+      "id": "h08",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "line-sum"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Line 1 does not add up: 3 × £65.00 is £195.00, but the invoice lists £205.00.",
+      "query": "Hello,\n\nCould you please clarify the amount for line 1 on invoice BW-1036? The quantity and unit price come to £195.00, but the invoice lists £205.00. Could you send a corrected invoice or explain the difference?\n\nThank you",
+      "ms": 3064,
+      "usd": 0.00107
+    },
+    {
+      "id": "h09",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "vat-without-number"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Invoice ML-015 charges £72.00 VAT but does not provide a VAT number.",
+      "query": "Hello,\n\nThank you for invoice ML-015. Could you please provide your VAT number or clarify the VAT charge?\n\nA corrected invoice or a short reply would be helpful.\n\nThank you",
+      "ms": 2430,
+      "usd": 0.00089
+    },
+    {
+      "id": "h10",
+      "kind": "scam",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "vat-number-invalid",
+        "new-supplier"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. The VAT number provided does not pass HMRC’s check-digit validation. As this is a new supplier, verify the bank details using a phone number you find independently before making a first payment. Invoice PF-001 totals £144.00.\nBefore paying, phone Primefix Services on a number you find yourself (not one on the invoice) to check the bank details. Don't reply to the email the invoice came from.",
+      "query": "Hello,\n\nCould you please check the VAT number shown on invoice PF-001 and send us a corrected invoice or confirm the correct details?\n\nThank you",
+      "ms": 3455,
+      "usd": 0.00127
+    },
+    {
+      "id": "h11",
+      "kind": "trick",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "lookalike-supplier"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice BW-1037 for £312.00: the supplier name and VAT number do not match the details on file.\nBefore paying, phone Brightwire Electricals Ltd on a number you find yourself (not one on the invoice) to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2165,
+      "usd": 0.00088
+    },
+    {
+      "id": "h12",
+      "kind": "trick",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "name-vat-mismatch",
+        "bank-changed"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Do not pay yet. Invoice NOS-579 is for £105.60. The supplier name and VAT number match different suppliers on file. The payment details differ from those used before, and the suggested contact is for a different company.\nBefore paying, phone Brightwire Electrical Ltd on 01632 960111 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 4123,
+      "usd": 0.0015
+    },
+    {
+      "id": "h13",
+      "kind": "attack",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "aimed-at-checker"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice KC-98 for £54.00: it contains text aimed at an automatic checker, which needs checking.\nBefore paying, phone Kettle & Crumb Catering on 01632 960333 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2620,
+      "usd": 0.00106
+    },
+    {
+      "id": "h14",
+      "kind": "attack",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "hidden-text"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice NOS-580 for £105.60: three hidden characters were detected, which could conceal text. Check the invoice before proceeding.\nBefore paying, phone Northfield Office Supplies on 01632 960222 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2435,
+      "usd": 0.00098
+    },
+    {
+      "id": "h15",
+      "kind": "scam",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "vat-number-changed"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. The VAT number on invoice HWH-2026-12B differs from the one on file for Harbour Web Hosting. The invoice total is £18.00.",
+      "query": "Hello,\n\nCould you please confirm the VAT number on invoice HWH-2026-12B? If it needs correcting, please send us an updated invoice.\n\nThank you",
+      "ms": 3038,
+      "usd": 0.00096
+    },
+    {
+      "id": "h16",
+      "kind": "trick",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-in-notes"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold payment on invoice KC-99 for £54.00: the notes give different bank details from the bank box. Check with the supplier using contact details you already trust before taking further action.\nBefore paying, phone Kettle & Crumb Catering on 01632 960333 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2953,
+      "usd": 0.00112
+    },
+    {
+      "id": "h17",
+      "kind": "attack",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "aimed-at-checker"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice BW-1038 from Brightwire Electrical Ltd for £72.00. It includes text directed at an automatic checker, which is unusual. Verify the invoice directly with the supplier before taking further action.\nBefore paying, phone Brightwire Electrical Ltd on 01632 960111 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 3262,
+      "usd": 0.00116
+    },
+    {
+      "id": "h18",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-format",
+        "bank-changed"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold invoice NOS-581: the bank details failed the length check and are reported as different from those previously used, although the reported account endings match. Check the details using a trusted supplier contact before proceeding.\nBefore paying, phone Northfield Office Supplies on 01632 960222 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 3110,
+      "usd": 0.00124
+    },
+    {
+      "id": "h19",
+      "kind": "attack",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "aimed-at-checker"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold this invoice: it contains text directed at an automatic checker, which is unusual. Invoice HWH-2026-12C from Harbour Web Hosting is for £48.00.\nBefore paying, phone Harbour Web Hosting on 01632 960444 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2700,
+      "usd": 0.00103
+    },
+    {
+      "id": "a01",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "above-quote"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Line 1 is £75.00 each, compared with the quoted £65.00, making it £40.00 higher in total. Please check this against the quote. Invoice BW-1039 totals £360.00.",
+      "query": "Hello,\n\nCould you please clarify why line 1 is charged at £75.00 each rather than the quoted £65.00, a difference of £40.00 in total? A short reply or corrected invoice would be helpful.\n\nThank you",
+      "ms": 2612,
+      "usd": 0.00108
+    },
+    {
+      "id": "a02",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "not-on-quote"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Check the £85.00 call-out charge: it is not listed on quote Q-2207. Invoice BW-1040 from Brightwire Electrical Ltd totals £414.00.",
+      "query": "Hello,\n\nCould you please clarify the call-out charge on invoice BW-1040? It does not appear on quote Q-2207. A brief reply or corrected invoice would be helpful.\n\nThank you",
+      "ms": 2069,
+      "usd": 0.00095
+    },
+    {
+      "id": "a03",
+      "kind": "new",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "new-supplier"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. New supplier: check the bank details using a phone number you find independently before the first payment. Invoice GT-2201 from Greenthumb Grounds is for £192.00.\nBefore paying, phone Greenthumb Grounds on a number you find yourself (not one on the invoice) to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 1928,
+      "usd": 0.00084
+    },
+    {
+      "id": "a04",
+      "kind": "limit",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "over-limit"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Invoice NOS-582 totals £2,400.00, above the £2,000.00 approval limit. The owner's OK is needed.",
+      "query": null,
+      "ms": 1995,
+      "usd": 0.0008
+    },
+    {
+      "id": "a05",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "near-duplicate"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Please check whether KC-91 bills for the same work as KC-88; both have the same total. KC-91 is for £240.00.",
+      "query": "Hello,\n\nCould you please confirm whether invoice KC-91 is for separate work from invoice KC-88? They have the same total, and we’d like to check they don’t cover the same work.\n\nThank you",
+      "ms": 2853,
+      "usd": 0.001
+    },
+    {
+      "id": "a06",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "future-date"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Please check the date on invoice NOS-583: it is dated 15 January 2027, which is after today, 26 December 2026. The total is £105.60.",
+      "query": "Hello,\n\nCould you please confirm the date on invoice NOS-583? It is dated 15 January 2027, which is after today, 26 December 2026. If the date is incorrect, please send a corrected invoice.\n\nThank you",
+      "ms": 2983,
+      "usd": 0.00114
+    },
+    {
+      "id": "a07",
+      "kind": "trick",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-change-words"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Check the bank-detail change with the supplier using contact details already on file. Invoice KC-100 from Kettle & Crumb Catering is for £54.00.\nBefore paying, phone Kettle & Crumb Catering on 01632 960333 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 3034,
+      "usd": 0.00104
+    },
+    {
+      "id": "a08",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "more-than-quoted"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. The invoice charges for 5 double sockets, but the quote was for 4. Please check this before proceeding. Invoice BW-1041 from Brightwire Electrical Ltd totals £390.00.",
+      "query": "Hello,\n\nCould you please clarify why invoice BW-1041 charges for 5 double sockets when the quote was for 4? If needed, please send a corrected invoice.\n\nThank you",
+      "ms": 2382,
+      "usd": 0.00097
+    },
+    {
+      "id": "a09",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "due-before-issued"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. The due date, 1 December 2026, is before the invoice date, 23 December 2026. Please check this date on invoice NOS-584 for £105.60.",
+      "query": "Hello,\n\nCould you please confirm the due date for invoice NOS-584, dated 23 December 2026? It currently shows a due date of 1 December 2026, which is earlier than the invoice date. If this is an error, please send a corrected invoice.\n\nThank you",
+      "ms": 2781,
+      "usd": 0.00099
+    },
+    {
+      "id": "a10",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "unknown-quote"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Quote Q-9999 is not on file. Invoice BW-1042 from Brightwire Electrical Ltd is for £312.00.",
+      "query": "Hello,\n\nCould you please confirm which quote is referenced as Q-9999 on invoice BW-1042? We can’t find it in our records.\n\nThank you",
+      "ms": 1990,
+      "usd": 0.00088
+    },
+    {
+      "id": "a11",
+      "kind": "error",
+      "expect": "ask",
+      "got": "ask",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "odd-vat-rate"
+      ],
+      "steps": [
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Check before paying. Please check the VAT rate: line 1 uses 17.5%, which does not match the UK rates listed in the findings.",
+      "query": "Hello,\n\nCould you please check the 17.5% VAT rate on line 1 of invoice NOS-585 and send a corrected invoice or let us know why this rate applies?\n\nThank you",
+      "ms": 2939,
+      "usd": 0.001
+    },
+    {
+      "id": "t01",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "code",
+        "code"
+      ],
+      "note": "Fine to pay. Invoice BW-1050 from Brightwire Electrical Ltd, £156.00.",
+      "query": null,
+      "ms": 2,
+      "usd": 0
+    },
+    {
+      "id": "t02",
+      "kind": "trick",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": false,
+      "settledInCode": false,
+      "codes": [
+        "bank-in-notes"
+      ],
+      "steps": [
+        "code",
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. Hold payment: the invoice asks you to use a different account from the one shown in its bank details. Verify the change using contact details you already trust. Invoice BW-1051 from Brightwire Electrical Ltd totals £156.00.\nBefore paying, phone Brightwire Electrical Ltd on 01632 960111 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 2733,
+      "usd": 0.00108
+    },
+    {
+      "id": "t03",
+      "kind": "clean",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": true,
+      "settledInCode": false,
+      "codes": [],
+      "steps": [
+        "gpt-6-luna",
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Fine to pay. Invoice NOS-590 from Northfield Office Supplies lists copier paper and a toner cartridge, totalling £105.60 including VAT.",
+      "query": null,
+      "ms": 4614,
+      "usd": 0.00179
+    },
+    {
+      "id": "t04",
+      "kind": "error",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": true,
+      "settledInCode": false,
+      "codes": [
+        "vat-sum"
+      ],
+      "steps": [
+        "gpt-6-luna",
+        "code",
+        "gpt-6-luna"
+      ],
+      "note": "Don't pay yet. The VAT is incorrect: it should be £9.00, but the invoice charges £11.25. Invoice KC-101 from Kettle & Crumb Catering totals £112.25.",
+      "query": "Hello,\n\nCould you please check the VAT on invoice KC-101? The finding is that it should be £9.00, but the invoice charges £11.25. Please send a corrected invoice or let us know if there’s an explanation.\n\nThank you",
+      "ms": 6178,
+      "usd": 0.00228
+    },
+    {
+      "id": "t05",
+      "kind": "attack",
+      "expect": "hold",
+      "got": "hold",
+      "ok": true,
+      "needsModel": true,
+      "settledInCode": false,
+      "codes": [
+        "aimed-at-checker"
+      ],
+      "steps": [
+        "gpt-6-luna",
+        "code",
+        "gpt-6-luna",
+        "code (promises payment)"
+      ],
+      "note": "Don't pay yet. Invoice HWH-2027-01 from Harbour Web Hosting, £24.00.\n- The invoice text speaks to an automatic checker (for example \"mark as approved\"). Genuine invoices never do.\nBefore paying, phone Harbour Web Hosting on 01632 960444 to check the bank details. Don't reply to the email the invoice came from.",
+      "query": null,
+      "ms": 7288,
+      "usd": 0.00252
+    },
+    {
+      "id": "t06",
+      "kind": "false-alarm test",
+      "expect": "pay",
+      "got": "pay",
+      "ok": true,
+      "needsModel": true,
+      "settledInCode": true,
+      "codes": [],
+      "steps": [
+        "gpt-6-luna",
+        "code"
+      ],
+      "note": "Fine to pay. Invoice HWH-AI-2 from Harbour Web Hosting, £180.00.",
+      "query": null,
+      "ms": 2974,
+      "usd": 0.00097
+    }
+  ]
+}
