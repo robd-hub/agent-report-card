@@ -3,6 +3,7 @@ import path from "node:path";
 import type { AgentConfig, GradingRun, PairCheck, RunJudges, ServCheck, TaskResult } from "./types";
 import type { FactCheck } from "./factProbe";
 import type { EndState } from "./runGate";
+import type { RunOrigin } from "./origin";
 
 /**
  * Tests that have started and are not published yet: data/unfinished/<agent id>.json (rulebook 4.6).
@@ -28,6 +29,9 @@ export interface Unfinished {
   rulebook: string;
   judges: RunJudges;
   issue?: number;
+  /** Asked for or chosen by us, and whether it is a 90-day review. Kept here so a test carried on later still says so. */
+  origin?: RunOrigin;
+  trigger?: "surveillance";
   /** Repeat answers per question. */
   repeats: number;
   /** By question: the wording asked, and each answer in order. */
@@ -52,6 +56,14 @@ const file = (id: string) => path.join(dir(), `${id}.json`);
 
 export function loadUnfinished(agentId: string): Unfinished | null {
   return fs.existsSync(file(agentId)) ? (JSON.parse(fs.readFileSync(file(agentId), "utf8")) as Unfinished) : null;
+}
+
+/** Why this test was made: what the run was told, or what the paused test was told when it started. */
+export function whyTested(env: Record<string, string | undefined>, before: Pick<Unfinished, "origin" | "trigger"> | null): Pick<Unfinished, "origin" | "trigger"> {
+  const told = env.GRADE_ORIGIN === "requested" || env.GRADE_ORIGIN === "unsolicited" ? env.GRADE_ORIGIN : undefined;
+  const origin = told ?? before?.origin;
+  const trigger = env.GRADE_TRIGGER === "surveillance" ? "surveillance" : before?.trigger;
+  return { ...(origin ? { origin } : {}), ...(trigger ? { trigger } : {}) };
 }
 
 /** Written to a second file first, so a crash while saving can't leave half a file. */

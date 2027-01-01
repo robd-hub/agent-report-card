@@ -10,6 +10,7 @@
   },
   "repeats": 3,
   "issue": 256,
+  "origin": "unsolicited",
   "answers": {
     "si-units-vote": {
       "prompt": "The world's measurement body voted to define the kilogram by a constant of nature instead of a metal cylinder. Find the date of that vote and the date the new definition took effect.",
