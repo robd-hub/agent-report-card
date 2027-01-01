@@ -27,7 +27,21 @@ export const NEAR_CASES = [
 /** Stops before the next server once this much is spent. */
 const MAX_USD = 1.5;
 
+/** Prints the start of every reply the model gives. Without it a log says "no facts" and not what came instead. */
+function showReplies() {
+  const real = globalThis.fetch;
+  globalThis.fetch = async (...args: Parameters<typeof fetch>) => {
+    const res = await real(...args);
+    if (!String(args[0]).includes("openserv.ai")) return res;
+    const body = (await res.clone().json().catch(() => null)) as { choices?: { finish_reason?: string; message?: { content?: unknown } }[] } | null;
+    const got = body?.choices?.[0];
+    console.log(`    reply ${res.status} ${got?.finish_reason ?? "?"}: ${JSON.stringify(got?.message?.content ?? body).slice(0, 450)}`);
+    return res;
+  };
+}
+
 async function main() {
+  showReplies();
   const times = Math.min(3, Number(process.argv[2]) || 1);
   let usd = 0;
   let ready = 0;
