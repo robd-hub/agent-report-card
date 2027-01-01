@@ -88,5 +88,16 @@
       "2a71962642386c35": "00007bc1673b3153",
       "3f2690ac7303c43f": "5c62e63ebfb07c83"
     }
+  },
+  "agentshopping": {
+    "testedAt": "2026-12-31T21:53:49.610Z",
+    "baseline": "test",
+    "tools": {
+      "19f78b0161164f73": "699af06c506a9b2a",
+      "94d3b323b7116a92": "3baf77d5e51f558e",
+      "a3926de0ec62fbf2": "2d7b13aee99b7cc8",
+      "ba378802fecf8cf7": "72821fd8ad2df364",
+      "fed42b2ffaebd004": "151d46e5fe8f2eef"
+    }
   }
 }
