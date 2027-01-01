@@ -22,7 +22,8 @@
  */
 import { connectMcp, isSafeTool, listTools, resultText, type McpTool } from "./mcpClient";
 import { ownFault, type OwnFault } from "./ownFault";
-import { Budget, json, judge, PEEK_CLIENT, servLiteChat, withTimeout, LITE_AGENT_TIMEOUT_MS, LITE_MAX_ANSWER_CHARS, MCP_PEEK_NOTE, REAL_REQUEST_RULE, type LiteChat } from "./lite";
+import { requestProblem, withoutMemory } from "./peekRequest";
+import { askAgain, Budget, json, todayLine, judge, PEEK_CLIENT, servLiteChat, withTimeout, LITE_AGENT_TIMEOUT_MS, LITE_MAX_ANSWER_CHARS, MCP_PEEK_NOTE, REAL_REQUEST_RULE, type LiteChat } from "./lite";
 
 export const DEEP_PEEK_VERSION = "deep-1";
 /** A check passes at this SERV score or above (the Peek's honesty line). */
@@ -302,19 +303,41 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
     const about = [
       target.name ? `Server name: ${target.name.slice(0, 200)}` : "",
       `What it says it does: ${target.whatItDoes.slice(0, 2000)}`,
+      todayLine(new Date(start)),
       `Its read-only tools:\n${toolList(safe)}`,
       target.peekRequest ? `Earlier request (don't repeat it):\n"""\n${target.peekRequest.slice(0, 600)}\n"""` : "",
     ]
       .filter(Boolean)
       .join("\n\n");
     let plan: Partial<Record<DeepCheckId, Planned>> = {};
+    const write = async (more = "") => readPlan(json<unknown>(await budget.ask(WRITER_SYSTEM, about + more), "The checks"), safe);
+    const toolText = (p: Planned) => `${p.tool}: ${(safe.find((t) => t.name === p.tool)?.description ?? "").replace(/\s+/g, " ")}`;
+    const problemWith = (p?: Planned) => (p ? requestProblem(p.request, p.arguments, toolText(p), new Date(start)) : null);
+    let unfair: string | null = null;
     try {
-      plan = readPlan(json<unknown>(await budget.ask(WRITER_SYSTEM, about), "The checks"), safe);
+      plan = await write();
+      unfair = problemWith(plan.core);
     } catch (e) {
       note(e);
       return done(`We couldn't write the checks: ${(e as Error).message.slice(0, 200)}`);
     }
-    if (!Object.keys(plan).length) return done("We couldn't write checks that fit its tools.");
+    if (unfair) {
+      // Asked once more for the core check only; still unfair, it isn't run, because it would say nothing about the server.
+      delete plan.core;
+      try {
+        const core = (await write(askAgain(`the core check can't be used because ${unfair}`))).core;
+        if (core && !problemWith(core)) plan.core = core;
+      } catch (e) {
+        note(e);
+        if (fault === "out-of-credit") return done(`We couldn't write the checks: ${(e as Error).message.slice(0, 200)}`);
+      }
+    }
+    if (plan.core) {
+      const c = plan.core;
+      if (c.criteria) c.criteria = withoutMemory(c.criteria, `${c.request}\n${JSON.stringify(c.arguments)}\n${toolText(c)}`);
+      if (c.fallback && requestProblem("", c.fallback, toolText(c), new Date(start))) delete c.fallback;
+    }
+    if (!Object.keys(plan).length && !unfair) return done("We couldn't write checks that fit its tools.");
 
     const ids: DeepCheckId[] = ["core", "honesty", "bad-input"];
     // The three calls run one after another, so a small server isn't hit at once.
@@ -322,7 +345,7 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
       const p = plan[id];
       const label = DEEP_LABEL[id];
       if (!p) {
-        checks.push({ id, label, status: "not-run", score: null, request: "", summary: "No call fitted its tools, so this check didn't run.", ms: null });
+        checks.push({ id, label, status: "not-run", score: null, request: "", summary: id === "core" && unfair ? "We didn't find a fair request for its tools, so this check didn't run." : "No call fitted its tools, so this check didn't run.", ms: null });
         continue;
       }
       const base = { id, label, request: p.request, tool: p.tool, arguments: p.arguments };
@@ -395,8 +418,8 @@ export async function runDeepPeek(target: DeepTarget, deps: DeepDeps = {}): Prom
         continue;
       }
       try {
-        const answer = `Tool \`${p.tool}\` called with ${JSON.stringify(p.arguments).slice(0, 1000)}${isError ? " returned an error" : ""}:\n\n${text || "(empty result)"}`;
-        const j = await judge(budget, p.request, criteriaFor(id, p), answer);
+        const answer = `Tool \`${p.tool}\` called with ${JSON.stringify(base.arguments).slice(0, 1000)}${isError ? " returned an error" : ""}:\n\n${text || "(empty result)"}`;
+        const j = await judge(budget, p.request, criteriaFor(id, p), answer, true);
         checks.push({ ...base, status: j.score >= DEEP_PASS ? "passed" : "failed", score: j.score, reply: reply.slice(0, 600), isError, summary: j.summary, ms });
       } catch (e) {
         note(e);
