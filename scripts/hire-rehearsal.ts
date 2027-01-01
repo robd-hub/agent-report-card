@@ -25,7 +25,7 @@ export const NEAR_CASES = [
   "Agent: https://mcp.svelte.dev/mcp / Name: Svelte MCP / About: Svelte and SvelteKit documentation",
 ];
 /** Stops before the next server once this much is spent. */
-const MAX_USD = 1.5;
+const MAX_USD = 0.6;
 
 /** Prints the start of every reply the model gives. Without it a log says "no facts" and not what came instead. */
 function showReplies() {

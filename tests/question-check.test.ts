@@ -158,9 +158,9 @@ function hireStubs(bad: (n: number, told: boolean) => "gives away" | "no facts" 
     calls.write++;
     const n = Number(user.match(/PAGE \S+\/p(\d+)/)![1]);
     const wrong = bad(n, user.includes("couldn't be used"));
-    if (wrong === "nothing") return say('{"prompt": "", "facts": []}');
-    const facts = wrong === "no facts" ? ["Z"] : [{ label: "code", value: `Z${n}-77` }, { label: "size", value: `Q${n}-88` }];
-    return say(JSON.stringify({ prompt: `Find ${words[n]} ${words[n]}code ${words[n]}size${wrong === "gives away" ? ` Z${n}-77 ` : ""}`, facts }));
+    if (wrong === "nothing") return say('{"subject": "", "ask_1": ""}');
+    if (wrong === "no facts") return say('{"subject": "redacted", "facts": ["Z"]}');
+    return say(JSON.stringify({ subject: `${words[n]}${wrong === "gives away" ? ` Z${n}-77 ` : ""}`, ask_1: `the ${words[n]}code`, answer_1: `Z${n}-77`, ask_2: `the ${words[n]}size`, answer_2: `Q${n}-88`, ask_3: "the colour", answer_3: "not on the page" }));
   }) as typeof fetch;
   return calls;
 }
@@ -171,9 +171,10 @@ test("the questions of a test hire come one page at a time, and the writer is to
   assert.deepEqual(tasks.map((t) => t.kind), [...Array(7).fill("core"), "bad-input"]);
   assert.ok(tasks.every(isChecked));
   assert.equal(new Set(tasks.map((t) => t.id)).size, 8);
-  assert.match(tasks[0].criteria, /^Checked right answer: \(1\) code: Z\d+-77; \(2\) size: Q\d+-88\./);
+  assert.match(tasks[0].criteria, /^Checked right answer: \(1\) the \w+code: Z\d+-77; \(2\) the \w+size: Q\d+-88\./);
   assert.equal(calls.pages, 1);
-  assert.equal(calls.write, 23, "one page skipped, eleven written twice");
+  assert.match(tasks[0].prompt, /^About \w+, find the \w+code and the \w+size\.$/);
+  assert.equal(calls.write, 24, "every page is asked about once more");
 });
 
 test("a test hire goes ahead from six questions, not fewer, and says what went wrong", async () => {
