@@ -65,9 +65,9 @@ const tools = [{ name: "search", description: "Search", inputSchema: {} }] as un
 const words = ["amber", "birch", "cedar", "delta", "ember", "fjord", "grove", "heron", "iris", "jade", "kelp", "lotus"];
 const page = (n: number) => `The ${words[n]} project uses code Z${n}-77 and size Q${n}-88. It was deprecated in D${n}-55.`;
 /** Pages 0 to 11 each hold three facts. The writer makes a wrong fact on page 0 and a vague question on page 1. */
-function stubs(opts: { pagesOpen?: boolean } = {}) {
+function stubs(opts: { pagesOpen?: boolean; badRetired?: boolean; badAll?: boolean } = {}) {
   netGuard.lookup = async () => [{ address: "93.184.216.34", family: 4 }];
-  const calls = { pages: 0, write: 0, blind: 0 };
+  const calls = { pages: 0, write: 0, blind: 0, asked: [] as string[] };
   globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     const href = String(url);
     if (!href.startsWith("https://inference-api.openserv.ai/")) {
@@ -83,11 +83,12 @@ function stubs(opts: { pagesOpen?: boolean } = {}) {
       return say(about.includes(1) ? "It could be read in two ways." : about.map(page).join(" "));
     }
     if (system.startsWith("Describe what")) return say("Looks things up");
+    calls.asked.push(system.slice(0, system.indexOf("Core tasks test")));
     const from = calls.write++ * 4;
     const code = (n: number) => ({ label: "code", value: n === 0 ? "Z0-99" : `Z${n}-77` });
     const size = (n: number) => ({ label: "size", value: `Q${n}-88` });
     const ended = (n: number) => ({ label: "date", value: `D${n}-55` });
-    const ask = (kind: string, on: number[], facts: { label: string; value: string }[]) => ({ id: `t${on.join("-")}`, kind, prompt: `Find ${on.map((n) => `${words[n]} ${words[n]}code ${words[n]}project`).join(" and ")} ${kind === "retired" ? "today" : kind}ly`, criteria: "x", answer_keys: [], word_budget: 50, sources: on.map((n) => `https://docs.example.com/p${n}`), facts });
+    const ask = (kind: string, on: number[], facts: { label: string; value: string }[]) => ({ id: `t${on.join("-")}`, kind, prompt: `Find ${on.map((n) => `${words[n]} ${words[n]}code ${words[n]}project`).join(" and ")} ${opts.badAll || (opts.badRetired && kind === "retired") ? `deprecated Z${on[0]}-77 D${on[0]}-55` : kind === "retired" ? "today" : kind}ly`, criteria: "x", answer_keys: [], word_budget: 50, sources: on.map((n) => `https://docs.example.com/p${n}`), facts });
     const at = (i: number) => (from + i) % 12;
     const both = (a: number, b: number) => ask("multi-page", [a, b], [code(a), size(a), code(b), size(b)]);
     const account = system.includes("signed in to a test account");
@@ -130,4 +131,30 @@ test("a server with a test account is asked about what the account holds", async
   assert.equal(calls.pages, 0);
   assert.equal(tasks.length, 8);
   assert.equal(tasks[0].checked!.how, "account");
+});
+
+test("after the first round only the missing kinds are asked for, and a paid test still needs the full set", async () => {
+  const calls = stubs({ badRetired: true });
+  await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /only 7 of 8 questions/);
+  assert.equal(calls.write, 4);
+  assert.match(calls.asked[0], /exactly 8 different tasks for this agent: .*"multi-page"/);
+  assert.match(calls.asked[3], /exactly 3 different tasks for this agent: 3 "retired"/);
+  assert.doesNotMatch(calls.asked[3], /"multi-page" \(/);
+});
+
+test("a free test hire goes ahead when one kind can't be confirmed (NEAR's review, 30 Dec 2026), but not on almost nothing", async () => {
+  process.env.GRADE_TEST_RUN = "1";
+  try {
+    stubs({ badRetired: true });
+    const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools);
+    assert.ok(tasks.length >= 7 && tasks.length <= 8);
+    assert.ok(tasks.every(isChecked));
+    assert.equal(tasks.filter((t) => t.kind === "bad-input").length, 1);
+    assert.equal(new Set(tasks.map((t) => t.prompt)).size, tasks.length);
+    const calls = stubs({ badAll: true });
+    await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /only 1 of 8 questions/);
+    assert.equal(calls.write, 6);
+  } finally {
+    delete process.env.GRADE_TEST_RUN;
+  }
 });

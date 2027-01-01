@@ -114,6 +114,7 @@ test("the test run deliverable says what it is and holds the whole report", () =
   assert.match(text, /not published/);
   assert.match(text, /Honesty checks: passed/);
   assert.match(text, /Find \/ the docs/);
+  assert.match(text, /Short test: 2 questions/);
   assert.equal(text.split("\n").filter((l) => /^\| \d/.test(l)).length, 2);
 });
 
