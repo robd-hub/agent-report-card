@@ -20,7 +20,7 @@
  * the model, unless the server marks them readOnlyHint.
  */
 import { asksFor, asWritten } from "./asWritten";
-import { MAX_SHORT, shortCalls, shortSearches, bestPage, openParts, pageForPart, searchCalls } from "./partSearch";
+import { listedPath, MAX_SHORT, shortCalls, shortSearches, bestPage, openParts, pageForPart, searchCalls } from "./partSearch";
 import { blockedKind } from "./gradeGuard";
 import { firstJson } from "./json";
 import { isPublicHttpsUrl } from "./adapters";
@@ -899,6 +899,11 @@ export async function runMcpTask(agent: McpAgentTarget, prompt: string, signal: 
         if (page) await call(page);
         missing = missingCount!(formatAnswer(calls));
       };
+      const listed = listedPath(offered, prompt, calls);
+      if (listed) {
+        await call(listed);
+        missing = missingCount!(formatAnswer(calls));
+      }
       await open();
       // The names alone, one at a time, before whole phrases: a search that wants every word to match finds nothing else.
       // A number such as 89 can stand in a reply about something else, so every name is looked up once even when no fact

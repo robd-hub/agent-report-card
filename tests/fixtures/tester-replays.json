@@ -604,6 +604,32 @@
      }
     }
    ]
+  },
+  {
+   "agent": "svelte-docs",
+   "endpoint": "https://mcp.svelte.dev/mcp",
+   "question": "page-named-in-a-list",
+   "task": {
+    "kind": "core",
+    "prompt": "About Svelte use: When were actions deprecated? How many optional type arguments? Which methods existed in legacy mode?",
+    "criteria": "Checked right answer: (1) When were actions deprecated: Svelte 5.29; (2) How many optional type arguments: three optional type arguments. Full marks need all 2 facts."
+   },
+   "chosen": [
+    {
+     "tool": "list-sections",
+     "arguments": {}
+    },
+    {
+     "tool": "get-documentation",
+     "arguments": {
+      "section": [
+       "svelte/svelte-action",
+       "svelte/legacy-overview",
+       "svelte/legacy-component-api"
+      ]
+     }
+    }
+   ]
   }
  ]
 }

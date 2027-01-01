@@ -8,6 +8,24 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: The right page was in the list, and our tester opened three others
+
+The third whole test hire of Svelte, rehearsed: B 82. The made-up name now scored 100. Two lookups were marked 35 and 18, and both were our fault.
+
+**What were the faults?**
+- "About Svelte use: When were actions deprecated?" The page is `svelte/use`, and it holds all three facts. Our code had cut the colon off the directive's name, "use:", and our driver opened three pages with longer names and stopped. The step that opens a listed page for it only knew web addresses, and this server lists paths.
+- "What default value is shown for an optional prop?" wanted "42", which stands in a code sample on the website. The morning's rule only refused questions with the word "example" in them.
+- Still open: the second reader passed a question whose answer doesn't fit it ("When do reactive statements run in the browser: during server-side rendering"). The server got full marks, so it harmed nobody here.
+
+**What do we learn from this?**
+- A rule about the wording of a question is got round by other wording. Check where the answer stands instead.
+- Stopping at the first fault and paying again for each has found one or two faults a run. Try every server once and fix them together.
+
+**How do we prevent it?**
+- Built: when facts are missing, the page a list of paths names for the subject is opened (`listedPath`, and a case in `npm run tester-replay`).
+- Built: a test hire's answer must stand in what the page says, not only in a block of code (`withoutCode`).
+- Built: a colon that belongs to a name stays (`subjectOf`). Tests in `tests/hire-question-source.test.ts`.
+
 ## 2027-01-01: Our tester put a made-up name right, and the server was marked down for it
 
 Two whole test hires of Svelte, rehearsed without NEAR: A 96, then B 92. Every score in both was read. One was unfair: 35 for the made-up "$statx", which alone held the second at B.

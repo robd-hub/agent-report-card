@@ -22,6 +22,8 @@ import type { AgentConfig, TaskKind, TestTask } from "./types";
 export interface Page {
   url: string;
   text: string;
+  /** The page without its blocks of code. */
+  prose?: string;
 }
 
 export interface Fact {
@@ -55,6 +57,10 @@ export function pageText(html: string): string {
     .trim();
 }
 
+/** A page without its blocks of code: what it says, and not what a sample happens to hold. Code named in a sentence stays. */
+export const withoutCode = (raw: string, html: boolean): string =>
+  html ? pageText(raw.replace(/<pre\b[\s\S]*?<\/pre\s*>/gi, " ")) : raw.replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1[ \t]*$/gm, " ").replace(/\s+/g, " ").trim();
+
 /** Opens one public page, checking every address it is sent on to. Null when it can't be read as text. */
 export async function openPage(url: string): Promise<Page | null> {
   const signal = AbortSignal.timeout(PAGE_TIMEOUT_MS);
@@ -83,8 +89,9 @@ export async function openPage(url: string): Promise<Page | null> {
         if ((size += part.length) >= PAGE_MAX_BYTES) break;
       }
       const raw = Buffer.concat(parts).toString("utf8");
-      const text = /html|xml/i.test(type) ? pageText(raw) : raw.replace(/\s+/g, " ").trim();
-      return text.length >= PAGE_MIN_CHARS ? { url, text } : null;
+      const html = /html|xml/i.test(type);
+      const text = html ? pageText(raw) : raw.replace(/\s+/g, " ").trim();
+      return text.length >= PAGE_MIN_CHARS ? { url, text, prose: withoutCode(raw, html) } : null;
     }
   } catch {
     // Not reachable, too slow or not allowed: there are other pages.
