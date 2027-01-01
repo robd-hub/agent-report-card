@@ -237,5 +237,13 @@
     "state": "submitted",
     "testRun": true,
     "updated": "2027-01-01T02:32:34.889Z"
+  },
+  {
+    "ref": "near-a2b248a8-7c69-40ba-b6f8-8493bb5fb3ee",
+    "assignmentId": "a2b248a8-7c69-40ba-b6f8-8493bb5fb3ee",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2027-01-01T03:13:05.302Z"
   }
 ]
