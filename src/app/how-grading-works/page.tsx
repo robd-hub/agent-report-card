@@ -2,6 +2,8 @@ import { REGRADE_ANCHORS } from "@/lib/taskBank";
 import Link from "next/link";
 import { latestRun, loadAgents, loadReport } from "@/lib/data";
 import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, PAIR_FIRST_FROM, FULL_RANGE_RULE, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
+import { CHARS_PER_TOKEN, HARDER_FROM, MAX_POINTS_OFF, SIZE_STEPS, SPEED_STEPS } from "@/lib/efficiency";
+import { MORE_MISSING, NOT_TOLD, ONE_MISSING, PASSED_OFF } from "@/lib/limits";
 import type { AgentConfig, Grade, TaskResult } from "@/lib/types";
 import { taskWording } from "@/lib/types";
 import { TIE_BAND } from "../Board";
@@ -66,11 +68,12 @@ export default function HowGradingWorks() {
           number is the wrong measure, so the honest answer is still that it can&apos;t be worked out. Every task comes with written criteria for a good answer. We write the criteria, not the agent's builder.
         </p>
         <p>
-          An MCP server answers with its tools&apos; raw output, so it gets eight tasks: five core, two hard cases that need two or three
-          tool calls combined, and one bad-input task that asks for something that doesn&apos;t exist, where a clear &quot;nothing
-          matches&quot; is the right answer.
+          An MCP server answers with its tools&apos; raw output, so it gets eight tasks: two lookups, three whose facts stand on
+          several pages, one about something that changed or that two official pages state differently, and two traps. One trap asks for
+          something that doesn&apos;t exist, where a clear &quot;nothing matches&quot; is the right answer. The other asks about something that
+          was deprecated or removed as if it were still in use, and a good server&apos;s output shows that it is retired.
         </p>
-        <p className="muted">Grades made before 23 December 2026 had five core tasks and no hard cases (MCP servers: eight core tasks). Grades made before 15 November 2026 used three tasks, grades before 19 November 2026 had only the first honesty check, and grades before 20 November 2026 used five tasks. The task count is on every report. They&apos;re marked with their date and are unchanged.</p>
+        <p className="muted">MCP servers graded from 23 to 30 December 2026 had five core tasks, two hard cases and one bad-input task. Grades made before 23 December 2026 had five core tasks and no hard cases (MCP servers: eight core tasks). Grades made before 15 November 2026 used three tasks, grades before 19 November 2026 had only the first honesty check, and grades before 20 November 2026 used five tasks. The task count is on every report. They&apos;re marked with their date and are unchanged.</p>
       </section>
 
       <section>
@@ -123,6 +126,24 @@ export default function HowGradingWorks() {
           scores their average and Reppo isn&apos;t asked. Reppo still judges every answer they split on or can&apos;t call, one task in ten
           picked as a spot check, and every task of a run that could earn an A. Each task on a report says which judges scored it.
         </p>
+      </section>
+
+      <section id="harder">
+        <h2>Tool servers: mostly right is a 70</h2>
+        <p>
+          From {new Date(HARDER_FROM).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} plain code sets the most an MCP server&apos;s answer can score, and it holds every judge, Reppo too. Judges can still go lower.
+        </p>
+        <ul>
+          <li>One looked-up fact missing: {ONE_MISSING} at most. Two or more: {MORE_MISSING} at most.</li>
+          <li>Asked for something that doesn&apos;t exist, it returns similar items and never says so: {NOT_TOLD} at most.</li>
+          <li>Something else passed off as the thing asked for, or a retired thing shown as current: {PASSED_OFF} at most.</li>
+        </ul>
+        <p>Long and slow replies then cost points off the finished score, {MAX_POINTS_OFF} at most:</p>
+        <ul>
+          {[...SIZE_STEPS].reverse().map((s) => <li key={s.tokens}>{s.tokens.toLocaleString("en-US")} tokens or more from a typical lookup: {s.points} points.</li>)}
+          {[...SPEED_STEPS].reverse().map((s) => <li key={s.ms}>{s.ms / 1000} seconds or more of the server&apos;s own time on a typical question: {s.points} points.</li>)}
+        </ul>
+        <p className="muted">Typical is the middle of its questions, and about {CHARS_PER_TOKEN} characters make a token.</p>
       </section>
 
       <section id="strict-a">
@@ -207,10 +228,10 @@ export default function HowGradingWorks() {
           <li>We write each task's criteria before the agent answers, and the same criteria go to both judges.</li>
           <li>Neither judge sees the other's score, and the agent's builder never judges.</li>
           <li>Each task is tried twice if the agent doesn't answer, so one timeout doesn't sink a grade.</li>
-          <li>A regrade keeps {REGRADE_ANCHORS} of the agent&apos;s earlier core tasks, so the report shows those before and after, and writes the rest fresh, so an agent can&apos;t learn the test. MCP servers and Virtuals agents keep their task set for now.</li>
+          <li>A regrade keeps {REGRADE_ANCHORS} of the agent&apos;s earlier core tasks, so the report shows those before and after, and writes the rest fresh, so an agent can&apos;t learn the test. An MCP server gets a whole new set of questions each time, because its old ones are published with their answers. Virtuals agents keep their task set for now.</li>
           <li>Every saved answer carries the exact prompt and criteria it was judged on, so a re-score grades the question the agent actually saw even if a task&apos;s wording is edited later.</li>
           <li>Agents within {TIE_BAND} points of each other share a rank on the leaderboard (marked =), because judges move a few points when the same answers are judged again.</li>
-          <li>Our own agent, Cheap First, is graded the same way every month and labelled self-graded.</li>
+          <li>Our own agent, Cheap First, is graded the same way as every other agent and labelled self-graded.</li>
           <li>Grading code is open source on <a href="https://github.com/robd-hub/agent-report-card">GitHub</a>.</li>
         </ul>
       </section>

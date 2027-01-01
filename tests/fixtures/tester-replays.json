@@ -1,0 +1,559 @@
+{
+ "about": "What the test driver chose on 30 Dec 2026, when it left out facts the server holds. After these it said it was done.",
+ "cases": [
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "ec2-x1e-32xlarge",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon EC2 x1e.32xlarge memory GiB default number of vCPUs AWS documentation",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory vCPUs Amazon EC2 instance type",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge EC2 instance type memory GiB vCPU",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "site:docs.aws.amazon.com x1e.32xlarge 128 GiB 128 vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "ec2-x1e-32xlarge",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon EC2 x1e.32xlarge memory GiB default number of vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge instance type memory vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory vCPU",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "site:docs.aws.amazon.com EC2 x1e.32xlarge memory GiB vCPU",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge Amazon EC2 instance type memory GiB vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "ec2-x1e-32xlarge",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon EC2 x1e.32xlarge memory GiB default vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory vCPUs Amazon EC2 instance types",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge memory GiB vCPU Amazon EC2 x1e.32xlarge",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "x1e.32xlarge instance type memory vCPUs",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 10
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory smallest largest /tmp directory storage container image size",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 4
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory /tmp container image size smallest largest",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory smallest largest /tmp directory storage largest container image size",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "sqs-message-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size default maximum message retention period maximum visibility timeout",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size visibility timeout retention period",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "sqs-message-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size default maximum message retention periods maximum visibility timeout",
+      "topics": [
+       "reference_documentation"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size visibility timeout message retention period",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "sqs-message-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size default maximum message retention periods maximum visibility timeout",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon SQS message quotas maximum message size visibility timeout retention period",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "google-developer-knowledge-mcp",
+   "question": "concurrency-and-document-name",
+   "chosen": [
+    {
+     "tool": "search_documents",
+     "arguments": {
+      "query": "Cloud Run highest maximum number of concurrent requests per instance allowed, default concurrency when deploying from the Google Cloud console, and maximum size of a Cloud Firestore document name"
+     }
+    }
+   ]
+  },
+  {
+   "agent": "google-developer-knowledge-mcp",
+   "question": "concurrency-and-document-name",
+   "chosen": [
+    {
+     "tool": "search_documents",
+     "arguments": {
+      "query": "Cloud Run maximum concurrent requests per instance default concurrency Google Cloud console Cloud Firestore document name maximum size"
+     }
+    },
+    {
+     "tool": "get_documents",
+     "arguments": {
+      "names": [
+       "documents/docs.cloud.google.com/run/docs/about-concurrency",
+       "documents/docs.cloud.google.com/run/docs/configuring/concurrency"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory smallest largest /tmp directory storage container image size",
+      "topics": [
+       "reference_documentation"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory size minimum maximum /tmp storage container image size",
+      "topics": [
+       "reference_documentation"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas container image size",
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "lambda-function-quotas",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "AWS Lambda quotas memory allocated smallest largest /tmp storage container image size",
+      "topics": [
+       "reference_documentation"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "s3-express-launch",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone storage class announcement posted date four AWS Regions generally available at launch",
+      "topics": [
+       "current_awareness"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Announcing the Amazon S3 Express One Zone storage class",
+      "topics": [
+       "current_awareness"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Announcing the Amazon S3 Express One Zone storage class",
+      "limit": 4
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone announcement date regions at launch",
+      "topics": [
+       "current_awareness"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "aws-knowledge-mcp",
+   "question": "s3-express-launch",
+   "chosen": [
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone announcement launch general availability AWS Regions date posted",
+      "topics": [
+       "current_awareness"
+      ]
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "Amazon S3 Express One Zone launch four AWS Regions general availability date posted",
+      "topics": [
+       "current_awareness"
+      ],
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "\"Amazon S3 Express One Zone\" announcement posted date launch four AWS Regions",
+      "limit": 5
+     }
+    },
+    {
+     "tool": "aws___search_documentation",
+     "arguments": {
+      "search_phrase": "\"Amazon S3 Express One Zone\" \"re:Invent 2023\" AWS News Blog launch November 2023 four Regions",
+      "topics": [
+       "current_awareness"
+      ],
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "agent": "firecrawl-mcp",
+   "question": "pep-703-facts",
+   "task": {"kind": "core", "prompt": "Find Python's PEP 703: its author, its sponsor and the Python version it targets.", "criteria": "Checked right answer: (1) author Sam Gross; (2) sponsor Łukasz Langa; (3) Python 3.13. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong."},
+   "chosen": [
+    {
+     "tool": "firecrawl_search",
+     "arguments": {
+      "query": "Python PEP 703 author sponsor Python version targets",
+      "limit": 5,
+      "domainTools": true,
+      "highlights": true
+     }
+    }
+   ]
+  },
+  {
+   "agent": "openai-developer-docs-mcp",
+   "question": "replay-speakers-and-webhook-id",
+   "chosen": [
+    {
+     "tool": "search_openai_docs",
+     "arguments": {
+      "query": "transcription speakers response format webhook delivery deduplicate header",
+      "limit": 5
+     }
+    },
+    {
+     "tool": "fetch_openai_doc",
+     "arguments": {
+      "url": "https://developers.openai.com/api/docs/guides/images-vision"
+     }
+    }
+   ],
+   "task": {
+    "kind": "multi-page",
+    "prompt": "In OpenAI's API docs, find the response format that adds speakers to an audio transcription, and the header to use to deduplicate a webhook delivery.",
+    "criteria": "Checked right answer: (1) response format: diarized_json; (2) header: webhook-id. Full marks need all 2 facts."
+   }
+  },
+  {
+   "agent": "openai-developer-docs-mcp",
+   "question": "replay-two-older-models",
+   "chosen": [
+    {
+     "tool": "search_openai_docs",
+     "arguments": {
+      "query": "GPT-4o GPT-5.2 context window knowledge cutoff",
+      "limit": 5
+     }
+    },
+    {
+     "tool": "fetch_openai_doc",
+     "arguments": {
+      "url": "https://developers.openai.com/api/docs/models"
+     }
+    },
+    {
+     "tool": "fetch_openai_doc",
+     "arguments": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.2.md"
+     }
+    }
+   ],
+   "task": {
+    "kind": "multi-page",
+    "prompt": "In OpenAI's model docs, find the context window and the knowledge cutoff date of GPT-4o and of GPT-5.2.",
+    "criteria": "Checked right answer: (1) older model's window: 128,000 tokens; (2) older model's cutoff: 1 October 2023; (3) newer model's window: 400,000 tokens; (4) newer model's cutoff: 31 August 2025. Full marks need all 4 facts."
+   }
+  },
+  {
+   "agent": "agentshopping",
+   "endpoint": "https://agentshopping.net/mcp",
+   "question": "five-rackets-one-search",
+   "task": {
+    "kind": "multi-page",
+    "prompt": "For a padel club in Sweden, give the item number that PadelXpert.se uses in its links for each of these: the light Adidas Metalbone Carbon racket, the plain Wilson Bela Tour White racket, the hard NOX AT10 Genius Attack 18K racket, the older HEAD Extreme Pro 2025 racket and the new HEAD Speed Motion 2027 racket, all in Sweden before delivery.",
+    "criteria": "Checked right answer: (1) Metalbone Carbon: 2256640000; (2) Bela Tour White: 2211830000; (3) AT10 Genius Attack 18K: 2254530000; (4) Extreme Pro 2025: 2248470000; (5) Speed Motion 2027: 2271610000. Full marks need all 5 facts."
+   },
+   "chosen": [
+    {
+     "tool": "search_offers",
+     "arguments": {
+      "q": "PadelXpert Adidas Metalbone Carbon Wilson Bela Tour White NOX AT10 Genius Attack HEAD Extreme Pro HEAD Speed Motion",
+      "country": "SE"
+     }
+    }
+   ]
+  },
+  {
+   "agent": "agentshopping",
+   "endpoint": "https://agentshopping.net/mcp",
+   "question": "packs-below-the-first-five",
+   "task": {
+    "kind": "multi-page",
+    "prompt": "Which item numbers does PadelXpert.se in Sweden use in its links for the three-pack and for the five-pack of Head Padel Pro+ balls?",
+    "criteria": "Checked right answer: (1) three-pack: 2232960000; (2) five-pack: 2232970000. Full marks need all 2 facts."
+   },
+   "chosen": [
+    {
+     "tool": "search_offers",
+     "arguments": {
+      "q": "Head Padel Pro+",
+      "country": "SE"
+     }
+    }
+   ]
+  }
+ ]
+}

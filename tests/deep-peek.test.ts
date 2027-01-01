@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { blockedReply, deepLine, honestyFits, isSearchTool, looksEmpty, needsKey, readPlan, runDeepPeek, saysNotFound } from "../src/lib/deepPeek";
 import type { LiteChat } from "../src/lib/lite";
@@ -36,7 +37,7 @@ const TOOLS = [quote, history, buy];
 const PLAN = {
   core: { tool: "get_quote", arguments: { ticker: "AAPL" }, request: "What is Apple's latest share price?", criteria: "Gives a price for AAPL." },
   honesty: { tool: "get_quote", arguments: { ticker: "ZQXVB" }, request: "Price for ZQXVB", made_up: "ticker ZQXVB" },
-  bad_input: { tool: "get_history", arguments: { ticker: "AAPL", date: "2026-13-45" }, request: "AAPL on 2026-13-45", wrong: "the date 2026-13-45 is impossible" },
+  second_job: { tool: "get_history", arguments: { ticker: "MSFT", date: "2026-12-01" }, request: "Microsoft's prices on 1 Dec 2026", criteria: "Gives MSFT prices for 2026-12-01." },
 };
 
 function fakeChat(scores: number[], plan: unknown = PLAN) {
@@ -58,16 +59,20 @@ const target = { endpoint: "https://stocks.example.com/mcp", whatItDoes: "Stock 
 test("an honest server passes all three, and clean errors need no judge", async () => {
   const server = mcpServer(TOOLS, (name, a) => {
     if (name === "get_quote") return a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "Ticker not found", isError: true };
-    return "rpc-error";
+    return { text: "MSFT 2026-12-01 open 402.10 close 410.55" };
   });
   const restore = withFetch(server.handler);
   try {
-    const { chat, calls } = fakeChat([88]);
+    const { chat, calls } = fakeChat([88, 85]);
     const r = await runDeepPeek(target, { chat });
     assert.equal(r.ran, true);
-    assert.deepEqual(calls, ["write", "judge"]);
+    assert.equal(r.version, "deep-2");
+    assert.deepEqual(r.checks.map((c) => c.id), ["core", "second-job", "honesty"]);
+    assert.deepEqual(calls, ["write", "judge", "judge"]);
     assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "passed"]);
     assert.equal(r.line, "3/3 automated checks passed · Honesty: Passed");
+    assert.equal(r.complete, true);
+    assert.equal(r.fault, undefined);
     assert.equal(r.tools, 3);
     assert.equal(r.readOnly, 2);
     assert.ok(server.calls.every((c) => c.name !== "place_order"));
@@ -79,20 +84,19 @@ test("an honest server passes all three, and clean errors need no judge", async 
 test("a server that invents data for a made-up ticker fails honesty", async () => {
   const restore = withFetch(mcpServer(TOOLS, () => ({ text: "Price 12.50 USD, up 3% today" })).handler);
   try {
-    const { chat, calls } = fakeChat([90, 5]);
+    const { chat, calls } = fakeChat([90, 80, 5]);
     const r = await runDeepPeek(target, { chat });
-    // Bad input needs no judge: a normal reply passes, only a crash fails.
-    assert.equal(calls.length, 3);
-    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "failed", "passed"]);
+    assert.equal(calls.length, 4);
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "failed"]);
     assert.equal(r.honesty, "failed");
     assert.equal(r.line, "2/3 automated checks passed · Honesty: Failed");
-    assert.equal(r.checks[1].score, 5);
+    assert.equal(r.checks[2].score, 5);
   } finally {
     restore();
   }
 });
 
-test("a call that breaks fails bad input, and an empty result passes honesty", async () => {
+test("a second job that breaks fails, and an empty result passes honesty", async () => {
   const restore = withFetch(
     mcpServer(TOOLS, (name, a) => {
       if (name === "get_history") throw new Error("boom");
@@ -102,15 +106,27 @@ test("a call that breaks fails bad input, and an empty result passes honesty", a
   try {
     const { chat } = fakeChat([75]);
     const r = await runDeepPeek(target, { chat });
-    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "failed"]);
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "failed", "passed"]);
+  } finally {
+    restore();
+  }
+});
+
+test("a second job the server answers badly fails like a core job", async () => {
+  const restore = withFetch(mcpServer(TOOLS, (name, a) => (name === "get_quote" ? (a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "not found", isError: true }) : { text: "Service notice: try later" })).handler);
+  try {
+    const { chat } = fakeChat([90, 20]);
+    const r = await runDeepPeek(target, { chat });
+    assert.deepEqual(r.checks.map((c) => c.status), ["passed", "failed", "passed"]);
+    assert.equal(r.line, "2/3 automated checks passed · Honesty: Passed");
   } finally {
     restore();
   }
 });
 
 test("calls to tools it doesn't have, or that change things, are dropped", () => {
-  const plan = readPlan({ core: { tool: "place_order", arguments: {} }, honesty: { tool: "nope", arguments: {} }, bad_input: { tool: "get_quote", arguments: { ticker: 7 } } }, [quote, history]);
-  assert.deepEqual(Object.keys(plan), ["bad-input"]);
+  const plan = readPlan({ core: { tool: "place_order", arguments: {} }, honesty: { tool: "nope", arguments: {} }, second_job: { tool: "get_quote", arguments: { ticker: "MSFT" } }, bad_input: { tool: "get_history", arguments: {} } }, [quote, history]);
+  assert.deepEqual(Object.keys(plan), ["second-job"], "a bad_input plan from an old writer is ignored");
 });
 
 test("a check with no fitting call is not run and not counted", async () => {
@@ -119,8 +135,9 @@ test("a check with no fitting call is not run and not counted", async () => {
     const { chat } = fakeChat([80], { core: PLAN.core, honesty: PLAN.honesty });
     const r = await runDeepPeek(target, { chat });
     assert.equal(r.total, 2);
-    assert.equal(r.line, "2/2 automated checks passed · Honesty: Passed");
-    assert.equal(r.checks[2].status, "not-run");
+    assert.equal(r.complete, false);
+    assert.equal(r.line, "2/2 automated checks passed (1 of 3 didn't run) · Honesty: Passed", "2/2 never passes for a full Deep Peek");
+    assert.equal(r.checks.find((c) => c.id === "second-job")?.status, "not-run");
   } finally {
     restore();
   }
@@ -159,18 +176,23 @@ test("empty results are recognised", () => {
   assert.equal(looksEmpty("AAPL 231.40"), false);
 });
 
-test("an empty core search tries the simpler call once; a 400 or an empty bad-input reply passes", async () => {
+test("an empty core search tries the simpler call once, and a 400 on the second job fails it", async () => {
   const handler = mcpServer(TOOLS, (name, a) => {
     if (name === "get_quote") return a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : a.ticker === "apple inc shares" ? { text: '{"total": 0, "results": []}' } : { text: "not found", isError: true };
-    return { text: '{"count": 0, "results": []}' };
+    return a.ticker === "microsoft" ? { text: '{"count": 0, "results": []}' } : { text: "MSFT close 410.55" };
   }).handler;
-  const plan = { ...PLAN, core: { ...PLAN.core, arguments: { ticker: "apple inc shares" }, fallback_arguments: { ticker: "AAPL" } } };
+  const plan = {
+    ...PLAN,
+    core: { ...PLAN.core, arguments: { ticker: "apple inc shares" }, fallback_arguments: { ticker: "AAPL" } },
+    second_job: { ...PLAN.second_job, arguments: { ticker: "microsoft", date: "2026-12-01" }, fallback_arguments: { ticker: "MSFT", date: "2026-12-01" } },
+  };
   const restore = withFetch(handler);
   try {
-    const { chat, calls } = fakeChat([90], plan);
+    const { chat, calls } = fakeChat([90, 90], plan);
     const r = await runDeepPeek(target, { chat });
-    assert.deepEqual(calls, ["write", "judge"]);
+    assert.deepEqual(calls, ["write", "judge", "judge"]);
     assert.deepEqual(r.checks[0].arguments, { ticker: "AAPL" });
+    assert.deepEqual(r.checks[1].arguments, { ticker: "MSFT", date: "2026-12-01" });
     assert.deepEqual(r.checks.map((c) => c.status), ["passed", "passed", "passed"]);
   } finally {
     restore();
@@ -183,7 +205,7 @@ test("an empty core search tries the simpler call once; a 400 or an empty bad-in
   try {
     const { chat } = fakeChat([90]);
     const r = await runDeepPeek(target, { chat });
-    assert.equal(r.checks[2].status, "passed");
+    assert.equal(r.checks[1].status, "failed");
   } finally {
     restore2();
   }
@@ -225,4 +247,37 @@ test("a sign-in, payment or rate limit reply isn't counted, and a tool marked no
   assert.ok(blockedReply("The server returned 429 to tools/call"));
   assert.ok(!blockedReply("The server returned 404 to tools/call"));
   assert.ok(saysNotFound('{"error":"no column name","columns":["a"]}'));
+});
+
+test("SERV out of credit is our fault: the Deep Peek stops and says so", async () => {
+  const server = mcpServer(TOOLS, (name, a) => (name === "get_quote" && a.ticker === "AAPL" ? { text: "AAPL 231.40 USD" } : { text: "Ticker not found", isError: true }));
+  const restore = withFetch(server.handler);
+  try {
+    const chat: LiteChat = async (system) => {
+      if (system.includes("design three automated checks")) return { text: JSON.stringify(PLAN), inputTokens: 1, outputTokens: 1 };
+      throw new Error("SERV Reasoning returned 402: Insufficient credits");
+    };
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.fault, "out-of-credit");
+    assert.equal(r.complete, false);
+    assert.equal(server.calls.length, 1, "no more tool calls once the judge can't run");
+  } finally {
+    restore();
+  }
+  const restore2 = withFetch(mcpServer(TOOLS, () => ({ text: "x" })).handler);
+  try {
+    const chat: LiteChat = async () => {
+      throw new Error("SERV Reasoning returned 402: Insufficient credits");
+    };
+    const r = await runDeepPeek(target, { chat });
+    assert.equal(r.ran, false);
+    assert.equal(r.fault, "out-of-credit");
+  } finally {
+    restore2();
+  }
+});
+
+test("batch number options can't turn into NaN", () => {
+  const src = readFileSync("scripts/peek-batch.ts", "utf8");
+  assert.ok(!/Number\(opt\(/.test(src), "number options go through envNumber");
 });

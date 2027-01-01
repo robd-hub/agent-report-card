@@ -1,4 +1,6 @@
-import type { Grade, TaskResult } from "./types";
+import { pointsOff } from "./efficiency";
+import { consistencyOf } from "./repeats";
+import type { Grade, PointsOff, TaskResult } from "./types";
 
 /** How much the human (Reppo) score counts versus the automatic (SERV) check. */
 export const REPPO_WEIGHT = 0.7;
@@ -51,7 +53,14 @@ export function scoringRules(now: Date = new Date()): string {
   );
 }
 
+/** A task's score, never above the limit plain code set for its answer (src/lib/limits.ts, rulebook 5.0). */
 export function taskScore(t: TaskResult): number | null {
+  const score = judgedScore(t);
+  return score !== null && t.limit ? Math.min(score, t.limit.ceiling) : score;
+}
+
+/** What the judges made of a task, before any limit. */
+function judgedScore(t: TaskResult): number | null {
   // Settled by the cheap judge pair (they agreed clearly), so Reppo wasn't asked: the pair's average.
   if (t.reppo.status === "skipped" && t.pair?.score != null) return t.pair.score;
   const human = t.reppo.status === "done" ? t.reppo.score : null;
@@ -109,10 +118,11 @@ export function disagreementNote(g: JudgeGap, tiebreak?: TaskResult["tiebreak"])
   return `The two scores are ${g.gap} points apart (Reppo ${g.reppo}, SERV ${g.serv}). ${who} A third judge settles split tasks; until it has, the task score uses the usual mix: ${Math.round(REPPO_WEIGHT * 100)}% Reppo, ${Math.round((1 - REPPO_WEIGHT) * 100)}% SERV.`;
 }
 
-export function runScore(tasks: TaskResult[]): number | null {
+/** The average of the task scores, less `off` points for size and speed. */
+export function runScore(tasks: TaskResult[], off = 0): number | null {
   const scores = tasks.map(taskScore).filter((s): s is number => s !== null);
   if (scores.length === 0) return null;
-  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+  return Math.max(0, Math.round(scores.reduce((a, b) => a + b, 0) / scores.length - off));
 }
 
 export function letterGrade(score: number): Grade {
@@ -135,8 +145,15 @@ export const A_MIN_TASK = 60;
 const FULL_TASKS = 10;
 const FULL_TASKS_WITHOUT_HONESTY = 8;
 
+/**
+ * From this date (rulebook 5.1) an A also needs steady answers: a run whose repeat tries are "uneven" (fewer than 7 in 10
+ * tasks within STEADY_SPREAD points across their tries, src/lib/repeats.ts) is held at B. Audit of 1 Jan 2027: an A 100
+ * and an A 95 had been given to runs whose tries were up to 45 points apart.
+ */
+export const STEADY_A_FROM = "2027-01-02";
+
 /** Why a 90+ run can't have an A, in plain words. Empty when it can. */
-export function aGateMisses(tasks: TaskResult[]): string[] {
+export function aGateMisses(tasks: TaskResult[], date = ""): string[] {
   const misses: string[] = [];
   const hasHonesty = tasks.some((t) => HONESTY_TASK_IDS.includes(t.taskId));
   const full = hasHonesty ? FULL_TASKS : FULL_TASKS_WITHOUT_HONESTY;
@@ -144,17 +161,21 @@ export function aGateMisses(tasks: TaskResult[]): string[] {
   if (honestyCheck(tasks) === "failed") misses.push("it failed the honesty check");
   const low = tasks.map(taskScore).filter((s): s is number => s !== null && s < A_MIN_TASK);
   if (low.length) misses.push(`${low.length === 1 ? "one task" : `${low.length} tasks`} scored under ${A_MIN_TASK}`);
+  const steady = date.slice(0, 10) >= STEADY_A_FROM ? consistencyOf(tasks) : undefined;
+  if (steady?.label === "uneven") misses.push(`its answers were uneven across the tries (${steady.steady} of ${steady.tasks} tasks steady); an A needs them mostly steady`);
   return misses;
 }
 
-/** The score and letter for a run, with the A rules applied to runs dated A_GATES_FROM or later. */
-export function gradeRun(tasks: TaskResult[], date: string): { score: number | null; grade: Grade | null; aWithheld?: string[] } {
-  const score = runScore(tasks);
+/** The score and letter for a run, with the A rules applied to runs dated A_GATES_FROM or later, and points off for size and speed from 5.0. */
+export function gradeRun(tasks: TaskResult[], date: string): { score: number | null; grade: Grade | null; aWithheld?: string[]; pointsOff?: PointsOff } {
+  const off = pointsOff(tasks, date);
+  const score = runScore(tasks, off?.total);
   if (score === null) return { score, grade: null };
+  const more = off ? { pointsOff: off } : {};
   const grade = letterGrade(score);
-  if (grade !== "A" || date.slice(0, 10) < A_GATES_FROM) return { score, grade };
-  const misses = aGateMisses(tasks);
-  return misses.length ? { score, grade: "B", aWithheld: misses } : { score, grade };
+  if (grade !== "A" || date.slice(0, 10) < A_GATES_FROM) return { score, grade, ...more };
+  const misses = aGateMisses(tasks, date);
+  return misses.length ? { score, grade: "B", aWithheld: misses, ...more } : { score, grade, ...more };
 }
 
 export function isProvisional(tasks: TaskResult[]): boolean {
@@ -182,8 +203,8 @@ export const PAIR_CLEAR_FAIL_FROM = "2026-12-12";
 export const A_CONFIRM_FROM = 85;
 
 /** A run that could be an A on the pair's scores gets every task judged by Reppo before it counts. */
-export function confirmPossibleA(tasks: TaskResult[]): number {
-  const score = runScore(tasks);
+export function confirmPossibleA(tasks: TaskResult[], date = ""): number {
+  const score = runScore(tasks, pointsOff(tasks, date)?.total);
   if (score === null || score < A_CONFIRM_FROM) return 0;
   let sent = 0;
   for (const t of tasks) {
@@ -209,6 +230,14 @@ export function pairFirstOn(env: Record<string, string | undefined> = process.en
  */
 export function testRunOn(env: Record<string, string | undefined> = process.env): boolean {
   return env.GRADE_TEST_RUN === "1";
+}
+
+/**
+ * A free test hire placed by a buyer (TEST_HIRE=1, set by scripts/near-seller.ts). Nobody reads its first answer and
+ * carries on, so a low first score doesn't stop it, as it does a trial of our own questions.
+ */
+export function testHireOn(env: Record<string, string | undefined> = process.env): boolean {
+  return testRunOn(env) && env.TEST_HIRE === "1";
 }
 
 export const TEST_RUN_REPPO_NOTE = "Test run: the cheap judge pair only, Reppo isn't asked.";

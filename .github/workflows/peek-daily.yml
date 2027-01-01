@@ -9,9 +9,12 @@
 # On main nothing is committed here: bands never go in a file in this repo.
 #
 # Repository variables (all optional):
-#   PEEK_DAILY         set to 0 to switch the daily run off
-#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75, about $23 a month; Rob, 19 Dec 2026)
-#   PEEK_DAILY_MAX     most Peeks a day (default 200)
+#   PEEK_DAILY_OFF     set to 1 to switch the daily run off. It replaces PEEK_DAILY:
+#                      the old check, vars.PEEK_DAILY != '0', skipped every run from
+#                      19 to 28 Dec 2026. GitHub compares a missing variable with '0'
+#                      as numbers, so "not set" counts as 0. Test switches with == '1'.
+#   PEEK_DAILY_BUDGET  estimated SERV US dollars a day (default 0.75; Rob, 19 Dec 2026). A backstop: 40 Peeks cost well under it
+#   PEEK_DAILY_MAX     most Peeks a day (default 40, about $0.16 at $0.004 each; was 200 until Rob cut it, 29 Dec 2026)
 name: Peek daily (new MCP servers)
 
 on:
@@ -30,14 +33,17 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: peek-batch
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   daily:
-    if: vars.PEEK_DAILY != '0'
+    if: vars.PEEK_DAILY_OFF != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -47,17 +53,32 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # After a day that ended Blocked or Exhausted, look back to the last good run (4 days at most), so the servers it
+      # missed still get their Peek. The daily cap and budget are unchanged.
       - name: List new servers (free)
+        shell: bash
         env:
-          HOURS: ${{ inputs.hours || 26 }}
-        run: npm run peek-batch -- new --hours "$HOURS" --file data/peek-batch/new.json | tee "$RUNNER_TEMP/new.txt"
+          HOURS: ${{ inputs.hours }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$HOURS" ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/peek-daily.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // empty' || true)
+            HOURS=26
+            if [ -n "$last" ]; then HOURS=$(( ($(date +%s) - $(date -d "$last" +%s)) / 3600 + 2 )); fi
+            if [ "$HOURS" -lt 26 ]; then HOURS=26; fi
+            if [ "$HOURS" -gt 98 ]; then HOURS=98; fi
+          fi
+          npm run peek-batch -- new --hours "$HOURS" --file data/peek-batch/new.json | tee "$RUNNER_TEMP/new.txt"
       - name: Free probe
         run: npm run peek-batch -- probe --file data/peek-batch/new.json | tee "$RUNNER_TEMP/probe.txt"
+      # shell: bash sets pipefail, so a failed run (such as SERV out of credit)
+      # shows as failed instead of hiding behind tee.
       - name: Peek
+        shell: bash
         if: github.event_name == 'schedule' || inputs.peek
         run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
         env:
-          MAX: ${{ vars.PEEK_DAILY_MAX || 200 }}
+          MAX: ${{ vars.PEEK_DAILY_MAX || 40 }}
           BUDGET: ${{ vars.PEEK_DAILY_BUDGET || '0.75' }}
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
           PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}

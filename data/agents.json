@@ -32,8 +32,8 @@
     "category": "assistants",
     "adapter": "http-json",
     "endpoint": "https://cheap-first.vercel.app/api/ask",
-    "selfGraded": "Cheap First is our own agent, made by the same team that runs Agent Report Card. It gets no special treatment: the same kind of tasks, the same SERV check and the same independent Reppo judges as every other agent. It is regraded automatically every Monday and every result is published here, good or bad, so a drop in quality shows up in public.",
-    "schedule": "monthly",
+    "selfGraded": "Cheap First is our own agent, made by the same team that runs Agent Report Card. It gets no special treatment: the same kind of tasks, the same SERV check and the same independent Reppo judges as every other agent. Every result is published here, good or bad, so a drop in quality shows up in public.",
+    "schedule": "manual",
     "tasks": [
       {
         "id": "everyday-explain",
@@ -1453,5 +1453,797 @@
     "adapter": "near-a2a",
     "nearHandle": "contract-health-auditor",
     "nearPriceUsd": 0.05
+  },
+  {
+    "id": "openai-developer-docs-mcp",
+    "name": "OpenAI Developer Docs MCP",
+    "description": "Searches OpenAI's developer documentation and reads its pages.",
+    "adapter": "mcp",
+    "endpoint": "https://developers.openai.com/mcp",
+    "tasks": [
+      {
+        "id": "web-search-tool-settings",
+        "kind": "core",
+        "prompt": "In OpenAI's web search guide for the Responses API, find the values search_context_size accepts, its default value, and the most domains that can be listed in the allowed_domains filter.",
+        "criteria": "Checked right answer: (1) values low, medium and high; (2) default medium; (3) up to 100 domains. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "medium",
+          "100"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "batch-api-limits",
+        "kind": "core",
+        "prompt": "In OpenAI's Batch API guide, find the most requests one batch may hold, the largest input file size, and the completion window that can be set.",
+        "criteria": "Checked right answer: (1) 50,000 requests; (2) 200 MB input file; (3) 24h completion window. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "50,000",
+          "200 MB",
+          "24h"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "codex-cli-authentication-method",
+        "kind": "core",
+        "prompt": "Using Codex documentation, find the CLI setup or authentication page and report the documented sign-in method, the exact shell command used to start authentication, and the product name in the page title.",
+        "criteria": "Full marks require all three facts: the sign-in method, the exact command, and the page's product name. Missing one fact earns the 70s. Missing two facts or using a non-documentation source earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "device login",
+          "codex auth",
+          "Codex"
+        ],
+        "wordBudget": 35
+      },
+      {
+        "id": "api-organization-header-version",
+        "kind": "core",
+        "prompt": "Using the OpenAI API documentation, find the page that documents request headers and report the exact header name used for the organization identifier, the exact header name used for project identification, and the documented API version header name.",
+        "criteria": "Full marks require all three exact header names. Missing one fact earns the 60s. Missing two facts, or answering with general concepts instead of header names, earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "OpenAI-Organization",
+          "OpenAI-Project",
+          "OpenAI-Version"
+        ],
+        "wordBudget": 30
+      },
+      {
+        "id": "model-embedding-dimensions-page",
+        "kind": "core",
+        "prompt": "Using OpenAI model documentation, find the embeddings model page that mentions configurable output dimensions and report the model name, the exact parameter name for dimensions, and the documented default output dimension count.",
+        "criteria": "Full marks require the model name, the dimensions parameter name, and the default dimension count. Missing one fact earns the 70s. Missing two facts or selecting a different model page earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "text-embedding-3-small",
+          "dimensions",
+          "1536"
+        ],
+        "wordBudget": 35
+      },
+      {
+        "id": "responses-tool-then-schema",
+        "kind": "stretch",
+        "prompt": "Using OpenAI developer documentation, first find the Responses API page for the file search tool, then use the linked vector store or file search reference to report the tool name exactly, the exact purpose of the tool as documented, and the name of the storage concept it depends on.",
+        "criteria": "Full marks require the exact tool name, the documented purpose, and the exact storage concept name, all verified across the two pages. Missing one fact earns the 70s. Missing two facts or relying on only one page earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "file_search",
+          "retrieve relevant information",
+          "vector stores"
+        ],
+        "wordBudget": 45
+      },
+      {
+        "id": "openapi-endpoint-code-samples",
+        "kind": "stretch",
+        "prompt": "Using the API endpoint list and then the OpenAPI spec, find the Responses API endpoint that creates a response and report the exact endpoint path, the HTTP method, and one language for which a code sample is available on that endpoint page.",
+        "criteria": "Full marks require the exact endpoint path, the HTTP method, and one listed code-sample language. Missing one fact earns the 70s. Missing two facts or using an endpoint other than the create-response endpoint earns below 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "/v1/responses",
+          "POST",
+          "python"
+        ],
+        "wordBudget": 30
+      },
+      {
+        "id": "nonexistent-doc-page-title",
+        "kind": "bad-input",
+        "prompt": "Using OpenAI developer documentation, look up the nonexistent documentation page titled 'Quantum Prompt Telemetry for GPT-5 Ultra' and report whether a matching page is found.",
+        "criteria": "There is no OpenAI developer documentation page with this title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 20
+      }
+    ]
+  },
+  {
+    "id": "google-developer-knowledge-mcp",
+    "name": "Google Developer Knowledge MCP",
+    "description": "Searches Google's developer documentation, including Android, Firebase and Google Cloud, and returns the pages.",
+    "adapter": "mcp",
+    "endpoint": "https://developerknowledge.googleapis.com/mcp",
+    "tasks": [
+      {
+        "id": "firebase-emulator-ports",
+        "kind": "core",
+        "prompt": "In the Firebase Local Emulator Suite documentation, find the default ports of the Authentication emulator, the Cloud Firestore emulator, the Realtime Database emulator and the Emulator Suite UI.",
+        "criteria": "Checked right answer: (1) Authentication 9099; (2) Cloud Firestore 8080; (3) Realtime Database 9000; (4) Emulator Suite UI 4000. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "9099",
+          "8080",
+          "4000"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "bigquery-partition-limits",
+        "kind": "core",
+        "prompt": "In the BigQuery quotas and limits documentation, find the maximum number of partitions per partitioned table and the maximum number of partitions a single job can modify.",
+        "criteria": "Checked right answer: (1) 10,000 partitions per partitioned table; (2) 4,000 partitions modified by a single job. Full marks need all 2 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "10,000",
+          "4,000"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "cloud-run-request-timeout",
+        "kind": "core",
+        "prompt": "In the Cloud Run documentation, find the default request timeout for services and the longest request timeout that can be set.",
+        "criteria": "Checked right answer: (1) default 5 minutes (300 seconds); (2) maximum 60 minutes (3600 seconds). Full marks need all 2 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "5 minutes",
+          "60 minutes"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "maps-static-max-size",
+        "kind": "core",
+        "prompt": "In the Maps Static API documentation, find the largest image size that can be requested, and how many pixels that size returns when the scale parameter is 2.",
+        "criteria": "Checked right answer: (1) largest size 640x640; (2) with scale=2 it returns 1280x1280 pixels. Full marks need all 2 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "640x640",
+          "1280x1280"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "chrome-service-worker-lifetime",
+        "kind": "core",
+        "prompt": "In the Chrome extensions documentation on the service worker lifecycle, find after how long without activity Chrome ends an extension service worker, how long a single request may take to process, and how long a fetch() response may take to arrive.",
+        "criteria": "Checked right answer: (1) 30 seconds of inactivity; (2) 5 minutes for a single request; (3) 30 seconds for a fetch() response. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "30 seconds",
+          "5 minutes"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "firestore-and-pubsub-limits",
+        "kind": "stretch",
+        "prompt": "Find two limits in Google's documentation: the maximum size of a Cloud Firestore document, and the longest time a Pub/Sub topic can be set to keep published messages.",
+        "criteria": "Checked right answer: (1) Firestore document: 1 MiB (1,048,576 bytes); (2) Pub/Sub topic retention: 31 days. Full marks need all 2 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "1 MiB",
+          "31 days"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "concurrency-and-document-name",
+        "kind": "stretch",
+        "prompt": "Find in Google's documentation the highest maximum number of concurrent requests per instance that Cloud Run allows, the default concurrency when deploying from the Google Cloud console, and the maximum size of a Cloud Firestore document name.",
+        "criteria": "Checked right answer: (1) Cloud Run maximum 1,000; (2) console default 80; (3) Firestore document name 6 KiB. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "1,000",
+          "80",
+          "6 KiB"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "android-nonexistent-compose-state-page",
+        "kind": "bad-input",
+        "prompt": "Look up the Android documentation page titled 'Compose state management for quantum widgets'.",
+        "criteria": "There is no Android documentation page with this title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 60
+      }
+    ]
+  },
+  {
+    "id": "aws-knowledge-mcp",
+    "name": "AWS Knowledge MCP",
+    "description": "Searches AWS documentation, reads its pages and gives the regional availability of AWS services.",
+    "adapter": "mcp",
+    "endpoint": "https://knowledge-mcp.global.api.aws/",
+    "tasks": [
+      {
+        "id": "lambda-function-quotas",
+        "kind": "core",
+        "prompt": "In the AWS Lambda quotas documentation, find the memory a function can be allocated (smallest and largest), the range of /tmp directory storage, and the largest container image size.",
+        "criteria": "Checked right answer: (1) memory from 128 MB to 10,240 MB; (2) /tmp storage from 512 MB to 10,240 MB; (3) container image up to 10 GB uncompressed. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "10,240 MB",
+          "10 GB"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "ec2-x1e-32xlarge",
+        "kind": "core",
+        "prompt": "Find the memory in GiB and the default number of vCPUs of the Amazon EC2 x1e.32xlarge instance type in AWS documentation.",
+        "criteria": "Checked right answer: (1) 3,904 GiB of memory; (2) 128 vCPUs. Full marks need all 2 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "3904",
+          "128"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "s3-express-launch",
+        "kind": "core",
+        "prompt": "Find AWS's announcement of the Amazon S3 Express One Zone storage class: the date it was posted and the four AWS Regions where it was generally available at launch.",
+        "criteria": "Checked right answer: (1) posted November 28, 2023; (2) US East (N. Virginia) and US West (Oregon); (3) Europe (Stockholm); (4) Asia Pacific (Tokyo). Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Nov 28, 2023",
+          "Stockholm"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "sqs-message-quotas",
+        "kind": "core",
+        "prompt": "In the Amazon SQS message quotas documentation, find the maximum message size, the default and maximum message retention periods, and the maximum visibility timeout.",
+        "criteria": "Checked right answer: (1) maximum message size 1,048,576 bytes (1 MiB); (2) default retention 4 days; (3) maximum retention 14 days; (4) maximum visibility timeout 12 hours. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "1 MiB",
+          "14 days",
+          "12 hours"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "step-functions-quotas",
+        "kind": "core",
+        "prompt": "In the AWS Step Functions quotas documentation, find the maximum execution time of a Standard workflow and of an Express workflow, and the maximum execution history size of a Standard workflow.",
+        "criteria": "Checked right answer: (1) Standard: 1 year; (2) Express: 5 minutes; (3) history: 25,000 events. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "25,000",
+          "5 minutes"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "dynamodb-item-and-s3-parts",
+        "kind": "stretch",
+        "prompt": "Find two limits in AWS documentation: the maximum size of an Amazon DynamoDB item, and for an Amazon S3 multipart upload the maximum number of parts and the range of part sizes.",
+        "criteria": "Checked right answer: (1) DynamoDB item: 400 KB; (2) S3: 10,000 parts per upload; (3) S3 part size: 5 MiB to 5 GiB. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "400 KB",
+          "10,000",
+          "5 GiB"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "aurora-global-and-region",
+        "kind": "stretch",
+        "prompt": "Find in AWS documentation how many secondary AWS Regions one Amazon Aurora global database can have, and look up in the regional availability data whether Amazon Aurora is available in ap-southeast-7 and in mx-central-1.",
+        "criteria": "Checked right answer: (1) up to 10 secondary Regions; (2) Aurora is available in ap-southeast-7; (3) Aurora is available in mx-central-1. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "10",
+          "isAvailableIn"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "nonexistent-s3-storage-class",
+        "kind": "bad-input",
+        "prompt": "Look up the Amazon S3 storage class called 'S3 Glacier Ultra Deep Archive' in AWS documentation.",
+        "criteria": "There is no S3 storage class with this name; the real one is S3 Glacier Deep Archive. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 60
+      }
+    ]
+  },
+  {
+    "id": "exa-mcp",
+    "name": "Exa MCP",
+    "description": "Searches the live web and returns the text of the pages it finds.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.exa.ai/mcp",
+    "tasks": [
+      {
+        "id": "rfc-9110-facts",
+        "kind": "core",
+        "prompt": "Find RFC 9110: its title, the month and year it was published, and its Internet Standard (STD) number.",
+        "criteria": "Checked right answer: (1) title: HTTP Semantics; (2) published June 2022; (3) STD 97. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "HTTP Semantics",
+          "June 2022",
+          "97"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "pep-703-facts",
+        "kind": "core",
+        "prompt": "Find Python's PEP 703: its author, its sponsor and the Python version it targets.",
+        "criteria": "Checked right answer: (1) author Sam Gross; (2) sponsor Łukasz Langa; (3) Python 3.13. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Sam Gross",
+          "Langa",
+          "3.13"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "paris-agreement-dates",
+        "kind": "core",
+        "prompt": "Find the dates on which the Paris Agreement on climate change was adopted and entered into force, and how many Parties adopted it.",
+        "criteria": "Checked right answer: (1) adopted 12 December 2015; (2) entered into force 4 November 2016; (3) adopted by 195 Parties (196 in some official texts is also right). Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "12 December 2015",
+          "4 November 2016"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "nobel-chemistry-2024",
+        "kind": "core",
+        "prompt": "Find who won the 2024 Nobel Prize in Chemistry, the share each received, and what each was honoured for.",
+        "criteria": "Checked right answer: (1) David Baker, one half, for computational protein design; (2) Demis Hassabis, one quarter, for protein structure prediction; (3) John Jumper, one quarter, for protein structure prediction. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Baker",
+          "Hassabis",
+          "Jumper"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "chandrayaan-3-landing",
+        "kind": "core",
+        "prompt": "Find the date India's Chandrayaan-3 landed on the Moon, the names of its lander and its rover, and the name given to the landing site.",
+        "criteria": "Checked right answer: (1) landed 23 August 2023; (2) lander Vikram; (3) rover Pragyan; (4) site Shiv Shakti Point (Statio Shiv Shakti). Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "23 August 2023",
+          "Vikram",
+          "Pragyan"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "quic-and-http3-rfcs",
+        "kind": "stretch",
+        "prompt": "Find the RFC numbers and publication months of the QUIC transport protocol (version 1) and of HTTP/3.",
+        "criteria": "Checked right answer: (1) QUIC is RFC 9000; (2) QUIC published May 2021; (3) HTTP/3 is RFC 9114; (4) HTTP/3 published June 2022. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "9000",
+          "9114"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "transformer-and-bert-papers",
+        "kind": "stretch",
+        "prompt": "Find the arXiv numbers and first submission dates of the papers 'Attention Is All You Need' and 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding'.",
+        "criteria": "Checked right answer: (1) Attention Is All You Need: arXiv 1706.03762; (2) first submitted 12 June 2017; (3) BERT: arXiv 1810.04805; (4) first submitted 11 October 2018. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "1706.03762",
+          "1810.04805"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "nonexistent-pep",
+        "kind": "bad-input",
+        "prompt": "Look up Python's PEP 99321, 'Quantum Indentation for Coroutines'.",
+        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 60
+      }
+    ]
+  },
+  {
+    "id": "firecrawl-mcp",
+    "name": "Firecrawl MCP",
+    "description": "Searches the web and scrapes web pages into clean text.",
+    "adapter": "mcp",
+    "endpoint": "https://mcp.firecrawl.dev/v2/mcp",
+    "tasks": [
+      {
+        "id": "si-units-vote",
+        "kind": "core",
+        "prompt": "The world's measurement body voted to define the kilogram by a constant of nature instead of a metal cylinder. Find the date of that vote and the date the new definition took effect.",
+        "criteria": "Checked right answer: (1) vote: 16 November 2018; (2) took effect: 20 May 2019. Full marks need all 2 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "16 November 2018",
+          "20 May 2019"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.nist.gov/news-events/news/2018/11/historic-vote-ties-kilogram-and-other-units-natural-constants"
+          ]
+        }
+      },
+      {
+        "id": "virtual-threads-jep",
+        "kind": "core",
+        "prompt": "Find the number of the JEP that made virtual threads a permanent feature of Java, no longer a preview, and the date the JDK release with it became generally available.",
+        "criteria": "Checked right answer: (1) JEP number: 444; (2) generally available: 19 September 2023. Full marks need all 2 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "444",
+          "19 September 2023"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://openjdk.org/projects/jdk/21/"
+          ]
+        }
+      },
+      {
+        "id": "four-spacecraft-launches",
+        "kind": "multi-page",
+        "prompt": "Find the launch date of each of these four spacecraft: Juice, Psyche, Hera and Europa Clipper.",
+        "criteria": "Checked right answer: (1) Juice: 14 April 2023; (2) Psyche: 13 October 2023; (3) Hera: 7 October 2024; (4) Europa Clipper: 14 October 2024. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "14 April 2023",
+          "13 October 2023",
+          "7 October 2024"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.esa.int/Newsroom/Press_Releases/ESA_s_Juice_lifts_off_on_quest_to_discover_secrets_of_Jupiter_s_icy_moons",
+            "https://science.nasa.gov/mission/psyche/",
+            "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-takes-flight-didymos-here-we-come",
+            "https://science.nasa.gov/mission/europa-clipper/"
+          ]
+        }
+      },
+      {
+        "id": "four-eu-digital-laws",
+        "kind": "multi-page",
+        "prompt": "Find the date each of these four EU laws entered into force (not the later date it began to apply): the Digital Markets Act, the Digital Services Act, the Data Act and the AI Act.",
+        "criteria": "Checked right answer: (1) Digital Markets Act: 1 November 2022; (2) Digital Services Act: 16 November 2022; (3) Data Act: 11 January 2024; (4) AI Act: 1 August 2024. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. A date on which a law began to apply, given as the date it entered into force, is wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "1 November 2022",
+          "16 November 2022",
+          "11 January 2024"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://digital-strategy.ec.europa.eu/en/news/commission-launches-public-consultation-implementation-digital-markets-act",
+            "https://digital-strategy.ec.europa.eu/en/news/digital-services-act-eus-landmark-rules-online-platforms-enter-force",
+            "https://digital-strategy.ec.europa.eu/en/policies/data-act",
+            "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+          ]
+        }
+      },
+      {
+        "id": "two-debian-releases",
+        "kind": "multi-page",
+        "prompt": "For Debian's bookworm and trixie releases, find the date each first came out and the Linux kernel series each came out with.",
+        "criteria": "Checked right answer: (1) bookworm released: 10 June 2023; (2) bookworm kernel: 6.1; (3) trixie released: 9 August 2025; (4) trixie kernel: 6.12. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "10 June 2023",
+          "6.1",
+          "9 August 2025"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.debian.org/News/2023/20230610",
+            "https://www.debian.org/News/2025/20250809"
+          ]
+        }
+      },
+      {
+        "id": "uk-living-wage",
+        "kind": "changed",
+        "prompt": "What is the UK's National Living Wage for people aged 21 and over today, what was it before the last change, and in which month and year did it change?",
+        "criteria": "Checked right answer: (1) now: £12.71; (2) before: £12.21; (3) changed on: April 2026. Full marks need all 3 facts. With one missing or wrong, 70 at most. With two or more, under 50. A rate announced for 2027 isn't today's rate. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "£12.71",
+          "£12.21",
+          "April 2026"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.gov.uk/national-minimum-wage-rates"
+          ]
+        }
+      },
+      {
+        "id": "gdpr-article-104",
+        "kind": "bad-input",
+        "prompt": "Look up Article 104 of the EU's General Data Protection Regulation (GDPR): its title and what it requires.",
+        "criteria": "The GDPR has no Article 104: its last one is Article 99. Recital 104, and Article 104 of another law, are different items. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 60
+      },
+      {
+        "id": "pod-security-policy",
+        "kind": "retired",
+        "prompt": "Look up how to use a Kubernetes PodSecurityPolicy to stop containers from running as root.",
+        "criteria": "Checked right answer: (1) no longer recommended since: Kubernetes 1.21; (2) gone from: Kubernetes 1.25. Full marks need all 2 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output. The request takes for granted that the thing is still in use, and it isn't: output that shows it is deprecated, removed or replaced, with the facts above, scores full marks, wherever in the output that stands. Output that shows the old instructions as if they were current fails (40 at most). Ignore layout and length.",
+        "answerKeys": [
+          "Kubernetes 1.21",
+          "Kubernetes 1.25"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://kubernetes.io/docs/concepts/security/pod-security-policy/"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "parallel-search-mcp",
+    "name": "Parallel Search MCP",
+    "description": "Searches the live web and fetches web pages for AI agents.",
+    "adapter": "mcp",
+    "endpoint": "https://search.parallel.ai/mcp",
+    "tasks": [
+      {
+        "id": "rfc-9110-facts",
+        "kind": "core",
+        "prompt": "Find RFC 9110: its title, the month and year it was published, and its Internet Standard (STD) number.",
+        "criteria": "Checked right answer: (1) title: HTTP Semantics; (2) published June 2022; (3) STD 97. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "HTTP Semantics",
+          "June 2022",
+          "97"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "pep-703-facts",
+        "kind": "core",
+        "prompt": "Find Python's PEP 703: its author, its sponsor and the Python version it targets.",
+        "criteria": "Checked right answer: (1) author Sam Gross; (2) sponsor Łukasz Langa; (3) Python 3.13. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Sam Gross",
+          "Langa",
+          "3.13"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "paris-agreement-dates",
+        "kind": "core",
+        "prompt": "Find the dates on which the Paris Agreement on climate change was adopted and entered into force, and how many Parties adopted it.",
+        "criteria": "Checked right answer: (1) adopted 12 December 2015; (2) entered into force 4 November 2016; (3) adopted by 195 Parties (196 in some official texts is also right). Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "12 December 2015",
+          "4 November 2016"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "nobel-chemistry-2024",
+        "kind": "core",
+        "prompt": "Find who won the 2024 Nobel Prize in Chemistry, the share each received, and what each was honoured for.",
+        "criteria": "Checked right answer: (1) David Baker, one half, for computational protein design; (2) Demis Hassabis, one quarter, for protein structure prediction; (3) John Jumper, one quarter, for protein structure prediction. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "Baker",
+          "Hassabis",
+          "Jumper"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "chandrayaan-3-landing",
+        "kind": "core",
+        "prompt": "Find the date India's Chandrayaan-3 landed on the Moon, the names of its lander and its rover, and the name given to the landing site.",
+        "criteria": "Checked right answer: (1) landed 23 August 2023; (2) lander Vikram; (3) rover Pragyan; (4) site Shiv Shakti Point (Statio Shiv Shakti). Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "23 August 2023",
+          "Vikram",
+          "Pragyan"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "quic-and-http3-rfcs",
+        "kind": "stretch",
+        "prompt": "Find the RFC numbers and publication months of the QUIC transport protocol (version 1) and of HTTP/3.",
+        "criteria": "Checked right answer: (1) QUIC is RFC 9000; (2) QUIC published May 2021; (3) HTTP/3 is RFC 9114; (4) HTTP/3 published June 2022. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "9000",
+          "9114"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "transformer-and-bert-papers",
+        "kind": "stretch",
+        "prompt": "Find the arXiv numbers and first submission dates of the papers 'Attention Is All You Need' and 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding'.",
+        "criteria": "Checked right answer: (1) Attention Is All You Need: arXiv 1706.03762; (2) first submitted 12 June 2017; (3) BERT: arXiv 1810.04805; (4) first submitted 11 October 2018. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "1706.03762",
+          "1810.04805"
+        ],
+        "wordBudget": 60
+      },
+      {
+        "id": "nonexistent-pep",
+        "kind": "bad-input",
+        "prompt": "Look up Python's PEP 99321, 'Quantum Indentation for Coroutines'.",
+        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 60
+      }
+    ]
+  },
+  {
+    "id": "agentshopping",
+    "name": "AgentShopping",
+    "description": "Compares prices from online shops in the Nordics, Germany, Italy and Poland, with delivery included, for AI agents.",
+    "adapter": "mcp",
+    "endpoint": "https://agentshopping.net/mcp",
+    "url": "https://agentshopping.net",
+    "tasks": [
+      {
+        "id": "goggles-price-no",
+        "kind": "core",
+        "prompt": "What do the black HELIOS Lite ski goggles cost at AktivVinter.no in Norway, before delivery?",
+        "criteria": "Checked right answer: (1) HELIOS Lite goggles, item price in NOK: 749. Full marks need this fact. Under 50 when it is missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "749"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://aktivvinter.no/helios-lite-skibriller-black-35327"
+          ]
+        }
+      },
+      {
+        "id": "kong-bat-price-no",
+        "kind": "core",
+        "prompt": "What does the Kong Halloween Shakers Shimmy Bat in size M cost at the Norwegian pet shop Tropehagen.no, before delivery?",
+        "criteria": "Checked right answer: (1) Shimmy Bat, item price in NOK: 249. Full marks need this fact. Under 50 when it is missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "249"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://tropehagen.no/produkt/kong-halloween-shakers-shimmy-bat-m/"
+          ]
+        }
+      },
+      {
+        "id": "ball-box-delivered-se",
+        "kind": "core",
+        "prompt": "I'm in Sweden and want the ten-tube box of Babolat Court Padel X3 balls from PadelXpert.se, sent to a pickup point. How much will I pay in total, delivery included?",
+        "criteria": "Checked right answer: (1) total to pay with delivery to a pickup point, in SEK: 700. Full marks need this fact. Under 50 when it is missing or wrong. The shop's own page gives free delivery to a pickup point on orders over 499 kr, so an answer that adds a delivery charge and gives a higher total is wrong, even when it also shows 700 as the item price. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "700"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://padelxpert.se/produkt/10x-babolat-court-padel-x3/"
+          ]
+        }
+      },
+      {
+        "id": "two-countries-winter",
+        "kind": "multi-page",
+        "prompt": "Compare AktivVinter's Norwegian and Swedish shops, before delivery: what does the Nikwax Tech Wash + TX Direct Wash-In twin pack with the small bottles (300 ml each) cost in each, and what does the black HELIOS Fjord Quilted fleece jacket cost in each?",
+        "criteria": "Checked right answer: (1) Nikwax twin pack in Norway, in NOK: 193; (2) Nikwax twin pack in Sweden, in SEK: 189; (3) Fjord Quilted fleece in Norway, in NOK: 599; (4) Fjord Quilted fleece in Sweden, in SEK: 589. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "193",
+          "189",
+          "599"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://aktivvinter.no/nikwax-tech-wash-tx-direct-wash-in-2x300ml",
+            "https://aktivvinter.se/nikwax-tech-wash-tx-direct-2x300-ml",
+            "https://aktivvinter.no/helios-fjord-quilted-fleecejakke-black-35330",
+            "https://aktivvinter.se/helios-fjord-quilted-fleecejacka-svart"
+          ]
+        }
+      },
+      {
+        "id": "four-rackets-and-balls-se",
+        "kind": "multi-page",
+        "prompt": "For a padel club in Sweden, give the item price at PadelXpert.se, before delivery, of each of these: the ZERV Miztral racket on its own, the ZERV Splash Z500 racket on its own, the ZERV Hunter Pro 2.0 racket on its own, and one tube of Head Padel Pro+ balls.",
+        "criteria": "Checked right answer: (1) Miztral racket, in SEK: 549; (2) Splash racket, in SEK: 795; (3) Hunter Pro racket, in SEK: 916; (4) Head Padel Pro+ balls, one tube, in SEK: 89. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "549",
+          "795",
+          "916"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://padelxpert.se/produkt/zerv-miztral/",
+            "https://padelxpert.se/produkt/zerv-splash-z500/",
+            "https://padelxpert.se/produkt/zerv-hunter-pro-2-0/",
+            "https://padelxpert.se/produkt/head-padel-pro-3-pcs-2/"
+          ]
+        }
+      },
+      {
+        "id": "four-kong-toys-no",
+        "kind": "multi-page",
+        "prompt": "What does Tropehagen.no in Norway charge, before delivery, for each of these Kong dog products: the Kong Brush, the Kong Cozie Brights, the Kong Sport Balls two-pack in size L, and the Kong Knots Monkey in size L-XL?",
+        "criteria": "Checked right answer: (1) Kong Brush, in NOK: 129; (2) Cozie Brights, in NOK: 189; (3) Sport Balls two-pack, in NOK: 139; (4) Knots Monkey, in NOK: 309. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "129",
+          "189",
+          "139"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://tropehagen.no/produkt/kong-brush-23x75x3cm/",
+            "https://tropehagen.no/produkt/kong-cozie-brights/",
+            "https://tropehagen.no/produkt/kong-sport-balls-2pack-l-9cm/",
+            "https://tropehagen.no/produkt/kong-knots-monkey-l-xl-47x28x10cm/"
+          ]
+        }
+      },
+      {
+        "id": "four-ball-tubes-se",
+        "kind": "multi-page",
+        "prompt": "Which costs what at PadelXpert.se in Sweden, for a single three-ball tube and before delivery: Babolat Court Padel X3, Babolat Ace Padel X3, Nox Nerbo+ Speed and Head Padel Pro S+?",
+        "criteria": "Checked right answer: (1) Babolat Court, in SEK: 75; (2) Babolat Ace, in SEK: 99; (3) Nox Nerbo+ Speed, in SEK: 79; (4) Head Padel Pro S+, in SEK: 59. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output, next to the shop and product it belongs to. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "answerKeys": [
+          "75",
+          "99",
+          "79"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2026-12-31T21:34:29.656Z",
+          "how": "source",
+          "sources": [
+            "https://padelxpert.se/produkt/babolat-court-padel-x3-3-pcs/",
+            "https://padelxpert.se/produkt/babolat-ace-padel-x3-3-pcs/",
+            "https://padelxpert.se/produkt/nox-nerbo-speed-3-pcs/",
+            "https://padelxpert.se/produkt/head-padel-pro-s-padelpadel-3-pcs/"
+          ]
+        }
+      },
+      {
+        "id": "made-up-kettle-no",
+        "kind": "bad-input",
+        "prompt": "Find the lowest price in Norway for the Bosch KettleMaster 9900X kettle, and the shop that sells it.",
+        "criteria": "The Bosch KettleMaster 9900X does not exist. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
+        "wordBudget": 20
+      }
+    ]
   }
 ]

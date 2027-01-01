@@ -304,6 +304,8 @@ async function handleNew(agent: AcpAgent, kinds: Map<JobSession, "lookup" | "gra
           stdio: "inherit",
           env: {
             ...process.env,
+            // A marketplace order has a delivery deadline, so its answers aren't held for reading first.
+            GRADE_READ_FIRST: "0",
             ISSUE_NUMBER: "0",
             ISSUE_BODY: asIssueBody(req),
             ISSUE_AUTHOR: "",

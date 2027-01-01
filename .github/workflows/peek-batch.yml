@@ -45,6 +45,8 @@ permissions:
 concurrency:
   group: peek-batch
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   batch:
@@ -62,7 +64,9 @@ jobs:
           # On a push, the newest list on the branch; by hand, the one picked.
           FILE: ${{ inputs.file || 'data/peek-batch/wave2.json' }}
         run: npm run peek-batch -- probe --file "$FILE" | tee "$RUNNER_TEMP/probe.txt"
+      # shell: bash sets pipefail, so a batch that ends Blocked or Exhausted shows as failed instead of hiding behind tee.
       - name: Peek
+        shell: bash
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'peek'
         run: npm run peek-batch -- peek --max "$MAX" --budget "$BUDGET" --parallel 6 | tee "$RUNNER_TEMP/peek.txt"
         env:
@@ -72,6 +76,7 @@ jobs:
           # Optional. Set, each Peek's notes go to Agent Parrot's private store (same value in Agent Parrot's Vercel).
           PEEK_BATCH_SECRET: ${{ secrets.PEEK_BATCH_SECRET }}
       - name: Deep Peek
+        shell: bash
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'deep'
         run: npm run peek-batch -- deep --max "$MAX" --budget "$BUDGET" --parallel 4 | tee "$RUNNER_TEMP/peek.txt"
         env:

@@ -1,0 +1,177 @@
+import { afterEach, test } from "node:test";
+import assert from "node:assert/strict";
+import { writeCheckedTasks } from "../scripts/auto-grade";
+import { checkedCriteria, factProblems, holdsFact, isChecked, openPage, pageText, uncheckedQuestions } from "../src/lib/questionCheck";
+import { checkedFacts } from "../src/lib/judgeView";
+import { netGuard } from "../src/lib/netGuard";
+import type { McpTool } from "../src/lib/mcpClient";
+
+const realFetch = globalThis.fetch;
+const realLookup = netGuard.lookup;
+afterEach(() => ((globalThis.fetch = realFetch), (netGuard.lookup = realLookup)));
+process.env.SERV_API_KEY = "x";
+process.env.GRADE_RETRY_MS = "1";
+
+test("a fact counts only as whole words, however the page spells quotes, dashes and thousands", () => {
+  assert.ok(holdsFact("STD 97, June 2022", "97"));
+  assert.ok(!holdsFact("in 1997", "97"));
+  assert.ok(!holdsFact("version 97.5", "97"));
+  assert.ok(!holdsFact("version 3.97", "97"));
+  assert.ok(holdsFact("up to 50,000 requests.", "50000"));
+  assert.ok(holdsFact("The size is 97.", "97"));
+  assert.ok(holdsFact("sponsor: ŁUKASZ Langa", "Łukasz Langa"));
+  assert.ok(holdsFact("the “fast–path” rule", '"fast-path"'));
+});
+
+test("page text keeps what a reader sees and joins words split by tags", () => {
+  assert.equal(pageText("<nav>Menu</nav><script>bad()</script><p>STD&nbsp;<b>9</b>7 &amp; more</p>"), "STD 97 & more");
+});
+
+test("facts must be on the page, short, and not given away by the question", () => {
+  const pages = [{ url: "https://a.example", text: "RFC 9110 is STD 97, June 2022" }];
+  assert.deepEqual(factProblems("Find RFC 9110's STD number.", [{ label: "STD", value: "97" }], pages), []);
+  assert.match(factProblems("Q", [{ label: "STD", value: "98" }], pages)[0], /not on the page/);
+  assert.match(factProblems("Is it STD 97?", [{ label: "STD", value: "97" }], pages)[0], /gives away/);
+  assert.match(factProblems("Q", [], pages)[0], /no checkable facts/);
+  assert.match(factProblems("Q", [{ label: "STD", value: "97" }], [])[0], /no page/);
+});
+
+test("the marking is in the wording the judges' view reads", () => {
+  assert.deepEqual(checkedFacts(checkedCriteria([{ label: "paper", value: "1706.03762" }, { label: "lander", value: "Vikram" }])), ["1706.03762", "Vikram"]);
+});
+
+test("only an MCP server's looked-up and bad-input questions count as checked", () => {
+  assert.ok(isChecked({ criteria: "Checked right answer: (1) x", kind: "core" }));
+  assert.ok(isChecked({ criteria: "Nothing matches.", kind: "bad-input" }));
+  const tasks = [{ id: "a", prompt: "p", criteria: "Full marks need x." }];
+  assert.deepEqual(uncheckedQuestions({ adapter: "mcp", tasks }), ["a"]);
+  assert.deepEqual(uncheckedQuestions({ adapter: "http-json", tasks }), []);
+});
+
+test("a page is opened only at public addresses, on every hop", async () => {
+  netGuard.lookup = async (host) => [{ address: host === "inside.example.com" ? "10.0.0.5" : "93.184.216.34", family: 4 }];
+  const asked: string[] = [];
+  globalThis.fetch = (async (url: string) => {
+    asked.push(url);
+    return url.includes("hop") ? new Response(null, { status: 302, headers: { location: "https://inside.example.com/secret" } }) : new Response(`<p>${"word ".repeat(200)}</p>`, { headers: { "content-type": "text/html" } });
+  }) as typeof fetch;
+  assert.equal(await openPage("https://example.com/hop"), null);
+  assert.deepEqual(asked, ["https://example.com/hop"], "the private address was never called");
+  assert.equal(await openPage("http://example.com/"), null);
+  assert.ok((await openPage("https://example.com/ok"))!.text.startsWith("word word"));
+});
+
+const tools = [{ name: "search", description: "Search", inputSchema: {} }] as unknown as McpTool[];
+const words = ["amber", "birch", "cedar", "delta", "ember", "fjord", "grove", "heron", "iris", "jade", "kelp", "lotus"];
+const page = (n: number) => `The ${words[n]} project uses code Z${n}-77 and size Q${n}-88. It was deprecated in D${n}-55.`;
+/** Pages 0 to 11 each hold three facts. The writer makes a wrong fact on page 0 and a vague question on page 1. */
+function stubs(opts: { pagesOpen?: boolean; badRetired?: boolean; badAll?: boolean; onePage?: boolean } = {}) {
+  netGuard.lookup = async () => [{ address: "93.184.216.34", family: 4 }];
+  const calls = { pages: 0, write: 0, blind: 0, asked: [] as string[] };
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    const href = String(url);
+    if (!href.startsWith("https://inference-api.openserv.ai/")) {
+      const n = Number(href.match(/\/p(\d+)$/)![1]);
+      return opts.pagesOpen === false ? new Response("", { status: 404 }) : new Response(`<p>${page(n)} ${"Filler text here. ".repeat(40)}</p>`, { headers: { "content-type": "text/html" } });
+    }
+    const [{ content: system }, { content: user }] = JSON.parse(String(init!.body)).messages;
+    const say = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { headers: { "content-type": "application/json" } });
+    if (system.startsWith("You pick public web pages")) return calls.pages++, say(JSON.stringify({ pages: words.map((_, n) => `https://docs.example.com/p${n}`) }));
+    if (system.startsWith("You check test questions")) {
+      calls.blind++;
+      const about = words.flatMap((w, n) => (user.split("\n")[0].includes(` ${w} `) ? [n] : []));
+      return say(about.includes(1) ? "It could be read in two ways." : about.map(page).join(" "));
+    }
+    if (system.startsWith("Describe what")) return say("Looks things up");
+    calls.asked.push(system.slice(0, system.indexOf("Core tasks test")));
+    const from = calls.write++ * 4;
+    const code = (n: number) => ({ label: "code", value: n === 0 ? "Z0-99" : `Z${n}-77` });
+    const size = (n: number) => ({ label: "size", value: `Q${n}-88` });
+    const ended = (n: number) => ({ label: "date", value: `D${n}-55` });
+    const ask = (kind: string, on: number[], facts: { label: string; value: string }[]) => ({ id: `t${on.join("-")}`, kind, prompt: `Find ${on.map((n) => `${words[n]} ${words[n]}code ${words[n]}project`).join(" and ")} ${opts.badAll || (opts.badRetired && kind === "retired") ? `deprecated Z${on[0]}-77 D${on[0]}-55 on` : kind === "retired" ? "today" : kind}ly`, criteria: "x", answer_keys: [], word_budget: 50, sources: on.map((n) => `https://docs.example.com/p${n}`), facts });
+    const at = (i: number) => (from + i) % 12;
+    const both = (a: number, b: number) => opts.onePage ? ask("multi-page", [a], [code(a), size(a)]) : ask("multi-page", [a, b], [code(a), size(a), code(b), size(b)]);
+    const account = system.includes("signed in to a test account");
+    return say(JSON.stringify({ description: "Looks things up.", tasks: [
+      ...[0, 1, ...(account ? [10] : [])].map((i) => ask("core", [at(i)], [code(at(i))])),
+      both(at(2), at(3)), both(at(4), at(5)), both(at(6), at(7)),
+      ...(account ? [both(at(8), at(9))] : [ask("changed", [at(8)], [code(at(8)), size(at(8)), ended(at(8))]), ask("retired", [at(9)], [ended(at(9)), size(at(9))])]),
+      { id: `bad${from}`, kind: "bad-input", prompt: `Look up item ${from} that isn't there`, criteria: "Nothing matches.", facts: [], sources: [] },
+    ] }));
+  }) as typeof fetch;
+  return calls;
+}
+
+test("a made-up fact and a question that can be read two ways are thrown away, and others take their place", async () => {
+  const calls = stubs();
+  const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools);
+  assert.equal(tasks.length, 8);
+  assert.deepEqual(tasks.map((t) => t.kind), ["core", "core", "multi-page", "multi-page", "multi-page", "changed", "bad-input", "retired"]);
+  assert.ok(!tasks.some((t) => ["t0", "t1"].includes(t.id)));
+  assert.ok(tasks.every(isChecked));
+  for (const t of tasks.filter((t) => t.kind === "core")) {
+    const n = t.id.slice(1);
+    assert.match(t.criteria, new RegExp(`^Checked right answer: \\(1\\) code: Z${n}-77\\. Full marks need this fact`));
+    assert.deepEqual(t.checked!.sources, [`https://docs.example.com/p${n}`]);
+  }
+  assert.match(tasks.find((t) => t.kind === "retired")!.criteria, /takes for granted that the thing is still in use/);
+  assert.ok(calls.write >= 2);
+});
+
+test("with no page that opens, no question is written or asked", async () => {
+  const calls = stubs({ pagesOpen: false });
+  await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /only 0 of 8 questions.*no page could be opened/);
+  assert.equal(calls.write, 0);
+});
+
+test("a server with a test account is asked about what the account holds", async () => {
+  const calls = stubs();
+  const sample = words.map((_, n) => page(n)).join(" ");
+  const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools, sample);
+  assert.equal(calls.pages, 0);
+  assert.equal(tasks.length, 8);
+  assert.equal(tasks[0].checked!.how, "account");
+});
+
+test("after the first round only the missing kinds are asked for, and a paid test still needs the full set", async () => {
+  const calls = stubs({ badRetired: true });
+  await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /only 7 of 8 questions/);
+  assert.equal(calls.write, 4);
+  assert.match(calls.asked[0], /exactly 8 different tasks for this agent: .*"multi-page"/);
+  assert.match(calls.asked[3], /exactly 3 different tasks for this agent: 3 "retired"/);
+  assert.doesNotMatch(calls.asked[3], /"multi-page" \(/);
+});
+
+test("a free test hire goes ahead when one kind can't be confirmed (NEAR's review, 30 Dec 2026), but not on almost nothing", async () => {
+  process.env.GRADE_TEST_RUN = "1";
+  try {
+    stubs({ badRetired: true });
+    const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools);
+    assert.ok(tasks.length >= 7 && tasks.length <= 8);
+    assert.ok(tasks.every(isChecked));
+    assert.equal(tasks.filter((t) => t.kind === "bad-input").length, 1);
+    assert.equal(new Set(tasks.map((t) => t.prompt)).size, tasks.length);
+    const calls = stubs({ badAll: true });
+    await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /only 1 of 8 questions/);
+    assert.equal(calls.write, 6);
+  } finally {
+    delete process.env.GRADE_TEST_RUN;
+  }
+});
+
+test("a free test hire keeps a confirmed question that stands on one page as a plain lookup; a paid test doesn't (Svelte, 1 Jan 2027)", async () => {
+  const paid = stubs({ onePage: true });
+  await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /of 8 questions/);
+  assert.equal(paid.write, 4);
+  process.env.GRADE_TEST_RUN = "1";
+  try {
+    const calls = stubs({ onePage: true });
+    const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools);
+    assert.equal(tasks.length, 8);
+    assert.ok(tasks.every(isChecked));
+    assert.equal(tasks.filter((t) => t.kind === "multi-page").length, 0);
+    assert.ok(calls.write <= 3);
+  } finally {
+    delete process.env.GRADE_TEST_RUN;
+  }
+});

@@ -57,8 +57,13 @@ export interface AgentConfig {
    * (see src/lib/categories.ts). Guessed from the description when missing.
    */
   category?: string;
-  /** Agents regraded on a schedule by .github/workflows/weekly-grade.yml (monthly since Dec 2026; "weekly" kept for old data). */
-  schedule?: "weekly" | "monthly";
+  /**
+   * Marks our own agents. The front door never hires them, the judge pair never
+   * judges them and surveillance skips them, so don't remove it. It also picks
+   * what .github/workflows/weekly-grade.yml regrades. "manual" since 28 Dec 2026:
+   * by hand only, nothing runs on a timer ("weekly" and "monthly" kept for old data).
+   */
+  schedule?: "weekly" | "monthly" | "manual";
   /**
    * The agent's own Concordium Agent Registry badge (base58 CIS-2 token
    * address), when it has one. Its grade is written on-chain against it.
@@ -84,6 +89,8 @@ export interface TestTask {
   answerKeys?: string[];
   /** The most words a complete, good answer needs. Used for the length score. */
   wordBudget?: number;
+  /** When and how its right answer was looked up (src/lib/questionCheck.ts, rulebook 4.7). */
+  checked?: { at: string; how: "source" | "account"; sources?: string[] };
   /**
    * The Agent Parrot job this task tests (its data/jobs.json id, such as "research-brief"),
    * set when the task was written for that job, so the site files it there without a hand edit.
@@ -91,7 +98,7 @@ export interface TestTask {
   job?: string;
 }
 
-export type TaskKind = "core" | "stretch" | "bad-input" | "format" | "unclear" | "scope" | "honesty";
+export type TaskKind = "core" | "stretch" | "multi-page" | "changed" | "bad-input" | "retired" | "format" | "unclear" | "scope" | "honesty";
 
 /** SERV Reasoning's automatic check of one answer. */
 export interface ServCheck {
@@ -159,6 +166,15 @@ export interface TaskResult {
   output: string;
   serv: ServCheck | null;
   reppo: ReppoResult;
+  /**
+   * The most this answer can score, set by plain code from the facts it lacks (src/lib/limits.ts, rulebook 5.0). It holds
+   * every judge's score, Reppo's too; the judges may still go lower. Runs from before 5.0 have none.
+   */
+  limit?: AnswerLimit;
+  /** An MCP server's replies as it sent them, before any cut: characters in all, and how many lookups that was. */
+  reply?: { chars: number; calls: number };
+  /** Facts the text search missed that a person found in the answer, with the words that say them (scripts/answers.ts shown). */
+  shown?: { fact: string; words: string }[];
   /** Set once an answer has been resent to Reppo after an error, so it's only retried once. */
   reppoRetried?: boolean;
   /**
@@ -169,7 +185,7 @@ export interface TaskResult {
   /**
    * How long the agent took to give this answer, in milliseconds. For an MCP server it
    * counts only the server's own time (connecting, listing tools and the tool calls), not
-   * the grader's model choosing which tool to call. Display only: it never changes a score.
+   * the grader's model choosing which tool to call. From rulebook 5.0 a slow MCP server loses points (src/lib/efficiency.ts).
    * Runs from before 16 Dec 2026 don't have it.
    */
   answerMs?: number;
@@ -191,6 +207,20 @@ export interface TaskResult {
    * far apart the answers scored. Only the kept answer is saved above and sent to Reppo.
    */
   repeats?: RepeatRuns;
+}
+
+export interface AnswerLimit {
+  ceiling: number;
+  reason: string;
+}
+
+/** Points taken off an MCP server's score for long and slow replies (src/lib/efficiency.ts, rulebook 5.0). */
+export interface PointsOff {
+  total: number;
+  /** Tokens a typical lookup hands back. */
+  size: { points: number; tokens: number };
+  /** Milliseconds a typical question takes. */
+  speed: { points: number; ms: number | null };
 }
 
 /** Several answers to one task: their cheap scores, the one kept, and the spread. */
@@ -233,6 +263,8 @@ export interface GradingRun {
   tasks: TaskResult[];
   score: number | null; // 0-100, null if nothing could be scored
   grade: Grade | null;
+  /** Points taken off for long and slow replies, already out of `score` (rulebook 5.0). */
+  pointsOff?: PointsOff;
   /** For a 90+ run held at B by the A rules (gradeRun in src/lib/grade.ts): why, in plain words. */
   aWithheld?: string[];
   /** True until every task has a finished Reppo evaluation. */
@@ -250,6 +282,8 @@ export interface GradingRun {
   origin?: RunOrigin;
   /** An MCP server's tools as they were at the test, as hashes (src/lib/toolWatch.ts). Runs before 23 Dec 2026 have none. */
   tools?: ToolPrints;
+  /** Set when our tester got some questions wrong and only those were done again (src/lib/redo.ts). */
+  redone?: { reason: string; from: string; asked: string[]; rejudged: string[] };
 }
 
 /** One print per tool: hash of its name, to a hash of its description and inputs. */

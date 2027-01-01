@@ -1,0 +1,95 @@
+{
+  "agentId": "firecrawl-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T09:00:49.354Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 1,
+          "inputTokens": 1519,
+          "outputTokens": 64
+        }
+      },
+      "servUsd": 0.0019,
+      "reppo": {
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
+      },
+      "usd": 0.2219,
+      "end": "accepted"
+    },
+    {
+      "date": "2026-12-29T19:38:20.501Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 3,
+          "inputTokens": 11220,
+          "outputTokens": 134
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 2,
+          "inputTokens": 10919,
+          "outputTokens": 68
+        }
+      },
+      "servUsd": 0.0404,
+      "reppo": {
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
+      },
+      "usd": 0.2604,
+      "end": "accepted"
+    },
+    {
+      "date": "2027-01-01T01:59:59.486Z",
+      "what": "questions",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 1,
+          "inputTokens": 196,
+          "outputTokens": 4
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 1,
+          "inputTokens": 192,
+          "outputTokens": 1
+        }
+      },
+      "servUsd": 0.0007,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0007
+    },
+    {
+      "date": "2027-01-01T02:00:00.099Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 142,
+          "inputTokens": 651417,
+          "outputTokens": 6486
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 25,
+          "inputTokens": 173818,
+          "outputTokens": 1795
+        }
+      },
+      "servUsd": 1.1536,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 1.1536,
+      "end": "blocked"
+    }
+  ]
+}

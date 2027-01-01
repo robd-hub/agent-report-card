@@ -8,11 +8,11 @@ import { STRETCH_RULES, TOUGH_RULES, WRITTEN_TASKS } from "../scripts/auto-grade
 
 const count = (kinds: string[], k: string) => kinds.filter((x) => x === k).length;
 
-test("a full test stays ten tasks (eight for MCP) and now carries two hard cases", () => {
+test("a full test stays ten tasks (eight for MCP) and carries hard cases", () => {
   assert.equal(FULL_GRADE_TASKS, 10);
   assert.equal(FULL_MCP_TASKS, 8);
   assert.equal(FULL_GRADE_MIX.stretch, 2);
-  assert.equal(FULL_MCP_MIX.stretch, 2);
+  assert.equal(FULL_MCP_MIX["multi-page"], 3);
   assert.equal(FULL_MCP_MIX["bad-input"], 1);
   for (const k of Object.keys(FULL_GRADE_MIX)) assert.ok(TASK_KINDS.some((t) => t.kind === k), `${k} has a label`);
 });
@@ -28,11 +28,12 @@ test("written kinds for a new agent match the full mix", () => {
   assert.deepEqual(writtenKinds(3), ["core", "core", "core"]);
 });
 
-test("an MCP server's eight tasks are five core, two hard cases and one bad input", () => {
+test("an MCP server's eight tasks are two lookups, three over several pages, one change and two traps", () => {
   const kinds = mcpKinds(FULL_MCP_TASKS);
-  assert.equal(count(kinds, "core"), 5);
-  assert.equal(count(kinds, "stretch"), 2);
-  assert.equal(count(kinds, "bad-input"), 1);
+  for (const k of Object.keys(FULL_MCP_MIX) as (keyof typeof FULL_MCP_MIX)[]) assert.equal(count(kinds, k), FULL_MCP_MIX[k], k);
+  const account = mcpKinds(FULL_MCP_TASKS, true);
+  assert.equal(account.length, 8);
+  assert.ok(!account.includes("changed") && !account.includes("retired"), "nobody can look up what changed in a test account");
   assert.ok(kinds.every((k) => MCP_KINDS.includes(k)));
   assert.deepEqual(mcpKinds(2), ["core", "core"]);
 });

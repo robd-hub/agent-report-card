@@ -1,0 +1,29 @@
+{
+  "agentId": "exa-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T16:50:28.459Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 17,
+          "inputTokens": 91060,
+          "outputTokens": 1312
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 4,
+          "inputTokens": 31973,
+          "outputTokens": 214
+        }
+      },
+      "servUsd": 0.1823,
+      "reppo": {
+        "scores": 6,
+        "credits": 2640,
+        "usd": 1.32
+      },
+      "usd": 1.5023,
+      "end": "accepted"
+    }
+  ]
+}

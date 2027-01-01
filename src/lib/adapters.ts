@@ -1,11 +1,14 @@
 import { prepareMarketplaceAgent, runMarketplaceAgent } from "./openserv";
 import type { AgentConfig, TaskResult } from "./types";
+import { assertResolvesPublic } from "./netGuard";
 
 export interface AgentReply {
   answer: string;
   meta?: TaskResult["meta"];
   /** The agent's own time, when the adapter can tell it apart from the grader's (MCP). */
   agentMs?: number;
+  /** The full size of an MCP server's replies, before any cut. */
+  reply?: TaskResult["reply"];
 }
 
 /** Send a task to the agent under test and return its answer. */
@@ -91,11 +94,22 @@ async function runX402(agent: AgentConfig, prompt: string): Promise<AgentReply> 
  * return. Loaded only when needed.
  */
 async function runMcp(agent: AgentConfig, prompt: string): Promise<AgentReply> {
-  const { runMcpTask } = await import("./mcpClient");
-  const timing = { ms: 0 };
-  const answer = await runMcpTask(agent, prompt, AbortSignal.timeout(ENDPOINT_TIMEOUT_MS), undefined, timing);
+  const { runMcpTask, taskClock } = await import("./mcpClient");
+  const { missingFacts } = await import("./missingFacts");
+  const { cutReply } = await import("./judgeView");
+  const { lookupsFor } = await import("./runGate");
+  const task = agent.tasks.find((t) => t.prompt === prompt);
+  const criteria = task?.criteria ?? "";
+  const timing = { ms: 0, chars: 0, calls: 0 };
+  const clock = taskClock(ENDPOINT_TIMEOUT_MS);
+  let answer: string;
+  try {
+    answer = await runMcpTask(agent, prompt, clock.signal, undefined, timing, { clock }, (answer) => missingFacts(criteria, answer).length, { lookups: lookupsFor(task?.kind), fit: (text) => cutReply(prompt, criteria, text) });
+  } finally {
+    clock.stop();
+  }
   if (!answer.trim()) throw new Error(`Agent ${agent.id} returned no answer we could read`);
-  return { answer, agentMs: Math.round(timing.ms) };
+  return { answer, agentMs: Math.round(timing.ms), ...(timing.calls ? { reply: { chars: timing.chars, calls: timing.calls } } : {}) };
 }
 
 /** How long an agent's own server may take to answer one task. */
@@ -114,12 +128,15 @@ export function isPublicHttpsUrl(text: string): boolean {
     return false;
   }
   if (u.protocol !== "https:" || u.username || u.password) return false;
-  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local") || h.endsWith(".internal") || !h.includes(".") && !h.includes(":")) return false;
+  // A trailing dot ("localhost.", "metadata.google.internal.") names the same host, so drop it before the checks.
+  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
+  if (h === "localhost" || h.endsWith(".localhost") || h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".home.arpa") || !h.includes(".") && !h.includes(":")) return false;
   const v4 = h.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
   if (v4) {
-    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    const [a, b, c] = [Number(v4[1]), Number(v4[2]), Number(v4[3])];
     if (a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)) return false;
+    // Also reserved: 192.0.0.0/24, benchmarking 198.18.0.0/15, multicast and above (224+).
+    if ((a === 192 && b === 0 && c === 0) || (a === 198 && (b === 18 || b === 19)) || a >= 224) return false;
   }
   if (h.includes(":")) return false; // IPv6 literals: not worth the risk
   return true;
@@ -149,6 +166,7 @@ export function answerFrom(text: string): string {
 /** An agent on its own server: POST {"prompt": "..."} and read the answer from the reply. */
 async function runHttpJson(agent: AgentConfig, prompt: string): Promise<AgentReply> {
   if (!agent.endpoint || !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https endpoint`);
+  await assertResolvesPublic(agent.endpoint);
   const res = await fetch(agent.endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json, text/plain" },
@@ -168,6 +186,7 @@ async function runOpenAICompatible(agent: AgentConfig, prompt: string): Promise<
   // Only send our SERV key to SERV itself, never to an agent's own server.
   const key = isServEndpoint(agent.endpoint) ? process.env.SERV_API_KEY : undefined;
   if (!key && !isPublicHttpsUrl(agent.endpoint)) throw new Error(`Agent ${agent.id} needs a public https endpoint`);
+  if (!key) await assertResolvesPublic(agent.endpoint);
   const res = await fetch(agent.endpoint, {
     signal: AbortSignal.timeout(ENDPOINT_TIMEOUT_MS),
     redirect: key ? "follow" : "error",

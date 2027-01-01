@@ -1,0 +1,22 @@
+# Plays old test-driver choices against the live servers, free. Started by hand after a change to the test driver
+# (src/lib/mcpClient.ts), and before Rob is asked to merge it. Never a gate on pull requests: live servers have bad days.
+name: Replay the tester
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run tester-replay

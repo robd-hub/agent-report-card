@@ -1,0 +1,77 @@
+{
+  "agentId": "openai-developer-docs-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T16:16:20.412Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 2,
+          "inputTokens": 9467,
+          "outputTokens": 72
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 2,
+          "inputTokens": 9950,
+          "outputTokens": 57
+        }
+      },
+      "servUsd": 0.0357,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0357,
+      "end": "blocked"
+    },
+    {
+      "date": "2026-12-29T17:25:59.169Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 24,
+          "inputTokens": 181662,
+          "outputTokens": 952
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 5,
+          "inputTokens": 41594,
+          "outputTokens": 318
+        }
+      },
+      "servUsd": 0.2964,
+      "reppo": {
+        "scores": 3,
+        "credits": 1320,
+        "usd": 0.66
+      },
+      "usd": 0.9564,
+      "end": "accepted"
+    },
+    {
+      "date": "2026-12-29T18:38:12.902Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 3,
+          "inputTokens": 10019,
+          "outputTokens": 142
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 2,
+          "inputTokens": 9670,
+          "outputTokens": 85
+        }
+      },
+      "servUsd": 0.0364,
+      "reppo": {
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
+      },
+      "usd": 0.2564,
+      "end": "accepted"
+    }
+  ]
+}

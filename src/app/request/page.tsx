@@ -20,7 +20,7 @@ export default function RequestPage() {
           </ol>
           {CARD_LINK && (
             <p className="muted">
-              No crypto? <a href={CARD_LINK}>Pay {usd(GRADE_PRICE_USD)} by card instead</a>; Stripe asks for your agent's link and you don't need this form.
+              No crypto? <a href={CARD_LINK}>Pay {usd(GRADE_PRICE_USD)} by card on Agent Parrot instead</a>; you don't need this form.
             </p>
           )}
           <RequestForm />

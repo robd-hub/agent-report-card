@@ -1,0 +1,104 @@
+# Finishes grades that wait on judge scores: unpublished ones (data/unfinished, from rulebook 4.6) and older provisional ones.
+#
+# A grade waits on Reppo after the bot replies. Until now only the next grade
+# request moved Reppo's queue on, so with no new request a grade could stay
+# provisional for days (COMPASS, #152, from 18 Dec 2026: its run stopped when
+# SERV credits ran out, with 3 answers at Reppo and 3 never sent).
+#
+# Every 6 hours this checks for latest runs that are provisional with answers
+# still at Reppo (scripts/waiting-grades.ts). With none it stops at once and
+# spends nothing. Otherwise it steps only those agents through Reppo for up to
+# 25 minutes, saves the results, tells their requests the final grade
+# (scripts/finish-provisional.ts) and republishes the site.
+#
+# Spend: only the Reppo evaluations and SERV checks that the waiting grades
+# already need (about 440 Reppo credits per answer not yet sent). It never
+# starts a new grade.
+name: Finish provisional grades
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      approve:
+        description: "Agent ids, space separated, whose answers have been read and are fair (scripts/answers.ts). Sends them to Reppo, which costs money. Add --fair if the server holds a fact an answer lacks and you judged the lookups fair."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+# Shares the grading bot's queue, so it never runs beside a grade request.
+concurrency:
+  group: auto-grade
+  cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Every full test stops for this before Reppo is paid (rulebook 4.7).
+      - name: Approve the tests that have been read
+        if: inputs.approve != ''
+        env:
+          APPROVE: ${{ inputs.approve }}
+        run: npx tsx scripts/answers.ts approve $APPROVE
+
+      - id: waiting
+        name: Find grades still waiting on Reppo
+        # When agents are approved by name, only theirs are finished.
+        env:
+          APPROVE: ${{ inputs.approve }}
+        run: |
+          ids=$(npx tsx scripts/waiting-grades.ts $APPROVE)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Waiting: ${ids:-none}"
+
+      - name: Step them through Reppo
+        if: steps.waiting.outputs.ids != ''
+        env:
+          IDS: ${{ steps.waiting.outputs.ids }}
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
+          OPENSERV_USER_API_KEY: ${{ secrets.OPENSERV_USER_API_KEY }}
+          GRADE_MAX_MINUTES: "25"
+        # Exit code 3 means a grade still can't finish (Blocked or Exhausted); the reason is on the run's page and it is
+        # tried again next time. Any other failure is a real one and shows as failed, after the results are saved.
+        run: npx tsx scripts/grade.ts --watch $IDS || { code=$?; [ "$code" = 3 ] && echo "::warning::A grade could not finish. The reason is in the summary." || exit "$code"; }
+
+      - id: save
+        name: Save results
+        if: always() && steps.waiting.outputs.ids != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/save-results.sh "Finish provisional grades" data
+
+      - name: Tell requests their final grade
+        if: steps.save.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/finish-provisional.ts
+
+      - name: Republish the site
+        if: steps.save.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

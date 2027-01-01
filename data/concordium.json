@@ -781,6 +781,14 @@
         "reportHash": "c5c95e38958a960ca2303d4a44e5de0efe67408c5ae1f39c84d7b64e1d91d5bd",
         "tx": "d7a9e5fb2a9a748292cfce5305b95284edd2cdac557fd52d70ba344b53b5c387",
         "anchoredAt": "2026-12-07T20:21:13.089Z"
+      },
+      {
+        "runDate": "2026-12-29T16:50:28.459Z",
+        "grade": "A",
+        "score": 97,
+        "reportHash": "c7ed40ea294c54b37df141584b8c5d705a40faef4a268a57597ccf9e8c85e090",
+        "tx": "66dc85de0b5e4c046b4ca2a97393b5b73d22d0cfc12329ac8539267b6ada533a",
+        "anchoredAt": "2026-12-31T21:58:49.519Z"
       }
     ],
     "cloudflare-docs-mcp": [
@@ -931,6 +939,152 @@
         "reportHash": "ce9aac092050f08245f8dd51b405bb31047de12f08a60ea4246b510b80d15e2d",
         "tx": "0ee3e43bc202dd8b62f3a819ca134f9fae58430a17e8baada3c3785127cb26b0",
         "anchoredAt": "2026-12-22T17:31:42.612Z"
+      }
+    ],
+    "web-research": [
+      {
+        "runDate": "2026-12-22T18:23:56.101Z",
+        "grade": "D",
+        "score": 66,
+        "reportHash": "dbc0a516dfae849994eef0e87d60c4d1e6fa573998396ff884ab0288dc5fb4f1",
+        "tx": "3d2d7edcb3bc1d5d568508025e92d0b30261d81325dfedeb6a6699cbbe0cc73d",
+        "anchoredAt": "2026-12-28T21:08:06.051Z"
+      }
+    ],
+    "shoplet": [
+      {
+        "runDate": "2026-12-22T18:30:39.426Z",
+        "grade": "B",
+        "score": 92,
+        "reportHash": "da2db4ccf266aab135769f7d458341160feb2d5497e5ca33f64cfc18f0c35e5d",
+        "tx": "689c2dd97b6e9a48f518e245d878322a3b50d03bff607395143864fe30372966",
+        "anchoredAt": "2026-12-28T21:08:15.785Z"
+      }
+    ],
+    "cited-web-research-brief": [
+      {
+        "runDate": "2026-12-22T18:33:11.979Z",
+        "grade": "C",
+        "score": 79,
+        "reportHash": "52f5007112918e0afac248954beafd219a09192c4a05c847e190c31a059d0a78",
+        "tx": "ff86c0f34b4dc3e205a5bc414a9609d9d28213a55ee42e8bd4fd0c789507f156",
+        "anchoredAt": "2026-12-28T21:08:25.615Z"
+      }
+    ],
+    "near-contract-health-auditor": [
+      {
+        "runDate": "2026-12-22T18:36:05.331Z",
+        "grade": "F",
+        "score": 3,
+        "reportHash": "6036660d44e805cad90cad8a4720abbc16c04a05c8f798c73cafcac45fd6c4a1",
+        "tx": "687397ae2be14cc2b339bf1dd0df475d7d87031dc52c50274a2b5dd5a34663aa",
+        "anchoredAt": "2026-12-28T21:08:35.518Z"
+      }
+    ],
+    "openai-developer-docs-mcp": [
+      {
+        "runDate": "2026-12-28T21:04:23.576Z",
+        "grade": "D",
+        "score": 68,
+        "reportHash": "6299715b817dc314b3168af96cfd90eaaceeb2d2e1586f23e6d2f0cf67461cf7",
+        "tx": "fe410b2c02d84219c13a19b21a0b8d4f69d475cc2f292e16bb34972f06aab532",
+        "anchoredAt": "2026-12-28T21:08:45.539Z"
+      },
+      {
+        "runDate": "2026-12-28T21:51:20.796Z",
+        "grade": "D",
+        "score": 68,
+        "reportHash": "16d107cc92ebf072e6d363e5039ae2b67481462fe92364c9aebd611fab6ed316",
+        "tx": "8bdeccc4de60f2d185bdd2a98b0d375fcd973053ddad325e1c7ea685961cfb7c",
+        "anchoredAt": "2026-12-28T21:54:47.729Z"
+      },
+      {
+        "runDate": "2026-12-29T01:37:39.852Z",
+        "grade": "C",
+        "score": 76,
+        "reportHash": "645baac67a17e2ddab876dc771bbd3004f42892d958df32e76de5c9dc325f757",
+        "tx": "8cae32f167b7618c6c47866166d77eeb0c5709360c6fe5dfdab3e3b49cb79c73",
+        "anchoredAt": "2026-12-29T01:43:02.055Z"
+      },
+      {
+        "runDate": "2026-12-29T02:05:17.858Z",
+        "grade": "B",
+        "score": 89,
+        "reportHash": "5d468448ab3bd6eddc9ed2115214f058712ec1c9598759477e51d985537b4964",
+        "tx": "8e1ccac8547a9b7abefa2811aaf7e8a6172bf2a67fbb2ec9faf979d666d2e622",
+        "anchoredAt": "2026-12-29T02:13:07.675Z"
+      },
+      {
+        "runDate": "2026-12-29T18:38:12.902Z",
+        "grade": "A",
+        "score": 95,
+        "reportHash": "feaa2ac56246df1667f3972f092724a68fa9ad609cd666cb1d4621f8dd691ac3",
+        "tx": "1aaf60f9f10c069e57c68952ce58c7d41c72ca0814afe6b301294dbc52201c24",
+        "anchoredAt": "2026-12-31T21:58:21.259Z"
+      }
+    ],
+    "google-developer-knowledge-mcp": [
+      {
+        "runDate": "2026-12-29T01:44:15.128Z",
+        "grade": "F",
+        "score": 11,
+        "reportHash": "4c2c91a065baba569e30f766bcc5eaebae64beaa992caf34d750cc2e560ca8b4",
+        "tx": "a779fd537b0cd9c6f7b93055795d98248be03f7cbca1dac5e5aef1f94aa16882",
+        "anchoredAt": "2026-12-29T01:46:05.824Z"
+      },
+      {
+        "runDate": "2026-12-29T17:27:33.420Z",
+        "grade": "A",
+        "score": 99,
+        "reportHash": "dea0d946593afaea7812b85297f27d3992431271f49198b1a5025dd351398f1e",
+        "tx": "5e92a322ad7ab0a91ae7cede1b29cc412209f91be4b833d5de052aa1a05819f1",
+        "anchoredAt": "2026-12-31T21:58:30.688Z"
+      }
+    ],
+    "aws-knowledge-mcp": [
+      {
+        "runDate": "2026-12-29T01:50:05.632Z",
+        "grade": "F",
+        "score": 54,
+        "reportHash": "83f7846a43accca6031c147946a4921d52db0aba26f3bafb5e71aac5eb5199dd",
+        "tx": "52a4a8fd96604f18d73005fab8e8e4f7b5718eeb510b0ccd0dd055a93d50a0b3",
+        "anchoredAt": "2026-12-29T01:58:30.034Z"
+      },
+      {
+        "runDate": "2026-12-29T02:24:07.274Z",
+        "grade": "B",
+        "score": 81,
+        "reportHash": "796163a71bbbed3427eed70101e5c81e1d638ed7aecf65aaf6c22d9183c0a780",
+        "tx": "c643506255d5de7b831270a68e6f283855d0d0d8ac69f44705e588cf83bf7229",
+        "anchoredAt": "2026-12-29T02:30:25.208Z"
+      },
+      {
+        "runDate": "2026-12-29T17:28:43.235Z",
+        "grade": "A",
+        "score": 96,
+        "reportHash": "1a93b5f744fb9d0109ae91fa68716bffda6d6680cfde628c3f82999ebb71768c",
+        "tx": "f79c980008a296d14480e4d5e2105998edcf02ae1862c89bfb654fd5551e3f46",
+        "anchoredAt": "2026-12-31T21:58:40.050Z"
+      }
+    ],
+    "firecrawl-mcp": [
+      {
+        "runDate": "2026-12-29T19:38:20.501Z",
+        "grade": "A",
+        "score": 100,
+        "reportHash": "ad18d08438e8136dda71d184199c7c1535b10092c70f1597aa99edc9c38cc3bd",
+        "tx": "47d4fc016ac5b44a31f253f37cc2b969bad4874eec531a99a395bc471d87aa88",
+        "anchoredAt": "2026-12-31T21:58:58.790Z"
+      }
+    ],
+    "parallel-search-mcp": [
+      {
+        "runDate": "2026-12-29T16:51:39.816Z",
+        "grade": "A",
+        "score": 97,
+        "reportHash": "844fa117bb3d69a0335562ff55a8f5d937bce81e2ad5cf4da662a0be5ff3d5bd",
+        "tx": "dc98e5f3462444794caa35c30c3a978c557fd8db143873f4922a7e48a94f016d",
+        "anchoredAt": "2026-12-31T21:59:03.764Z"
       }
     ]
   },

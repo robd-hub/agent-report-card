@@ -113,7 +113,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
         </div>
       )}
 
-      {!run && <div className="panel">This agent hasn't been graded yet.{agent.schedule ? " Its first scheduled grade runs soon." : ""}</div>}
+      {!run && <div className="panel">This agent hasn't been graded yet.</div>}
       {run && (
         <>
           <div className="panel">
@@ -124,11 +124,14 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
             {run.aWithheld?.length ? (
               <p className="meaning"><b>Held at B:</b> it scored {run.score}, enough for an A, but {run.aWithheld.join(", and ")}. <Link href="/how-grading-works/#strict-a">The rules for an A</Link></p>
             ) : null}
+            {run.pointsOff?.total ? (
+              <p className="meaning"><b>Points off: {run.pointsOff.total}.</b> {run.pointsOff.size.points ? `A typical lookup hands back about ${run.pointsOff.size.tokens.toLocaleString("en-US")} tokens (−${run.pointsOff.size.points}). ` : ""}{run.pointsOff.speed.points ? `A typical question takes ${formatAnswerTime(run.pointsOff.speed.ms)} (−${run.pointsOff.speed.points}). ` : ""}<Link href="/how-grading-works/#harder">How size and speed count</Link></p>
+            ) : null}
             {run.consistency ? (
               <p className="meaning"><b>Consistency: {run.consistency.label}.</b> Each task was answered {run.consistency.runs} times and the middle answer was graded. {run.consistency.steady} of {run.consistency.tasks} tasks scored within {STEADY_SPREAD} points every time (average spread {run.consistency.avgSpread} points). This doesn't change the score.</p>
             ) : null}
             {formatAnswerTime(medianAnswerMs(run.tasks)) ? (
-              <p className="meaning"><b>Response time:</b> {formatAnswerTime(medianAnswerMs(run.tasks))} for a typical task (the middle of its tasks). This doesn't change the score.</p>
+              <p className="meaning"><b>Response time:</b> {formatAnswerTime(medianAnswerMs(run.tasks))} for a typical task (the middle of its tasks).{run.pointsOff ? "" : " This doesn't change the score."}</p>
             ) : null}
             <p className="verdict">{run.summary || "No summary yet."}</p>
             {kinds.length > 2 && (
@@ -203,6 +206,7 @@ export default async function AgentPage({ params }: { params: Promise<{ id: stri
                   {t.pair && t.pair.judges[1] && <Meter label={`Second cheap judge (${t.pair.judges[1].model})`} value={t.pair.judges[1].score} />}
                 </div>
                 <ShapeLine s={shape?.tasks.find((x) => x.taskId === t.taskId) ?? null} />
+                {t.limit && <p className="muted"><b>{t.limit.ceiling} at most.</b> {t.limit.reason}.</p>}
                 {split && (
                   <p className="split-note">
                     <b>⚑ Judges disagree{t.tiebreak ? ", settled by a third judge" : ""}.</b> {disagreementNote(split, t.tiebreak)}

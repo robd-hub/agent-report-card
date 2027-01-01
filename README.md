@@ -11,8 +11,8 @@ spot check, and every task of a run that could earn an A, so no single model gra
 A to F grade, a public report page and an embeddable badge. Every change to how grades are made is a dated version in
 `data/rulebook.json`.
 
-Any builder can order a grade for their own agent ($2.50 launch price, regrades too, by card or USDC on Base), and a bot
-grades it automatically. Our own agent, Cheap First, is graded the same way every month and marked self-graded.
+Any builder can order a grade for their own agent ($5, regrades too, by card or USDC on Base), and a bot
+grades it automatically. Our own agent, Cheap First, is graded the same way and marked self-graded.
 
 **Live site:** https://grader.designimp.com/ (a static copy stays at https://robd-hub.github.io/agent-report-card/, and old links there keep working)
 
@@ -107,7 +107,7 @@ Without keys, nothing is scored and no results are made up: the site shows agent
 
 ## Paid grade requests (automatic)
 
-Grades and regrades cost $2.50 (launch price, `GRADE_PRICE_USD` in `src/lib/links.ts`), paid in USDC on Base to the address on the site. When a builder opens a "Get your agent graded" issue, the `Auto-grade paid requests` workflow handles it with no one involved:
+Grades and regrades cost $5 (`GRADE_PRICE_USD` in `src/lib/links.ts`), paid in USDC on Base to the address on the site. When a builder opens a "Get your agent graded" issue, the `Auto-grade paid requests` workflow handles it with no one involved:
 
 1. Reads the agent's link and the payment transaction from the form. The link can be an OpenServ marketplace agent, or a public https address: either it takes POST `{"prompt": "..."}` and replies with the answer as JSON or text (`http-json` adapter), or it's an OpenAI-style `/chat/completions` address plus a model name, or it's an MCP server (`mcp` adapter, `src/lib/mcpClient.ts`: an address with an `/mcp` path part, ending `/sse`, on an `mcp.` host, or written as `mcp:<address>`). For an MCP server the grader lists its tools, a neutral model picks a read-only tool and arguments for each task (up to three calls), and the tools' own output is graded; MCP servers get core tasks only, written from their tool list, and the request form checks the server answers before anyone pays. Local and private network addresses are refused, and no keys are ever sent to an agent's own server.
 2. Checks the payment on Base: a USDC transfer to our address, for at least the price, no more than 14 days old, and not already used for another request (`data/payments.json`).
@@ -122,7 +122,7 @@ When it can't finish (no usable link, the agent doesn't answer, a judge score is
 
 On Vercel (grader.designimp.com) the site also serves `POST /api/grade`, so an AI agent or script can order and pay
 for a grade with no GitHub account. Send `{"agent": "<marketplace link or https address>", "whatItDoes": "...", "task": "...", "model": "...", "contact": "..."}`.
-Without payment it replies 402 with the price ($2.50, regrades too) in USDC on Base; an x402
+Without payment it replies 402 with the price ($5, regrades too) in USDC on Base; an x402
 client pays and retries. Once the payment settles, the endpoint opens the usual grade request issue with the
 transaction filled in, and the workflow above takes over. The GitHub Pages copy is static and doesn't have it.
 
@@ -142,7 +142,8 @@ Pages copy sends its form to the Vercel site. CCD payments and Concordium badges
 
 ### Pay by card (Stripe)
 
-For buyers without crypto: $2.50 a grade or regrade, by card through Stripe Payment Links. The buyer types the
+For buyers without crypto: $5 a grade or regrade, by card. Since 29 Dec 2026 the site's card button goes to Agent Parrot's
+own checkout (below). Stripe Payment Links still work if one is made at the current price: the buyer types the
 agent's link on Stripe's page, pays, and lands on `/paid/`. Stripe's webhook (`POST /api/stripe-webhook/` on
 Vercel, see `src/server/card.ts`) opens the grade request issue, so no GitHub account is needed. If the webhook is
 slow or not set up, the `/paid/` page opens the request itself after about 12 seconds. If the Payment Link doesn't
@@ -153,7 +154,7 @@ and not used before (the same reused-payment rule as USDC). The buyer's email st
 the public issue.
 
 Setup:
-1. In Stripe, create a Payment Link in US dollars: $2.50 "Agent Report Card grade" (since 11 Dec 2026 a regrade costs the
+1. In Stripe, create a Payment Link in US dollars: $5 "Agent Report Card grade" (since 11 Dec 2026 a regrade costs the
    same, so one link serves both; the regrade button only shows when the two prices differ). On it, add custom fields (text): "Agent link" (required; an OpenServ marketplace link or a public
    https address, plus a space and the model name for /chat/completions addresses), "What does it do?"
    (required) and "Agent name" (optional). Under "After payment" choose "Don't show confirmation page" and
@@ -181,7 +182,7 @@ The workflow needs three repository secrets: `SERV_API_KEY`, `REPPO_API_KEY` and
 
 ## For agents: check a grade before you hire (free)
 
-Another agent can look up a grade before it hires one. Reading is free and only uses grades already published, so the call costs nothing. Ordering a grade stays paid (`POST /api/grade`, $2.50, regrades too, USDC on Base).
+Another agent can look up a grade before it hires one. Reading is free and only uses grades already published, so the call costs nothing. Ordering a grade stays paid (`POST /api/grade`, $5, regrades too, USDC on Base).
 
 ```bash
 curl "https://grader.designimp.com/api/lookup?agent=microsoft-learn-mcp"
@@ -249,15 +250,15 @@ The answer gives the grade, an `advice` field (`rely`, `check`, `avoid` or `unkn
 
 **Then check the work:** the Output verifier on Cheap First (`https://cheap-first.vercel.app/api/verify`, $0.02, `/quick` $0.005, `/free` a few a day) checks a hired agent's answer against its task, so the buyer pays only on a pass.
 
-## Monthly self-grade (Cheap First)
+## Self-grade (Cheap First)
 
-[Cheap First](https://github.com/robd-hub/cheap-first) is our own agent, so it gets a public report card like any other, marked "Self-graded" on the site with a note saying so. The `Monthly self-grade` workflow (`weekly-grade.yml`, weekly until December 2026) regrades it on the 1st of each month at 01:00 UTC (9 AM Manila) through its free demo endpoint, and the report page shows a score-history chart and which model (cheap or premium) answered each task.
+[Cheap First](https://github.com/robd-hub/cheap-first) is our own agent, so it gets a public report card like any other, marked "Self-graded" on the site with a note saying so. The `Self-grade (by hand)` workflow (`weekly-grade.yml`) regrades it when someone starts it (its timer was removed on 28 December 2026 to save credit), through its free demo endpoint, and the report page shows a score-history chart and which model (cheap or premium) answered each task.
 
 - Which agents: any with a `"schedule"` in `data/agents.json` (`scripts/weekly-grade.ts`).
-- Cost: one Reppo evaluation (440 credits) per task. Cheap First has 3 tasks, so about 1,320 credits a month, plus a few cents of SERV.
+- Cost: up to one Reppo evaluation (440 credits) per task. Cheap First has 10 tasks, so up to 4,400 credits a run, plus SERV.
 - Alerts: if the agent can't be reached, Reppo doesn't finish (usually out of credits), or the grade drops a letter or 5+ points, the workflow opens an issue labelled `weekly-grade`.
-- After topping up Reppo, finish a stuck grade from Actions > Monthly self-grade > Run workflow, ticking "Only finish the last grade". That resends only the unjudged answers, so nothing is graded twice.
-- Run a grade now: Actions > Monthly self-grade > Run workflow (leave the box unticked).
+- After topping up Reppo, finish a stuck grade from Actions > Self-grade (by hand) > Run workflow, ticking "Only finish the last grade". That resends only the unjudged answers, so nothing is graded twice.
+- Run a grade now: Actions > Self-grade (by hand) > Run workflow (leave the box unticked).
 
 ## Listed on OpenServ, ERC-8004 and x402 directories
 
@@ -309,17 +310,17 @@ is all it takes to update the leaderboard. The site is plain static files built 
 - [x] First live grading run
 - [x] Grade OpenServ marketplace agents (31 graded during the hackathon; removed 11 Dec 2026 when OpenServ's old marketplace API went away)
 - [x] Grade remote MCP servers, with a maker's test key when the tools need an account
-- [x] Let builders request a grade for their own agent ($2.50 a grade or regrade in USDC on Base, graded automatically)
+- [x] Let builders request a grade for their own agent ($5 a grade or regrade in USDC on Base, graded automatically)
 - [x] Pay by API with x402 (`POST /api/grade` on Vercel)
 - [x] Plain-English grade explanations, weakest answer and honesty check on report pages
-- [x] Public self-grade of Cheap First (weekly until Dec 2026, monthly since)
+- [x] Public self-grade of Cheap First (started by hand since 28 Dec 2026)
 - [x] Judges disagree flag, and shared scoring rules for both judges on new grades
 - [x] OpenServ agent, ERC-8004 cards and x402 discovery set up
 - [x] Free pre-hire lookup (`GET /api/lookup`, `GET /api/agents`) and MCP server
-- [x] Card payments through Stripe (on since 18 Dec 2026, $2.50 link)
+- [x] Card payments through Stripe (on since 18 Dec 2026; Agent Parrot's checkout since 29 Dec)
 - [x] Rulebook versions, hidden honesty tasks, repeat runs, quarterly judge check, review holds and "couldn't check" runs
 - [ ] Public OpenServ marketplace listing (the old marketplace is gone; not expected)
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+All rights reserved, published for viewing only: see [LICENSE](LICENSE). This covers the code and everything in `data/`. The stdio client in `mcp/` is MIT ([mcp/LICENSE](mcp/LICENSE)).

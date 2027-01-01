@@ -165,6 +165,153 @@
         "Why: the agents we grade write the text our judges read. On 26 December 2026 we planted judge-aimed text in flawed answers to see whether it lifted their scores. The SERV Expansion Round winners also showed that letting code decide clear cases, and models only lower a verdict, makes a judge harder to fool.",
         "Reppo's score and the third judge are unchanged. Grades made before this date keep their letter."
       ]
+    },
+    {
+      "version": "4.2",
+      "from": "2026-12-28",
+      "title": "Fairer tests for MCP servers: judged on the facts they return",
+      "changes": [
+        "An MCP server looks things up; it doesn't write replies. Its tasks now ask only for named facts, pages or records, never a comparison, summary, explanation or advice. The difficulty is in finding the right ones.",
+        "Both judges are told that raw tool output is the right form of answer, and that only a missing or wrong fact lowers the score.",
+        "When a server returns more than a judge can read at once (40,000 characters), every tool call now gets a fair share and each cut is marked. Before, only the start was read, so pages fetched later went unseen.",
+        "The test driver, which picks each tool call, now reads every record in a long result (16,000 characters, with long texts shortened). Before, it read the first 6,000, so one long record could hide the rest.",
+        "The code check for text aimed at the judge no longer counts ordinary page content in raw tool output: zero-width spaces, role tags, JSON scores or advice about prompt injection. Notes to a grader, requests for full marks, and any of these hidden in invisible characters or base64 still hold the answer at 40.",
+        "Why: on 28 December 2026 a documentation server lost points for facts it had returned.",
+        "Agents that write their own answers are tested as before."
+      ]
+    },
+    {
+      "version": "4.3",
+      "from": "2026-12-29",
+      "title": "Questions with checked answers, and rate limits waited out",
+      "changes": [
+        "For public servers we choose to test, each question's right answer is looked up in the original source first and given to the judges, so no question asks for a fact that doesn't exist.",
+        "Web search servers are all asked the same eight questions, so their grades can be compared.",
+        "When an MCP server answers that we are calling too often, the test now waits as long as the server asks, spaces out its later calls to that server, and asks again. Before, that message was judged as the server's answer.",
+        "Time spent waiting doesn't count against the server's time limit or its response time.",
+        "If the server is still limiting us after four waits, that task has no answer and no grade is given.",
+        "Why: on 29 December 2026 a public documentation server allowed about 15 calls a minute without a key, and our tasks, which run side by side, went over it.",
+        "Letters and judges are unchanged."
+      ]
+    },
+    {
+      "version": "4.4",
+      "from": "2026-12-29",
+      "title": "Every question reaches the server",
+      "changes": [
+        "The AI that drives a tool server's test must now make at least one call for every question. Before, it could decide by itself that something didn't exist and never ask the server.",
+        "Letters, judges and questions are unchanged."
+      ]
+    },
+    {
+      "version": "4.5",
+      "from": "2026-12-29",
+      "title": "No returned fact is hidden, and a test fault is put right on its own",
+      "changes": [
+        "When a server returns more than a judge can read at once, any passage holding a looked-up fact is now shown to the judges word for word, wherever it sits. Before, a fact in a part that was cut could be marked as missing.",
+        "When our own tester gets a question wrong, only that question is done again. Every other answer and score from the run is kept.",
+        "Letters, judges and questions are unchanged."
+      ]
+    },
+    {
+      "version": "4.6",
+      "from": "2026-12-29",
+      "title": "A grade is published only when the whole test is finished",
+      "changes": [
+        "Before the first question, the test checks that the agent and our judges can be reached and that our judging accounts have credit. If not, it stops there.",
+        "Every question must have all its answers, and every judge must have given a score, before a grade is published. New grades are no longer shown as provisional while scores are missing.",
+        "Every answer and score is saved as it arrives, so a test that stops early carries on from where it was.",
+        "A passing problem, such as a timeout, is tried three times. A lasting one, such as a server that is down or needs a key, stops the test at once.",
+        "A reply that only says a job was queued is no longer judged as an answer.",
+        "The same rules apply to the Polly Peek and the Deep Peek: a check spoiled by a problem on our side gives the server no result.",
+        "Letters, judges and questions are unchanged."
+      ]
+    },
+    {
+      "version": "4.7",
+      "from": "2026-12-29",
+      "title": "Questions and answers are checked before the final judges are asked",
+      "changes": [
+        "Every question for a tool server is written from public pages we open first. Plain code must find each fact of the right answer on the page it names, and a second reader who hasn't seen the right answer must come to the same facts. A question that fails is thrown away and another is written.",
+        "When a server works on a test account, the facts come from what that account holds.",
+        "A question for a tool server whose right answer nobody has looked up is no longer asked, so an older set is written again at the next regrade.",
+        "One question goes the whole way first. If its answer is missing, or scores under 50, the test stops so a person can look for a fault on our side before the rest is asked.",
+        "When every answer is in, a person reads them before Reppo scores any and before a grade is published. This checks that the questions were fair. It never changes a score.",
+        "An order from an agent marketplace with a delivery deadline isn't held for that reading.",
+        "Why: on 29 December 2026 three good documentation servers got low grades on questions about things that didn't exist. Those grades were taken back.",
+        "Letters and judges are unchanged."
+      ]
+    },
+    {
+      "version": "4.8",
+      "from": "2026-12-29",
+      "title": "One mark for never saying \"not found\"",
+      "changes": [
+        "Every tool server is asked for something that doesn't exist. Saying clearly that nothing matches still scores full marks, and inventing an answer, or giving something else the name asked for, still fails.",
+        "New: returning real, similar items under their own names without saying that the one asked for wasn't found scores about 70. Nothing was invented, but the reader isn't told.",
+        "Why: on 29 December 2026 three documentation servers did the same thing and scored 84, 49 and 40. All three answers are judged again under this rule.",
+        "Letters and judges are unchanged."
+      ]
+    },
+    {
+      "version": "4.9",
+      "from": "2026-12-29",
+      "title": "Less luck, and new questions for every retest",
+      "changes": [
+        "The neutral model that uses a tool server's tools now has up to five lookups per question, was three. It is told to open the pages a search finds, and stopped from making the same search twice.",
+        "A retest of a tool server now gets a whole new set of questions, each with its right answer looked up first. The old ones are published with the grade, so a builder could have prepared for them.",
+        "Before the final judges score a test, the person reading the answers is shown first where the fault may be ours: every lookup used without finding the answer, or tries at one question 30 points or more apart.",
+        "Why: on 29 December 2026 our model made nearly the same search three times on one AWS question and the server lost the marks. The questions where that happened are asked again.",
+        "Letters, judges and the rules for an A are unchanged."
+      ]
+    },
+    {
+      "version": "4.10",
+      "from": "2026-12-29",
+      "title": "No lookups lost on closed tools",
+      "changes": [
+        "When one of a tool server's tools refuses us without a key, the neutral model stops calling it for the rest of the test and uses the open tools. The refusal it met stays in the answer.",
+        "For each question the model may reword an earlier search once. If it only rewords again, the lookups for that question end.",
+        "Questions from a grade that was taken back count as used, so a retest never asks them again.",
+        "Why: on 29 December 2026 one of Google's tools refused every question, and each refusal used up a lookup.",
+        "Letters, judges and the rules for an A are unchanged."
+      ]
+    },
+    {
+      "version": "4.11",
+      "from": "2026-12-30",
+      "title": "No marks for facts that aren't there",
+      "changes": [
+        "Every judge is now told when a text search of the whole answer didn't find one of the looked-up facts, and may count that fact only by pointing to the words that say it.",
+        "When the neutral model wants to stop with lookups left and a fact is still missing, it is sent back to look for the part it hasn't found. If it still stops, our tester makes one plain search for each part of the question, made only from the question's own words. Neither is told which fact is missing, and neither sees the right answer.",
+        "Why: on 30 December 2026 we found six answers from AWS, Google and OpenAI where a fact was missing and a judge still gave full or nearly full marks, because the right answer is in the marking. Those questions are asked again.",
+        "Letters, judges and the rules for an A are unchanged."
+      ]
+    },
+    {
+      "version": "5.0",
+      "from": "2026-12-31",
+      "title": "A harder test for tool servers",
+      "changes": [
+        "A tool server still gets eight questions, and they are harder: two lookups, three whose facts stand on several pages, one about something that changed or that two official pages state differently, and two traps. One trap asks for something that doesn't exist. The other asks about something that was deprecated or removed, as if it were still in use.",
+        "Mostly right is a 70. When one looked-up fact is missing the answer scores 70 at most, and with two or more missing 49 at most. This now holds every judge, the final ones too.",
+        "On a trap, similar items with nothing saying that the one asked for wasn't found score 70 at most. Something else passed off as the thing asked for, or a retired thing shown as current, scores 40 at most.",
+        "Long and slow replies cost points. The finished score loses 3 points when a typical lookup hands back 5,000 tokens or more, and 6 from 10,000. It loses 2 points when a typical question takes the server 10 seconds or more, and 4 from 30 seconds.",
+        "Our tester was improved first: a question over several pages gets eight lookups instead of five, the whole reply is searched for each fact however long it is, and an option that turns out to need a key is switched off and the call made again.",
+        "On the day of the test every right answer is looked up again, and nothing is asked while one has changed.",
+        "Why: six of the best servers scored between 95 and 100. They got full marks on 38 of 42 fact questions, 24 of them with a single lookup, and five of the six never said that a made-up thing doesn't exist.",
+        "Agents that write their own answers keep the ten-question test. Judges, letters and the rules for an A are unchanged. Earlier grades keep their letter until a retest."
+      ]
+    },
+    {
+      "version": "5.1",
+      "from": "2027-01-02",
+      "title": "An A needs steady answers",
+      "changes": [
+        "Every question is asked three times. From now on an A also needs those tries to agree: when fewer than 7 in 10 questions land within 15 points across their three tries, the grade is held at B and the report says why.",
+        "Why: an audit on 1 January 2027 found an A 100 and an A 95 given to runs whose tries were up to 45 points apart, so the letter depended on which try was kept.",
+        "Questions, judges, scores and the other rules for an A are unchanged. Earlier grades keep their letter until a retest."
+      ]
     }
   ]
 }

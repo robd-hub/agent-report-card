@@ -24,6 +24,8 @@ permissions:
 concurrency:
   group: auto-grade
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   sell:
@@ -63,46 +65,37 @@ jobs:
           # Free test runs override HIDDEN_TASKS and GRADE_REPEATS (scripts/near-seller.ts gradeTestRun).
           HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
           TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
           GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
           MCP_SERVER_KEYS: ${{ secrets.MCP_SERVER_KEYS }}
           PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
-          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
-          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
+
+      # Questions written for a test that stopped before asking anything stay private (src/lib/privateQuestions.ts).
+      - name: Keep unasked questions private
+        if: always() && vars.HIDDEN_TASKS == '1'
+        env:
+          HIDDEN_TASKS: ${{ vars.HIDDEN_TASKS }}
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          ASKED_FILE: ${{ runner.temp }}/asked.txt
+        run: npx tsx scripts/private-questions.ts put-back
 
       # Bank tasks are retired the moment they are drawn, so this runs even when grading failed.
       - name: Retire the hidden tasks used
         if: always() && vars.HIDDEN_TASKS == '1'
         working-directory: .task-bank
         env:
+          GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add used.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No bank tasks used."
-          else
-            git commit -m "Used in NEAR job ${JOB:-grade}"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Used in NEAR job ${JOB:-grade}" used.json questions
 
       - id: save
         name: Save results
         if: always()
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "No data changes to save."
-          else
-            git commit -m "NEAR jobs ${JOB:-update}"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
-          fi
+          scripts/save-results.sh "NEAR jobs ${JOB:-update}" data
         env:
+          GH_TOKEN: ${{ github.token }}
           JOB: ${{ steps.sell.outputs.job }}
 
       - name: Flag a job for the maintainer
@@ -114,7 +107,21 @@ jobs:
           gh label create needs-attention --repo "$GITHUB_REPOSITORY" --color D93F0B --description "The grading bot needs the maintainer" 2>/dev/null || true
           gh issue create --repo "$GITHUB_REPOSITORY" --label needs-attention \
             --title "NEAR job $JOB needs attention" \
-            --body "The grader couldn't finish paid NEAR assignment $JOB on its own. Finish the grade by hand, set its state to graded with the agentId in data/near-jobs.json, then run this workflow to submit it. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body "The grader couldn't finish NEAR assignment $JOB on its own. Finish the grade by hand, set its state to graded with the agentId in data/near-jobs.json, then run this workflow to submit it. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      # One open issue at a time, however many hires were declined.
+      - name: Tell the maintainer SERV is out of credit
+        if: steps.sell.outputs.outcome == 'out-of-credit'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="SERV is out of credit: NEAR hires are being declined"
+          OPEN=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label needs-attention --json title -q "[.[] | select(.title == \"$TITLE\")] | length")
+          if [ "$OPEN" = "0" ]; then
+            gh label create needs-attention --repo "$GITHUB_REPOSITORY" --color D93F0B --description "The grading bot needs the maintainer" 2>/dev/null || true
+            gh issue create --repo "$GITHUB_REPOSITORY" --label needs-attention --title "$TITLE" \
+              --body "SERV refused a call for lack of credit, so NEAR hires were declined and refunded before any work. Top up at console.openserv.ai, then close this issue. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
 
       # A push made with the workflow's own token doesn't start other
       # workflows, so start the site build directly, wait for it, then submit.
@@ -129,9 +136,4 @@ jobs:
           gh run watch "$RUN_ID" --repo "$GITHUB_REPOSITORY" --exit-status || true
           git pull --rebase origin main
           npx tsx scripts/near-seller.ts submit
-          git add data
-          if ! git diff --cached --quiet; then
-            git commit -m "NEAR job submitted"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          scripts/save-results.sh "NEAR job submitted" data

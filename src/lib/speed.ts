@@ -1,6 +1,7 @@
 /**
- * Response time, for display only: how long an agent took to answer a task
- * (TaskResult.answerMs). It never changes a score or a letter.
+ * Response time as shown: how long an agent took to answer a task
+ * (TaskResult.answerMs). For an MCP server a slow typical time also costs
+ * points from rulebook 5.0 (src/lib/efficiency.ts).
  */
 
 /** "0.4s", "2.3s", "14s", "1m 05s". Null when there is no usable time. */

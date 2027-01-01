@@ -1,0 +1,67 @@
+# Tries new questions on a server before they count. Nothing is published and Reppo is never asked (scripts/trial.ts).
+# "check" is free. "run" spends SERV credit, so only after Rob has agreed the price. Questions, answers and the full log
+# stay in the private task bank, because this repo's logs are public.
+name: Trial new questions
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "check: free, looks up every fact again. run: asks the questions (SERV credit, no Reppo)"
+        type: choice
+        options: [check, run]
+        default: check
+      bank_branch:
+        description: The branch of the private task bank that holds the questions. Results are saved to the same branch.
+        default: main
+
+permissions:
+  contents: read
+
+# Shares the grading bot's queue, so one server never gets two tests at once.
+concurrency:
+  group: auto-grade
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: robd-hub/polly-task-bank
+          token: ${{ secrets.TASK_BANK_TOKEN }}
+          path: .task-bank
+          ref: ${{ inputs.bank_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Check the questions, free
+        if: inputs.what == 'check'
+        env:
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+        run: npx tsx scripts/trial.ts check
+
+      - name: Ask the questions
+        if: inputs.what == 'run'
+        env:
+          TASK_BANK_DIR: ${{ github.workspace }}/.task-bank
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          PAIR_MODEL_B: ${{ vars.PAIR_MODEL_B }}
+          GRADE_MAX_MINUTES: "35"
+        run: npx tsx scripts/trial.ts run
+
+      - name: Save to the private task bank
+        if: always()
+        working-directory: .task-bank
+        env:
+          WHAT: ${{ inputs.what }}
+          SAVE_TO: ${{ inputs.bank_branch }}
+        run: |
+          "$GITHUB_WORKSPACE/scripts/save-results.sh" "Trial $GITHUB_RUN_ID ($WHAT)" trial

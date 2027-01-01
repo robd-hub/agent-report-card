@@ -138,5 +138,104 @@
     "testRun": true,
     "agentId": "svelte-mcp",
     "updated": "2026-12-18T20:53:40.633Z"
+  },
+  {
+    "ref": "near-12bc6c9b-095a-4717-945a-649298de9c06",
+    "assignmentId": "12bc6c9b-095a-4717-945a-649298de9c06",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2026-12-28T13:20:17.615Z"
+  },
+  {
+    "ref": "near-6c26a21b-c239-457c-9843-b7544d1f47de",
+    "assignmentId": "6c26a21b-c239-457c-9843-b7544d1f47de",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "microsoft-learn-mcp",
+    "updated": "2026-12-30T22:47:14.476Z"
+  },
+  {
+    "ref": "near-0714a619-6222-4673-ba3e-a7b58677b382",
+    "assignmentId": "0714a619-6222-4673-ba3e-a7b58677b382",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "cloudflare-docs-mcp",
+    "updated": "2026-12-30T23:20:03.615Z"
+  },
+  {
+    "ref": "near-8f64c7b8-0e4f-4d8d-b761-cf1d96ce842d",
+    "assignmentId": "8f64c7b8-0e4f-4d8d-b761-cf1d96ce842d",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:21:01.420Z"
+  },
+  {
+    "ref": "near-6c33e3b9-1280-484d-9d6f-4b5588a1de0c",
+    "assignmentId": "6c33e3b9-1280-484d-9d6f-4b5588a1de0c",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:27:18.479Z"
+  },
+  {
+    "ref": "near-6d7f24c5-7e32-4611-a014-a196afe82945",
+    "assignmentId": "6d7f24c5-7e32-4611-a014-a196afe82945",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:28:19.206Z"
+  },
+  {
+    "ref": "near-3e79020e-6d71-4dfa-9566-87700415b3c5",
+    "assignmentId": "3e79020e-6d71-4dfa-9566-87700415b3c5",
+    "state": "declined",
+    "updated": "2026-12-30T23:34:40.568Z"
+  },
+  {
+    "ref": "near-6d0cff4f-b346-447c-b42d-c585b4308346",
+    "assignmentId": "6d0cff4f-b346-447c-b42d-c585b4308346",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:35:37.253Z"
+  },
+  {
+    "ref": "near-081fc9ed-a1bd-447a-a82d-322a6dcbd353",
+    "assignmentId": "081fc9ed-a1bd-447a-a82d-322a6dcbd353",
+    "state": "declined",
+    "updated": "2026-12-30T23:35:39.140Z"
+  },
+  {
+    "ref": "near-ef35de78-7c7d-4679-b5cc-028762f430d1",
+    "assignmentId": "ef35de78-7c7d-4679-b5cc-028762f430d1",
+    "state": "declined",
+    "updated": "2026-12-30T23:36:30.466Z"
+  },
+  {
+    "ref": "near-d41bd0aa-52dc-47e2-a30f-2a5b18a90dce",
+    "assignmentId": "d41bd0aa-52dc-47e2-a30f-2a5b18a90dce",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2026-12-30T23:39:27.066Z"
+  },
+  {
+    "ref": "near-9c6255ad-e809-4161-88cd-dda81d22f498",
+    "assignmentId": "9c6255ad-e809-4161-88cd-dda81d22f498",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2027-01-01T01:57:48.906Z"
+  },
+  {
+    "ref": "near-987c8b20-e088-4d2f-ab38-137731a2716b",
+    "assignmentId": "987c8b20-e088-4d2f-ab38-137731a2716b",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2027-01-01T02:15:56.410Z"
+  },
+  {
+    "ref": "near-45a4df2a-8488-4029-a38e-d91d6607303c",
+    "assignmentId": "45a4df2a-8488-4029-a38e-d91d6607303c",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2027-01-01T02:32:34.889Z"
   }
 ]

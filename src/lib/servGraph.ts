@@ -9,6 +9,10 @@
  * reply we can't read) falls back to the usual one-call check (servCheck), so
  * a flaky beta never costs a grade.
  */
+import { shownToJudges } from "./judgeView";
+import { missingNote } from "./missingFacts";
+import { firstJson, verdictJson } from "./json";
+import { countServ } from "./meter";
 import { capScore, precheck, precheckOn } from "./precheck";
 import { servCheck } from "./serv";
 import type { JudgeStep, ServCheck } from "./types";
@@ -32,7 +36,7 @@ export function judgeGraphId(): string | null {
  * field names below are the ones the console gave the graph's input schema.
  */
 export function graphInput(prompt: string, criteria: string, output: string): string {
-  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: output.slice(0, 40_000) });
+  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: shownToJudges(prompt, criteria, output) + missingNote(criteria, output) });
 }
 
 /** The user turn sent with each run. The graph's prompt already holds the scoring rules. */
@@ -103,22 +107,17 @@ function runIdOf(body: Record<string, unknown>, header: string | null): string |
 
 /** Reads the judge's score, summary and checks from the reply text. Throws when there's no score. */
 export function parseJudgeReply(text: string): { score: number; summary: string; checks: JudgeStep[] } {
-  const match = text.match(/\{[\s\S]*\}/);
-  if (match) {
-    try {
-      const p = JSON.parse(match[0]) as Record<string, unknown>;
-      const score = typeof p.score === "number" ? p.score : typeof p.score === "string" && p.score.trim() ? Number(p.score) : NaN;
-      if (Number.isFinite(score)) {
-        const checks = Array.isArray(p.checks) ? p.checks.map(toStep).filter((s): s is JudgeStep => s !== null).slice(0, MAX_STEPS) : [];
-        return { score: Math.max(0, Math.min(100, Math.round(score))), summary: str(p.summary), checks };
-      }
-      // JSON without a usable score (for example "score": null) is not a result.
-      throw new Error(`judge graph gave no score: ${clip(str(p.summary) || match[0], 200)}`);
-    } catch (e) {
-      if ((e as Error).message.startsWith("judge graph gave no score")) throw e;
-      // not JSON: fall through to the plain-text form
+  const p = verdictJson(text, "judge graph") ?? firstJson(text);
+  if (p) {
+    const score = typeof p.score === "number" ? p.score : typeof p.score === "string" && p.score.trim() ? Number(p.score) : NaN;
+    if (Number.isFinite(score)) {
+      const checks = Array.isArray(p.checks) ? p.checks.map(toStep).filter((s): s is JudgeStep => s !== null).slice(0, MAX_STEPS) : [];
+      return { score: Math.max(0, Math.min(100, Math.round(score))), summary: str(p.summary), checks };
     }
+    // JSON without a usable score (for example "score": null) is not a result.
+    throw new Error(`judge graph gave no score: ${clip(str(p.summary) || JSON.stringify(p), 200)}`);
   }
+  // Not JSON: the plain-text form.
   const s = text.match(/score\s*[:=]\s*(\d{1,3})/i);
   if (!s) throw new Error(`judge graph reply had no score: ${clip(text, 200)}`);
   const summary = text.match(/summary\s*[:=]\s*(.+)/i)?.[1]?.trim() ?? "";
@@ -156,12 +155,14 @@ export async function runGraph(graphId: string, input: Record<string, unknown>, 
   if (body.status === "requires_action" || (Array.isArray(body.output) && (body.output as Record<string, unknown>[]).some((i) => i?.type === "function_call"))) {
     throw new Error("graph paused for a tool call");
   }
-  const usage = body.usage as Record<string, unknown> | undefined;
+  const reported = body.usage as Record<string, unknown> | undefined;
+  const usage = { inputTokens: Number(reported?.input_tokens) || 0, outputTokens: Number(reported?.output_tokens) || 0 };
+  countServ(graphId, usage);
   return {
     text: responseText(body),
     steps: graphTrail(body),
     runId: runIdOf(body, res.headers.get("x-openserv-request-id")),
-    usage: { inputTokens: Number(usage?.input_tokens) || 0, outputTokens: Number(usage?.output_tokens) || 0 },
+    usage,
     ms: Date.now() - started,
   };
 }
@@ -251,14 +252,8 @@ export interface GraphTask {
  * caller can fall back to the usual writer.
  */
 export function parseTaskReply(text: string): { prompt: string; criteria: string; answerKeys?: string[]; wordBudget?: number; checks: JudgeStep[] } {
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) throw new Error(`task graph reply wasn't JSON: ${clip(text, 200)}`);
-  let p: Record<string, unknown>;
-  try {
-    p = JSON.parse(match[0]) as Record<string, unknown>;
-  } catch {
-    throw new Error(`task graph reply wasn't JSON: ${clip(text, 200)}`);
-  }
+  const p = firstJson(text);
+  if (!p) throw new Error(`task graph reply wasn't JSON: ${clip(text, 200)}`);
   const error = str(p.error);
   if (error) throw new Error(`task graph gave no task: ${clip(error, 200)}`);
   const prompt = str(p.prompt).slice(0, 4000);

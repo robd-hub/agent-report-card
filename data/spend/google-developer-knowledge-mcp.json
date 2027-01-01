@@ -1,0 +1,89 @@
+{
+  "agentId": "google-developer-knowledge-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T02:14:21.237Z",
+      "what": "test",
+      "serv": {},
+      "servUsd": 0,
+      "reppo": {
+        "scores": 1,
+        "credits": 440,
+        "usd": 0.22
+      },
+      "usd": 0.22
+    },
+    {
+      "date": "2026-12-29T16:13:40.135Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 12,
+          "inputTokens": 25430,
+          "outputTokens": 387
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 1,
+          "inputTokens": 192,
+          "outputTokens": 2
+        }
+      },
+      "servUsd": 0.0283,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0283,
+      "end": "exhausted"
+    },
+    {
+      "date": "2026-12-29T16:48:48.238Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 19,
+          "inputTokens": 76850,
+          "outputTokens": 684
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 5,
+          "inputTokens": 51198,
+          "outputTokens": 289
+        }
+      },
+      "servUsd": 0.2136,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.2136,
+      "end": "blocked"
+    },
+    {
+      "date": "2026-12-29T17:27:33.420Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 77,
+          "inputTokens": 341115,
+          "outputTokens": 2579
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 16,
+          "inputTokens": 103604,
+          "outputTokens": 964
+        }
+      },
+      "servUsd": 0.631,
+      "reppo": {
+        "scores": 3,
+        "credits": 1320,
+        "usd": 0.66
+      },
+      "usd": 1.291,
+      "end": "accepted"
+    }
+  ]
+}

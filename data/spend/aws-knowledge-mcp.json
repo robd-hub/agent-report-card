@@ -1,0 +1,77 @@
+{
+  "agentId": "aws-knowledge-mcp",
+  "tests": [
+    {
+      "date": "2026-12-29T16:14:49.976Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 12,
+          "inputTokens": 33475,
+          "outputTokens": 490
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 1,
+          "inputTokens": 192,
+          "outputTokens": 1
+        }
+      },
+      "servUsd": 0.0369,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.0369,
+      "end": "exhausted"
+    },
+    {
+      "date": "2026-12-29T16:49:52.032Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 11,
+          "inputTokens": 51745,
+          "outputTokens": 481
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 2,
+          "inputTokens": 10859,
+          "outputTokens": 78
+        }
+      },
+      "servUsd": 0.083,
+      "reppo": {
+        "scores": 0,
+        "credits": 0,
+        "usd": 0
+      },
+      "usd": 0.083,
+      "end": "blocked"
+    },
+    {
+      "date": "2026-12-29T17:28:43.235Z",
+      "what": "test",
+      "serv": {
+        "gpt-5.4-mini": {
+          "calls": 300,
+          "inputTokens": 1239251,
+          "outputTokens": 13062
+        },
+        "gemini-3.1-pro-preview": {
+          "calls": 46,
+          "inputTokens": 217973,
+          "outputTokens": 3035
+        }
+      },
+      "servUsd": 1.9111,
+      "reppo": {
+        "scores": 8,
+        "credits": 3520,
+        "usd": 1.76
+      },
+      "usd": 3.6711,
+      "end": "accepted"
+    }
+  ]
+}

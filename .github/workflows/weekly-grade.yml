@@ -1,21 +1,19 @@
-# Regrades our own agent (Cheap First) once a month (Rob, 1 Dec 2026: monthly, to
-# spend fewer Reppo credits), so it has a public report card with a history and any
-# drop in quality shows up. Which agents: those with a "schedule" in data/agents.json.
+# Regrades our own agent (Cheap First), so it has a public report card with a history
+# and any drop in quality shows up. Which agents: those with a "schedule" in data/agents.json.
+# Started by hand only: Rob stopped the monthly run on 28 Dec 2026 to save SERV and
+# Reppo credit. It was weekly until December 2026, then set to monthly.
 # The file keeps its old name so existing links and badges keep working.
 #
-# Cost: one Reppo evaluation (440 credits) per task. Cheap First has 3 tasks,
-# so about 1,320 Reppo credits a month, plus a few cents of SERV.
+# Cost: up to one Reppo evaluation (440 credits) per task. Cheap First has 10 tasks,
+# so up to 4,400 Reppo credits a run, plus SERV.
 #
 # If the agent can't be reached, Reppo doesn't finish (usually: out of
 # credits) or the grade goes down, an issue labelled "weekly-grade" is opened.
 #
 # Uses the same repository secrets as the paid grading bot.
-name: Monthly self-grade
+name: Self-grade (by hand)
 
 on:
-  schedule:
-    # The 1st of each month, 01:00 UTC (9 AM in Manila).
-    - cron: "0 1 1 * *"
   workflow_dispatch:
     inputs:
       finish_only:
@@ -32,6 +30,8 @@ permissions:
 concurrency:
   group: auto-grade
   cancel-in-progress: false
+  # Every waiting run keeps its place. Without this GitHub holds one and silently cancels the others.
+  queue: max
 
 jobs:
   grade:
@@ -54,8 +54,6 @@ jobs:
           FINISH_ONLY: ${{ inputs.finish_only }}
           ALERT_FILE: ${{ runner.temp }}/alert.md
           SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
-          SERV_JUDGE_GRAPH_ID: ${{ vars.SERV_JUDGE_GRAPH_ID }}
-          SERV_JUDGE_GRAPH_MODE: ${{ vars.SERV_JUDGE_GRAPH_MODE }}
           # Repeat runs (src/lib/repeats.ts): answers per task; empty or 1 means off.
           GRADE_REPEATS: ${{ vars.GRADE_REPEATS }}
           REPPO_API_KEY: ${{ secrets.REPPO_API_KEY }}
@@ -77,18 +75,10 @@ jobs:
       - name: Save results
         id: save
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "agent-report-card-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "No data changes to save."
-          else
-            git commit -m "Weekly self-grade $(date -u +%Y-%m-%d)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
-          fi
+          scripts/save-results.sh "Self-grade $(date -u +%Y-%m-%d)" data
 
       - name: Open an issue if it needs a look
         if: always() && (steps.grade.outputs.alert == 'true' || steps.grade.outcome == 'failure')
@@ -97,10 +87,10 @@ jobs:
           ALERT_FILE: ${{ runner.temp }}/alert.md
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          [ -f "$ALERT_FILE" ] || echo "The weekly self-grade failed before it could check the result." > "$ALERT_FILE"
+          [ -f "$ALERT_FILE" ] || echo "The self-grade failed before it could check the result." > "$ALERT_FILE"
           printf '\n[Workflow run](%s)\n' "$RUN_URL" >> "$ALERT_FILE"
-          gh label create weekly-grade --repo "$GITHUB_REPOSITORY" --color 5319E7 --description "Weekly self-grade needs a look" 2>/dev/null || true
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "Weekly self-grade needs a look ($(date -u +%Y-%m-%d))" --label weekly-grade --body-file "$ALERT_FILE"
+          gh label create weekly-grade --repo "$GITHUB_REPOSITORY" --color 5319E7 --description "Self-grade needs a look" 2>/dev/null || true
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Self-grade needs a look ($(date -u +%Y-%m-%d))" --label weekly-grade --body-file "$ALERT_FILE"
 
       # A push made with the workflow's own token doesn't start other
       # workflows, so start the site build directly.

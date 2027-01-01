@@ -261,5 +261,140 @@
     "from": "",
     "date": "2026-12-22T17:46:38.492Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-202",
+    "issue": 202,
+    "agentId": "openai-developer-docs-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-28T21:04:23.153Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-204",
+    "issue": 204,
+    "agentId": "openai-developer-docs-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-28T21:51:20.415Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-206",
+    "issue": 206,
+    "agentId": "openai-developer-docs-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-28T22:05:10.189Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-207",
+    "issue": 207,
+    "agentId": "openai-developer-docs-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T01:37:39.190Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-208",
+    "issue": 208,
+    "agentId": "google-developer-knowledge-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T01:44:14.663Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-209",
+    "issue": 209,
+    "agentId": "aws-knowledge-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T01:50:05.212Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-212",
+    "issue": 212,
+    "agentId": "openai-developer-docs-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T02:05:17.211Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-213",
+    "issue": 213,
+    "agentId": "google-developer-knowledge-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T02:14:20.585Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-214",
+    "issue": 214,
+    "agentId": "aws-knowledge-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T02:24:06.790Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-215",
+    "issue": 215,
+    "agentId": "exa-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T02:31:39.971Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-217",
+    "issue": 217,
+    "agentId": "firecrawl-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T09:00:48.839Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-218",
+    "issue": 218,
+    "agentId": "parallel-search-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T09:06:40.443Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-219",
+    "issue": 219,
+    "agentId": "exa-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-29T09:11:47.966Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-251",
+    "issue": 251,
+    "agentId": "agentshopping",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2026-12-31T21:53:49.083Z",
+    "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-256",
+    "issue": 256,
+    "agentId": "firecrawl-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2027-01-01T01:59:59.484Z",
+    "requester": "robd-hub"
   }
 ]

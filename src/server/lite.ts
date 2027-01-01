@@ -17,9 +17,10 @@
  */
 import { timingSafeEqual } from "node:crypto";
 import { runLite } from "@/lib/lite";
+import { peekOurs } from "@/lib/ownFault";
 import { loadAgents } from "@/lib/data";
 import { findEndpoint, findMarketplaceId, knownEndpointFor } from "@/lib/requests";
-import { json, rateGate } from "./http";
+import { json, rateGate, readJsonObject } from "./http";
 
 const NO_STORE = "no-store";
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
@@ -42,12 +43,8 @@ export async function POST(request: Request): Promise<Response> {
   const gate = rateGate(request, "lite", 20);
   if (!gate.ok) return gate.response;
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
-  }
+  const body = await readJsonObject(request);
+  if (!body) return json({ status: "invalid", error: "Send the request as JSON." }, 400, NO_STORE);
   const agentLink = clean(body.agent, 500);
   const model = clean(body.model, 100);
   const whatItDoes = clean(body.whatItDoes, 2000);
@@ -74,5 +71,9 @@ export async function POST(request: Request): Promise<Response> {
     name: clean(body.name, 200) || undefined,
     task: clean(body.task, 1000) || undefined,
   });
+  // Our side failed (SERV out of credit or down): never show that as the agent's result.
+  if (peekOurs(result.tasks.filter((t) => t.score === null).map((t) => t.summary))) {
+    return json({ status: "unavailable", error: "The Polly Peek had a problem on our side, so your agent wasn't checked. This says nothing about it. Please try again later." }, 503, NO_STORE);
+  }
   return json({ status: "ok", agent: found.endpoint, adapter: found.adapter, ...result }, 200, NO_STORE, gate.headers);
 }
