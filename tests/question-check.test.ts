@@ -1,7 +1,8 @@
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { pairsOf, writeCheckedTasks, writeHireTasks } from "../scripts/auto-grade";
-import { checkedCriteria, factProblems, holdsFact, isChecked, openPage, pageText, uncheckedQuestions } from "../src/lib/questionCheck";
+import { checkQuestion, checkedCriteria, factProblems, holdsFact, isChecked, openPage, pageText, uncheckedQuestions } from "../src/lib/questionCheck";
+import { missingFacts } from "../src/lib/missingFacts";
 import { checkedFacts } from "../src/lib/judgeView";
 import { netGuard } from "../src/lib/netGuard";
 import type { McpTool } from "../src/lib/mcpClient";
@@ -219,4 +220,13 @@ test("the writer's questions are read whatever it calls the fields", () => {
   ])
     assert.deepEqual(pairsOf(raw), want);
   assert.deepEqual(pairsOf({ facts: ["2", "5.1"] }), []);
+});
+
+test("a confirmed question's facts are always found by our own search on their page", async () => {
+  const page = { url: "https://docs.example.com/if", text: `Use {#if ready} to start a branch and {:else} for the rest. ${"Filler text here. ".repeat(30)}` };
+  globalThis.fetch = (async () => new Response(JSON.stringify({ choices: [{ message: { content: page.text } }] }), { headers: { "content-type": "application/json" } })) as typeof fetch;
+  const task = { id: "if", kind: "core" as const, prompt: "About branches: What starts one? What covers the rest?", criteria: "" };
+  const checked = await checkQuestion(task, [{ label: "What starts one", value: "{#if ready}" }, { label: "What covers the rest", value: "{:else}" }], [page], "source", "");
+  assert.ok("task" in checked);
+  assert.deepEqual(missingFacts(checked.task.criteria, `Tool \`docs\` called with {}:\n\n${page.text}`), []);
 });
