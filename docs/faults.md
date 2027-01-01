@@ -16,6 +16,7 @@ The fifth free Svelte hire: D 67, an hour after a B 88. Three lookups and the ma
 - Svelte's server lists its pages in 39,480 characters and our test driver read the first 16,000. It saw none of the pages about Svelte itself, so it guessed their names. When it guessed well the server scored 100, and when it didn't the server lost the marks. Three of the low answers were on such pages.
 - For the made-up page the server lists everything again and says "Section not found" in its last line. We cut long results at the end, so the judges never saw that line.
 - One question asked for a value from a code example on the website ("42"), which this server doesn't carry. The writer was asked not to use examples, and nothing stopped it. One more fact (`intro`) isn't on the server either. That is a real gap and still counts.
+- The first whole-hire rehearsal stopped at the payment step, free: its made-up job number wasn't in NEAR's form. It now uses NEAR's own form, and was run without a key first.
 - That hire's answers were thrown away again, so the low scores were explained from the live server, not from the answers.
 
 **What do we learn from this?**

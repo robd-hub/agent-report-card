@@ -15,7 +15,7 @@ import { takeMeter } from "../src/lib/meter";
 import { listedFacts } from "../src/lib/missingFacts";
 import { servUsd } from "../src/lib/spend";
 import { writeHireTasks } from "./auto-grade";
-import { gradeTestRun, parseBrief } from "./near-seller";
+import { gradeTestRun, nearRef, parseBrief } from "./near-seller";
 
 /** The positive cases of our Verified submission, word for word. */
 export const NEAR_CASES = [
@@ -46,7 +46,7 @@ function rehearseHires(cases: string[]) {
   for (const brief of cases) {
     const req = parseBrief(brief);
     console.log(`\n== ${req.link}`);
-    const { text, agentId } = gradeTestRun(`rehearsal-${new URL(req.link).hostname}`, `rehearsal-${Date.now()}`, req);
+    const { text, agentId } = gradeTestRun(`rehearsal-${new URL(req.link).hostname}`, nearRef(crypto.randomUUID()), req);
     console.log(text);
     if (agentId && /^# Grade: [A-F]/.test(text)) continue;
     console.log("NOT READY: no grade");
