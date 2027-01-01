@@ -25,7 +25,7 @@ export const NEAR_CASES = [
   "Agent: https://mcp.svelte.dev/mcp / Name: Svelte MCP / About: Svelte and SvelteKit documentation",
 ];
 /** Stops before the next server once this much is spent. */
-const MAX_USD = 0.6;
+const MAX_USD = 0.22;
 
 /** Prints the start of every reply the model gives. Without it a log says "no facts" and not what came instead. */
 function showReplies() {
@@ -74,6 +74,8 @@ async function main() {
       const cost = servUsd(takeMeter()) ?? 0;
       usd += cost;
       console.log(`${Math.round((Date.now() - started) / 1000)} s, $${cost.toFixed(3)}`);
+      // One that isn't ready settles it, so nothing more is spent.
+      if (process.exitCode) return;
     }
   console.log(`\n${ready} of ${times * NEAR_CASES.length} ready, $${usd.toFixed(2)} of SERV in all.`);
 }

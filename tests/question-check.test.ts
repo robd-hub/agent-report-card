@@ -1,6 +1,6 @@
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
-import { writeCheckedTasks, writeHireTasks } from "../scripts/auto-grade";
+import { pairsOf, writeCheckedTasks, writeHireTasks } from "../scripts/auto-grade";
 import { checkedCriteria, factProblems, holdsFact, isChecked, openPage, pageText, uncheckedQuestions } from "../src/lib/questionCheck";
 import { checkedFacts } from "../src/lib/judgeView";
 import { netGuard } from "../src/lib/netGuard";
@@ -174,7 +174,7 @@ test("the questions of a test hire come one page at a time, and the writer is to
   assert.match(tasks[0].criteria, /^Checked right answer: \(1\) Which \w+code is it: Z\d+-77; \(2\) Which \w+size is it: Q\d+-88\./);
   assert.equal(calls.pages, 1);
   assert.match(tasks[0].prompt, /^About \w+: Which \w+code is it\? Which \w+size is it\?$/);
-  assert.equal(calls.write, 24, "every page is asked about once more");
+  assert.equal(calls.write, 20, "ten pages, each asked about once more");
 });
 
 test("a test hire goes ahead from six questions, not fewer, and says what went wrong", async () => {
@@ -206,4 +206,17 @@ test("a server about GitHub repositories is asked from our own list of pages, by
   const { tasks } = await writeHireTasks({ id: 0, name: "Wiki" }, "", repoTools);
   assert.equal(tasks.length, 8);
   assert.match(tasks[0].prompt, /^In the GitHub repository vitejs\/vite, about \w+: Which \w+code does it use\? Which \w+size does it use\?$/);
+});
+
+test("the writer's questions are read whatever it calls the fields", () => {
+  const want = [{ label: "How many retries", value: "2" }, { label: "Which version", value: "5.1" }];
+  for (const raw of [
+    { question_1: "How many retries?", answer_1: 2, question_2: "Which version?", answer_2: "5.1" },
+    { question1: "How many retries?", answer1: "2", question2: "Which version?", answer2: "5.1", question3: "", answer3: "" },
+    { q1: "How many retries?", a1: "2", q2: "Which version?", a2: "5.1" },
+    { Ask_1: "How many retries", Answer_1: "2", Ask_2: "Which version", Answer_2: "5.1" },
+    { subject: "x", facts: [{ question: "How many retries?", answer: "2" }, { label: "Which version", value: "5.1" }] },
+  ])
+    assert.deepEqual(pairsOf(raw), want);
+  assert.deepEqual(pairsOf({ facts: ["2", "5.1"] }), []);
 });

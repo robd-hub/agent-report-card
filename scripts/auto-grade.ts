@@ -471,6 +471,8 @@ async function findPages(agent: MarketplaceAgent, tools: McpTool[], suggested: s
 const writeQuestions: typeof writeCheckedTasks = (agent, suggested, tools, accountSample = "", existing = []) =>
   testHireOn() && !accountSample ? writeHireTasks(agent, suggested, tools, existing) : writeCheckedTasks(agent, suggested, tools, accountSample, existing);
 
+/** Pages a test hire asks about in one round: seven questions are needed, and a few always fail. */
+const HIRE_PAGES = 10;
 /** Facts asked for in one question of a test hire, and the fewest it needs. */
 const HIRE_FACTS = 3;
 const HIRE_FACTS_MIN = 2;
@@ -506,9 +508,15 @@ const takesRepo = (tools: McpTool[]) => tools.some((t) => Object.keys(t.inputSch
  * The pairs in the writer's reply, each question with its answer. They are asked for as plain numbered fields,
  * because a list of {label, value} came back as a list of bare values, with nothing to say which was which (1 Jan 2027).
  */
-function pairsOf(raw: Record<string, unknown>): Fact[] {
+export function pairsOf(raw: Record<string, unknown>): Fact[] {
   const text = (x: unknown) => (typeof x === "string" || typeof x === "number" ? String(x).trim() : "");
-  return Array.from({ length: HIRE_FACTS }, (_, i) => ({ label: text(raw[`question_${i + 1}`]).replace(/[?.;,:\s]+$/, ""), value: text(raw[`answer_${i + 1}`]) })).filter((f) => f.label && f.value);
+  // "question_1" was asked for, and "question1", "q1" and a list came back. What a field is called must never cost a question.
+  const name = (k: string) => k.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^(question|ask)(?=\d)/, "q").replace(/^(answer|value)(?=\d)/, "a");
+  const fields = new Map(Object.entries(raw).map(([k, v]) => [name(k), v]));
+  const numbered = Array.from({ length: HIRE_FACTS }, (_, i) => [fields.get(`q${i + 1}`), fields.get(`a${i + 1}`)]);
+  const lists = Object.values(raw).filter((v): v is Record<string, unknown>[] => Array.isArray(v) && v.length > 0 && v.every((x) => !!x && typeof x === "object"));
+  const listed = (lists[0] ?? []).slice(0, HIRE_FACTS).map((x) => [x.question ?? x.label, x.answer ?? x.value]);
+  return (numbered.some(([q]) => q) ? numbered : listed).map(([q, v]) => ({ label: text(q).replace(/[?.;,:\s]+$/, ""), value: text(v) })).filter((f) => f.label && f.value);
 }
 
 /** One question from one page, or what was wrong with it. Told once what was wrong, the writer tries again. */
@@ -585,10 +593,10 @@ export async function writeHireTasks(agent: MarketplaceAgent, suggested: string,
   let left: Page[] = [];
   for (let round = 0; round < HIRE_ROUNDS && good.length < full; round++) {
     const fresh = takesRepo(tools) ? (round ? [] : (await Promise.all(REPO_PAGES.map(openPage))).filter((p): p is Page => p !== null)) : await findPages(agent, tools, suggested, tried);
-    const pages = [...fresh, ...left].slice(0, PAGES_ASKED);
+    const pages = [...fresh, ...left].slice(0, HIRE_PAGES);
     if (!pages.length) why.push("no page could be opened");
     const found = await Promise.all(pages.map((p, i) => questionFrom(p, fresh.includes(p) ? 0 : round, agent, tools, suggested, `lookup-${round * PAGES_ASKED + i + 1}`)));
-    left = pages.filter((_, i) => "problem" in found[i]);
+    left = [...fresh, ...left].filter((p) => !pages.includes(p) || "problem" in found[pages.indexOf(p)]);
     for (const f of found) {
       if ("problem" in f) {
         why.push(f.problem);
