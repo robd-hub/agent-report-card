@@ -179,3 +179,11 @@ test("a whole price with or without .00 is one price (1 Jan 2027)", () => {
   assert.deepEqual(missingFacts(marking("price at the shop: 129"), answer('"price":"129.00","currency":"NOK"')), []);
   for (const other of ["£529.99", "£1,529.00", "£529.001", "£5290"]) assert.equal(missingFacts(marking("price at the shop: £529"), answer(`Shop ${other}`)).length, 1, other);
 });
+
+test("the label of a plain-word fact is ours, so only its value has to be there (Svelte test hire, 1 Jan 2027)", () => {
+  const marking = "Checked right answer: (1) count property: size; (2) complex form: $derived.by; (3) equivalence: equivalent to $derived.by(() => expression). Full marks need all 3 facts.";
+  const say = (body: string) => missingFacts(marking, `Tool \`docs\` called with {"q":"count property size"}:\n\n${body}`);
+  assert.deepEqual(say("The size property holds a number. In essence, `$derived(expression)` is equivalent to `$derived.by(() => expression)`."), []);
+  assert.deepEqual(say("Text of any size. Use $derived for simple values."), ["count property: size", "complex form: $derived.by", "equivalence: equivalent to $derived.by(() => expression)"]);
+  assert.deepEqual(say("A resize property and $derived.bypass."), ["count property: size", "complex form: $derived.by", "equivalence: equivalent to $derived.by(() => expression)"]);
+});
