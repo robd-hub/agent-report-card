@@ -287,8 +287,8 @@ export function testDeliverable(agentName: string, run: GradingRun): string {
   return [
     `# Grade: ${run.grade ?? "?"} (${run.score ?? "?"}/100) for ${agentName}`,
     "",
-    "**Test run.** This free test hire was graded in test mode: the same kind of tasks and the same two independent AI judges as a paid grade, " +
-      "but Reppo's judges were not asked and the result is not published. A paid hire adds Reppo, publishes the full report on the site and gives a badge.",
+    "**Test run.** This free test hire was graded in test mode: checked questions and the same two independent AI judges as a paid grade, " +
+      "but its questions can be a simpler mix, Reppo's judges were not asked and the result is not published. A paid hire adds Reppo, publishes the full report on the site and gives a badge.",
     "",
     ...(run.tasks.length < MCP_QUESTIONS
       ? [`**Short test: ${run.tasks.length} questions.** We only ask a question when its right answer was confirmed against the source page, and this time fewer than ${MCP_QUESTIONS} passed that check. That is about our questions, not this agent.`, ""]
