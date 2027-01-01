@@ -534,6 +534,25 @@
      }
     }
    ]
+  },
+  {
+   "agent": "agentshopping",
+   "endpoint": "https://agentshopping.net/mcp",
+   "question": "packs-below-the-first-five",
+   "task": {
+    "kind": "multi-page",
+    "prompt": "Which item numbers does PadelXpert.se in Sweden use in its links for the three-pack and for the five-pack of Head Padel Pro+ balls?",
+    "criteria": "Checked right answer: (1) three-pack: 2232960000; (2) five-pack: 2232970000. Full marks need all 2 facts."
+   },
+   "chosen": [
+    {
+     "tool": "search_offers",
+     "arguments": {
+      "q": "Head Padel Pro+",
+      "country": "SE"
+     }
+    }
+   ]
   }
  ]
 }
