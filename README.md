@@ -170,7 +170,9 @@ Setup:
 Card payments on Agent Parrot: agentparrot.app makes its own Stripe Checkout Sessions (marked
 `metadata.source = "agent-parrot"`, so this site's webhook ignores them). Once paid, it sends the saved details to
 `POST /api/request/` with the checkout id as the payment and `Authorization: Bearer <PARROT_GRADER_SECRET>`. The
-card payment is checked with Stripe here and again by the bot. Set the same long random `PARROT_GRADER_SECRET` in
+card payment is checked with Stripe here and again by the bot. A test paid from a builder's prepaid credits comes the
+same way with a `cr_...` reference, checked both times at `agentparrot.app/api/credits/payment/<ref>`; no extra key.
+Set the same long random `PARROT_GRADER_SECRET` in
 both Vercel projects; without it, card payment codes are refused on that form as before.
 
 Test mode: do the steps above with Stripe's test-mode links and key, and set `STRIPE_ALLOW_TEST=1` (repository
