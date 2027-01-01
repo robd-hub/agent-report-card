@@ -47,6 +47,7 @@ A low score on a good server is our fault until checked. After a change to the t
 
 One line each, newest first.
 
+- 1 Jan 2027: a part that depends on a model gets its own rehearsal with the real model before merging (`scripts/hire-rehearsal.ts`). We tried three merged fixes on live hires, and each showed only the next thing that broke.
 - 1 Jan 2027: a rule given to a model is a request, not a check. The Peek's writer was told not to use example.com, and nothing stopped it. Hold such a rule in code (`src/lib/peekRequest.ts`), and read the whole prompt for a line that says the opposite.
 - 1 Jan 2027: read what a free replay brought back, not only that it says "found". Ours took an 89 that was a price difference for a price, and a paid redo went ahead on it.
 - 1 Jan 2027: two checks of one thing must use one rule. A question confirmed by its fact's value was refused seconds later for its label. After a run stops, read the code on to its end for the next thing that could stop it.
