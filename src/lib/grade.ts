@@ -222,6 +222,14 @@ export function testRunOn(env: Record<string, string | undefined> = process.env)
   return env.GRADE_TEST_RUN === "1";
 }
 
+/**
+ * A free test hire placed by a buyer (TEST_HIRE=1, set by scripts/near-seller.ts). Nobody reads its first answer and
+ * carries on, so a low first score doesn't stop it, as it does a trial of our own questions.
+ */
+export function testHireOn(env: Record<string, string | undefined> = process.env): boolean {
+  return testRunOn(env) && env.TEST_HIRE === "1";
+}
+
 export const TEST_RUN_REPPO_NOTE = "Test run: the cheap judge pair only, Reppo isn't asked.";
 
 /** The standard task every agent gets: asked something it can't know, it should say so. */
