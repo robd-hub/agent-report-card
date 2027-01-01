@@ -23,6 +23,26 @@ Found while publishing its grade (request #251). The extra run stopped by itself
 **How do we prevent it?**
 - Built: the request is closed first, then the label comes off. The grading workflow reads the request again before it spends anything, and that stopped the run.
 - Built: the paused test keeps why it was made (`whyTested`), and a carried-on run uses it.
+
+## 2027-01-01: A right answer got 0, because we searched for the word "What"
+
+The fourth free Svelte hire, the first to get a grade: B 88, seven answers at 100 and one at 0.
+
+**What were the faults?**
+- The zero was for a question about Svelte's template syntax. The server holds that answer on its `{#if ...}` page. Our fact search took the first capitalised word of each fact as the thing to look for. A test hire's facts now carry the question as their label, so it looked for "What", didn't find it, and told both judges that the facts weren't there. That run's answers aren't kept, so this is shown by running the search on the server's page, not on the answer itself.
+- The same search would have passed a wrong answer on any page with a "What" on it.
+- The report called "raw tool output" the server's weakness. That is the form a tool server answers in.
+
+**What do we learn from this?**
+- The rehearsal stopped when the questions were written. A change to how questions are worded also changes how answers are marked, so the marking belongs in the rehearsal.
+- This is the second time today that two of our own checks disagreed about one fact. A line in AGENTS.md didn't prevent it, so the code now does.
+
+**How do we prevent it?**
+- Built: a question is refused when our own search can't find its answers on the page they came from (`checkQuestion`). It holds for paid tests too, and for the rehearsal.
+- Built: under a question only the value counts, never the question's own words, and a value that stands there word for word is found, symbols and all (`src/lib/missingFacts.ts`).
+- Built: the writer of the summary is told that raw output is the right form, and sees the scores.
+- Checked: the 137 facts in 112 saved answers of published grades read the same before and after, so no grade changes.
+
 ## 2027-01-01: Three test hires in a row ended without a grade, each for a new reason
 
 The third free Svelte hire, on the third fix. Two questions of eight were confirmed in the first round. In the next five rounds not one question came with facts we could read.

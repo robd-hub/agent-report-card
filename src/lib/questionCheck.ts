@@ -216,6 +216,9 @@ async function missedBlind(prompt: string, facts: Fact[], pages: Page[]): Promis
 export async function checkQuestion(task: TestTask, facts: Fact[], pages: Page[], how: "source" | "account", note: string): Promise<{ task: TestTask } | { problem: string }> {
   const problems = [...factProblems(task.prompt, facts, pages), ...(how === "source" ? kindProblems(task.kind, task.prompt, facts, pages) : [])];
   if (problems.length) return { problem: problems.join("; ") };
+  // The same search marks the server's answer later. What it can't find on the right page it would call missing in a right answer.
+  const unread = missingFacts(checkedCriteria(facts), `Tool \`page\`:\n\n${pages.map((p) => p.text).join("\n")}`);
+  if (unread.length) return { problem: `our own search can't find ${unread.map((f) => `"${f}"`).join(" and ")} on the page it came from` };
   const missed = await attempt(`Checking the question ${task.id}`, () => missedBlind(task.prompt, facts, pages));
   if (missed.length) return { problem: `a second reader of the page didn't come to ${missed.map((f) => `"${f.value}"`).join(", ")}` };
   return {

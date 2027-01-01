@@ -38,7 +38,7 @@ export { findEndpoint, findMarketplaceId };
 import { GRADE_PRICE_USD, PAY_ADDRESS, REGRADE_PRICE_USD, SITE_URL, amount } from "../src/lib/links";
 import { disagreement, disagreementNote, taskScore, testHireOn } from "../src/lib/grade";
 import { notPublishedReply, type GradeOutcome } from "../src/lib/gradeGuard";
-import { checkKitePayment, checkPayment, findTxHash, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
+import { baseRpc, checkKitePayment, checkPayment, findTxHash, isCreditPayment, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
 import { badgeCheckUrl, CCD_ACCOUNT, CCD_FREE_GRADES, ccdEnabledForBot, findBadge, findCcdTxHash, GRADE_PRICE_CCD, REGRADE_PRICE_CCD } from "../src/lib/concordium";
 import { isSafeTool, probeMcp, sampleAccount, type McpTool } from "../src/lib/mcpClient";
 import { keyHeadersFor } from "../src/lib/mcpKeys";
@@ -817,7 +817,7 @@ async function main() {
     paidCcd = check.amountCcd;
     payment = { amountUsd: 0, from: check.from };
   } else if (!free) {
-    const check = kitePaid ? await checkKitePayment(kitePaid.ref, price) : await checkPayment(tx!, price);
+    const check = kitePaid ? await checkKitePayment(kitePaid.ref, price) : await checkPayment(tx!, price, baseRpc(), new Date(), link);
     if (!check.ok && check.needsMaintainer) return finish("needs-attention", check.reason);
     if (!check.ok && check.alreadyUsed) {
       // Transactions are public, so someone could paste another buyer's payment.
@@ -837,6 +837,9 @@ async function main() {
           "Test payments are never graded, so this request stops here. A real Kite payment would now be graded.",
       );
     }
+    if (check.test && isCreditPayment(tx!)) {
+      return finish("test-payment", `Test payment of $${check.amountUsd} checked with Agent Parrot: it covers the $${price} price. Test payments are never graded, so this request stops here.`);
+    }
     if (check.test) {
       // Stripe test mode proves the card path end to end without spending
       // grading credits: the payment is checked, nothing is graded or recorded.
@@ -849,6 +852,7 @@ async function main() {
     payment = check;
   }
   const card = !free && !acp && paidCcd === null && tx?.startsWith("cs_");
+  const credits = !free && !acp && paidCcd === null && Boolean(tx && isCreditPayment(tx));
   const received = free
     ? ccdFree
       ? "Your agent's Verified by Concordium badge checks out, so this grade is free, as part of our offer for Concordium agents."
@@ -859,6 +863,8 @@ async function main() {
       ? `Your payment of ${paidCcd} CCD arrived on Concordium, thank you.`
       : card
       ? `Your card payment of $${payment.amountUsd} went through, thank you.`
+      : credits
+      ? `Your payment of $${payment.amountUsd} on Agent Parrot is confirmed, thank you.`
       : kitePaid
       ? `Your payment of ${payment.amountUsd} ${kitePaid.chain.symbol} arrived on Kite, thank you.`
       : `Your payment of ${payment.amountUsd} USDC arrived, thank you.`;

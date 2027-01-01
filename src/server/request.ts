@@ -20,7 +20,9 @@
  * "Authorization: Bearer <PARROT_GRADER_SECRET>". Only then is a card
  * payment code accepted here; it is checked with Stripe (paid, US dollars,
  * enough for the price, not used before) like any other card payment, and the
- * bot checks it again before grading.
+ * bot checks it again before grading. A test paid from a builder's credits
+ * there comes the same way with a cr_... reference, which Agent Parrot itself
+ * confirms (checkCreditPayment, src/lib/payment.ts).
  *
  * Only served on Vercel (scripts/prepare-server.ts writes the route file).
  * The GitHub Pages copy of the site sends its form here too (CORS is open).
@@ -29,7 +31,7 @@
 import { loadAgents } from "@/lib/data";
 import { issueBody } from "@/lib/issueBody";
 import { GRADE_PRICE_USD, REGRADE_PRICE_USD } from "@/lib/links";
-import { checkPayment, findTxHash, isCardPayment } from "@/lib/payment";
+import { baseRpc, checkPayment, findTxHash, isCardPayment, isCreditPayment } from "@/lib/payment";
 import { probeMcp } from "@/lib/mcpClient";
 import { findEndpoint, findMarketplaceId } from "@/lib/requests";
 import { findRequest } from "./card";
@@ -84,7 +86,10 @@ export async function POST(request: Request): Promise<Response> {
 
   const tx = findTxHash(paymentText);
   if (!tx) return json({ status: "invalid", field: "payment", error: "Paste the Basescan link or the transaction hash (it starts with 0x) for your USDC payment." }, 400, NO_STORE);
-  const fromParrot = isCardPayment(tx) && parrotAuthorised(request);
+  const fromParrot = (isCardPayment(tx) || isCreditPayment(tx)) && parrotAuthorised(request);
+  if (isCreditPayment(tx) && !fromParrot) {
+    return json({ status: "invalid", field: "payment", error: "That's a credits reference. Pay from your credits on Agent Parrot and the request opens by itself." }, 400, NO_STORE);
+  }
   if (isCardPayment(tx) && !fromParrot) {
     return json({ status: "invalid", field: "payment", error: "That's a card payment code. Card payments open their request by themselves; check the page Stripe sent you to after paying." }, 400, NO_STORE);
   }
@@ -94,7 +99,7 @@ export async function POST(request: Request): Promise<Response> {
     const existing = await findRequest(tx);
     if (existing) return json({ status: "opened", request: existing, existing: true }, 200, NO_STORE);
 
-    const check = await checkPayment(tx, price);
+    const check = await checkPayment(tx, price, baseRpc(), new Date(), agentLink);
     if (!check.ok) return json({ status: "invalid", field: "payment", error: check.reason }, 400, NO_STORE);
 
     const name = clean(body.name, 80) || known?.name || (marketplaceId ? `Marketplace agent ${marketplaceId}` : new URL(endpoint!.endpoint).hostname);
@@ -109,8 +114,8 @@ export async function POST(request: Request): Promise<Response> {
           "Payment transaction": fromParrot ? tx : `https://basescan.org/tx/${tx}`,
           "What does it do?": whatItDoes,
           "Tasks you'd like it tested on (optional)": clean(body.task, 1000),
-          "How should we reach you? (optional)": clean(body.contact, 200) || (fromParrot ? "Paid by card on Agent Parrot. We'll reply here; the receipt email stays private." : ""),
-        }) + (fromParrot ? "\n\n_Sent from Agent Parrot after a card payment through Stripe._" : "\n\n_Sent from the request form on the website._"),
+          "How should we reach you? (optional)": clean(body.contact, 200) || (!fromParrot ? "" : isCreditPayment(tx) ? "Paid on Agent Parrot. We'll reply here." : "Paid by card on Agent Parrot. We'll reply here; the receipt email stays private."),
+        }) + (fromParrot ? `\n\n_Sent from Agent Parrot after ${isCreditPayment(tx) ? "the test was paid there" : "a card payment through Stripe"}._` : "\n\n_Sent from the request form on the website._"),
     };
     const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
       method: "POST",

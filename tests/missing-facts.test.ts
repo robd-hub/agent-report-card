@@ -197,3 +197,12 @@ test("the label of a plain-word fact is ours, so only its value has to be there 
   assert.deepEqual(say("Text of any size. Use $derived for simple values."), ["count property: size", "complex form: $derived.by", "equivalence: equivalent to $derived.by(() => expression)"]);
   assert.deepEqual(say("A resize property and $derived.bypass."), ["count property: size", "complex form: $derived.by", "equivalence: equivalent to $derived.by(() => expression)"]);
 });
+
+test("a fact under a question is its value alone, symbols and all (Svelte test hire, 1 Jan 2027)", () => {
+  const facts = ["What opening syntax starts a branch: {#if expression}", "What syntax adds a condition: {:else if expression}", "Which file runs on the server: +page.server.js", "What is the default port: 5173"];
+  const marking = `Checked right answer: ${facts.map((f, i) => `(${i + 1}) ${f}`).join("; ")}. Full marks need all 4 facts.`;
+  const say = (body: string) => missingFacts(marking, `Tool \`docs\` called with {"q":"x"}:\n\n${body}`);
+  assert.deepEqual(say("```svelte\n{#if expression}...{:else if expression}...{/if}\n```\nA `+page.server.js` file. Port: 5173."), []);
+  assert.deepEqual(say("What this is. Which one? A page about other things."), facts, "the question's own words are no answer");
+  assert.equal(missingNote(marking, "Tool `docs` called with {}:\n\n{#if expression} {:else if expression} +page.server.js 5173"), "");
+});
