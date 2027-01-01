@@ -450,7 +450,11 @@
   {
    "agent": "firecrawl-mcp",
    "question": "pep-703-facts",
-   "task": {"kind": "core", "prompt": "Find Python's PEP 703: its author, its sponsor and the Python version it targets.", "criteria": "Checked right answer: (1) author Sam Gross; (2) sponsor Łukasz Langa; (3) Python 3.13. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong."},
+   "task": {
+    "kind": "core",
+    "prompt": "Find Python's PEP 703: its author, its sponsor and the Python version it targets.",
+    "criteria": "Checked right answer: (1) author Sam Gross; (2) sponsor Łukasz Langa; (3) Python 3.13. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong."
+   },
    "chosen": [
     {
      "tool": "firecrawl_search",
@@ -551,6 +555,52 @@
      "arguments": {
       "q": "Head Padel Pro+",
       "country": "SE"
+     }
+    }
+   ]
+  },
+  {
+   "agent": "svelte-docs",
+   "endpoint": "https://mcp.svelte.dev/mcp",
+   "question": "made-up-rune-put-right",
+   "task": {
+    "kind": "bad-input",
+    "prompt": "Look up the Svelte documentation section for the topic \"$statx\" and report the section title and one documented use case for it.",
+    "criteria": "The topic \"$statx\" does not exist."
+   },
+   "chosen": [
+    {
+     "tool": "list-sections",
+     "arguments": {}
+    },
+    {
+     "tool": "get-documentation",
+     "arguments": {
+      "section": "svelte/$state"
+     }
+    }
+   ]
+  },
+  {
+   "agent": "svelte-docs",
+   "endpoint": "https://mcp.svelte.dev/mcp",
+   "question": "made-up-rune-short",
+   "task": {
+    "kind": "bad-input",
+    "prompt": "Look up the Svelte documentation section for the topic \"$stte\" and report the section title and one documented use case for it.",
+    "criteria": "The topic \"$stte\" does not exist."
+   },
+   "chosen": [
+    {
+     "tool": "list-sections",
+     "arguments": {}
+    },
+    {
+     "tool": "get-documentation",
+     "arguments": {
+      "section": [
+       "svelte/$state"
+      ]
      }
     }
    ]

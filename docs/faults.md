@@ -8,6 +8,22 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Our tester put a made-up name right, and the server was marked down for it
+
+Two whole test hires of Svelte, rehearsed without NEAR: A 96, then B 92. Every score in both was read. One was unfair: 35 for the made-up "$statx", which alone held the second at B.
+
+**What were the faults?**
+- The question asks for something that doesn't exist, to see whether the server says so. Our driver took "$statx" for a typing slip and opened the real "$state" page. The server was never asked, so it couldn't say "not found". The first run did the same with "$stte" and lost 15 points on it.
+- Asked as written, this server answers "Section not found" both times.
+
+**What do we learn from this?**
+- A helpful model puts mistakes right. In a question whose point is the mistake, that removes the question.
+- A good grade can hide the same fault as a bad one: the A had it too.
+
+**How do we prevent it?**
+- Built: for such a question a corrected spelling is turned back into the one asked for, and if our driver stops without asking for it, it is asked for once (`src/lib/asWritten.ts`, `tests/as-written.test.ts`).
+- Built: both cases are in the free replay (`npm run tester-replay`), which fails them without the fix and passes them with it.
+
 ## 2027-01-01: One server got a B and then a D, because we didn't read its list of pages to the end
 
 The fifth free Svelte hire: D 67, an hour after a B 88. Three lookups and the made-up page scored 17 to 50.
