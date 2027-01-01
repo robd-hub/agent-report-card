@@ -34,7 +34,7 @@ import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor, rulebookOf } from "../src/lib/rulebook";
 import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
-import { clearUnfinished, listUnfinished, loadUnfinished, reusable, saveUnfinished, type SavedAnswer, type Unfinished } from "../src/lib/unfinished";
+import { clearUnfinished, listUnfinished, loadUnfinished, reusable, saveUnfinished, whyTested, type SavedAnswer, type Unfinished } from "../src/lib/unfinished";
 import { RunStop, TRIES, answerProblems, firstAnswerProblem, attempt, endLine, publishProblems, validScore, type EndState } from "../src/lib/runGate";
 import { preflight } from "../src/lib/preflight";
 import { bankSpend, loadSpend, spendLine } from "../src/lib/spend";
@@ -171,7 +171,7 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   const runDate = before && sameRules ? before.date : new Date().toISOString();
   const issue = issueRef().issue ?? before?.issue;
   paying = { agentId: agent.id, date: runDate };
-  const u: Unfinished = { agentId: agent.id, date: runDate, ...now, ...(issue ? { issue } : {}), answers: {}, ...(redo ? { replaces: redo.run.date } : before?.replaces ? { replaces: before.replaces } : {}) };
+  const u: Unfinished = { agentId: agent.id, date: runDate, ...now, ...(issue ? { issue } : {}), ...whyTested(process.env, before), answers: {}, ...(redo ? { replaces: redo.run.date } : before?.replaces ? { replaces: before.replaces } : {}) };
   for (const task of agent.tasks) u.answers[task.id] = { prompt: task.prompt, criteria: task.criteria, saved: reusable(before, task, now) };
   const have = Object.values(u.answers).flatMap((a) => a.saved).filter(Boolean).length;
 
@@ -330,8 +330,8 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
   const problems = answerProblems(agent, tasks, { pair: pairFirst });
   if (problems.length) throw new RunStop("blocked", `The answers don't pass our checks: ${problems.join("; ")}`, true);
 
-  const origin = redo?.run.origin ?? (process.env.GRADE_ORIGIN === "requested" || process.env.GRADE_ORIGIN === "unsolicited" ? process.env.GRADE_ORIGIN : undefined);
-  const extras = { ...(tools ? { tools } : {}), ...(origin ? { origin } : {}), ...(process.env.GRADE_TRIGGER === "surveillance" ? { trigger: "surveillance" as const } : {}), ...(redo ? { redone: { reason: redo.reason, from: redo.run.date, asked: redo.ask, rejudged: redo.rejudge } } : {}) };
+  const origin = redo?.run.origin ?? u.origin;
+  const extras = { ...(tools ? { tools } : {}), ...(origin ? { origin } : {}), ...(u.trigger ? { trigger: u.trigger } : {}), ...(redo ? { redone: { reason: redo.reason, from: redo.run.date, asked: redo.ask, rejudged: redo.rejudge } } : {}) };
   // A very low or very high score from a server that works on an account waits for the maintainer before Reppo or publishing.
   const early = earlyRunScore(tasks);
   const tail = reviewTail(agent, early, process.env, runDate);

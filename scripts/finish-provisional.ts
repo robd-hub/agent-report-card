@@ -119,9 +119,10 @@ async function main() {
       continue;
     }
     await gh(token, `/repos/${repo}/issues/${i.number}/comments`, { method: "POST", body: JSON.stringify({ body: reply }) });
-    await gh(token, `/repos/${repo}/issues/${i.number}/labels/needs-attention`, { method: "DELETE" }).catch(() => null);
+    // Closed before "needs-attention" comes off: an open request without that label starts a new paid test (auto-grade.yml).
     await gh(token, `/repos/${repo}/issues/${i.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["graded"] }) });
     await gh(token, `/repos/${repo}/issues/${i.number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) });
+    await gh(token, `/repos/${repo}/issues/${i.number}/labels/needs-attention`, { method: "DELETE" }).catch(() => null);
     console.log(`#${i.number} (${agentId}): told the grade and closed.`);
   }
 }

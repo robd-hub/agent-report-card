@@ -29,6 +29,22 @@ The fifth free Svelte hire: D 67, an hour after a B 88. Three lookups and the ma
 - Built: a test hire's answers are kept in the private task bank (`trial/hires`), so a low score can be read.
 - Built: the "hire" option of the "Trial new questions" workflow runs a whole test hire from any branch, marking and report too, so the next change is tried before it is merged and before NEAR sees it. Not run yet, because it costs SERV credit.
 
+## 2027-01-01: Publishing AgentShopping set off a second test run, and its label said "Requested"
+
+Found while publishing its grade (request #251). The extra run stopped by itself and spent nothing; the label was corrected before Agent Parrot showed the grade.
+
+**What were the faults?**
+- The script that replies with a final grade took the "needs-attention" label off while the request was still open. That is the signal to start a paid test, so one started.
+- A test paused for reading and carried on later lost the note that we chose it, so the grade read as asked for by its maker.
+
+**What do we learn from this?**
+- In a workflow the script uses the workflow's own sign-in, which never starts other workflows. Run by hand, with a person's sign-in, it does.
+- Every grade since the reading pause was built could lose the note; the published file was never checked for it.
+
+**How do we prevent it?**
+- Built: the request is closed first, then the label comes off. The grading workflow reads the request again before it spends anything, and that stopped the run.
+- Built: the paused test keeps why it was made (`whyTested`), and a carried-on run uses it.
+
 ## 2027-01-01: A right answer got 0, because we searched for the word "What"
 
 The fourth free Svelte hire, the first to get a grade: B 88, seven answers at 100 and one at 0.
