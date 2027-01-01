@@ -47,6 +47,7 @@ A low score on a good server is our fault until checked. After a change to the t
 
 One line each, newest first.
 
+- 2 Jan 2027: when a kept score changes, work the spread out again from the three scores. A redo left the old spread, and AWS was shown as steady when one task's scores were 30 points apart (`spreadOf`).
 - 1 Jan 2027: check where a question's answer stands, not how the question is worded. We refused questions that said "example", and the next one asked for the same sample value as "the default shown" (`withoutCode`).
 - 1 Jan 2027: a question about something made up must reach the server as it is written. Our driver put "$statx" right to "$state", so the server never got to say "not found" and was marked 35 (`src/lib/asWritten.ts`).
 - 1 Jan 2027: a script run by hand starts workflows that the same script in a workflow never does. Taking "needs-attention" off an open request starts a paid test: close the request first. What a paused test must still know when it goes on is saved with it (`src/lib/unfinished.ts`).

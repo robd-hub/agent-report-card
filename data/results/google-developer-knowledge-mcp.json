@@ -540,7 +540,7 @@
               6
             ],
             "kept": 0,
-            "spread": 42,
+            "spread": 68,
             "others": [
               {
                 "output": "Tool `search_documents` called with {\"query\":\"Compose state management for quantum widgets Android\"}:\n\n{\"results\":[{\"parent\":\"documents/developer.android.com/develop/ui/compose/state\",\"id\":\"c6\",\"content\":\"You can hoist state higher than these rules require, but underhoisting state makes it difficult or impossible to follow unidirectional data flow. See the\\n[Where to hoist state](https://developer.android.com/develop/ui/compose/state-hoisting)page to learn more.\\n\\n## Restoring state in Compose\\n\\nThe\\n[rememberSaveable](https://developer.android.com/reference/kotlin/androidx/compose/runtime/saveable/rememberSaveable.composable#rememberSaveable(kotlin.Array,androidx.compose.runtime.saveable.Saver,kotlin.String,kotlin.Function0))API behaves similarly to remember because it retains state across recompositions, and also across activity or process recreation using the saved instance state mechanism. For example, this happens when the screen is rotated. Note: rememberSaveable won't retain state if the activity is\\n[completely dismissed by the user](https://developer.android.com/topic/libraries/architecture/saving-states#ui-dismissal-user). For example, it does not retain state if the user swipes the current activity up from the\\n[recents screen](https://developer.android.com/guide/components/activities/recents).\\n\\n### Ways to store state\\n\\nAll data types that are added to the Bundle are saved automatically. If you want to save something that cannot be added to the Bundle , there are several options.ParcelizeThe simplest solution is to add the\\n[@Parcelize](https://github.com/Kotlin/KEEP/blob/master/proposals/extensions/android-parcelable.md)annotation to the object. The object becomes parcelable, and can be bundled. For example, this code makes a parcelable City data type and saves it to the state. @Parcelize data class City(val name: String, val country: String) : Parcelable @Composable fun CityScreen() { var selectedCity = rememberSaveable { mutableStateOf(City(\\\"Mad",
@@ -569,7 +569,7 @@
         "runs": 3,
         "tasks": 8,
         "steady": 6,
-        "avgSpread": 11,
+        "avgSpread": 14,
         "label": "mostly steady"
       },
       "tools": {

@@ -545,7 +545,7 @@
               6
             ],
             "kept": 1,
-            "spread": 0,
+            "spread": 65,
             "others": [
               {
                 "output": "Tool `search_openai_docs` called with {\"query\":\"Quantum Prompt Telemetry for GPT-5 Ultra\",\"limit\":5}:\n\n{\"hits\":[{\"anchor\":\"5-evaluate-responses-and-verify-traces\",\"content\":\"Evaluation checks whether an output meets expectations. Tracing records what happened during execution. This cookbook uses Promptfoo to score responses and AgentCore Observability to inspect runs; those are separate checks.\\r\\n\\r\\nPromptfoo sends three flight scenarios through the local Agents SDK workflow, then checks each response’s structure and expected behavior. AWS Distro for OpenTelemetry (ADOT) instruments the agent to record spans and export them to AWS. COOKBOOK_TRACING_MODE=aws is the default; dual also sends traces to OpenAI using a separate OPENAI_TRACE_API_KEY.\\r\\nFrom the notebooks directory, validate the evaluation configuration and replay stored positive and negative examples through an echo provider. Neither command invokes an agent or requires credentials.\\r\\nTo evaluate fresh agent responses, configure the local agent credentials in ../.env and sign in to AWS. Set AWS_PROFILE in your shell if your account uses a named profile. Exported variables take precedence over values in the file. Leave the evaluation guard disabled in ../.env and enable it only for this command. This step can incur model and telemetry charges. To run fewer cases, set PROMPTFOO_AGENT_EVALUATION_CASE_IDS.\\r\\nThe example passes only the required settings and credentials to the evaluation process and summarizes the new report. Reports stay in the ignored runtime-agent/evals/results/ directory. Promptfoo sharing, telemetry, and remote generation are disabled.\\r\\nA passing report does not confirm trace delivery. After building the adapter and configuring credentials, run one representative status request from notebooks. This command uses the selected local or hosted route and can incur AWS and model charges.\\r\\nUse correlation_id and started_at from that run with the AWS trace checker. Allow time for ingestio",
@@ -573,8 +573,8 @@
       "consistency": {
         "runs": 3,
         "tasks": 8,
-        "steady": 4,
-        "avgSpread": 28,
+        "steady": 3,
+        "avgSpread": 36,
         "label": "uneven"
       },
       "tools": {

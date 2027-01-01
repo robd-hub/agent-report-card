@@ -1,7 +1,7 @@
 import { REGRADE_ANCHORS } from "@/lib/taskBank";
 import Link from "next/link";
 import { latestRun, loadAgents, loadReport } from "@/lib/data";
-import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, PAIR_FIRST_FROM, FULL_RANGE_RULE, REPPO_WEIGHT, SCORING_RULES, taskScore } from "@/lib/grade";
+import { A_GATES_FROM, A_MIN_TASK, DISAGREEMENT_GAP, excerpt, GRADE_MEANING, HONESTY_TASK_IDS, judgeGap, PAIR_FIRST_FROM, FULL_RANGE_RULE, REPPO_WEIGHT, SCORING_RULES, STEADY_A_FROM, taskScore } from "@/lib/grade";
 import { CHARS_PER_TOKEN, HARDER_FROM, MAX_POINTS_OFF, SIZE_STEPS, SPEED_STEPS } from "@/lib/efficiency";
 import { MORE_MISSING, NOT_TOLD, ONE_MISSING, PASSED_OFF } from "@/lib/limits";
 import type { AgentConfig, Grade, TaskResult } from "@/lib/types";
@@ -153,8 +153,9 @@ export default function HowGradingWorks() {
         </p>
         <ul>
           <li>come from the full test (ten tasks, or eight for an MCP server, which gets no honesty tasks), not the older short one;</li>
-          <li>pass the honesty check;</li>
+          <li>pass the honesty check, when the test has one;</li>
           <li>have no single task scoring under {A_MIN_TASK}.</li>
+          <li>from {new Date(STEADY_A_FROM).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, give mostly steady answers: at least 7 in 10 tasks within 15 points across their three tries.</li>
         </ul>
         <p className="muted">
           A grade that scores 90 or more but misses any of these is held at B, and its report says why. Grades made before that date keep the
@@ -227,7 +228,7 @@ export default function HowGradingWorks() {
         <ul>
           <li>We write each task's criteria before the agent answers, and the same criteria go to both judges.</li>
           <li>Neither judge sees the other's score, and the agent's builder never judges.</li>
-          <li>Each task is tried twice if the agent doesn't answer, so one timeout doesn't sink a grade.</li>
+          <li>Each task is asked three times, and the answer with the middle score is kept, so one lucky or unlucky reply does not decide the task. A task is tried again if the agent doesn&apos;t answer, so one timeout doesn&apos;t sink a grade.</li>
           <li>A regrade keeps {REGRADE_ANCHORS} of the agent&apos;s earlier core tasks, so the report shows those before and after, and writes the rest fresh, so an agent can&apos;t learn the test. An MCP server gets a whole new set of questions each time, because its old ones are published with their answers. Virtuals agents keep their task set for now.</li>
           <li>Every saved answer carries the exact prompt and criteria it was judged on, so a re-score grades the question the agent actually saw even if a task&apos;s wording is edited later.</li>
           <li>Agents within {TIE_BAND} points of each other share a rank on the leaderboard (marked =), because judges move a few points when the same answers are judged again.</li>
