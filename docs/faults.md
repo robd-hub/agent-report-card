@@ -8,6 +8,30 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Three test hires in a row ended without a grade, each for a new reason
+
+The third free Svelte hire, on the third fix. Two questions of eight were confirmed in the first round. In the next five rounds not one question came with facts we could read.
+
+**What were the faults?**
+- One request asks the model to read up to fourteen pages, write eight questions of five kinds, and give facts, sources, marking, key words and a word limit for each. It goes wrong in a different way each time: answers given away, facts from one page, facts left out.
+- The log didn't say what came instead of the facts. The first rehearsal showed it: the model sent a bare list of answers, and our reader, which wants a label with each, threw every one away. It did so on all five servers.
+- The first version of the new writer also failed there: it let the model skip a page (it skipped good ones), got the same pages back in every round, and for DeepWiki got pages that don't exist. The next wrote vague questions ("dependency access") and asked Microsoft the same limit four times.
+- We used live hires on NEAR as our test bench. Each one could show only the first thing that broke, and each fix had to be merged before it could be tried.
+
+**What do we learn from this?**
+- When a fix moves the failure along instead of ending it, change the design, not the next detail.
+- A part that depends on a model's reply needs its own rehearsal with the real model, apart from the rest and before merging.
+
+**How do we prevent it?**
+- Built: a buyer's free test hire gets its questions one page at a time, two or three facts each, and the writer is told once what was wrong (`writeHireTasks` in `scripts/auto-grade.ts`, `tests/question-check.test.ts`). This takes the place of the special rules for test hires in the two entries below.
+- Built: a rehearsal that writes the questions for all five of NEAR's cases with the real model and stops there, from any branch (`scripts/hire-rehearsal.ts`, workflow `trial.yml`, "write"). It prints every reply the model gives.
+- Built: each question is asked for with its answer as plain numbered fields, and the code puts the request together, so a fact can't lose its label. Two questions never share an answer, and a fact that changes with time is refused.
+- Built: a reply is read whatever its fields are called and however its list is shaped (`pairsOf`, `findPages`). Asked for `question_1`, the model wrote `question1`, and one rehearsal refused 100 good questions for it.
+- Built: a server about GitHub repositories is asked from our own list of pages (`REPO_PAGES`).
+- Built: pages for a server about one product must come from that product's own site. Svelte had been getting questions about plain JavaScript.
+- Built: when a whole round comes without facts, the log shows what came instead.
+- Not built: the same one-page way of writing for paid tests. Their harder questions still come from the one long request, and the same bare list of answers would fail them too.
+
 ## 2027-01-01: Firecrawl's daily limit was marked as its answer
 
 Found by reading all 24 answers of Firecrawl's re-grade under rulebook 5.0 (request #256, $1.15, nothing sent to Reppo, nothing published).

@@ -1,5 +1,5 @@
 # Tries new questions on a server before they count. Nothing is published and Reppo is never asked (scripts/trial.ts).
-# "check" is free. "run" spends SERV credit, so only after Rob has agreed the price. Questions, answers and the full log
+# "check" is free. "run" and "write" spend SERV credit, so only after Rob has agreed the price. Questions, answers and the full log
 # stay in the private task bank, because this repo's logs are public.
 name: Trial new questions
 
@@ -7,13 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "check: free, looks up every fact again. run: asks the questions (SERV credit, no Reppo)"
+        description: "check: free, looks up every fact again. run: asks the questions (SERV credit, no Reppo). write: only writes the questions of a free test hire for five NEAR cases (SERV credit)"
         type: choice
-        options: [check, run]
+        options: [check, run, write]
         default: check
       bank_branch:
         description: The branch of the private task bank that holds the questions. Results are saved to the same branch.
         default: main
+      only:
+        description: "write: only the servers whose address holds one of these words, such as: svelte wikipedia. Empty: all five"
+        default: ""
 
 permissions:
   contents: read
@@ -57,8 +60,15 @@ jobs:
           GRADE_MAX_MINUTES: "35"
         run: npx tsx scripts/trial.ts run
 
+      - name: Write the questions of a test hire, and stop
+        if: inputs.what == 'write'
+        env:
+          SERV_API_KEY: ${{ secrets.SERV_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: npx tsx scripts/hire-rehearsal.ts
+
       - name: Save to the private task bank
-        if: always()
+        if: always() && inputs.what != 'write'
         working-directory: .task-bank
         env:
           WHAT: ${{ inputs.what }}
