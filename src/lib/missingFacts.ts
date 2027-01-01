@@ -141,6 +141,21 @@ export function factPlaces(fact: string, prompt: string, output: string): number
   };
   // A place inside a search our own driver typed isn't the server's.
   const typed = (i: number) => /^Tool `[^`\n]+` called with /.test(output.slice(output.lastIndexOf("\n", i) + 1));
+  if (priceSigns(fact)) {
+    // The same price can stand at another shop or on another product: the record that shares most words with the fact and
+    // the question comes first.
+    const words = (t: string) => [...new Set((t.toLowerCase().match(/[\p{L}\d]{3,}/gu) ?? []).filter((w) => !COMMON.test(w)))];
+    const [label, asked] = [words(fact.replace(/, in [A-Z]{3}:.*$/, "")), words(prompt)];
+    const last = (from: string, key: string) => [...from.matchAll(new RegExp(`"(?:${key})"\\s?:\\s?"((?:[^"\\\\]|\\\\.){1,200})"`, "g"))].at(-1)?.[1] ?? "";
+    const fits = (i: number) => {
+      const name = words(last(output.slice(Math.max(0, i - 3000), i), "name|title"));
+      // In a record the shop stands just before its price, or just after it. Its longest word is the telling one.
+      const shop = words(last(output.slice(Math.max(0, i - 100), i), "merchant|shop|seller|store") || (output.slice(i, i + 100).match(/"(?:merchant|shop|seller|store)"\s?:\s?"([^"]{1,200})"/)?.[1] ?? ""));
+      const has = (w: string) => name.some((x) => x.startsWith(w));
+      return 2 * label.filter(has).length + asked.filter(has).length + (asked.includes(shop.sort((a, b) => b.length - a.length)[0]) ? 5 : 0);
+    };
+    return at.filter((i) => !typed(i)).map((i) => ({ i, n: fits(i) })).sort((a, b) => b.n - a.n || a.i - b.i).map((x) => x.i);
+  }
   return at.filter((i) => !typed(i)).map((i) => ({ i, n: near(i) })).sort((a, b) => a.n - b.n || a.i - b.i).map((x) => x.i);
 }
 

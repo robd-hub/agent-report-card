@@ -1454,10 +1454,5 @@
       "fed42b2ffaebd004": "151d46e5fe8f2eef"
     }
   },
-  "review": "waiting",
-  "stopped": {
-    "state": "blocked",
-    "reason": "Every answer is in. Read them (npx tsx scripts/answers.ts read agentshopping), then approve the test to send 8 answer(s) to Reppo, up to 3520 credits",
-    "at": "2027-01-01T02:38:36.944Z"
-  }
+  "review": "waiting"
 }
