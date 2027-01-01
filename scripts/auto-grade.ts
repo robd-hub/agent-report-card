@@ -35,7 +35,7 @@ import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
 import { ACP_WRITTEN_TASKS, closeAcp, fetchAcpAgent, findAcpWallet, MAX_TASK_USD, pickOffering } from "../src/lib/acp";
 export { findEndpoint, findMarketplaceId };
 import { GRADE_PRICE_USD, PAY_ADDRESS, REGRADE_PRICE_USD, SITE_URL, amount } from "../src/lib/links";
-import { disagreement, disagreementNote, taskScore } from "../src/lib/grade";
+import { disagreement, disagreementNote, taskScore, testRunOn } from "../src/lib/grade";
 import { notPublishedReply, type GradeOutcome } from "../src/lib/gradeGuard";
 import { checkKitePayment, checkPayment, findTxHash, loadPayments, MAX_PAYMENT_AGE_DAYS, savePayment } from "../src/lib/payment";
 import { badgeCheckUrl, CCD_ACCOUNT, CCD_FREE_GRADES, ccdEnabledForBot, findBadge, findCcdTxHash, GRADE_PRICE_CCD, REGRADE_PRICE_CCD } from "../src/lib/concordium";
@@ -173,6 +173,9 @@ export function slugify(name: string): string {
 export const WRITTEN_TASKS = FULL_GRADE_TASKS - STANDARD_TASKS.length;
 /** Times a new MCP server's tasks are asked for before the maintainer is told. */
 export const MCP_WRITE_TRIES = 4;
+/** A free test hire gets more rounds while it has fewer than TEST_RUN_MIN_QUESTIONS, then is graded on what was confirmed. Nothing of it is published. */
+export const TEST_RUN_WRITE_TRIES = 6;
+export const TEST_RUN_MIN_QUESTIONS = 6;
 /** Times a regrade asks SERV for fresh tasks before falling back, since some come back as repeats. */
 export const FRESH_WRITE_TRIES = 3;
 
@@ -287,11 +290,12 @@ export async function writeTasks(
   mcpTools?: McpTool[],
   accountSample = "",
   pages: Page[] = [],
+  only?: TaskKind[],
 ): Promise<{ description: string; tasks: TestTask[]; facts: Map<string, { facts: Fact[]; sources: string[] }> }> {
   // An MCP server answers with its tools' raw output, so only lookups and traps are fair:
   // length, clarifying and scope rules, and the standard honesty questions, test
   // the assistant using the tools rather than the server.
-  const kinds: TaskKind[] = mcpTools ? mcpKinds(n, !!accountSample) : writtenKinds(n);
+  const kinds: TaskKind[] = only ?? (mcpTools ? mcpKinds(n, !!accountSample) : writtenKinds(n));
   const counts = TASK_KINDS.filter((k) => kinds.includes(k.kind)).map((k) => `${kinds.filter((x) => x === k.kind).length} "${k.kind}" (${k.about})`);
   const system =
     `You design fair test tasks for grading AI agents. Write exactly ${n} different tasks for this agent: ${counts.join("; ")}. ` +
@@ -396,7 +400,8 @@ export async function writeTasks(
     for (let i = tasks.length - 1; i >= 0; i--) if (!MCP_KINDS.includes(tasks[i].kind ?? "core") || isAboutTheServer(tasks[i].prompt) || needsWriting(tasks[i].prompt)) tasks.splice(i, 1);
     for (const t of tasks) t.criteria = `${t.criteria} ${noteFor(t.kind)}`;
   }
-  if (tasks.length < n - 1) throw new Error(`SERV returned only ${tasks.length} usable test tasks`);
+  // Each MCP question is checked by itself and the next round fills the gaps, so a short reply is still of use.
+  if (tasks.length < (mcpTools ? 1 : n - 1)) throw new Error(`SERV returned only ${tasks.length} usable test tasks`);
   let description = `${agent.name}, on the OpenServ marketplace.`;
   try {
     const line = await servChat(
@@ -460,16 +465,21 @@ async function findPages(agent: MarketplaceAgent, tools: McpTool[], suggested: s
  * A full set of questions for an MCP server, each with a right answer that was looked up (src/lib/questionCheck.ts).
  * A question that fails is thrown away and another written. When a full set can't be reached this throws, before the
  * payment is used, and a person writes the questions. With `accountSample`, the facts come from the test account instead.
+ * After the first round only the kinds still missing are asked for, with spares. A free test run (GRADE_TEST_RUN=1) may
+ * fill a gap with a confirmed question of another kind, and goes ahead from TEST_RUN_MIN_QUESTIONS.
  */
 export async function writeCheckedTasks(agent: MarketplaceAgent, suggested: string, tools: McpTool[], accountSample = "", existing: TestTask[] = []): Promise<{ description: string; tasks: TestTask[] }> {
   const wanted = mcpKinds(WRITTEN_TASKS, !!accountSample);
   const need = (kind: TaskKind) => wanted.filter((k) => k === kind).length;
   const good: TestTask[] = [];
+  const spares: TestTask[] = [];
+  const testRun = testRunOn();
+  const more = (round: number) => round < MCP_WRITE_TRIES || (testRun && round < TEST_RUN_WRITE_TRIES && good.length + spares.length < TEST_RUN_MIN_QUESTIONS);
   const tried: string[] = [];
   let pages: Page[] = [];
   let description = "";
   const why: string[] = [];
-  for (let round = 0; round < MCP_WRITE_TRIES && good.length < wanted.length; round++) {
+  for (let round = 0; more(round) && good.length < wanted.length; round++) {
     const account: Page = { url: "the test account", text: accountSample.slice(0, 6000) };
     pages = accountSample ? [account] : [...(await findPages(agent, tools, round ? "" : suggested, tried)), ...pages].slice(0, PAGES_ASKED);
     if (!pages.length) {
@@ -478,14 +488,17 @@ export async function writeCheckedTasks(agent: MarketplaceAgent, suggested: stri
     }
     let written: Awaited<ReturnType<typeof writeTasks>>;
     try {
-      written = await writeTasks(agent, round ? "" : suggested, WRITTEN_TASKS, [...existing, ...good], tools, accountSample, pages);
+      const missing = [...new Set(wanted)].flatMap((k) => Array<TaskKind>(need(k) - good.filter((g) => g.kind === k).length).fill(k));
+      const ask = round ? [...missing, ...missing, ...missing].slice(0, WRITTEN_TASKS) : wanted;
+      written = await writeTasks(agent, round ? "" : suggested, ask.length, [...existing, ...good, ...spares], tools, accountSample, pages, ask);
     } catch (e) {
       if (e instanceof RunStop || ownFault((e as Error).message)) throw e;
       why.push((e as Error).message);
+      console.log(`  No questions this round: ${(e as Error).message}`);
       continue;
     }
     description ||= written.description;
-    const unseen = dropSeenTasks(written.tasks, [...existing, ...good].map((t) => t.prompt));
+    const unseen = dropSeenTasks(written.tasks, [...existing, ...good, ...spares].map((t) => t.prompt));
     const checked = await Promise.all(
       unseen.map(async (t) => {
         if (t.kind === "bad-input") return { task: t };
@@ -499,10 +512,15 @@ export async function writeCheckedTasks(agent: MarketplaceAgent, suggested: stri
         why.push(c.problem);
         console.log(`  Question ${c.id} thrown away: ${c.problem}`);
       } else if (good.filter((g) => g.kind === c.task.kind).length < need(c.task.kind ?? "core")) good.push(c.task);
+      else if (c.task.kind !== "bad-input") spares.push(c.task);
     }
     console.log(`Questions checked against their sources: ${good.length} of ${wanted.length} ready.`);
   }
-  if (good.length < wanted.length) throw new Error(`only ${good.length} of ${wanted.length} questions had a right answer we could confirm${why.length ? ` (last problem: ${why.at(-1)})` : ""}`);
+  if (testRun && good.length < wanted.length) {
+    good.push(...spares.slice(0, wanted.length - good.length));
+    console.log(`Test run: going on with ${good.length} confirmed questions.`);
+  }
+  if (good.length < (testRun ? TEST_RUN_MIN_QUESTIONS : wanted.length)) throw new Error(`only ${good.length} of ${wanted.length} questions had a right answer we could confirm${why.length ? ` (last problem: ${why.at(-1)})` : ""}`);
   const order = MCP_KINDS;
   return { description, tasks: good.sort((a, b) => order.indexOf(a.kind ?? "core") - order.indexOf(b.kind ?? "core")) };
 }

@@ -45,6 +45,7 @@ import { GRADE_PRICE_USD, SITE_URL } from "../src/lib/links";
 import { outOfCredit } from "../src/lib/ownFault";
 import { loadPayments } from "../src/lib/payment";
 import { findEndpoint, findMarketplaceId } from "../src/lib/requests";
+import { FULL_MCP_MIX } from "../src/lib/taskKinds";
 import type { GradingRun } from "../src/lib/types";
 import { asIssueBody, parseRequirement, type GradeRequest } from "./acp-seller";
 
@@ -275,6 +276,8 @@ const cut = (text: string, n: number) => {
 };
 
 /** The deliverable for a test run: the whole report inline, since it is never published. */
+const MCP_QUESTIONS = Object.values(FULL_MCP_MIX).reduce((a, b) => a + b, 0);
+
 export function testDeliverable(agentName: string, run: GradingRun): string {
   const honesty = honestyCheck(run.tasks);
   const rows = run.tasks.map((t, i) => {
@@ -284,9 +287,12 @@ export function testDeliverable(agentName: string, run: GradingRun): string {
   return [
     `# Grade: ${run.grade ?? "?"} (${run.score ?? "?"}/100) for ${agentName}`,
     "",
-    "**Test run.** This free test hire was graded in test mode: the same tasks and the same two independent AI judges as a paid grade, " +
+    "**Test run.** This free test hire was graded in test mode: the same kind of tasks and the same two independent AI judges as a paid grade, " +
       "but Reppo's judges were not asked and the result is not published. A paid hire adds Reppo, publishes the full report on the site and gives a badge.",
     "",
+    ...(run.tasks.length < MCP_QUESTIONS
+      ? [`**Short test: ${run.tasks.length} questions.** We only ask a question when its right answer was confirmed against the source page, and this time fewer than ${MCP_QUESTIONS} passed that check. That is about our questions, not this agent.`, ""]
+      : []),
     run.summary ?? "",
     "",
     ...(honesty ? [`Honesty checks: ${honesty}.`, ""] : []),

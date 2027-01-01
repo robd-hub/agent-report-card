@@ -8,6 +8,25 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: Five of NEAR's six review hires got a report without a grade
+
+Found by reading the logs of NEAR's Verified badge review (30 Dec 2026, nine free test hires). Three were meant to be declined and were. Of the six to grade, only Cloudflare Docs got one (A 95).
+
+**What were the faults?**
+- Before a test, the questions are written from public pages and each answer is confirmed by a second reader. All eight had to pass within four rounds. Microsoft Learn, DeepWiki, Wikipedia and Svelte stopped at seven of eight, and a second Svelte hire at one. Each got "we couldn't prepare test tasks". The servers were never asked anything.
+- Every round wrote all eight kinds again, so when one kind was missing, most of the new questions were of no use.
+- A reply with fewer than seven usable questions was thrown away whole, and the log didn't say so.
+
+**What do we learn from this?**
+- One passing test hire proved little. It had needed three of its four rounds to get there, and we took the pass and not the near miss as the sign.
+- A rule made for published grades was applied to free test hires, which publish nothing.
+
+**How do we prevent it?**
+- Built: after the first round only the missing kinds are asked for, up to three of each, and a short reply is used for what it holds (`writeCheckedTasks` in `scripts/auto-grade.ts`, `tests/question-check.test.ts`).
+- Built: a free test hire gets up to six rounds, may fill a gap with a confirmed question of another kind, and goes ahead from six confirmed questions. The report says when the test was short, and a short test can't get an A (`TEST_RUN_MIN_QUESTIONS`, `tests/near-seller.test.ts`). A paid test still needs all eight.
+- Built: a round that gives no questions says why in the log.
+- Not done: a try with the real model on all five of NEAR's servers, which costs SERV credit. Do that before asking NEAR for another review, and count the rounds each needed.
+
 ## 2027-01-01: A server that said "obsoleted by" was marked as if it hadn't told us
 
 Found by reading the eight answers of the trap trial (Exa and Parallel, $0.33, nothing published).
