@@ -61,9 +61,10 @@ for (const mode of ["peek", "deep"] as const) {
   test(`${what}: a request about example.com is written again, and never reaches the server`, () => {
     const r = run(mode, { ...plain, core: [{ ...good, request: "Which mail servers does example.com use?", arguments: { domain: "example.com" } }, good] });
     assert.equal(r.core.score, 92, r.log);
-    assert.equal(r.to("writer").length, 2);
+    // A Peek that scores Strong writes one more request for its second real call (lite-2).
+    assert.equal(r.to("writer").length, mode === "peek" ? 3 : 2);
     assert.match(r.to("writer")[1].user!, /can't be used.*placeholder/);
-    assert.deepEqual(r.asked, [{ domain: "wikipedia.org" }]);
+    assert.deepEqual(r.asked, mode === "peek" ? [{ domain: "wikipedia.org" }, { domain: "wikipedia.org" }] : [{ domain: "wikipedia.org" }]);
   });
 
   test(`${what}: a writer that won't stop asking about example.com costs the server nothing`, () => {
@@ -79,7 +80,7 @@ for (const mode of ["peek", "deep"] as const) {
     const stay = (d: string) => ({ request: `Find a hotel in Lisbon with check-in on ${d}.`, arguments: { city: "Lisbon", check_in: d }, criteria: "Names a hotel in the city." });
     const r = run(mode, { tool: hotels, core: [stay("2026-06-01"), stay(day(10))], driver: { city: "Lisbon", check_in: day(10) }, reply: '[{"hotel":"Casa do Rio"}]', fact: "Casa do Rio" });
     assert.equal(r.core.score, 92, r.log);
-    assert.deepEqual(r.asked, [{ city: "Lisbon", check_in: day(10) }]);
+    assert.deepEqual(r.asked, Array(mode === "peek" ? 2 : 1).fill({ city: "Lisbon", check_in: day(10) }));
     const first = r.to("writer")[0] as Call & { system: string };
     assert.ok(`${first.system}${first.user}`.includes(day(0)));
   });

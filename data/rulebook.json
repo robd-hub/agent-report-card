@@ -302,6 +302,16 @@
         "Why: six of the best servers scored between 95 and 100. They got full marks on 38 of 42 fact questions, 24 of them with a single lookup, and five of the six never said that a made-up thing doesn't exist.",
         "Agents that write their own answers keep the ten-question test. Judges, letters and the rules for an A are unchanged. Earlier grades keep their letter until a retest."
       ]
+    },
+    {
+      "version": "5.1",
+      "from": "2027-01-02",
+      "title": "An A needs steady answers",
+      "changes": [
+        "Every question is asked three times. From now on an A also needs those tries to agree: when fewer than 7 in 10 questions land within 15 points across their three tries, the grade is held at B and the report says why.",
+        "Why: an audit on 1 January 2027 found an A 100 and an A 95 given to runs whose tries were up to 45 points apart, so the letter depended on which try was kept.",
+        "Questions, judges, scores and the other rules for an A are unchanged. Earlier grades keep their letter until a retest."
+      ]
     }
   ]
 }
