@@ -84,6 +84,10 @@ test("each thing a question names is searched for on its own (1 Jan 2027)", () =
   const calls = shortCalls([shop], basket, done).map((c) => c.arguments);
   assert.deepEqual(calls.slice(0, 3).map((a) => a.country), ["NO", "NO", "NO"], "the driver's own country, never its free choice of topics");
   assert.deepEqual(calls[3], { q: "Zorb Red Ball" }, "then once more without it");
+  const long = { ...shop, inputSchema: { ...shop.inputSchema, properties: { ...shop.inputSchema!.properties, limit: { type: "integer", maximum: 50 } } } } as McpTool;
+  assert.deepEqual(shortCalls([long], basket, done)[3].arguments, { q: "Zorb Red Ball", country: "NO", limit: 20 }, "a server that shows its first five is asked for more");
+  const both = shortCalls([shop], "Compare the Norwegian and Swedish price of the Zorb Red Ball", [{ tool: "search_offers", arguments: { q: "zorb" } }]);
+  assert.deepEqual(both.map((c) => c.arguments.country), ["NO", "SE", undefined], "each country the question names");
   assert.ok(!JSON.stringify(calls).includes("toys"));
 });
 

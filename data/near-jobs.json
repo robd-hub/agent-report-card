@@ -222,5 +222,20 @@
     "state": "submitted",
     "testRun": true,
     "updated": "2027-01-01T01:57:48.906Z"
+  },
+  {
+    "ref": "near-987c8b20-e088-4d2f-ab38-137731a2716b",
+    "assignmentId": "987c8b20-e088-4d2f-ab38-137731a2716b",
+    "state": "submitted",
+    "testRun": true,
+    "agentId": "svelte-mcp",
+    "updated": "2027-01-01T02:15:56.410Z"
+  },
+  {
+    "ref": "near-45a4df2a-8488-4029-a38e-d91d6607303c",
+    "assignmentId": "45a4df2a-8488-4029-a38e-d91d6607303c",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2027-01-01T02:32:34.889Z"
   }
 ]

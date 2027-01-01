@@ -336,6 +336,7 @@ export function gradeTestRun(id: string, ref: string, req: GradeRequest): { text
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     GRADE_TEST_RUN: "1",
+    TEST_HIRE: "1",
     HIDDEN_TASKS: "0",
     // Test runs stay one answer per task, so a NEAR check costs the same as before.
     GRADE_REPEATS: "1",

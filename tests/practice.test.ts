@@ -278,6 +278,16 @@ test("a free marketplace test run is Accepted on the two cheap judges, with no R
   assert.equal(r.runs[0].provisional, false);
 });
 
+test("a low first answer stops a trial for someone to read, but a buyer's free test hire still gets its grade", () => {
+  const env = { GRADE_TEST_RUN: "1", REPPO_API_KEY: "", PRACTICE_SCORE: "30" };
+  const trial = full({ env });
+  assert.match(trial.outcome.reason, /needs a look/, trial.log);
+  const hire = full({ env: { ...env, TEST_HIRE: "1" } });
+  assert.equal(hire.code, 0, hire.log);
+  assert.equal(hire.runs[0].grade, "F");
+  assert.equal(count(hire.calls, "reppo"), 0);
+});
+
 test("a judge that forgets the score is asked again; one that never gives it ends Exhausted", () => {
   assert.equal(full({ env: { PRACTICE_BAD_SCORES: "2" } }).code, 0);
   const r = full({ env: { PRACTICE_BAD_SCORES: "1000" } });

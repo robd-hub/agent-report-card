@@ -27,6 +27,62 @@ Found by reading all 24 answers of Firecrawl's re-grade under rulebook 5.0 (requ
 - Built: `scripts/answers.ts again <id> --limit` asks again only the tries that met the limit, so the other answers aren't paid for twice. Used on this test: nine tries are asked again and 15 are kept.
 - Not done: knowing a server's free allowance before the test starts. Firecrawl's pages don't give the number.
 
+## 2027-01-01: Peeks asked unfair questions and marked raw tool output down
+
+Found by checking the Peek code against the faults listed on 29 Dec, and replaying December's saved Deep Peek questions through the new checks (free, no server called).
+
+**What were the faults?**
+- The judges were told that raw tool output is the right form, and, in the same prompt, that the wrong format scores below 50 and that they were marking an AI agent's answer. About 65 failed core checks in December complain of raw output.
+- The writer was told not to use example.com, but nothing checked. 13 failed core checks had asked about it. It was never told today's date, so it asked for a hotel stay that was over.
+- The writer was told not to mark by a value it remembers, but nothing checked that either. The task writer graph, when switched on, wasn't told at all.
+- When a Deep Peek's first search came back empty and the simpler one worked, the judge was shown the reply beside the first search.
+
+**What do we learn from this?**
+- The 29 Dec fix added sentences to the prompts. We tested that the sentences were there, not that a bad question is stopped.
+- We added a rule without reading the rest of the prompt, which said the opposite.
+
+**How do we prevent it?**
+- Built: plain code reads every request before it is sent (`src/lib/peekRequest.ts`). An unfair one is written again once, then not asked.
+- Built: a tool's reply has its own scoring rules, with no rule on format, and a remembered figure or name is taken out of the marking.
+- Built: a free practice run of both Peeks with a judge that dislikes raw output and a writer that uses example.com (`tests/peek-practice.test.ts`). Its stand-ins import nothing from `src/`. All 14 scenes fail on the old code.
+- Not done: a try with the real model, which costs SERV credit. Read the first ten results of the next daily run.
+
+## 2027-01-01: Two prices we thought we had read were a price difference and part of a picture's address
+
+Found by reading the 18 answers of the second try on AgentShopping ($1.55, nothing published). Three of the six questions came back complete, and one was a real miss by the server. Two lacked one price each, on all three tries.
+
+**What were the faults?**
+- Our text search looked for the number alone. An 89 that was a price difference and a 75 inside a picture's address passed for prices, so our tester stopped looking, and the limit of 70 wasn't applied.
+- The free replay before the second try used the same text search, so it said that every price had been found.
+- The server shows five results unless asked for more. The two prices stood further down.
+- On one try the tester looked in "all countries" only, though the question named Norway and Sweden.
+
+**What do we learn from this?**
+- A check that shares its tool with the thing it checks can't catch that tool's mistakes. Read a replay's answers too, not only its "found" line.
+
+**How do we prevent it?**
+- Built: a price counts only with its own currency beside it (`src/lib/missingFacts.ts`). On the 24 saved answers it finds exactly the gaps a person found.
+- Built: when a price is still missing, the tester asks for 20 results and looks in each country the question names (`shortCalls` in `src/lib/partSearch.ts`). Replayed free on the live server from the tester's own first searches, all three questions that had gaps come back complete.
+
+## 2027-01-01: Confirmed questions were refused seconds later, over the wording of our own labels
+
+Found by the next free test hire (Svelte, on the second fix). It had its eight confirmed questions, and the test was then Blocked before a single one was asked: "the right answer may have changed since we looked it up".
+
+**What were the faults?**
+- A question is confirmed by looking for each fact's value on its page. The check at the start of the test looked for the label as well. The label is the writer's own wording, so "count property: size" was not found on a page that says "a size property".
+- The same search decides whether an answer is held to 70 or 49 for a missing fact. So a right answer could have been held down for our label. All 153 saved answers were searched again, for free, and none changes, so no grade was touched.
+- The check ran again on questions confirmed half a minute earlier.
+
+**What do we learn from this?**
+- Two checks of one thing must use one rule.
+- The practice test uses questions we wrote. None had gone from the question writer into the test, which is where this sat.
+- Three free hires found three walls one after another. After each we should have read on to the end of the run for the next one, as we did this time.
+
+**How do we prevent it?**
+- Built: a fact of plain words is there when its value is, and a value of one plain word must stand near a word of its label (`valueShown` in `src/lib/missingFacts.ts`, `tests/missing-facts.test.ts`).
+- Built: a question confirmed within the last hour isn't looked up again (`movedFacts`, `tests/harder.test.ts`).
+- Built, found by reading on: a first answer under 50 stops a test so that a person can look. Nobody looks at a buyer's free test hire, so that one goes on and gets its grade (`testHireOn`, `tests/practice.test.ts`).
+
 ## 2027-01-01: The question writer can't write the harder kinds for Svelte, so the first fix didn't help
 
 Found by one free test hire on the merged fix, before placing the other four. It stopped at three confirmed questions of eight after six rounds, so the report again had no grade.
