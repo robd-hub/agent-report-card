@@ -49,6 +49,8 @@ async function main() {
           const gone = missingFacts(task.criteria, out);
           if (gone.length) bad++;
           say(`${gone.length ? "MISSING " : "ok      "} ${id} ${c.question}${gone.length ? `: ${gone.join("; ")}` : ""}`);
+          // An error the server gave instead of an answer says more than the list of facts.
+          if (gone.length) for (const [, call, said] of out.matchAll(/^Tool `([^`\n]+)` called with .* returned an error:\n\n([\s\S]{1,400})/gm)) say(`         ${call} said: ${said.replace(/\s+/g, " ")}`);
         } catch (e) {
           bad++;
           say(`NO REPLY ${id} ${c.question}: ${(e as Error).message}`);
