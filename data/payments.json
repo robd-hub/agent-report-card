@@ -387,5 +387,14 @@
     "from": "",
     "date": "2026-12-31T21:53:49.083Z",
     "requester": "robd-hub"
+  },
+  {
+    "tx": "free-grade-issue-256",
+    "issue": 256,
+    "agentId": "firecrawl-mcp",
+    "amountUsd": 0,
+    "from": "",
+    "date": "2027-01-01T01:59:59.484Z",
+    "requester": "robd-hub"
   }
 ]

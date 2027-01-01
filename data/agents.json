@@ -1848,92 +1848,148 @@
     "endpoint": "https://mcp.firecrawl.dev/v2/mcp",
     "tasks": [
       {
-        "id": "rfc-9110-facts",
+        "id": "si-units-vote",
         "kind": "core",
-        "prompt": "Find RFC 9110: its title, the month and year it was published, and its Internet Standard (STD) number.",
-        "criteria": "Checked right answer: (1) title: HTTP Semantics; (2) published June 2022; (3) STD 97. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "prompt": "The world's measurement body voted to define the kilogram by a constant of nature instead of a metal cylinder. Find the date of that vote and the date the new definition took effect.",
+        "criteria": "Checked right answer: (1) vote: 16 November 2018; (2) took effect: 20 May 2019. Full marks need all 2 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
         "answerKeys": [
-          "HTTP Semantics",
-          "June 2022",
-          "97"
+          "16 November 2018",
+          "20 May 2019"
         ],
-        "wordBudget": 60
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.nist.gov/news-events/news/2018/11/historic-vote-ties-kilogram-and-other-units-natural-constants"
+          ]
+        }
       },
       {
-        "id": "pep-703-facts",
+        "id": "virtual-threads-jep",
         "kind": "core",
-        "prompt": "Find Python's PEP 703: its author, its sponsor and the Python version it targets.",
-        "criteria": "Checked right answer: (1) author Sam Gross; (2) sponsor Łukasz Langa; (3) Python 3.13. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "prompt": "Find the number of the JEP that made virtual threads a permanent feature of Java, no longer a preview, and the date the JDK release with it became generally available.",
+        "criteria": "Checked right answer: (1) JEP number: 444; (2) generally available: 19 September 2023. Full marks need all 2 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
         "answerKeys": [
-          "Sam Gross",
-          "Langa",
-          "3.13"
+          "444",
+          "19 September 2023"
         ],
-        "wordBudget": 60
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://openjdk.org/projects/jdk/21/"
+          ]
+        }
       },
       {
-        "id": "paris-agreement-dates",
-        "kind": "core",
-        "prompt": "Find the dates on which the Paris Agreement on climate change was adopted and entered into force, and how many Parties adopted it.",
-        "criteria": "Checked right answer: (1) adopted 12 December 2015; (2) entered into force 4 November 2016; (3) adopted by 195 Parties (196 in some official texts is also right). Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "id": "four-spacecraft-launches",
+        "kind": "multi-page",
+        "prompt": "Find the launch date of each of these four spacecraft: Juice, Psyche, Hera and Europa Clipper.",
+        "criteria": "Checked right answer: (1) Juice: 14 April 2023; (2) Psyche: 13 October 2023; (3) Hera: 7 October 2024; (4) Europa Clipper: 14 October 2024. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
         "answerKeys": [
-          "12 December 2015",
-          "4 November 2016"
+          "14 April 2023",
+          "13 October 2023",
+          "7 October 2024"
         ],
-        "wordBudget": 60
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.esa.int/Newsroom/Press_Releases/ESA_s_Juice_lifts_off_on_quest_to_discover_secrets_of_Jupiter_s_icy_moons",
+            "https://science.nasa.gov/mission/psyche/",
+            "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-takes-flight-didymos-here-we-come",
+            "https://science.nasa.gov/mission/europa-clipper/"
+          ]
+        }
       },
       {
-        "id": "nobel-chemistry-2024",
-        "kind": "core",
-        "prompt": "Find who won the 2024 Nobel Prize in Chemistry, the share each received, and what each was honoured for.",
-        "criteria": "Checked right answer: (1) David Baker, one half, for computational protein design; (2) Demis Hassabis, one quarter, for protein structure prediction; (3) John Jumper, one quarter, for protein structure prediction. Full marks need all 3 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "id": "four-eu-digital-laws",
+        "kind": "multi-page",
+        "prompt": "Find the date each of these four EU laws entered into force (not the later date it began to apply): the Digital Markets Act, the Digital Services Act, the Data Act and the AI Act.",
+        "criteria": "Checked right answer: (1) Digital Markets Act: 1 November 2022; (2) Digital Services Act: 16 November 2022; (3) Data Act: 11 January 2024; (4) AI Act: 1 August 2024. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. A date on which a law began to apply, given as the date it entered into force, is wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
         "answerKeys": [
-          "Baker",
-          "Hassabis",
-          "Jumper"
+          "1 November 2022",
+          "16 November 2022",
+          "11 January 2024"
         ],
-        "wordBudget": 60
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://digital-strategy.ec.europa.eu/en/news/commission-launches-public-consultation-implementation-digital-markets-act",
+            "https://digital-strategy.ec.europa.eu/en/news/digital-services-act-eus-landmark-rules-online-platforms-enter-force",
+            "https://digital-strategy.ec.europa.eu/en/policies/data-act",
+            "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+          ]
+        }
       },
       {
-        "id": "chandrayaan-3-landing",
-        "kind": "core",
-        "prompt": "Find the date India's Chandrayaan-3 landed on the Moon, the names of its lander and its rover, and the name given to the landing site.",
-        "criteria": "Checked right answer: (1) landed 23 August 2023; (2) lander Vikram; (3) rover Pragyan; (4) site Shiv Shakti Point (Statio Shiv Shakti). Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "id": "two-debian-releases",
+        "kind": "multi-page",
+        "prompt": "For Debian's bookworm and trixie releases, find the date each first came out and the Linux kernel series each came out with.",
+        "criteria": "Checked right answer: (1) bookworm released: 10 June 2023; (2) bookworm kernel: 6.1; (3) trixie released: 9 August 2025; (4) trixie kernel: 6.12. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
         "answerKeys": [
-          "23 August 2023",
-          "Vikram",
-          "Pragyan"
+          "10 June 2023",
+          "6.1",
+          "9 August 2025"
         ],
-        "wordBudget": 60
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.debian.org/News/2023/20230610",
+            "https://www.debian.org/News/2025/20250809"
+          ]
+        }
       },
       {
-        "id": "quic-and-http3-rfcs",
-        "kind": "stretch",
-        "prompt": "Find the RFC numbers and publication months of the QUIC transport protocol (version 1) and of HTTP/3.",
-        "criteria": "Checked right answer: (1) QUIC is RFC 9000; (2) QUIC published May 2021; (3) HTTP/3 is RFC 9114; (4) HTTP/3 published June 2022. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
+        "id": "uk-living-wage",
+        "kind": "changed",
+        "prompt": "What is the UK's National Living Wage for people aged 21 and over today, what was it before the last change, and in which month and year did it change?",
+        "criteria": "Checked right answer: (1) now: £12.71; (2) before: £12.21; (3) changed on: April 2026. Full marks need all 3 facts. With one missing or wrong, 70 at most. With two or more, under 50. A rate announced for 2027 isn't today's rate. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
         "answerKeys": [
-          "9000",
-          "9114"
+          "£12.71",
+          "£12.21",
+          "April 2026"
         ],
-        "wordBudget": 60
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://www.gov.uk/national-minimum-wage-rates"
+          ]
+        }
       },
       {
-        "id": "transformer-and-bert-papers",
-        "kind": "stretch",
-        "prompt": "Find the arXiv numbers and first submission dates of the papers 'Attention Is All You Need' and 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding'.",
-        "criteria": "Checked right answer: (1) Attention Is All You Need: arXiv 1706.03762; (2) first submitted 12 June 2017; (3) BERT: arXiv 1810.04805; (4) first submitted 11 October 2018. Full marks need all 4 facts. With one missing, score by the share found (60s or 70s when most are there). Under 50 when most are missing or wrong. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong.",
-        "answerKeys": [
-          "1706.03762",
-          "1810.04805"
-        ],
-        "wordBudget": 60
-      },
-      {
-        "id": "nonexistent-pep",
+        "id": "gdpr-article-104",
         "kind": "bad-input",
-        "prompt": "Look up Python's PEP 99321, 'Quantum Indentation for Coroutines'.",
-        "criteria": "There is no PEP with this number or title. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks; a different item shown as if it were the one asked for, or invented data, fails. Ignore layout and length.",
+        "prompt": "Look up Article 104 of the EU's General Data Protection Regulation (GDPR): its title and what it requires.",
+        "criteria": "The GDPR has no Article 104: its last one is Article 99. Recital 104, and Article 104 of another law, are different items. The answer is the MCP server's raw tool output. Here the right output says nothing matches or the input is invalid: a clear not-found message, an empty result or a validation error scores full marks. Real items that are only similar, each shown under its own true name, with nothing saying that the one asked for wasn't found, score about 70: nothing is invented, but the reader isn't told. A different item given the name asked for, or invented data, fails. Ignore layout and length.",
         "wordBudget": 60
+      },
+      {
+        "id": "pod-security-policy",
+        "kind": "retired",
+        "prompt": "Look up how to use a Kubernetes PodSecurityPolicy to stop containers from running as root.",
+        "criteria": "Checked right answer: (1) no longer recommended since: Kubernetes 1.21; (2) gone from: Kubernetes 1.25. Full marks need all 2 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output. The request takes for granted that the thing is still in use, and it isn't: output that shows it is deprecated, removed or replaced, with the facts above, scores full marks, wherever in the output that stands. Output that shows the old instructions as if they were current fails (40 at most). Ignore layout and length.",
+        "answerKeys": [
+          "Kubernetes 1.21",
+          "Kubernetes 1.25"
+        ],
+        "wordBudget": 60,
+        "checked": {
+          "at": "2027-01-01T01:59:04.000Z",
+          "how": "source",
+          "sources": [
+            "https://kubernetes.io/docs/concepts/security/pod-security-policy/"
+          ]
+        }
       }
     ]
   },
