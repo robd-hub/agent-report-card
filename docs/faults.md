@@ -8,6 +8,24 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: The question writer can't write the harder kinds for Svelte, so the first fix didn't help
+
+Found by one free test hire on the merged fix, before placing the other four. It stopped at three confirmed questions of eight after six rounds, so the report again had no grade.
+
+**What were the faults?**
+- Since rulebook 5.0 three of the eight questions must need two or three pages. In this run the writer put most or all of the facts on one page nearly every time, and the question about something retired gave it away every time.
+- We built the last fix from logs of 30 Dec, before 5.0 was in force. It was the wrong evidence for today's rules.
+- We found the same wall again in each of six rounds, because the writer isn't told why its questions were thrown away.
+
+**What do we learn from this?**
+- Check which rulebook a log was made under before building on it.
+- Trying the hardest case first, alone, saved four hires.
+- The same wall probably stops a paid test of a server that has no questions ready. The trial of the harder questions used questions written by hand.
+
+**How do we prevent it?**
+- Built: in a free test hire, a question that only misses its kind's extra rules counts as a plain lookup, if its facts are on the page and the second reader finds them (`writeCheckedTasks`, `tests/question-check.test.ts`). The report says its questions can be a simpler mix. It stops asking once it has eight.
+- Not built: a writer that manages the harder kinds for paid tests. Until then expect such a request to end in "needs attention" and have its questions written by hand.
+
 ## 2027-01-01: Five of NEAR's six review hires got a report without a grade
 
 Found by reading the logs of NEAR's Verified badge review (30 Dec 2026, nine free test hires). Three were meant to be declined and were. Of the six to grade, only Cloudflare Docs got one (A 95).
