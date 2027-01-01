@@ -609,6 +609,7 @@
       "provisional": false,
       "summary": "AgentShopping found every product price we asked for, at the right shop, and said plainly when a product doesn't exist. It got one delivery cost wrong: it added 49 SEK to a 700 SEK order at PadelXpert.se, whose own page gives free delivery over 499 SEK. The biggest improvement would be to apply each shop's free delivery limit.",
       "rulebook": "5.0",
+      "origin": "unsolicited",
       "judges": {
         "serv": "gpt-5.4-mini",
         "pair": "gemini-3.1-pro-preview",
