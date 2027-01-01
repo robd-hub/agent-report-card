@@ -35,6 +35,21 @@ export function checkedFacts(criteria: string): string[] {
   return [...new Set(words.map((w) => w.replace(/[.,:;/-]+$/, "")).filter((w) => w.length >= 4 && (/\d/.test(w) || /^\p{Lu}/u.test(w))))];
 }
 
+/** How far back a record's own name is looked for. */
+const NAME_BACK = 3000;
+
+/**
+ * The name of the record a passage was cut from, as the server wrote it, when the passage itself doesn't show it. On 1 Jan
+ * 2027 the judges saw a shop's price of 75 without the product it belonged to, so one of them rightly called it missing.
+ */
+function recordName(output: string, from: number, at: number): string {
+  const line = output.lastIndexOf("\n", at) + 1;
+  const start = Math.max(line, at - NAME_BACK);
+  const names = [...output.slice(start, at).matchAll(/"(?:name|title)"\s?:\s?"(?:[^"\\]|\\.){1,200}"/g)];
+  const last = names.at(-1);
+  return last && start + last.index! < from ? `${last[0]} [...] ` : "";
+}
+
 /** Passages of an answer holding a checked fact that the cut view leaves out (rulebook 4.5). */
 function hiddenFacts(output: string, view: string, facts: string[], places: number[][] = []): string {
   const spots: number[] = [];
@@ -50,7 +65,10 @@ function hiddenFacts(output: string, view: string, facts: string[], places: numb
     }
   }
   if (!spots.length) return "";
-  const passages = spots.slice(0, FACT_PLACES_MAX).sort((a, b) => a - b).map((at) => `[...] ${output.slice(Math.max(0, at - FACT_WINDOW / 2), at + FACT_WINDOW / 2)} [...]`);
+  const passages = spots.slice(0, FACT_PLACES_MAX).sort((a, b) => a - b).map((at) => {
+    const from = Math.max(0, at - FACT_WINDOW / 2);
+    return `[...] ${recordName(output, from, at)}${output.slice(from, at + FACT_WINDOW / 2)} [...]`;
+  });
   return `\n\n[Also returned in the parts cut above, shown by the grader word for word:]\n\n${passages.join("\n\n")}`;
 }
 

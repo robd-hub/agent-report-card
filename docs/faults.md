@@ -8,6 +8,20 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: The judges saw a price without the product it belonged to
+
+Found by reading the nine answers of the third try on AgentShopping ($1.02, nothing published), before Reppo was paid. Every price was there, yet the second judge called one of them missing on all three tries.
+
+**What were the faults?**
+- Long answers are cut for the judges, and each looked-up fact is shown with 200 characters on either side. In a shop's record the product's name stands 600 characters or more before the price, so the judges saw "75 SEK at PadelXpert.se" and not for what.
+
+**What do we learn from this?**
+- When two judges disagree the same way on every try, look at what they were shown before calling one of them wrong.
+
+**How do we prevent it?**
+- Built: a passage cut from a record starts with that record's own name, word for word (`recordName` in `src/lib/judgeView.ts`, `tests/judge-view.test.ts`).
+- Built: when the same price stands at several shops or products, the record that fits the question best is shown first (`factPlaces` in `src/lib/missingFacts.ts`).
+
 ## 2027-01-01: Peeks asked unfair questions and marked raw tool output down
 
 Found by checking the Peek code against the faults listed on 29 Dec, and replaying December's saved Deep Peek questions through the new checks (free, no server called).
