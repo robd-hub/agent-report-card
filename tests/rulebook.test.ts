@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { A_GATES_FROM, DATE_AWARE_FROM, SCORING_RULES, scoringRules, PAIR_CLEAR_FAIL_FROM, PAIR_FIRST_FROM } from "../src/lib/grade";
+import { A_GATES_FROM, STEADY_A_FROM, DATE_AWARE_FROM, SCORING_RULES, scoringRules, PAIR_CLEAR_FAIL_FROM, PAIR_FIRST_FROM } from "../src/lib/grade";
 import { HOLD_HIGH_FROM } from "../src/lib/gradeGuard";
 import { STRETCH_FROM } from "../src/lib/taskKinds";
 import { PRECHECK_FROM } from "../src/lib/precheck";
@@ -28,6 +28,7 @@ test("every dated grading rule in the code has a rulebook version starting that 
   assert.ok(starts.has(DATE_AWARE_FROM), "judges told today's date");
   assert.ok(starts.has(STRETCH_FROM), "tougher tests with hard cases");
   assert.ok(starts.has(PRECHECK_FROM), "code check before the judges");
+  assert.ok(starts.has(STEADY_A_FROM), "an A needs steady answers");
 });
 
 test("rulebookFor picks the version in force on a run's date", () => {

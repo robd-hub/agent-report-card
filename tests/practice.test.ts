@@ -167,11 +167,11 @@ test("a full test ends Accepted: 24 answers, two judges each, Reppo on all 8, on
 const HARDER: TaskKind[] = ["core", "core", "multi-page", "multi-page", "multi-page", "changed", "bad-input", "retired"];
 const harder = (env: Record<string, string> = {}) => full({ kinds: HARDER, env: { PRACTICE_NOW: "2027-01-05T09:00:00Z", ...env } });
 
-test("under rulebook 5.0 plain code holds every judge, the final ones too", () => {
+test("under rulebook 5.0 and later plain code holds every judge, the final ones too", () => {
   const r = harder();
   assert.equal(r.code, 0, r.log);
   const run = r.runs[0];
-  assert.equal(run.rulebook, "5.0");
+  assert.equal(run.rulebook, "5.1"); // dated 5 Jan 2027: 5.0's rules with 5.1's steadiness rule
   assert.equal(count(r.calls, "reppo"), 8, "it could be an A, so Reppo is asked about every answer");
   // Both traps were answered as if nothing was wrong, and every judge gave 100.
   assert.deepEqual(run.tasks.map((t) => t.limit?.ceiling ?? 100), [100, 100, 100, 100, 100, 100, 70, 40]);

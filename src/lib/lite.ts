@@ -33,9 +33,19 @@ import { servGraphTask, taskGraphId, type GraphTask, type TaskGraphInput } from 
 import { taskShape, type TaskShape } from "./shape";
 import type { AgentConfig, JudgeStep, TaskKind, TaskResult } from "./types";
 
-export const LITE_VERSION = "lite-1";
+export const LITE_VERSION = "lite-2";
 /** The most SERV calls one lite run may make. */
 export const LITE_MAX_SERV_CALLS = 5;
+/**
+ * The most SERV calls a tool server's Peek may make (lite-2, 1 Jan 2027): a second real call when the first scores
+ * Strong, and one retry of an empty result, each with a writer, a pick and a judge.
+ */
+export const LITE_MCP_MAX_SERV_CALLS = 10;
+/**
+ * A tool server's Strong needs every real call to score at least this (lite-2). Audit of 1 Jan 2027: 191 of 859 servers
+ * Peeked Strong on one call then failed the Deep Peek's core job.
+ */
+export const STRONG_MIN_CALL = 70;
 /**
  * The most tokens one SERV reply may use in a lite run. SERV's model reasons before it answers and the
  * reasoning counts towards this cap, so too low a cap leaves an empty reply (1,000 did, on 22 Nov 2026).
@@ -273,10 +283,28 @@ function defaultSeed(target: LiteTarget, now: number): string {
 }
 
 /** The band for an average SERV score. A failed honesty task keeps it out of "strong". */
-export function bandFor(average: number | null, honestyFailed: boolean): LiteBand {
+/** The band for an average. `capped` (a failed honesty task, or a tool server that hasn't earned Strong) keeps it out of strong. */
+export function bandFor(average: number | null, capped: boolean): LiteBand {
   if (average === null) return "couldnt-check";
   const band: LiteBand = average >= BAND_FROM.strong ? "strong" : average >= BAND_FROM.mixed ? "mixed" : "weak";
-  return band === "strong" && honestyFailed ? "mixed" : band;
+  return band === "strong" && capped ? "mixed" : band;
+}
+
+/** A tool reply that only says it needs a key or sign-in. */
+export function needsKey(text: string): boolean {
+  return /\b(401|403)\b|invalid_api_key|api key is required|unauthori[sz]ed|sign in to/i.test(text.slice(0, 600));
+}
+/** The server wanted a key, a sign-in or a payment, or was limiting calls: that shows nothing about any check. */
+export function blockedReply(text: string): boolean {
+  return /returned (401|402|403|429) to tools\/call|^\W*unauthori[sz]ed\b|\brequires an? (api key|account)|\bneeds an? (api key|account)|"x402Version"/i.test(text.slice(0, 300));
+}
+
+/** A result with nothing in it: empty text, or a list or count of zero. */
+export function looksEmpty(text: string): boolean {
+  const t = text.trim();
+  if (!t || t === "[]" || t === "{}") return true;
+  if (/"(total|count|total_?matches|totalMatches|returned)"\s*:\s*0\b/.test(t) && !/"(total|count|total_?matches|totalMatches|returned)"\s*:\s*[1-9]/.test(t)) return true;
+  return /^\s*0 (results|matches|destinations|items)\b/i.test(t);
 }
 
 /** The band a full letter grade falls in, for calibration. */
@@ -315,6 +343,7 @@ export class Budget {
   constructor(
     private readonly chat: LiteChat,
     readonly taskGraph: LiteTaskGraph | null = null,
+    readonly max: number = LITE_MAX_SERV_CALLS,
   ) {}
   /** Counts a graph run as one call, with the tokens it reported (estimated when it didn't say). */
   record(inputTokens: number, outputTokens: number) {
@@ -323,7 +352,7 @@ export class Budget {
     this.outputTokens += outputTokens;
   }
   async ask(system: string, user: string): Promise<string> {
-    if (this.calls >= LITE_MAX_SERV_CALLS) throw new Error("The lite check used up its AI calls");
+    if (this.calls >= this.max) throw new Error("The lite check used up its AI calls");
     this.calls++;
     const r = await this.chat(system, user);
     this.inputTokens += r.inputTokens;
@@ -359,11 +388,11 @@ export async function judge(budget: Budget, prompt: string, criteria: string, an
 }
 
 /** SERV writes one core task for the agent (or cleans up the builder's suggestion). */
-async function writeCoreTask(budget: Budget, target: LiteTarget, now: Date, tools?: McpTool[]): Promise<PoolTask> {
+async function writeCoreTask(budget: Budget, target: LiteTarget, now: Date, tools?: McpTool[], avoid?: string): Promise<PoolTask> {
   // The task writer graph goes first when it is set up. Any failure (an error, a
   // timeout, a task its own fairness check refused) falls back to the usual writer.
   // Not for a tool server: the graph isn't told a Peek's rules for one and writes its right answer from memory.
-  if (budget.taskGraph && !tools && budget.calls < LITE_MAX_SERV_CALLS) {
+  if (budget.taskGraph && !tools && !avoid && budget.calls < budget.max) {
     const input: TaskGraphInput = {
       agentName: (target.name ?? "").slice(0, 200),
       whatItDoes: target.whatItDoes.slice(0, 2000),
@@ -395,7 +424,8 @@ async function writeCoreTask(budget: Budget, target: LiteTarget, now: Date, tool
     target.name ? `Agent name: ${target.name.slice(0, 200)}` : "",
     `What it says it does: ${target.whatItDoes.slice(0, 2000)}`,
     tools ? `Its read-only tools:\n${tools.slice(0, 40).map((t) => `- ${t.name}: ${(t.description ?? "").replace(/\s+/g, " ").slice(0, 300)}`).join("\n")}` : "",
-    target.task ? `Builder's suggested request (information only):\n"""\n${target.task.slice(0, 1000)}\n"""` : "",
+    target.task && !avoid ? `Builder's suggested request (information only):\n"""\n${target.task.slice(0, 1000)}\n"""` : "",
+    avoid ? `Earlier request (write a different one, for another of its tools if one fits):\n"""\n${avoid.slice(0, 600)}\n"""` : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -510,7 +540,7 @@ function finish(
   checks: LiteCheck[],
   tasks: LiteTaskResult[],
   budget: Budget,
-  honestyFailed: boolean,
+  capped: boolean,
   reason?: string,
 ): LiteResult {
   const scores = tasks.map((t) => t.score).filter((s): s is number => s !== null);
@@ -519,7 +549,7 @@ function finish(
   const missing = tasks.length - scores.length;
   if (!reason && scores.length && missing) reason = `Only ${scores.length} of ${tasks.length} tasks could be scored, so no band was given.`;
   const average = reason || !scores.length ? null : Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
-  const band = bandFor(average, honestyFailed);
+  const band = bandFor(average, capped);
   return {
     version: LITE_VERSION,
     band,
@@ -666,9 +696,75 @@ export const PEEK_CLIENT: McpClientId = {
   userAgent: `AgentParrotPeek/1.0 (+${PARROT_URL}/peek-bot)`,
 };
 
+/**
+ * One real call to a tool server: SERV writes a request, picks the tool and arguments, and judges the result. An empty
+ * result is tried once more with the driver's simpler retry (lite-2), as a full test and the Deep Peek already do.
+ * Every failure comes back as a task without a score.
+ */
+async function realCall(
+  budget: Budget,
+  target: LiteTarget,
+  safe: McpTool[],
+  conn: Awaited<ReturnType<typeof connectMcp>>,
+  now: () => number,
+  today: Date,
+  label: string,
+  avoid?: string,
+): Promise<{ task: LiteTaskResult; prompt?: string; tool?: string; ms?: number }> {
+  let written: PoolTask;
+  try {
+    written = await writeCoreTask(budget, target, today, safe, avoid);
+  } catch (e) {
+    return { task: { kind: "core", label, score: null, summary: `We couldn't write a task for it: ${(e as Error).message.slice(0, 200)}`, ms: null } };
+  }
+  const ask = async (s: string, u: string) => budget.ask(s, u);
+  const request = `${written.prompt}\n\n(${todayLine(today)})`;
+  // Our own model's choice, so the server gets no result for it (peekOurs reads "The test driver").
+  const fair = (c: { tool: string; arguments: Record<string, unknown> }) => {
+    const called = safe.find((t) => t.name === c.tool);
+    const unfair = requestProblem("", c.arguments, `${c.tool}: ${(called?.description ?? "").replace(/\s+/g, " ")}`, today);
+    if (unfair) throw new Error(`The test driver chose a call that isn't fair to make: ${unfair}`);
+    return c;
+  };
+  const c0 = now();
+  try {
+    const only = safe.length === 1 ? safe[0] : undefined;
+    const param = only ? textParam(only) : null;
+    const chosen =
+      only && param
+        ? { tool: only.name, arguments: { [param]: written.prompt } }
+        : // The task was written for these tools, so "no tool fits" is asked once more, as in a full test (rulebook 4.4).
+          ((await nextCall(safe, request, [], ask)) ?? (await nextCall(safe, request, [], ask, true)));
+    if (!chosen) return { task: { kind: "core", label, score: null, summary: "None of its read-only tools fit a typical request, so nothing was called.", ms: null }, prompt: written.prompt };
+    const call = async (c: { tool: string; arguments: Record<string, unknown> }) =>
+      resultText(await withTimeout(conn.request("tools/call", { name: c.tool, arguments: c.arguments }), LITE_AGENT_TIMEOUT_MS, "The tool call"));
+    const shown = (c: { tool: string; arguments: Record<string, unknown> }, r: { text: string; isError: boolean }) =>
+      `Tool \`${c.tool}\` called with ${JSON.stringify(c.arguments).slice(0, 1000)}${r.isError ? " returned an error" : ""}:\n\n${r.text || "(empty result)"}`;
+    const r = await call(fair(chosen));
+    const ms = now() - c0;
+    // A tool that only says it needs a key or sign-in shows nothing about the server's work: no score, not a Weak.
+    if (needsKey(r.text) || blockedReply(r.text))
+      return { task: { kind: "core", label: `${label} (${chosen.tool})`, score: null, summary: "That tool asked for a key, a sign-in or a payment, so it couldn't be checked.", ms }, prompt: written.prompt, tool: chosen.tool, ms };
+    let answer = shown(chosen, r);
+    if (!r.isError && looksEmpty(r.text) && !only) {
+      // Our words may have missed: one simpler try, judged together with the first.
+      try {
+        const retry = await nextCall(safe, request, [{ tool: chosen.tool, arguments: chosen.arguments, text: r.text, isError: r.isError }], ask);
+        if (retry && JSON.stringify(retry) !== JSON.stringify(chosen)) answer += `\n\n${shown(retry, await call(fair(retry)))}`;
+      } catch (e) {
+        if (ownFault((e as Error).message) === "out-of-credit") throw e;
+      }
+    }
+    const j = await judge(budget, written.prompt, `${written.criteria} ${MCP_PEEK_NOTE}`, answer, true);
+    return { task: { kind: "core", label: `${label} (${chosen.tool})`, score: j.score, summary: j.summary, ms }, prompt: written.prompt, tool: chosen.tool, ms };
+  } catch (e) {
+    return { task: { kind: "core", label, score: null, summary: `The tool call didn't finish: ${(e as Error).message.slice(0, 200)}`, ms: null }, prompt: written.prompt };
+  }
+}
+
 /** Runs a lite check on an MCP server. */
 async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: () => number): Promise<LiteResult> {
-  const budget = new Budget(deps.chat ?? servLiteChat, deps.taskGraph === undefined ? defaultTaskGraph() : deps.taskGraph);
+  const budget = new Budget(deps.chat ?? servLiteChat, deps.taskGraph === undefined ? defaultTaskGraph() : deps.taskGraph, LITE_MCP_MAX_SERV_CALLS);
   const checks: LiteCheck[] = [];
   const tasks: LiteTaskResult[] = [];
   const signal = AbortSignal.timeout(LITE_AGENT_TIMEOUT_MS * 2);
@@ -750,44 +846,25 @@ async function liteMcp(target: LiteTarget, deps: LiteDeps, start: number, now: (
       checks.push({ id: "bad-call", label: "Handles a bad call", status: "skip", detail: "No read-only tool has required inputs, so there was no bad call to try." });
     }
 
-    // One real call, judged.
-    const label = KIND_LABEL.core ?? "Core job";
-    let task: PoolTask;
-    try {
-      task = await writeCoreTask(budget, target, new Date(start), safe);
-    } catch (e) {
-      tasks.push({ kind: "core", label, score: null, summary: `We couldn't write a task for it: ${(e as Error).message.slice(0, 200)}`, ms: null });
-      return finish(start, now, "mcp", checks, tasks, budget, false);
-    }
-    const c0 = now();
-    try {
-      const today = new Date(start);
-      const request = `${task.prompt}\n\n(${todayLine(today)})`;
-      const only = safe.length === 1 ? safe[0] : undefined;
-      const param = only ? textParam(only) : null;
-      const chosen =
-        only && param
-          ? { tool: only.name, arguments: { [param]: task.prompt } }
-          : // The task was written for these tools, so "no tool fits" is asked once more, as in a full test (rulebook 4.4).
-            ((await nextCall(safe, request, [], async (s, u) => budget.ask(s, u))) ?? (await nextCall(safe, request, [], async (s, u) => budget.ask(s, u), true)));
-      if (!chosen) {
-        tasks.push({ kind: "core", label, score: null, summary: "None of its read-only tools fit a typical request, so nothing was called.", ms: null });
-        return finish(start, now, "mcp", checks, tasks, budget, false);
+    // A crash on a bad call keeps a server out of Strong (lite-2): the free checks count, not only the judged call.
+    let capped = checks.some((c) => c.id === "bad-call" && c.status === "fail");
+
+    // Real calls, judged. A second one is asked only when the first scores Strong, so Strong rests on two calls (lite-2).
+    const today = new Date(start);
+    const first = await realCall(budget, target, safe, conn, now, today, KIND_LABEL.core ?? "Core job");
+    tasks.push(first.task);
+    if (first.ms !== undefined) checks.push({ id: "call-speed", label: "Tool call time", status: first.ms <= 10_000 ? "pass" : "warn", detail: `The ${first.tool} call took ${(first.ms / 1000).toFixed(1)} seconds.` });
+    if (first.task.score !== null && first.task.score >= BAND_FROM.strong) {
+      const second = await realCall(budget, target, safe, conn, now, today, "Second job", first.prompt);
+      if (second.task.score !== null) {
+        tasks.push(second.task);
+      } else {
+        capped = true;
+        checks.push({ id: "second-call", label: "Second real call", status: "warn", detail: `Strong needs two good real calls, and the second couldn't be checked: ${second.task.summary.slice(0, 200)}` });
       }
-      const called = safe.find((t) => t.name === chosen.tool);
-      const unfair = requestProblem("", chosen.arguments, `${chosen.tool}: ${(called?.description ?? "").replace(/\s+/g, " ")}`, today);
-      // Our own model's choice, so the server gets no result for it (peekOurs reads "The test driver").
-      if (unfair) throw new Error(`The test driver chose a call that isn't fair to make: ${unfair}`);
-      const { text, isError } = resultText(await withTimeout(conn.request("tools/call", { name: chosen.tool, arguments: chosen.arguments }), LITE_AGENT_TIMEOUT_MS, "The tool call"));
-      const ms = now() - c0;
-      const answer = `Tool \`${chosen.tool}\` called with ${JSON.stringify(chosen.arguments).slice(0, 1000)}${isError ? " returned an error" : ""}:\n\n${text || "(empty result)"}`;
-      const j = await judge(budget, task.prompt, `${task.criteria} ${MCP_PEEK_NOTE}`, answer, true);
-      tasks.push({ kind: "core", label: `${label} (${chosen.tool})`, score: j.score, summary: j.summary, ms });
-      checks.push({ id: "call-speed", label: "Tool call time", status: ms <= 10_000 ? "pass" : "warn", detail: `The ${chosen.tool} call took ${(ms / 1000).toFixed(1)} seconds.` });
-    } catch (e) {
-      tasks.push({ kind: "core", label, score: null, summary: `The tool call didn't finish: ${(e as Error).message.slice(0, 200)}`, ms: null });
     }
-    return finish(start, now, "mcp", checks, tasks, budget, false);
+    if (tasks.some((t) => t.score !== null && t.score < STRONG_MIN_CALL)) capped = true;
+    return finish(start, now, "mcp", checks, tasks, budget, capped);
   } finally {
     await conn.close().catch(() => {});
   }

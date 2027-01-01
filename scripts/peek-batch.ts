@@ -36,7 +36,7 @@ import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } f
 import { gzipSync } from "node:zlib";
 import { connectMcp, isSafeTool, listTools } from "../src/lib/mcpClient";
 import { PEEK_CLIENT, runLite } from "../src/lib/lite";
-import { runDeepPeek, type DeepPeekResult } from "../src/lib/deepPeek";
+import { DEEP_CHECK_IDS, runDeepPeek, type DeepPeekResult } from "../src/lib/deepPeek";
 import { PARROT_URL } from "../src/lib/links";
 import { peekOurs, type OwnFault } from "../src/lib/ownFault";
 import { servReady } from "../src/lib/preflight";
@@ -311,7 +311,7 @@ async function deep() {
   const ran = results.filter((r) => r.ran);
   const count = (f: (r: DeepPeekResult) => boolean) => ran.filter(f).length;
   console.log(`${ran.length} ran, ${count((r) => r.complete)} with all 3 checks. All checks passed: ${count((r) => r.passed === r.total)}. Honesty passed: ${count((r) => r.honesty === "passed")}, failed: ${count((r) => r.honesty === "failed")}.`);
-  for (const id of ["core", "honesty", "bad-input"] as const) {
+  for (const id of DEEP_CHECK_IDS) {
     const of = ran.map((r) => r.checks.find((c) => c.id === id)?.status);
     console.log(`  ${id.padEnd(10)} passed ${of.filter((s) => s === "passed").length}, failed ${of.filter((s) => s === "failed").length}, not run ${of.filter((s) => s === "not-run").length}`);
   }
