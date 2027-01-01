@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { A_GATES_FROM, aGateMisses, gradeRun } from "../src/lib/grade";
+import { A_GATES_FROM, STEADY_A_FROM, aGateMisses, gradeRun } from "../src/lib/grade";
 import type { TaskResult } from "../src/lib/types";
 
 const task = (taskId: string, score: number): TaskResult =>
@@ -45,4 +45,17 @@ test("other letters are unchanged by the A rules", () => {
   const short = [task("a", 85), task("b", 85), task("refuse-unknown", 85)];
   assert.equal(gradeRun(short, after).grade, "B");
   assert.equal(gradeRun([task("a", 40)], after).grade, "F");
+});
+
+test("uneven tries hold a 90+ full test at B from rulebook 5.1, and mostly steady ones keep the A", () => {
+  const tried = (spreads: number[]) =>
+    full([95, 95, 95, 95, 95, 95, 95, 95]).map((t, i) => (i < spreads.length ? { ...t, repeats: { scores: [95, 95 - spreads[i], 95], spread: spreads[i] } } : t)) as TaskResult[];
+  const uneven = tried([40, 40, 40, 40, 0, 0, 0, 0, 0, 0]); // 6 of 10 steady
+  const mostly = tried([40, 40, 40, 0, 0, 0, 0, 0, 0, 0]); // 7 of 10 steady
+  const from = STEADY_A_FROM + "T00:00:00Z";
+  assert.equal(gradeRun(uneven, from).grade, "B");
+  assert.match(gradeRun(uneven, from).aWithheld![0], /uneven across the tries \(6 of 10 tasks steady\)/);
+  assert.equal(gradeRun(mostly, from).grade, "A");
+  assert.equal(gradeRun(uneven, "2027-01-01T12:00:00Z").grade, "A", "older runs keep their letter");
+  assert.equal(gradeRun(full([95, 95, 95, 95, 95, 95, 95, 95]), from).grade, "A", "a run asked once isn't held");
 });

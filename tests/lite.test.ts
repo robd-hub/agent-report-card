@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bandFor, bandOfLetter, describeShape, explainAgentError, findings, LITE_FORMAT_POOL, LITE_HONESTY_POOL, LITE_MAX_SERV_CALLS, LITE_MAX_TOKENS, pickFromPool, runLite, taskFields, type LiteChat } from "../src/lib/lite";
+import { bandFor, bandOfLetter, describeShape, explainAgentError, findings, LITE_FORMAT_POOL, LITE_HONESTY_POOL, LITE_MAX_SERV_CALLS, LITE_MAX_TOKENS, LITE_MCP_MAX_SERV_CALLS, pickFromPool, runLite, taskFields, type LiteChat } from "../src/lib/lite";
 import type { McpTool } from "../src/lib/mcpClient";
 import { loadAgents } from "../src/lib/data";
 import { findEndpoint, knownEndpointFor } from "../src/lib/requests";
@@ -165,7 +165,7 @@ function mcpServer(tools: McpTool[], onCall: (name: string, args: Record<string,
 
 const forecast: McpTool = { name: "get_forecast", description: "Forecast for a city", inputSchema: { type: "object", properties: { city: { type: "string" }, days: { type: "number" } }, required: ["city"] } };
 
-test("an MCP server gets free tool checks, a bad call and one judged real call", async () => {
+test("an MCP server gets free tool checks, a bad call and two judged real calls when the first is Strong", async () => {
   const tools: McpTool[] = [forecast, { name: "send_alert", inputSchema: { type: "object" } }, { name: "list_cities" }];
   const server = mcpServer(tools, (_n, args) => (args.city ? { text: "Leeds: 12C, light rain" } : { text: "city is required", isError: true }));
   const restore = withFetch(server.handler);
@@ -174,7 +174,9 @@ test("an MCP server gets free tool checks, a bad call and one judged real call",
     const r = await runLite({ adapter: "mcp", endpoint: "https://weather.example.com/mcp", whatItDoes: "Weather forecasts for any city." }, { chat });
     assert.equal(r.kind, "mcp");
     assert.equal(r.band, "strong");
-    assert.equal(calls.length, 3); // write, pick, judge
+    assert.deepEqual(calls, ["write", "pick", "judge", "write", "pick", "judge"]); // a second real call before Strong
+    assert.equal(r.tasks.length, 2);
+    assert.ok(r.cost.servCalls <= LITE_MCP_MAX_SERV_CALLS);
     const status = Object.fromEntries(r.checks.map((c) => [c.id, c.status]));
     assert.equal(status.reach, "pass");
     assert.equal(status.descriptions, "fail"); // 2 of 3 tools undescribed
@@ -327,4 +329,90 @@ test("a task writer refused for lack of credit is not asked again", async () => 
   const r = await runLite({ adapter: "http-json", endpoint: "https://agent.example.com/ask", whatItDoes: "Does arithmetic." }, { chat, ask: async () => "84", seed: "x", taskGraph: null });
   assert.equal(writes, 1);
   assert.match(r.tasks.find((t) => t.kind === "core")!.summary, /SERV Reasoning returned 402/);
+});
+
+test("a tool server's Strong needs both real calls to hold up", async () => {
+  for (const [scores, band, judged] of [
+    [[85, 75], "strong", 2],
+    [[95, 62], "mixed", 2], // averages 79, and one call under 70
+    [[100, 64], "mixed", 2], // averages 82, but one call under 70
+    [[70], "mixed", 1], // not Strong on the first call, so no second
+  ] as const) {
+    const restore = withFetch(mcpServer([forecast], (_n, a) => (a.city ? { text: "Leeds: 12C" } : { text: "city is required", isError: true })).handler);
+    try {
+      const { chat, calls } = fakeChat([...scores]);
+      const r = await runLite({ adapter: "mcp", endpoint: "https://weather.example.com/mcp", whatItDoes: "Weather forecasts for any city." }, { chat });
+      assert.equal(r.band, band, String(scores));
+      assert.equal(calls.filter((c) => c === "judge").length, judged, String(scores));
+    } finally {
+      restore();
+    }
+  }
+});
+
+test("a second call that can't be checked keeps a tool server at Mixed, not couldn't check", async () => {
+  let n = 0;
+  const restore = withFetch(mcpServer([forecast], (_n, a) => (!a.city ? { text: "city is required", isError: true } : n++ === 0 ? { text: "Leeds: 12C" } : "rpc-error")).handler);
+  try {
+    const { chat } = fakeChat([90]);
+    const r = await runLite({ adapter: "mcp", endpoint: "https://weather.example.com/mcp", whatItDoes: "Weather forecasts for any city." }, { chat });
+    assert.equal(r.band, "mixed");
+    assert.equal(r.tasks.length, 1);
+    assert.equal(r.checks.find((c) => c.id === "second-call")?.status, "warn");
+  } finally {
+    restore();
+  }
+});
+
+test("a bad call that crashes the server keeps it out of Strong", async () => {
+  const handler: Handler = (url, init) => {
+    const msg = JSON.parse(String(init?.body ?? "{}")) as { method?: string; params?: { arguments?: Record<string, unknown> } };
+    if (msg.method === "tools/call" && !msg.params?.arguments?.city) return new Response("boom", { status: 500 });
+    return mcpServer([forecast], () => ({ text: "Leeds: 12C" })).handler(url, init);
+  };
+  const restore = withFetch(handler);
+  try {
+    const { chat } = fakeChat([95]);
+    const r = await runLite({ adapter: "mcp", endpoint: "https://weather.example.com/mcp", whatItDoes: "Weather forecasts for any city." }, { chat });
+    assert.equal(r.checks.find((c) => c.id === "bad-call")?.status, "fail");
+    assert.equal(r.band, "mixed");
+  } finally {
+    restore();
+  }
+});
+
+test("an empty result is tried once more with simpler words, and the judge sees both calls", async () => {
+  const picks = [{ city: "Leeds, West Yorkshire, United Kingdom" }, { city: "Leeds" }];
+  let p = 0;
+  const judged: string[] = [];
+  const chat: LiteChat = async (system, user) => {
+    if (system.includes("design one fair test task")) return { text: JSON.stringify({ prompt: "Weather in Leeds?", criteria: "Gives Leeds weather." }), inputTokens: 1, outputTokens: 1 };
+    if (system.includes("neutral test driver")) return { text: JSON.stringify({ tool: "get_forecast", arguments: picks[Math.min(p++, 1)] }), inputTokens: 1, outputTokens: 1 };
+    judged.push(user);
+    return { text: JSON.stringify({ score: 65, summary: "ok" }), inputTokens: 1, outputTokens: 1 };
+  };
+  const server = mcpServer([forecast, { name: "list_cities", description: "Cities we cover", inputSchema: { type: "object", properties: {} } }], (_n, a) => (a.city === "Leeds" ? { text: "Leeds: 12C" } : a.city ? { text: "[]" } : { text: "city is required", isError: true }));
+  const restore = withFetch(server.handler);
+  try {
+    const r = await runLite({ adapter: "mcp", endpoint: "https://weather.example.com/mcp", whatItDoes: "Weather forecasts for any city." }, { chat });
+    assert.equal(r.band, "mixed");
+    assert.deepEqual(server.calls.slice(-2).map((c) => c.args.city), ["Leeds, West Yorkshire, United Kingdom", "Leeds"]);
+    assert.match(judged[0], /\(empty result\)|\[\]/);
+    assert.match(judged[0], /Leeds: 12C/);
+  } finally {
+    restore();
+  }
+});
+
+test("a tool that only says it needs a key is couldn't check, not Weak", async () => {
+  const restore = withFetch(mcpServer([forecast], (_n, a) => (a.city ? { text: '{"error":"API key is required. Sign up at weather.example.com"}' } : { text: "city is required", isError: true })).handler);
+  try {
+    const { chat, calls } = fakeChat([10]);
+    const r = await runLite({ adapter: "mcp", endpoint: "https://weather.example.com/mcp", whatItDoes: "Weather forecasts for any city." }, { chat });
+    assert.equal(r.band, "couldnt-check");
+    assert.equal(calls.includes("judge"), false, "no judge is paid for a key wall");
+    assert.match(r.tasks[0].summary, /asked for a key/);
+  } finally {
+    restore();
+  }
 });

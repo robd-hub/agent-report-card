@@ -175,7 +175,7 @@ export const WRITTEN_TASKS = FULL_GRADE_TASKS - STANDARD_TASKS.length;
 /** Times a new MCP server's tasks are asked for before the maintainer is told. */
 export const MCP_WRITE_TRIES = 4;
 /** A free test hire asks for more pages this many times, and is graded from HIRE_MIN_QUESTIONS on. Nothing of it is published. */
-export const HIRE_ROUNDS = 3;
+export const HIRE_ROUNDS = 4;
 export const HIRE_MIN_QUESTIONS = 6;
 /** Times a regrade asks SERV for fresh tasks before falling back, since some come back as repeats. */
 export const FRESH_WRITE_TRIES = 3;
@@ -459,12 +459,13 @@ async function findPages(agent: MarketplaceAgent, tools: McpTool[], suggested: s
       failed.length ? `Already tried, give others:\n${failed.join("\n")}` : "",
     ].filter(Boolean).join("\n"),
   );
-  // With no list this time, the next round asks again.
-  const list = firstJson(text, "pages")?.pages;
-  const urls: unknown[] = Array.isArray(list) ? list : [];
-  const fresh = [...new Set(urls.filter((u): u is string => typeof u === "string" && !failed.includes(u)))].slice(0, PAGES_ASKED);
+  // Every address in the reply, whatever shape it came in: a list, a list of {"url"}, or JSON that doesn't close.
+  const urls = (text.match(/https:\/\/[^\s"'<>\\)\]}]+/g) ?? []).map((u) => u.replace(/[.,;]+$/, "").replace(/#.*$/, ""));
+  const fresh = [...new Set(urls)].filter((u) => !failed.includes(u)).slice(0, PAGES_ASKED);
   failed.push(...fresh);
-  return (await Promise.all(fresh.map(openPage))).filter((p): p is Page => p !== null);
+  const open = (await Promise.all(fresh.map(openPage))).filter((p): p is Page => p !== null);
+  console.log(`  Pages: ${urls.length} named, ${fresh.length} new, ${open.length} opened.`);
+  return open;
 }
 
 /** Our questions for an MCP server: the full checked test, or the simpler one of a buyer's free test hire. */

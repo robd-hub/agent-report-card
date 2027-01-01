@@ -26,10 +26,44 @@ The third free Svelte hire, on the third fix. Two questions of eight were confir
 - Built: a buyer's free test hire gets its questions one page at a time, two or three facts each, and the writer is told once what was wrong (`writeHireTasks` in `scripts/auto-grade.ts`, `tests/question-check.test.ts`). This takes the place of the special rules for test hires in the two entries below.
 - Built: a rehearsal that writes the questions for all five of NEAR's cases with the real model and stops there, from any branch (`scripts/hire-rehearsal.ts`, workflow `trial.yml`, "write"). It prints every reply the model gives.
 - Built: each question is asked for with its answer as plain numbered fields, and the code puts the request together, so a fact can't lose its label. Two questions never share an answer, and a fact that changes with time is refused.
+- Built: a reply is read whatever its fields are called and however its list is shaped (`pairsOf`, `findPages`). Asked for `question_1`, the model wrote `question1`, and one rehearsal refused 100 good questions for it.
 - Built: a server about GitHub repositories is asked from our own list of pages (`REPO_PAGES`).
 - Built: pages for a server about one product must come from that product's own site. Svelte had been getting questions about plain JavaScript.
 - Built: when a whole round comes without facts, the log shows what came instead.
 - Not built: the same one-page way of writing for paid tests. Their harder questions still come from the one long request, and the same bare list of answers would fail them too.
+
+## 2027-01-01: Firecrawl's daily limit was marked as its answer
+
+Found by reading all 24 answers of Firecrawl's re-grade under rulebook 5.0 (request #256, $1.15, nothing sent to Reppo, nothing published).
+
+**What were the faults?**
+- We test Firecrawl without an account, and it gives each address a number of free calls a day. Partway through the test they ran out.
+- The reply says "daily limit without an account was reached". Our tester only knew "rate limit" and "too many requests", so it took the reply for an answer. Nine of the 24 answers hold it, and most were scored 0.
+- The question about four spacecraft had no fair answer at all. The other seven had at least one.
+- The tester went on asking for the whole test after the first such reply, and we paid judges to mark the refusals.
+
+**What do we learn from this?**
+- The 5.0 questions need more calls than the older ones, up to 12 an answer and three answers a question, so free allowances that were enough before no longer are.
+- A limit for the day is not a limit for the minute. Waiting a minute can't help, so it needs its own rule: stop, keep every answer, and carry on when it resets.
+
+**How do we prevent it?**
+- Built: a reply that says the day's or month's free calls are used up is never an answer. The run stops at once as Blocked and keeps what it has (`dayLimitReached` in `src/lib/mcpClient.ts`, `tests/rate-limit.test.ts`), and carrying on asks only what is missing (`tests/practice.test.ts`).
+- Built: `scripts/answers.ts again <id> --limit` asks again only the tries that met the limit, so the other answers aren't paid for twice. Used on this test: nine tries are asked again and 15 are kept.
+- Not done: knowing a server's free allowance before the test starts. Firecrawl's pages don't give the number.
+
+## 2027-01-01: The judges saw a price without the product it belonged to
+
+Found by reading the nine answers of the third try on AgentShopping ($1.02, nothing published), before Reppo was paid. Every price was there, yet the second judge called one of them missing on all three tries.
+
+**What were the faults?**
+- Long answers are cut for the judges, and each looked-up fact is shown with 200 characters on either side. In a shop's record the product's name stands 600 characters or more before the price, so the judges saw "75 SEK at PadelXpert.se" and not for what.
+
+**What do we learn from this?**
+- When two judges disagree the same way on every try, look at what they were shown before calling one of them wrong.
+
+**How do we prevent it?**
+- Built: a passage cut from a record starts with that record's own name, word for word (`recordName` in `src/lib/judgeView.ts`, `tests/judge-view.test.ts`).
+- Built: when the same price stands at several shops or products, the record that fits the question best is shown first (`factPlaces` in `src/lib/missingFacts.ts`).
 
 ## 2027-01-01: Peeks asked unfair questions and marked raw tool output down
 

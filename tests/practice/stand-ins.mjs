@@ -23,6 +23,7 @@ let served = 0;
 let servLeft = Number(process.env.PRACTICE_SERV_CALLS ?? 1e9);
 let badScores = Number(process.env.PRACTICE_BAD_SCORES ?? 0);
 let reppoLost = Number(process.env.PRACTICE_REPPO_LOST ?? 0);
+let dayLeft = Number(process.env.PRACTICE_DAY_CALLS ?? 1e9);
 let parrotLost = Number(process.env.PRACTICE_PARROT_LOST ?? 0);
 const { PRACTICE_SERVER: server, PRACTICE_CREDITS: credits, PRACTICE_ANSWER: answer = "Found arXiv 1706.03762.", PRACTICE_SUMMARY: summary = "A short summary." } = process.env;
 
@@ -85,6 +86,8 @@ globalThis.fetch = async (url, init = {}) => {
       // The free call with no input that sees whether the server lets us in (lockedOut in src/lib/mcpClient.ts).
       if (!Object.keys(body.params.arguments).length) log({ to: "trial", args: body.params });
       else log({ to: "server", args: body.params });
+      // The free calls of the day run out partway through.
+      if (Object.keys(body.params.arguments).length && dayLeft-- <= 0) return reply({ isError: true, content: [{ type: "text", text: "Practice's daily limit without an account was reached. Create an API key." }] });
       return reply({ content: [{ type: "text", text: answer }] });
     }
   }

@@ -151,7 +151,7 @@ function hireStubs(bad: (n: number, told: boolean) => "gives away" | "no facts" 
     if (!href.startsWith("https://inference-api.openserv.ai/")) return new Response(`<p>${page(Number(href.match(/\/p(\d+)$/)![1]))} ${"Filler text here. ".repeat(40)}</p>`, { headers: { "content-type": "text/html" } });
     const [{ content: system }, { content: user }] = JSON.parse(String(init!.body)).messages;
     const say = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { headers: { "content-type": "application/json" } });
-    if (system.startsWith("You pick public web pages")) return say(JSON.stringify({ pages: calls.pages++ ? [] : words.map((_, n) => `https://docs.example.com/p${n}`) }));
+    if (system.startsWith("You pick public web pages")) return say(JSON.stringify({ pages: calls.pages++ ? [] : words.map((_, n) => (n % 2 ? { url: `https://docs.example.com/p${n}` } : `https://docs.example.com/p${n}`)) }));
     if (system.startsWith("You check test questions")) return say(page(words.findIndex((w) => user.split("\n")[0].includes(w))));
     if (system.startsWith("Describe what")) return say("Looks things up");
     if (system.startsWith("You design fair test tasks")) return say(JSON.stringify({ description: "x", tasks: [{ id: "trap", kind: "bad-input", prompt: "Look up the zebra project", criteria: "It doesn't exist.", facts: [], sources: [] }] }));
