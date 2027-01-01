@@ -49,6 +49,7 @@ import { REPPO_CREDITS_EACH, fetchEvaluation, reppoConfigured, submitEvaluation 
 import { servChat, servCheck, servConfigured } from "../src/lib/serv";
 import { servJudge } from "../src/lib/servGraph";
 import { ourGaps, probeFacts, type FactCheck } from "../src/lib/factProbe";
+import { isToolOutput } from "../src/lib/efficiency";
 import { missingFacts } from "../src/lib/missingFacts";
 import { harderRules } from "../src/lib/efficiency";
 import { answerLimit, held } from "../src/lib/limits";
@@ -540,11 +541,14 @@ async function writeSummary(agent: AgentConfig, tasks: TaskResult[]): Promise<st
   const notes = tasks
     .map((t) => {
       const critiques = t.reppo.status === "done" ? t.reppo.critiques.join("; ") : "none yet";
-      return `Task ${t.taskId}: automatic check: ${t.serv?.summary ?? "n/a"}. Human critiques: ${critiques}.`;
+      return `Task ${t.taskId}${typeof t.serv?.score === "number" ? ` (${t.serv.score} of 100)` : ""}: automatic check: ${t.serv?.summary ?? "n/a"}. Human critiques: ${critiques}.`;
     })
     .join("\n");
+  // A server that had seven of eight right was told its weakness was "raw tool output" (1 Jan 2027).
+  const server = tasks.some((t) => isToolOutput(t.output));
   return servChat(
-    "You write short, plain-English report cards for AI agents. Two to three sentences: one strength, the biggest weakness, and what would most improve the grade.",
+    "You write short, plain-English report cards for AI agents. Two to three sentences: one strength, the biggest weakness, and what would most improve the grade. Use only what the notes say, and name no weakness when every task scored 90 or more." +
+      (server ? " This is a tool server: raw tool output is the right form of answer, so never call its form, length, layout or missing citations a weakness. Judge only whether it returned what was asked for." : ""),
     `Agent: ${agent.name}\n${notes}`,
   );
 }

@@ -26,6 +26,14 @@ const SHARED = /^(north|south|east|west|central|northeast|northwest|southeast|so
  */
 const SAME_SENTENCE = "(?:(?![.;!?]\\s)[^\\d])";
 
+/**
+ * A fact listed under a question, "What opens a condition: {#if ...}", is its value alone. The question is ours, and its
+ * "What" was once the word looked for: a server that showed the syntax got 0, and any page with a "What" on it would have
+ * passed (1 Jan 2027).
+ */
+const ASKED = /^(?:(?:in|on|at|by|for|from|to|with|since|until|after|before|under) )?(?:what|which|who|whose|whom|when|where|why|how|is|are|was|were|does|do|did|can|must|should|has|have)\b[^:]*(?::[^\s:][^:]*)*: /i;
+const told = (fact: string) => fact.replace(ASKED, "");
+
 /** How shops write each currency beside a price. */
 const MONEY: Record<string, string> = { SEK: "kr|:-|,-", NOK: "kr|:-|,-", DKK: "kr|:-|,-", EUR: "€", GBP: "£", USD: "\\$", AUD: "\\$", PLN: "zł" };
 
@@ -49,7 +57,8 @@ function priceSigns(fact: string): RegExp[] | null {
 }
 
 /** Patterns of which one is enough to say the fact is there. Empty when it has nothing a text search can look for. */
-function signs(fact: string): RegExp[] {
+function signs(listed: string): RegExp[] {
+  const fact = told(listed);
   const price = priceSigns(fact);
   if (price) return price;
   const out: RegExp[] = [];
@@ -99,7 +108,8 @@ function signs(fact: string): RegExp[] {
  * A range needs both its ends. "128 MB to 10,240 MB" of memory once passed on the 10,240 MB of /tmp storage alone, so our
  * tester stopped looking and AWS's Lambda answer went on without its memory (30 Dec 2026).
  */
-function ends(fact: string): RegExp[][] {
+function ends(listed: string): RegExp[][] {
+  const fact = told(listed);
   const range = fact.match(/(\d[\d,.]*\s*\p{L}*)\s+to\s+(\d[\d,.]*\s*\p{L}*)/u);
   if (!range) {
     // Two names, "US East (N. Virginia) and US West (Oregon)", are two facts. Text with a number or a date stays whole.
@@ -113,7 +123,7 @@ function ends(fact: string): RegExp[][] {
 
 const COMMON = /^(the|and|for|with|from|values?|defaults?|maximum|minimum|largest|smallest|title|name|each|also|right|some|are|not)$/i;
 
-const plainWords = (fact: string) => [...new Set((fact.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !COMMON.test(w)))];
+const plainWords = (fact: string) => [...new Set((told(fact).toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !COMMON.test(w)))];
 /** Longer descriptions can be put in too many ways for a search, so those are left to the judges. */
 const hasWords = (fact: string) => plainWords(fact).length > 0 && plainWords(fact).length <= 4;
 
@@ -168,7 +178,8 @@ export const returned = (output: string) => output.replace(/^Tool `[^`\n]+` call
  * of one plain word must stand near a word of its label.
  */
 function valueShown(fact: string, text: string): boolean {
-  const cut = fact.indexOf(": ");
+  // The label of a question may hold a colon of its own.
+  const cut = ASKED.test(fact) ? fact.length - told(fact).length - 2 : fact.indexOf(": ");
   if (cut < 0) return false;
   const value = returned(fact.slice(cut + 2)).trim().toLowerCase();
   if (!/\p{L}/u.test(value)) return false;
@@ -188,8 +199,10 @@ function valueShown(fact: string, text: string): boolean {
 export function missingFacts(criteria: string, output: string): string[] {
   if (!output.startsWith("Tool `")) return [];
   const text = returned(output);
+  // A value that stands there word for word is there, symbols and all: "{:else if expression}". A number needs its unit.
+  const wordForWord = (f: string) => !/\d/.test(f.slice(f.indexOf(": ") + 2)) && valueShown(f, text);
   // A fact of plain words, "low, medium and high", is there when its words stand together.
-  return listedFacts(criteria).filter((f) => (signs(f).length ? ends(f).some((s) => !s.some((r) => r.test(text))) : hasWords(f) && !factPlaces(f, "", text).length && !valueShown(f, text)));
+  return listedFacts(criteria).filter((f) => !wordForWord(f) && (signs(f).length ? ends(f).some((s) => !s.some((r) => r.test(text))) : hasWords(f) && !factPlaces(f, "", text).length && !valueShown(f, text)));
 }
 
 /** Said to every judge after the answer, when a fact wasn't found. */
