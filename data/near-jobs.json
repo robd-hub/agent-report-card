@@ -230,5 +230,12 @@
     "testRun": true,
     "agentId": "svelte-mcp",
     "updated": "2027-01-01T02:15:56.410Z"
+  },
+  {
+    "ref": "near-45a4df2a-8488-4029-a38e-d91d6607303c",
+    "assignmentId": "45a4df2a-8488-4029-a38e-d91d6607303c",
+    "state": "submitted",
+    "testRun": true,
+    "updated": "2027-01-01T02:32:34.889Z"
   }
 ]
