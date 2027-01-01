@@ -197,7 +197,7 @@ test("a server about GitHub repositories is asked from our own list of pages, by
     const say = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { headers: { "content-type": "application/json" } });
     if (body.includes("You prepare one lookup question")) {
       const [, w, code, size] = own.match(/The (\w+) project uses code (\S+) and size (\S+)\. Filler/)!;
-      return say(JSON.stringify({ subject: w, question_1: "Which code does it use?", answer_1: code, question_2: "What was the last revision?", answer_2: size, question_3: "Which size does it use?", answer_3: size }));
+      return say(JSON.stringify({ subject: w, question_1: `Which ${w}code does it use?`, answer_1: code, question_2: "What was the last revision?", answer_2: size, question_3: `Which ${w}size does it use?`, answer_3: size }));
     }
     if (body.includes("You check test questions")) return say(own);
     return stub(url, init);
@@ -205,5 +205,5 @@ test("a server about GitHub repositories is asked from our own list of pages, by
   const repoTools = [{ ...tools[0], inputSchema: { type: "object", properties: { repoName: { type: "string" }, question: { type: "string" } } } }];
   const { tasks } = await writeHireTasks({ id: 0, name: "Wiki" }, "", repoTools);
   assert.equal(tasks.length, 8);
-  assert.match(tasks[0].prompt, /^In the GitHub repository vitejs\/vite, about \w+: Which code does it use\? Which size does it use\?$/);
+  assert.match(tasks[0].prompt, /^In the GitHub repository vitejs\/vite, about \w+: Which \w+code does it use\? Which \w+size does it use\?$/);
 });
