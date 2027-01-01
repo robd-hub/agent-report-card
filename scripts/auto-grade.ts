@@ -54,7 +54,7 @@ import { looksLikeRefusal } from "../src/lib/refusal";
 import { servReady } from "../src/lib/preflight";
 import { RunStop } from "../src/lib/runGate";
 import { askedBefore } from "../src/lib/asked";
-import { FACTS_MAX, MULTI_PAGE_FACTS, checkQuestion, needsNewQuestions, openPage, type Fact, type Page } from "../src/lib/questionCheck";
+import { kindProblems, FACTS_MAX, MULTI_PAGE_FACTS, checkQuestion, needsNewQuestions, openPage, type Fact, type Page } from "../src/lib/questionCheck";
 import { ownFault, ownFaultReply } from "../src/lib/ownFault";
 
 const SITE = SITE_URL;
@@ -466,7 +466,8 @@ async function findPages(agent: MarketplaceAgent, tools: McpTool[], suggested: s
  * A question that fails is thrown away and another written. When a full set can't be reached this throws, before the
  * payment is used, and a person writes the questions. With `accountSample`, the facts come from the test account instead.
  * After the first round only the kinds still missing are asked for, with spares. A free test run (GRADE_TEST_RUN=1) may
- * fill a gap with a confirmed question of another kind, and goes ahead from TEST_RUN_MIN_QUESTIONS.
+ * fill a gap with a confirmed question of another kind, counts one that misses only its kind's extra rules as a plain
+ * lookup, and goes ahead from TEST_RUN_MIN_QUESTIONS.
  */
 export async function writeCheckedTasks(agent: MarketplaceAgent, suggested: string, tools: McpTool[], accountSample = "", existing: TestTask[] = []): Promise<{ description: string; tasks: TestTask[] }> {
   const wanted = mcpKinds(WRITTEN_TASKS, !!accountSample);
@@ -479,7 +480,7 @@ export async function writeCheckedTasks(agent: MarketplaceAgent, suggested: stri
   let pages: Page[] = [];
   let description = "";
   const why: string[] = [];
-  for (let round = 0; more(round) && good.length < wanted.length; round++) {
+  for (let round = 0; more(round) && good.length + (testRun ? spares.length : 0) < wanted.length; round++) {
     const account: Page = { url: "the test account", text: accountSample.slice(0, 6000) };
     pages = accountSample ? [account] : [...(await findPages(agent, tools, round ? "" : suggested, tried)), ...pages].slice(0, PAGES_ASKED);
     if (!pages.length) {
@@ -500,10 +501,12 @@ export async function writeCheckedTasks(agent: MarketplaceAgent, suggested: stri
     description ||= written.description;
     const unseen = dropSeenTasks(written.tasks, [...existing, ...good, ...spares].map((t) => t.prompt));
     const checked = await Promise.all(
-      unseen.map(async (t) => {
-        if (t.kind === "bad-input") return { task: t };
-        const { facts, sources } = written.facts.get(t.id)!;
+      unseen.map(async (q) => {
+        if (q.kind === "bad-input") return { task: q };
+        const { facts, sources } = written.facts.get(q.id)!;
         const from = accountSample ? pages : pages.filter((p) => sources.includes(p.url));
+        // In a test run, a question that isn't as hard as its kind asks is still a fair lookup if its facts are confirmed.
+        const t: TestTask = testRun && !accountSample && kindProblems(q.kind, q.prompt, facts, from).length ? { ...q, kind: "core" } : q;
         return { id: t.id, ...(await checkQuestion(t, facts, from, accountSample ? "account" : "source", noteFor(t.kind))) };
       }),
     );

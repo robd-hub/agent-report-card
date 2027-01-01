@@ -65,7 +65,7 @@ const tools = [{ name: "search", description: "Search", inputSchema: {} }] as un
 const words = ["amber", "birch", "cedar", "delta", "ember", "fjord", "grove", "heron", "iris", "jade", "kelp", "lotus"];
 const page = (n: number) => `The ${words[n]} project uses code Z${n}-77 and size Q${n}-88. It was deprecated in D${n}-55.`;
 /** Pages 0 to 11 each hold three facts. The writer makes a wrong fact on page 0 and a vague question on page 1. */
-function stubs(opts: { pagesOpen?: boolean; badRetired?: boolean; badAll?: boolean } = {}) {
+function stubs(opts: { pagesOpen?: boolean; badRetired?: boolean; badAll?: boolean; onePage?: boolean } = {}) {
   netGuard.lookup = async () => [{ address: "93.184.216.34", family: 4 }];
   const calls = { pages: 0, write: 0, blind: 0, asked: [] as string[] };
   globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
@@ -88,9 +88,9 @@ function stubs(opts: { pagesOpen?: boolean; badRetired?: boolean; badAll?: boole
     const code = (n: number) => ({ label: "code", value: n === 0 ? "Z0-99" : `Z${n}-77` });
     const size = (n: number) => ({ label: "size", value: `Q${n}-88` });
     const ended = (n: number) => ({ label: "date", value: `D${n}-55` });
-    const ask = (kind: string, on: number[], facts: { label: string; value: string }[]) => ({ id: `t${on.join("-")}`, kind, prompt: `Find ${on.map((n) => `${words[n]} ${words[n]}code ${words[n]}project`).join(" and ")} ${opts.badAll || (opts.badRetired && kind === "retired") ? `deprecated Z${on[0]}-77 D${on[0]}-55` : kind === "retired" ? "today" : kind}ly`, criteria: "x", answer_keys: [], word_budget: 50, sources: on.map((n) => `https://docs.example.com/p${n}`), facts });
+    const ask = (kind: string, on: number[], facts: { label: string; value: string }[]) => ({ id: `t${on.join("-")}`, kind, prompt: `Find ${on.map((n) => `${words[n]} ${words[n]}code ${words[n]}project`).join(" and ")} ${opts.badAll || (opts.badRetired && kind === "retired") ? `deprecated Z${on[0]}-77 D${on[0]}-55 on` : kind === "retired" ? "today" : kind}ly`, criteria: "x", answer_keys: [], word_budget: 50, sources: on.map((n) => `https://docs.example.com/p${n}`), facts });
     const at = (i: number) => (from + i) % 12;
-    const both = (a: number, b: number) => ask("multi-page", [a, b], [code(a), size(a), code(b), size(b)]);
+    const both = (a: number, b: number) => opts.onePage ? ask("multi-page", [a], [code(a), size(a)]) : ask("multi-page", [a, b], [code(a), size(a), code(b), size(b)]);
     const account = system.includes("signed in to a test account");
     return say(JSON.stringify({ description: "Looks things up.", tasks: [
       ...[0, 1, ...(account ? [10] : [])].map((i) => ask("core", [at(i)], [code(at(i))])),
@@ -154,6 +154,23 @@ test("a free test hire goes ahead when one kind can't be confirmed (NEAR's revie
     const calls = stubs({ badAll: true });
     await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /only 1 of 8 questions/);
     assert.equal(calls.write, 6);
+  } finally {
+    delete process.env.GRADE_TEST_RUN;
+  }
+});
+
+test("a free test hire keeps a confirmed question that stands on one page as a plain lookup; a paid test doesn't (Svelte, 1 Jan 2027)", async () => {
+  const paid = stubs({ onePage: true });
+  await assert.rejects(writeCheckedTasks({ id: 0, name: "Docs" }, "", tools), /of 8 questions/);
+  assert.equal(paid.write, 4);
+  process.env.GRADE_TEST_RUN = "1";
+  try {
+    const calls = stubs({ onePage: true });
+    const { tasks } = await writeCheckedTasks({ id: 0, name: "Docs" }, "", tools);
+    assert.equal(tasks.length, 8);
+    assert.ok(tasks.every(isChecked));
+    assert.equal(tasks.filter((t) => t.kind === "multi-page").length, 0);
+    assert.ok(calls.write <= 3);
   } finally {
     delete process.env.GRADE_TEST_RUN;
   }
