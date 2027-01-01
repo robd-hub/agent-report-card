@@ -158,9 +158,9 @@ function hireStubs(bad: (n: number, told: boolean) => "gives away" | "no facts" 
     calls.write++;
     const n = Number(user.match(/PAGE \S+\/p(\d+)/)![1]);
     const wrong = bad(n, user.includes("couldn't be used"));
-    if (wrong === "nothing") return say('{"subject": "", "ask_1": ""}');
+    if (wrong === "nothing") return say('{"subject": "", "question_1": ""}');
     if (wrong === "no facts") return say('{"subject": "redacted", "facts": ["Z"]}');
-    return say(JSON.stringify({ subject: `${words[n]}${wrong === "gives away" ? ` Z${n}-77 ` : ""}`, ask_1: `the ${words[n]}code`, answer_1: `Z${n}-77`, ask_2: `the ${words[n]}size`, answer_2: `Q${n}-88`, ask_3: "the colour", answer_3: "not on the page" }));
+    return say(JSON.stringify({ subject: `${words[n]}${wrong === "gives away" ? ` Z${n}-77 ` : ""}`, question_1: `Which ${words[n]}code is it?`, answer_1: `Z${n}-77`, question_2: `Which ${words[n]}size is it?`, answer_2: `Q${n}-88`, question_3: "Which colour is it?", answer_3: "not on the page" }));
   }) as typeof fetch;
   return calls;
 }
@@ -171,9 +171,9 @@ test("the questions of a test hire come one page at a time, and the writer is to
   assert.deepEqual(tasks.map((t) => t.kind), [...Array(7).fill("core"), "bad-input"]);
   assert.ok(tasks.every(isChecked));
   assert.equal(new Set(tasks.map((t) => t.id)).size, 8);
-  assert.match(tasks[0].criteria, /^Checked right answer: \(1\) the \w+code: Z\d+-77; \(2\) the \w+size: Q\d+-88\./);
+  assert.match(tasks[0].criteria, /^Checked right answer: \(1\) Which \w+code is it: Z\d+-77; \(2\) Which \w+size is it: Q\d+-88\./);
   assert.equal(calls.pages, 1);
-  assert.match(tasks[0].prompt, /^About \w+, find the \w+code and the \w+size\.$/);
+  assert.match(tasks[0].prompt, /^About \w+: Which \w+code is it\? Which \w+size is it\?$/);
   assert.equal(calls.write, 24, "every page is asked about once more");
 });
 
@@ -182,4 +182,28 @@ test("a test hire goes ahead from six questions, not fewer, and says what went w
   assert.equal((await writeHireTasks({ id: 0, name: "Docs" }, "", tools)).tasks.length, 6);
   hireStubs((n) => (n < 4 ? null : "gives away"));
   await assert.rejects(writeHireTasks({ id: 0, name: "Docs" }, "", tools), /only 5 of 8 questions/);
+});
+
+test("a server about GitHub repositories is asked from our own list of pages, by the repository's name", async () => {
+  hireStubs(() => null);
+  const stub = globalThis.fetch;
+  let n = 0;
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    const href = String(url);
+    if (href.startsWith("https://raw.githubusercontent.com/")) return new Response(`The ${words[n % 12]} project uses code Z${n}-77 and size Q${n++}-88. ${"Filler text here. ".repeat(40)}`, { headers: { "content-type": "text/plain" } });
+    const body = init?.body ? String(init.body) : "";
+    assert.doesNotMatch(body, /You pick public web pages/);
+    const own = JSON.parse(body).messages?.[1]?.content as string;
+    const say = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { headers: { "content-type": "application/json" } });
+    if (body.includes("You prepare one lookup question")) {
+      const [, w, code, size] = own.match(/The (\w+) project uses code (\S+) and size (\S+)\. Filler/)!;
+      return say(JSON.stringify({ subject: w, question_1: "Which code does it use?", answer_1: code, question_2: "What was the last revision?", answer_2: size, question_3: "Which size does it use?", answer_3: size }));
+    }
+    if (body.includes("You check test questions")) return say(own);
+    return stub(url, init);
+  }) as typeof fetch;
+  const repoTools = [{ ...tools[0], inputSchema: { type: "object", properties: { repoName: { type: "string" }, question: { type: "string" } } } }];
+  const { tasks } = await writeHireTasks({ id: 0, name: "Wiki" }, "", repoTools);
+  assert.equal(tasks.length, 8);
+  assert.match(tasks[0].prompt, /^In the GitHub repository vitejs\/vite, about \w+: Which code does it use\? Which size does it use\?$/);
 });
