@@ -551,7 +551,7 @@ async function questionFrom(page: Page, part: number, agent: MarketplaceAgent, t
     }
     // A fact that fails is left out, and the question stands on the others.
     const asked = `${subject} ${pairs.map((f) => f.label).join(" ")}`;
-    const wrong = pairs.map((f) => (CHANGES.test(f.label) ? `"${f.label}" changes with time` : factProblems(asked, [f], [page])[0]));
+    const wrong = pairs.map((f) => (CHANGES.test(f.label) ? `"${f.label}" changes with time` : /\bexamples?\b/i.test(f.label) ? `"${f.label}" is about an example, not a fact` : factProblems(asked, [f], [page])[0]));
     const facts = pairs.filter((_, i) => !wrong[i]).filter((f, i, all) => all.findIndex((x) => x.value.toLowerCase() === f.value.toLowerCase()) === i);
     if (facts.length < HIRE_FACTS_MIN) {
       problem = wrong.filter(Boolean).join("; ") || "two of its answers are the same";

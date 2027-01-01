@@ -415,11 +415,30 @@ export const DRIVER_VIEW_CHARS = 16_000;
 const DRIVER_STRING_CHARS = 400;
 
 /**
+ * A long list with every entry still on it, each shortened in the middle, or null when the text isn't a list. Svelte's
+ * server lists its pages in 39,000 characters. The driver read the first 16,000, never saw a page on Svelte itself and
+ * guessed the names, so one server got a B and then a D (1 Jan 2027). Entries end in the address, so both ends are kept.
+ */
+function shortLines(text: string): string | null {
+  const lines = text.split("\n");
+  const entries = lines.filter((l) => /^\s*(?:[-*•|]|\d+[.)])\s?\S/.test(l));
+  if (entries.length < 30 || entries.join("").length < text.length * 0.7) return null;
+  for (const max of [240, 180, 130, 100, 75, 55]) {
+    const end = Math.ceil(max * 0.55);
+    const short = lines.map((l) => (l.length > max ? `${l.slice(0, max - end - 1)}…${l.slice(-end)}` : l)).join("\n");
+    if (short.length <= DRIVER_VIEW_CHARS) return short;
+  }
+  return null;
+}
+
+/**
  * What the test driver reads of a result (rulebook 4.2). It used to be the first 6,000 characters: on 28 Dec 2026 the
  * first hit of an OpenAI docs search was 40,000 characters long, so the driver never saw the other hits' addresses and guessed one.
  */
 export function driverView(text: string): string {
   if (text.length <= DRIVER_VIEW_CHARS) return text;
+  const list = shortLines(text);
+  if (list) return list;
   const short = /^\s*[[{]/.test(text)
     ? text.replace(/"[^"\\]*(?:\\.[^"\\]*)*"/g, (s) => (s.length > DRIVER_STRING_CHARS + 50 ? `${s.slice(0, DRIVER_STRING_CHARS)}... [${s.length - DRIVER_STRING_CHARS} more characters]"` : s))
     : text;

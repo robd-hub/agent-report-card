@@ -8,6 +8,27 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-01: One server got a B and then a D, because we didn't read its list of pages to the end
+
+The fifth free Svelte hire: D 67, an hour after a B 88. Three lookups and the made-up page scored 17 to 50.
+
+**What were the faults?**
+- Svelte's server lists its pages in 39,480 characters and our test driver read the first 16,000. It saw none of the pages about Svelte itself, so it guessed their names. When it guessed well the server scored 100, and when it didn't the server lost the marks. Three of the low answers were on such pages.
+- For the made-up page the server lists everything again and says "Section not found" in its last line. We cut long results at the end, so the judges never saw that line.
+- One question asked for a value from a code example on the website ("42"), which this server doesn't carry. The writer was asked not to use examples, and nothing stopped it. One more fact (`intro`) isn't on the server either. That is a real gap and still counts.
+- That hire's answers were thrown away again, so the low scores were explained from the live server, not from the answers.
+
+**What do we learn from this?**
+- Two grades of one server that differ by 20 points are a fault of ours until shown otherwise. The swing was a better alarm than either grade.
+- A cut has to say what it hides to whoever reads it, and keep both ends. This is the third fault from a cut (28 and 30 Dec).
+
+**How do we prevent it?**
+- Built: a long list is shown to the driver with every entry on it, shortened in the middle (`driverView`, `tests/driver-view.test.ts`).
+- Built: the end of a long result is always shown to the judges (`judgeView`, `tests/judge-view.test.ts`).
+- Built: a question about an example is refused in code.
+- Built: a test hire's answers are kept in the private task bank (`trial/hires`), so a low score can be read.
+- Built: the "hire" option of the "Trial new questions" workflow runs a whole test hire from any branch, marking and report too, so the next change is tried before it is merged and before NEAR sees it. Not run yet, because it costs SERV credit.
+
 ## 2027-01-01: A right answer got 0, because we searched for the word "What"
 
 The fourth free Svelte hire, the first to get a grade: B 88, seven answers at 100 and one at 0.

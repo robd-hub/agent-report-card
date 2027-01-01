@@ -327,6 +327,19 @@ export function testRunReason(comment: string): string {
     .trim();
 }
 
+/**
+ * A test hire's questions, answers and scores, kept in the private task bank. Its report shows only the start of each
+ * answer and the rest was thrown away, so twice nobody could check a low score (1 Jan 2027).
+ */
+function keepAnswers(id: string, req: GradeRequest, run: GradingRun): void {
+  const bank = process.env.TASK_BANK_DIR;
+  if (!bank || !fs.existsSync(bank)) return console.log("  No private task bank here, so this hire's answers aren't kept.");
+  const dir = path.join(bank, "trial", "hires");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${run.date.slice(0, 16).replace(/:/g, "")}-${id.replace(/[^\w-]/g, "-").slice(0, 60)}.json`), JSON.stringify({ id, link: req.link, run }, null, 1) + "\n");
+  console.log("  The answers are kept in the private task bank (trial/hires).");
+}
+
 /** Grades a test run in a throwaway copy and returns the deliverable and the agent graded. */
 export function gradeTestRun(id: string, ref: string, req: GradeRequest): { text: string; agentId?: string } {
   const dir = scratchCopy();
@@ -364,6 +377,7 @@ export function gradeTestRun(id: string, ref: string, req: GradeRequest): { text
     if (/outcome=graded/.test(fs.readFileSync(outFile, "utf8")) && agentId) {
       const run = (JSON.parse(fs.readFileSync(path.join(dir, "data", "results", `${agentId}.json`), "utf8")) as { runs: GradingRun[] }).runs.at(-1);
       const agents = JSON.parse(fs.readFileSync(path.join(dir, "data", "agents.json"), "utf8")) as { id: string; name: string }[];
+      if (run) keepAnswers(id, req, run);
       if (run) return { text: testDeliverable(agents.find((a) => a.id === agentId)?.name ?? agentId, run), agentId };
     }
     // Not graded: the reply the bot wrote says why (couldn't reach the agent, couldn't check, and so on).
