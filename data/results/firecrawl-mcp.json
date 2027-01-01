@@ -478,7 +478,7 @@
               100
             ],
             "kept": 2,
-            "spread": 28,
+            "spread": 55,
             "others": [
               {
                 "output": "Tool `firecrawl_search` called with {\"query\":\"site:arxiv.org \\\"Attention Is All You Need\\\" \\\"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\\\"\",\"limit\":5,\"highlights\":true}:\n\n{\"success\":true,\"data\":{\"web\":[{\"url\":\"https://arxiv.org/html/1810.04805v2\",\"title\":\"BERT: Pre-training of Deep Bidirectional Transformers for ...\",\"description\":\"Attention is all you need. In Advances in Neural Information Processing Systems, pages 6000–6010. Vincent et al. (2008) Pascal Vincent, Hugo ...\",\"position\":1,\"source\":\"web\"},{\"url\":\"https://ar5iv.labs.arxiv.org/html/1911.02972\",\"title\":\"Blockwise Self-Attention for Long Document Understanding\",\"description\":\"Bert: Pre-training of deep bidirectional transformers for language understanding. ... Attention is all you need. In Advances in neural information ...\",\"position\":2,\"source\":\"web\"},{\"url\":\"https://arxiv.org/html/2505.21535v1\",\"title\":\"Is Attention Required for Transformer Inference? Explore ...\",\"description\":\"Attention is all you need, 2023. [2] Jacob Devlin, Ming-Wei Chang ... Bert: Pre-training of deep bidirectional transformers for language ...\",\"position\":3,\"source\":\"web\"},{\"url\":\"https://ar5iv.labs.arxiv.org/html/1909.10351\",\"title\":\"TinyBERT: Distilling BERT for Natural Language Understanding\",\"description\":\"# TinyBERT: Distilling BERT for Natural Language Understanding\\n## 1 Introduction\\nThe pre-training-then-fine-tuning paradigm firstly pre-trains BERT on a large-scale unsupervised text corpus, then fine-tunes it on task-specific dataset, which greatly increases the difficulty of BERT distillation.\\n\\nThe attention based fitting is inspired by the recent findings Clark et al. ( [2019](https://ar5iv.labs.arxiv.org/html/1909.10351#bib.bib4)) that the attention weights learned by BERT can capture substantial linguistic knowledge, and it thus encourages the linguistic knowledge can be well transferred from teacher BERT to student TinyBERT.\\n\\n## References\\nBert: Pre-training of deep bidirec",
@@ -572,7 +572,7 @@
         "runs": 3,
         "tasks": 8,
         "steady": 3,
-        "avgSpread": 45,
+        "avgSpread": 48,
         "label": "uneven"
       },
       "tools": {

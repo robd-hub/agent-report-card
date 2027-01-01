@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MAX_REPEATS, REPEAT_KEEP_CHARS, consistencyOf, middleIndex, repeatRecord, repeatRuns, repeatsFor } from "../src/lib/repeats";
+import { MAX_REPEATS, REPEAT_KEEP_CHARS, consistencyOf, middleIndex, repeatRecord, repeatRuns, repeatsFor, spreadOf } from "../src/lib/repeats";
 import type { TaskResult } from "../src/lib/types";
 
 test("repeat runs are off unless GRADE_REPEATS asks, and capped", () => {
@@ -49,4 +49,15 @@ test("consistency sums up the tasks answered more than once", () => {
   const c = consistencyOf([t([80, 85, 90]), t([70, 72, 75]), t([20, 90, 60])])!;
   assert.deepEqual(c, { runs: 3, tasks: 3, steady: 2, avgSpread: Math.round((10 + 5 + 70) / 3), label: "uneven" });
   assert.equal(consistencyOf([t([80, 85, 90]), t([70, 72, 75])])!.label, "steady");
+});
+
+test("a stale saved spread cannot make an uneven task look steady", () => {
+  // On 29 Dec 2026 a redo updated the kept score and left the old spread, so AWS was shown as steady 8 of 8.
+  assert.equal(spreadOf([71, 43, 41]), 30);
+  const stale: TaskResult = { taskId: "trap", output: "", serv: null, reppo: { status: "skipped", reason: "" }, repeats: { scores: [71, 43, 41], kept: 0, spread: 2 } };
+  const steady: TaskResult = { taskId: "ok", output: "", serv: null, reppo: { status: "skipped", reason: "" }, repeats: { scores: [100, 100, 98], kept: 0, spread: 2 } };
+  const c = consistencyOf([stale, steady, steady, steady, steady, steady, steady, steady])!;
+  assert.equal(c.steady, 7);
+  assert.equal(c.label, "mostly steady");
+  assert.equal(c.avgSpread, Math.round((30 + 2 * 7) / 8));
 });

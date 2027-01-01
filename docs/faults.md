@@ -8,6 +8,22 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-02: A redo left the old spread, so a grade looked steadier than its scores
+
+Found while checking published grades. AWS Knowledge MCP was shown as steady on 8 of 8 tasks. One task's three saved scores are 71, 43 and 41, which is 30 points apart. Three other tasks on 29 December grades had the same mismatch. No letter was wrong under the rules of that day. From rulebook 5.1 the steadiness label can hold an A at B, so a stale spread could keep an A that the scores do not support.
+
+**What were the faults?**
+- When a kept answer was scored again, the grader wrote the new score into the repeat list and left the old spread.
+- The steadiness figure trusted that saved spread, so the page and, from 2 January, the A rule could both read a spread the scores no longer matched.
+
+**What do we learn from this?**
+- A figure saved beside the scores has to be worked out again whenever a score changes. The scores are the record.
+- We did not see it because the letter did not depend on steadiness until rulebook 5.1.
+
+**How do we prevent it?**
+- Built: the spread is worked out from the three scores whenever the kept score changes, and the steadiness label is worked out from those scores too (`spreadOf` and `consistencyOf` in `src/lib/repeats.ts`, `tests/repeats.test.ts`).
+- Built: the four published spreads and their steadiness labels are corrected from the saved scores. Letters and Squawk Scores stay as they were.
+
 ## 2027-01-01: The right page was in the list, and our tester opened three others
 
 The third whole test hire of Svelte, rehearsed: B 82. The made-up name now scored 100. Two lookups were marked 35 and 18, and both were our fault.

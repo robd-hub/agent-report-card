@@ -58,4 +58,10 @@ test("uneven tries hold a 90+ full test at B from rulebook 5.1, and mostly stead
   assert.equal(gradeRun(mostly, from).grade, "A");
   assert.equal(gradeRun(uneven, "2027-01-01T12:00:00Z").grade, "A", "older runs keep their letter");
   assert.equal(gradeRun(full([95, 95, 95, 95, 95, 95, 95, 95]), from).grade, "A", "a run asked once isn't held");
+  // A redo can raise the kept score and leave the old spread. The A gate must read the scores.
+  const stale = full([95, 95, 95, 95, 95, 95, 95, 95]).map((t, i) => ({
+    ...t,
+    repeats: i < 4 ? { scores: [95, 40, 95], kept: 0, spread: 0 } : { scores: [95, 95, 95], kept: 0, spread: 0 },
+  })) as TaskResult[];
+  assert.equal(gradeRun(stale, from).grade, "B", "four tasks whose scores span 55 points are uneven, whatever spread was saved");
 });

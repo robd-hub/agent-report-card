@@ -32,7 +32,7 @@ import { DISAGREEMENT_GAP, confirmPossibleA, PAIR_CLEAR_FAIL_FROM, TEST_RUN_REPP
 import { PAIR_AUDIT_ONE_IN, PAIR_MODEL_A, PAIR_MODEL_B, inAudit, pairVerdict } from "../src/lib/pair";
 import { settleSplit } from "../src/lib/tiebreak";
 import { currentJudges, rulebookFor, rulebookOf } from "../src/lib/rulebook";
-import { consistencyOf, repeatRecord, repeatsFor } from "../src/lib/repeats";
+import { consistencyOf, repeatRecord, repeatsFor, spreadOf } from "../src/lib/repeats";
 import { loadAgents, loadReport, saveHeld, saveReport } from "../src/lib/data";
 import { clearUnfinished, listUnfinished, loadUnfinished, reusable, saveUnfinished, whyTested, type SavedAnswer, type Unfinished } from "../src/lib/unfinished";
 import { RunStop, TRIES, answerProblems, firstAnswerProblem, attempt, endLine, publishProblems, validScore, type EndState } from "../src/lib/runGate";
@@ -274,7 +274,10 @@ async function askAndJudge(agent: AgentConfig, redo: RedoPlan | null, resume: bo
     // Plain code's limit counts here too, so the middle answer is the middle one of what they can really score (rulebook 5.0).
     const limitOf = (a: SavedAnswer) => (harder ? answerLimit({ output: a.output, criteria: task.criteria, kind: task.kind, pair: a.pair, ...(old?.shown ? { shown: old.shown } : {}) }) : null);
     const scoreOf = (a: SavedAnswer) => held(a.pair?.score ?? a.serv?.score ?? null, limitOf(a));
-    const record = old ? old.repeats && { ...old.repeats, scores: old.repeats.scores.map((x, i) => (i === old.repeats!.kept ? scoreOf(answers[0]) : x)) } : runs > 1 ? repeatRecord(answers.map((a) => ({ output: a.output, score: scoreOf(a) }))) : undefined;
+    const record = old ? old.repeats && (() => {
+      const scores = old.repeats!.scores.map((x, i) => (i === old.repeats!.kept ? scoreOf(answers[0]) : x));
+      return { ...old.repeats!, scores, spread: spreadOf(scores) };
+    })() : runs > 1 ? repeatRecord(answers.map((a) => ({ output: a.output, score: scoreOf(a) }))) : undefined;
     const { output, meta, answerMs, reply, serv = null, pair } = answers[old ? 0 : (record?.kept ?? 0)];
     const limit = limitOf(answers[old ? 0 : (record?.kept ?? 0)]);
     let reppo: ReppoResult = testRun ? { status: "skipped", reason: TEST_RUN_REPPO_NOTE } : { status: "queued" };
