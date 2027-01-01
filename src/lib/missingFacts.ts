@@ -147,12 +147,34 @@ export function factPlaces(fact: string, prompt: string, output: string): number
 /** The answer without what our own driver typed: a question repeated in a search is not a fact the server returned. */
 export const returned = (output: string) => output.replace(/^Tool `[^`\n]+` called with .*$/gm, "").replace(/\\+u([\da-f]{4})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+[nrt]/g, " ").replace(/<[^>]{1,200}>/g, " ").replace(/\|[\s*]*(\d[\d,.]*)[\s*]*(?=\|)/g, "| ⟦$1⟧ ").replace(/[\s\u00a0*_`|]+/g, " ");
 
+/**
+ * A fact is listed as "label: value", and the label is our own wording: "count property: size" is there when the page says
+ * "a size property". Until 1 Jan 2027 the label's words had to be there too, so a right answer could be held to 49. A value
+ * of one plain word must stand near a word of its label.
+ */
+function valueShown(fact: string, text: string): boolean {
+  const cut = fact.indexOf(": ");
+  if (cut < 0) return false;
+  const value = returned(fact.slice(cut + 2)).trim().toLowerCase();
+  if (!/\p{L}/u.test(value)) return false;
+  const low = text.toLowerCase();
+  const label = /^\p{L}+$/u.test(value) ? plainWords(fact.slice(0, cut)) : [];
+  const word = (c: string | undefined) => !!c && /[\p{L}\d]/u.test(c);
+  for (let i = low.indexOf(value); i >= 0; i = low.indexOf(value, i + 1)) {
+    const end = i + value.length;
+    if ((word(value[0]) && word(low[i - 1])) || (word(value.at(-1)) && word(low[end]))) continue;
+    const near = low.slice(Math.max(0, i - 150), end + 150);
+    if (!label.length || label.some((w) => near.includes(w))) return true;
+  }
+  return false;
+}
+
 /** The looked-up facts no part of a tool server's answer shows. Empty for other answers and other markings. */
 export function missingFacts(criteria: string, output: string): string[] {
   if (!output.startsWith("Tool `")) return [];
   const text = returned(output);
   // A fact of plain words, "low, medium and high", is there when its words stand together.
-  return listedFacts(criteria).filter((f) => (signs(f).length ? ends(f).some((s) => !s.some((r) => r.test(text))) : hasWords(f) && !factPlaces(f, "", text).length));
+  return listedFacts(criteria).filter((f) => (signs(f).length ? ends(f).some((s) => !s.some((r) => r.test(text))) : hasWords(f) && !factPlaces(f, "", text).length && !valueShown(f, text)));
 }
 
 /** Said to every judge after the answer, when a fact wasn't found. */

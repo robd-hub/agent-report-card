@@ -166,6 +166,9 @@ export function kindProblems(kind: TaskKind | undefined, prompt: string, facts: 
   return [];
 }
 
+/** A question whose facts were confirmed on its pages this recently isn't checked against them again. */
+const JUST_CHECKED_MS = 60 * 60_000;
+
 /**
  * Looked-up facts that are no longer on the pages they came from, on the day of the test. A page that won't open says
  * nothing, so it is only reported in the log.
@@ -174,7 +177,7 @@ export async function movedFacts(tasks: Pick<TestTask, "id" | "criteria" | "chec
   const out: string[] = [];
   for (const t of tasks) {
     const sources = t.checked?.sources ?? [];
-    if (!sources.length || !listedFacts(t.criteria).length) continue;
+    if (!sources.length || !listedFacts(t.criteria).length || Date.now() - Date.parse(t.checked!.at) < JUST_CHECKED_MS) continue;
     const pages = (await Promise.all(sources.map((s) => open(s)))).filter((p): p is Page => p !== null);
     if (pages.length < sources.length) {
       say(`  ${t.id}: ${sources.length - pages.length} of its ${sources.length} source page(s) didn't open, so its facts weren't looked up again.`);

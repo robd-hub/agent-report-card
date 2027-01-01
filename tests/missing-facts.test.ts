@@ -189,3 +189,11 @@ test("a price needs its currency beside it, so a price difference or a picture's
   for (const ok of ["$1,079.90", "A$1079.9", '{"amount":1079.90,"currency":"AUD"}', "1 079,90 AUD"]) assert.deepEqual(gone(ok), ["Zorb tube"], ok);
   assert.deepEqual(gone("189 SEK, 89.50 SEK, 890 kr"), ["Zorb tube", "Zorb box,"]);
 });
+
+test("the label of a plain-word fact is ours, so only its value has to be there (Svelte test hire, 1 Jan 2027)", () => {
+  const marking = "Checked right answer: (1) count property: size; (2) complex form: $derived.by; (3) equivalence: equivalent to $derived.by(() => expression). Full marks need all 3 facts.";
+  const say = (body: string) => missingFacts(marking, `Tool \`docs\` called with {"q":"count property size"}:\n\n${body}`);
+  assert.deepEqual(say("The size property holds a number. In essence, `$derived(expression)` is equivalent to `$derived.by(() => expression)`."), []);
+  assert.deepEqual(say("Text of any size. Use $derived for simple values."), ["count property: size", "complex form: $derived.by", "equivalence: equivalent to $derived.by(() => expression)"]);
+  assert.deepEqual(say("A resize property and $derived.bypass."), ["count property: size", "complex form: $derived.by", "equivalence: equivalent to $derived.by(() => expression)"]);
+});

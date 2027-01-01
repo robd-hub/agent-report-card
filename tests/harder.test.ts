@@ -114,6 +114,8 @@ test("on test day a fact that moved is caught, and a page that won't open proves
   assert.deepEqual(await with_("512 MB, 4 March 2024, ap-southeast-7"), []);
   assert.match((await with_("1024 MB, 4 March 2024, ap-southeast-7"))[0], /"limit: 512 MB" is no longer/);
   assert.deepEqual(await with_(null), []);
+  const fresh = { ...task, checked: { ...task.checked, at: new Date().toISOString() } };
+  assert.deepEqual(await movedFacts([fresh], async () => assert.fail("it was confirmed on the page a minute ago"), () => {}), []);
 });
 
 test("an extra that needs a key is switched off and costs no lookup; a question over several pages gets eight", async () => {
