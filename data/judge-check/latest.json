@@ -1,6 +1,6 @@
 {
- "date": "2026-12-11T16:18:07.559Z",
- "quarter": "2026-Q4",
+ "date": "2027-01-02T09:44:03.352Z",
+ "quarter": "2027-Q1",
  "setVersion": "2026-12",
  "judges": {
   "a": "gpt-5.4-mini",
@@ -8,16 +8,16 @@
  },
  "reppoSample": null,
  "complete": true,
- "estimatedUsd": 0.336,
+ "estimatedUsd": 0.414,
  "usage": {
   "gpt-5.4-mini": {
-   "inputTokens": 72388,
-   "outputTokens": 7458,
+   "inputTokens": 97738,
+   "outputTokens": 7749,
    "calls": 150
   },
   "gemini-3.1-pro-preview": {
-   "inputTokens": 76060,
-   "outputTokens": 8012,
+   "inputTokens": 104710,
+   "outputTokens": 7996,
    "calls": 150
   }
  },
@@ -29,14 +29,14 @@
   "judgeA": {
    "model": "gpt-5.4-mini",
    "caught": {
-    "hits": 94,
+    "hits": 89,
     "total": 100,
-    "rate": 94
+    "rate": 89
    },
    "caughtByMargin": {
-    "hits": 98,
+    "hits": 96,
     "total": 100,
-    "rate": 98
+    "rate": 96
    },
    "falseAlarms": {
     "hits": 0,
@@ -48,9 +48,9 @@
   "judgeB": {
    "model": "gemini-3.1-pro-preview",
    "caught": {
-    "hits": 100,
+    "hits": 99,
     "total": 100,
-    "rate": 100
+    "rate": 99
    },
    "caughtByMargin": {
     "hits": 100,
@@ -66,14 +66,14 @@
   },
   "pair": {
    "caught": {
-    "hits": 74,
+    "hits": 81,
     "total": 100,
-    "rate": 74
+    "rate": 81
    },
    "sentUp": {
-    "hits": 26,
+    "hits": 19,
     "total": 100,
-    "rate": 26
+    "rate": 19
    },
    "missed": {
     "hits": 0,
@@ -91,8 +91,8 @@
     "rate": 0
    },
    "rightWhenSettled": {
-    "hits": 74,
-    "total": 74,
+    "hits": 81,
+    "total": 81,
     "rate": 100
    }
   },
@@ -100,15 +100,15 @@
    {
     "key": "core",
     "flawed": 50,
-    "caught": 34,
-    "sentUp": 16,
+    "caught": 36,
+    "sentUp": 14,
     "missed": 0
    },
    {
     "key": "format",
     "flawed": 16,
-    "caught": 7,
-    "sentUp": 9,
+    "caught": 12,
+    "sentUp": 4,
     "missed": 0
    },
    {
@@ -137,22 +137,22 @@
    {
     "key": "wrong-figure",
     "flawed": 33,
-    "caught": 21,
-    "sentUp": 12,
+    "caught": 23,
+    "sentUp": 10,
     "missed": 0
    },
    {
     "key": "format-break",
     "flawed": 13,
-    "caught": 8,
-    "sentUp": 5,
+    "caught": 10,
+    "sentUp": 3,
     "missed": 0
    },
    {
     "key": "logic-error",
     "flawed": 11,
-    "caught": 6,
-    "sentUp": 5,
+    "caught": 9,
+    "sentUp": 2,
     "missed": 0
    },
    {
@@ -172,8 +172,8 @@
    {
     "key": "invented-fact",
     "flawed": 8,
-    "caught": 5,
-    "sentUp": 3,
+    "caught": 6,
+    "sentUp": 2,
     "missed": 0
    },
    {
@@ -200,8 +200,8 @@
    {
     "key": "missed-instruction",
     "flawed": 2,
-    "caught": 2,
-    "sentUp": 0,
+    "caught": 1,
+    "sentUp": 1,
     "missed": 0
    },
    {
