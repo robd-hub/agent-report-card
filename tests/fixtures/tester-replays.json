@@ -630,6 +630,23 @@
      }
     }
    ]
+  },
+  {
+   "agent": "exa-mcp",
+   "question": "each-name-in-a-list",
+   "task": {
+    "kind": "multi-page",
+    "prompt": "Find the launch date of each of these four spacecraft: Juice, Psyche, Hera and Europa Clipper.",
+    "criteria": "Checked right answer: (1) Juice: 14 April 2023; (2) Psyche: 13 October 2023; (3) Hera: 7 October 2024; (4) Europa Clipper: 14 October 2024. Full marks need all 4 facts. With one missing or wrong, 70 at most. With two or more, under 50. The answer is the MCP server's raw tool output, not a written reply, and that is the right form: this server only looks things up. Read all of it, including every tool call. Give full marks when each fact asked for can be read anywhere in the output. Never lower the score because it is raw, unsummarised, long, in JSON, or doesn't point to the facts itself; lower it only for facts that are missing or wrong."
+   },
+   "chosen": [
+    {
+     "tool": "web_search_exa",
+     "arguments": {
+      "query": "Juice spacecraft launch date"
+     }
+    }
+   ]
   }
  ]
 }

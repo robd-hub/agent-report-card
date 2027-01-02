@@ -65,11 +65,30 @@ test("a fact that isn't there is named, also when only the question or a differe
   assert.deepEqual(missingFacts(marking("6 KiB"), "A written answer"), [], "only a tool server's raw output is searched");
 });
 
-test("judges are told, and only then", () => {
+test("judges are told what was not found, and only then", () => {
   const m = marking("retention 31 days", "document 6 KiB");
-  assert.equal(missingNote(m, answer("31 days, 6 KiB")), "");
-  const note = missingNote(m, answer("31 days"));
-  assert.ok(note.includes('"document 6 KiB"') && !note.includes("31 days"));
+  assert.doesNotMatch(missingNote(m, answer("31 days, 6 KiB")), /did not find/);
+  const gone = missingNote(m, answer("31 days")).split("did not find")[1];
+  assert.ok(gone.includes('"document 6 KiB"') && !gone.includes("31 days"));
+  assert.equal(missingNote(m, "A written answer"), "");
+});
+
+test("judges are shown where a found fact stands, in the answer's own words (2 Jan 2027)", () => {
+  const m = marking("no longer recommended since: Kubernetes 1.21", "gone from: Kubernetes 1.25");
+  const long = `${"Old instructions. ".repeat(3000)}PodSecurityPolicy is deprecated as of Kubernetes v1.21, and will be removed in v1.25. ${"More. ".repeat(3000)}`;
+  const note = missingNote(m, answer(long));
+  assert.match(note, /deprecated as of Kubernetes v1\.21, and will be removed in v1\.25/);
+  assert.doesNotMatch(note, /did not find/);
+  assert.ok(note.length < 1500, `${note.length}`);
+  // What our own driver typed is never quoted as the server's.
+  assert.doesNotMatch(missingNote(m, answer("nothing", "Kubernetes 1.21")), /found words/);
+});
+
+test("one thing asked about each name in a list is searched name by name (2 Jan 2027)", () => {
+  assert.deepEqual(partSearches("Find the launch date of each of these four spacecraft: Juice, Psyche, Hera and Europa Clipper.").slice(0, 4), ["Juice launch date spacecraft", "Psyche launch date spacecraft", "Hera launch date spacecraft", "Europa Clipper launch date spacecraft"]);
+  assert.ok(partSearches("When did each of these laws enter into force: the Data Act and the AI Act?").some((p) => /^Data Act .*force/.test(p)));
+  // Parts that are not names keep the old split.
+  assert.ok(partSearches("About Acme queues: how long a message is kept, and the largest message.").some((p) => /largest message/.test(p)));
 });
 
 test("the person reading the answers is told too, with the lookups left", () => {
@@ -204,5 +223,5 @@ test("a fact under a question is its value alone, symbols and all (Svelte test h
   const say = (body: string) => missingFacts(marking, `Tool \`docs\` called with {"q":"x"}:\n\n${body}`);
   assert.deepEqual(say("```svelte\n{#if expression}...{:else if expression}...{/if}\n```\nA `+page.server.js` file. Port: 5173."), []);
   assert.deepEqual(say("What this is. Which one? A page about other things."), facts, "the question's own words are no answer");
-  assert.equal(missingNote(marking, "Tool `docs` called with {}:\n\n{#if expression} {:else if expression} +page.server.js 5173"), "");
+  assert.doesNotMatch(missingNote(marking, "Tool `docs` called with {}:\n\n{#if expression} {:else if expression} +page.server.js 5173"), /did not find/);
 });

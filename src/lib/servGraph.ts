@@ -36,7 +36,7 @@ export function judgeGraphId(): string | null {
  * field names below are the ones the console gave the graph's input schema.
  */
 export function graphInput(prompt: string, criteria: string, output: string): string {
-  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: shownToJudges(prompt, criteria, output) + missingNote(criteria, output) });
+  return JSON.stringify({ task: prompt, goodAnswerDescription: criteria, agentAnswer: shownToJudges(prompt, criteria, output) + missingNote(criteria, output, prompt) });
 }
 
 /** The user turn sent with each run. The graph's prompt already holds the scoring rules. */

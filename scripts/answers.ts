@@ -6,6 +6,7 @@
  *   npx tsx scripts/answers.ts approve <id> [<id>]    # the test was fair: Reppo may score it and it may be published
  *   ... approve <id> --fair                           # the same, although the server holds a fact an answer lacks
  *   npx tsx scripts/answers.ts again <id> <question>  # our tester was at fault on these questions: ask only them again
+ *   ... again <id> <question> --scores               # the same answers, marked again
  *   ... again <id> --limit                            # only the tries where the server's daily limit was reached
  *   npx tsx scripts/answers.ts shown <id> <question> <fact number> "<words>"  # the text search missed a fact the answer does hold
  *   npx tsx scripts/answers.ts hold <id>              # an approved test turned out unfair: nothing more is paid or published
@@ -112,6 +113,9 @@ function main() {
     const u = loadUnfinished(id);
     if (!u || u.review === "approved") throw new Error(`${id} has no answers waiting to be read.`);
     const plan = u.replaces ? loadRedo(id) : null;
+    // --scores: the answers stay as they are and only their marking is done again, after a fault in what the judges were shown.
+    const scoresOnly = questions.includes("--scores");
+    if (scoresOnly) questions.splice(questions.indexOf("--scores"), 1);
     const limitOnly = questions.length === 1 && questions[0] === "--limit";
     const spoiled = (s: Unfinished["answers"][string]["saved"][number]) => !!s && hitDayLimit(s.output);
     if (limitOnly) questions.splice(0, 1, ...Object.keys(u.answers).filter((q) => u.answers[q].saved.some(spoiled)));
@@ -120,11 +124,11 @@ function main() {
     if (unwritten) throw new Error(unwritten);
     for (const q of questions) if (!u.answers[q]) throw new Error(`${id} has no question ${q}.`);
     for (const q of questions) if (u.replaces && !plan?.ask.includes(q)) throw new Error(`${q} is kept from the earlier run. Add it to "ask" in data/redo/${id}.json first.`);
-    for (const q of questions) u.answers[q].saved = limitOnly ? u.answers[q].saved.map((s) => (spoiled(s) ? null : s)) : [];
+    for (const q of questions) u.answers[q].saved = scoresOnly ? u.answers[q].saved.map((s) => s && { output: s.output, ...(s.meta ? { meta: s.meta } : {}), answerMs: s.answerMs, ...(s.reply ? { reply: s.reply } : {}) }) : limitOnly ? u.answers[q].saved.map((s) => (spoiled(s) ? null : s)) : [];
     delete u.run;
     delete u.review;
     saveUnfinished(u);
-    console.log(`${id}: ${questions.join(", ")} will be asked again when the test carries on. Every other answer is kept.`);
+    console.log(`${id}: ${questions.join(", ")} will be ${scoresOnly ? "marked" : "asked"} again when the test carries on. Every other answer is kept.`);
     return;
   }
   throw new Error(`Unknown command ${cmd}: use read, approve, shown, hold or again.`);
