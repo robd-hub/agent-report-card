@@ -21,11 +21,28 @@ function names(prompt: string): string[] {
 const onlyWhere = (part: string) => names(part).reduce((left, n) => left.replace(n, " "), part).replace(/['’]s?(?!\p{L})|\b(API|models?|developers?|reference|help|cent(er|re)|site|website)\b/giu, " ").trim() === "";
 
 /**
+ * "Find the launch date of each of these: Juice, Psyche, Hera and Europa Clipper" asks one thing about each name, so each
+ * name is searched with what is asked. Split at its commas it lost the "launch date", dropped the one-word names and ended
+ * as "Hera Europa Clipper", and Firecrawl was held to 70 for a date we never searched for (2 Jan 2027). Empty for any
+ * other question.
+ */
+function listSearches(body: string): string[] {
+  const [, asked, list] = body.match(/^([^:]+):\s+([^:?]+?)[.?]?$/) ?? [];
+  if (!list) return [];
+  const items = list.split(/,\s*(?:and\s+)?|\s+and\s+/).map((i) => i.trim().replace(/^the\s+/i, "")).filter(Boolean);
+  if (items.length < 2 || !items.every((i) => /^[\p{Lu}\d]/u.test(i) && i.split(" ").length <= 5)) return [];
+  const what = tidy(asked.replace(/\b(each|these|those|following|all|both|five|six)\b/gi, " "));
+  return what ? items.map((i) => `${i} ${what}`) : [];
+}
+
+/**
  * Searches for a question, best first: each part of it with the names it hangs on, then the whole. Made from the question
  * alone, never from the right answer, so a server that repeats our words back can't pass.
  */
 export function partSearches(prompt: string): string[] {
   const body = prompt.replace(/\s+/g, " ").trim();
+  const list = listSearches(body);
+  if (list.length) return [...new Set([...list.slice(0, MAX_PARTS - 1), tidy(body)])];
   const subject = names(body.split(/[,:]/)[0]).slice(0, 4);
   const parts = body.split(/,\s*(?:and\s+)?|:\s+|;\s+|\s+and\s+(?=the\b|how\b|its\b|for\b|of\b)/i).map(tidy).filter((p) => p.split(" ").length > 1);
   // "In OpenAI's API docs," says where to look. Searched on its own it finds anything at all.

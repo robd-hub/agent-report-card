@@ -8,6 +8,24 @@ Every fault of ours gets an entry here before the work goes on. All three questi
 
 Newest first. `scripts/answers.ts again` (our tester was at fault, ask again) refuses to run without an entry from the last two days, and `tests/faults.test.ts` fails when an entry leaves a question out.
 
+## 2027-01-02: We searched for three names at once, and a judge missed the line that held the answer
+
+Found while reading Firecrawl's answers before paying for the last scores. Two of its eight questions were marked down for our mistakes.
+
+**What were the faults?**
+- "Find the launch date of each of these four spacecraft: Juice, Psyche, Hera and Europa Clipper." Our own follow-up searches were cut at the commas, so they became "launch date each these spacecraft", "Europa Clipper" and "Hera Europa Clipper". Hera's launch date was never searched for, and the answer was held to 70 for it.
+- Firecrawl returned "PodSecurityPolicy is deprecated as of Kubernetes v1.21, and will be removed in v1.25", and both facts were in what the judges were shown. One judge gave 18 and 32 and said they were missing. The other gave 100. Our text search had found both facts and told nobody: judges only heard about facts it did not find.
+
+**What do we learn from this?**
+- A question with a list asks the same thing about each name, and a search needs both the name and the thing asked.
+- We built the check for facts a judge credits by mistake, and not for facts a judge misses. From rulebook 5.1 a judge's slip can also make a steady server look uneven and hold an A at B.
+
+**How do we prevent it?**
+- Built: each name in a list is searched on its own with what is asked about it (`listSearches` in `src/lib/partSearch.ts`).
+- Built: every judge is shown where each found fact stands, quoted from the answer, and decides whether the quote says it (`missingNote` in `src/lib/missingFacts.ts`).
+- Built: `scripts/answers.ts again <id> <question> --scores` has the same answers marked again without asking the server again.
+- Tests in `tests/missing-facts.test.ts`, and a live case in `npm run tester-replay`.
+
 ## 2027-01-02: A redo left the old spread, so a grade looked steadier than its scores
 
 Found while checking published grades. AWS Knowledge MCP was shown as steady on 8 of 8 tasks. One task's three saved scores are 71, 43 and 41, which is 30 points apart. Three other tasks on 29 December grades had the same mismatch. No letter was wrong under the rules of that day. From rulebook 5.1 the steadiness label can hold an A at B, so a stale spread could keep an A that the scores do not support.

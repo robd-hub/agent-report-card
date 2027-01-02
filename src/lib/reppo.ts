@@ -46,7 +46,7 @@ export async function submitEvaluation(input: { prompt: string; criteria: string
       `User prompt: ${input.prompt}\n\n` +
       `What a good answer looks like: ${input.criteria}\n\n` +
       `${scoringRules()}\n\n` +
-      `AI response: ${shownToJudges(input.prompt, input.criteria, input.output) || "(empty answer)"}${missingNote(input.criteria, input.output)}`;
+      `AI response: ${shownToJudges(input.prompt, input.criteria, input.output) || "(empty answer)"}${missingNote(input.criteria, input.output, input.prompt)}`;
     const res = await fetch(`${baseUrl()}/agents/evals`, {
       method: "POST",
       headers: headers(),

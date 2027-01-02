@@ -205,12 +205,28 @@ export function missingFacts(criteria: string, output: string): string[] {
   return listedFacts(criteria).filter((f) => !wordForWord(f) && (signs(f).length ? ends(f).some((s) => !s.some((r) => r.test(text))) : hasWords(f) && !factPlaces(f, "", text).length && !valueShown(f, text)));
 }
 
-/** Said to every judge after the answer, when a fact wasn't found. */
-export function missingNote(criteria: string, output: string): string {
+/** Words quoted on each side of a fact that was found. */
+const QUOTE = 110;
+
+/**
+ * Said to every judge after the answer: which facts a text search found, in the answer's own words, and which it didn't.
+ * On 2 Jan 2027 one judge gave 18 and 32 to answers that say "deprecated as of Kubernetes v1.21, and will be removed in
+ * v1.25", because it had missed the line in 70,000 characters. Finding a word proves nothing alone, so the judge decides.
+ */
+export function missingNote(criteria: string, output: string, prompt = ""): string {
+  if (!output.startsWith("Tool `")) return "";
   const gone = missingFacts(criteria, output);
-  if (!gone.length) return "";
-  return (
-    `\n\n[Note from the grader, not part of the answer: a text search of the whole answer, cut parts included, did not find ${gone.map((f) => `"${f}"`).join(" or ")}. ` +
-    "You know the right answer only because the marking gives it. Count a fact as returned only if you can point to the words in the answer that say it, in whatever form. Otherwise it is missing.]"
-  );
+  const found = listedFacts(criteria)
+    .filter((f) => !gone.includes(f))
+    .flatMap((f) => {
+      const at = factPlaces(f, prompt, output)[0];
+      return at === undefined ? [] : [`"${f}", at: "${output.slice(Math.max(0, at - QUOTE), at + QUOTE).replace(/\s+/g, " ").trim()}"`];
+    });
+  const notes = [
+    ...(found.length ? [`a text search of the whole answer found words for ${found.join("; ")}. Read each quote: where it says the fact, the fact was returned, wherever in the answer it stands. Where it is about something else, look for the fact yourself.`] : []),
+    ...(gone.length
+      ? [`a text search of the whole answer, cut parts included, did not find ${gone.map((f) => `"${f}"`).join(" or ")}. You know the right answer only because the marking gives it. Count a fact as returned only if you can point to the words in the answer that say it, in whatever form. Otherwise it is missing.`]
+      : []),
+  ];
+  return notes.map((n) => `\n\n[Note from the grader, not part of the answer: ${n}]`).join("");
 }
